@@ -67,8 +67,11 @@ Runs in a single notebook `notebooks/20-abc-dropping-bridge.ipynb` built from
 `notebooks/_build_notebook_20.py` (matches the project convention used for
 notebooks 14–19).
 
+**Sample:** the 200,000 odd integers `n = 3, 5, 7, …, 400_001` (i.e.
+`range(3, 400_002, 2)`).
+
 ```
-for n in odd numbers in [3, 200_001]:
+for n in odd numbers in [3, 400_001] step 2:    # 200_000 values
     profile = []
     s = n
     while True:

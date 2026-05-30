@@ -77,14 +77,17 @@ export default defineConfig({
           { text: 'abc Conjecture', link: '/connections/abc-conjecture' },
           { text: 'Universal Dynamics', link: '/connections/universal-dynamics' },
           { text: 'The Transfer Operator', link: '/connections/hilbert-polya' },
-          { text: 'Eisenstein Lattice', link: '/connections/eisenstein' }
+          { text: 'Eisenstein Lattice', link: '/connections/eisenstein' },
+          { text: 'The Sturmian L-Probe', link: '/connections/sturmian-l-probe' }
         ]
       },
       {
         text: 'Explore',
         items: [
           { text: 'Alpha Sequence', link: '/explore/alpha-sequence' },
-          { text: 'Binary Shortcut', link: '/explore/binary-shortcut' }
+          { text: 'Binary Shortcut', link: '/explore/binary-shortcut' },
+          { text: 'Sturmian Bridge', link: '/explore/sturmian-bridge' },
+          { text: 'Sturmian Fractals', link: '/explore/sturmian-fractals' }
         ]
       }
     ],

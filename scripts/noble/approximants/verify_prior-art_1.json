@@ -1,0 +1,86 @@
+{
+ "cycle": [
+  [
+   -2,
+   1,
+   0
+  ],
+  [
+   0,
+   -2,
+   1
+  ],
+  [
+   -1,
+   0,
+   -2
+  ],
+  [
+   -1,
+   0,
+   2
+  ],
+  [
+   0,
+   -2,
+   -1
+  ]
+ ],
+ "V_equals_A_cyclic_0_1_2": false,
+ "V_equals_B_cyclic_2_1_0_wikipedia": true,
+ "A_cap_B": 0,
+ "OhA_to_B_count": 24,
+ "rot90z_maps_A_to_B": true,
+ "IsoV_order": 24,
+ "IsoV_is_Th": true,
+ "IsoV_census": {
+  "(1, 3.0, 1)": 1,
+  "(-1, 1.0, 2)": 3,
+  "(1, -1.0, 2)": 3,
+  "(1, 0.0, 3)": 8,
+  "(-1, 0.0, 6)": 8,
+  "(-1, -3.0, 2)": 1
+ },
+ "jessen": {
+  "F": 20,
+  "E": 30,
+  "chi": 2,
+  "n_eq": 8,
+  "n_iso": 12,
+  "orientable": true,
+  "volume": "20",
+  "dihedral_census": {
+   "(6, True, 90.0)": 24,
+   "(16, False, 270.0)": 6
+  },
+  "all_normals_orthogonal": true,
+  "sym_order": 24
+ },
+ "hull_facets": {
+  "(4, 6, 6)": 12,
+  "(6, 6, 6)": 8
+ },
+ "skew55": {
+  "F": 12,
+  "E": 30,
+  "chi": -6,
+  "any_planar_face": false,
+  "orientable": true,
+  "sym_order": 24,
+  "sym_is_Th": true,
+  "edge_sq_lengths": {
+   "14": 24,
+   "16": 6
+  },
+  "shared_edges_with_jessen": 6
+ },
+ "phi_sub_skew55": "small stellated dodecahedron {5/2,5} (planar pentagrams)",
+ "cycle_edge_lengths": [
+  3.741657,
+  3.741657,
+  4.0,
+  3.741657,
+  3.741657
+ ],
+ "runtime_s": 0.03
+}

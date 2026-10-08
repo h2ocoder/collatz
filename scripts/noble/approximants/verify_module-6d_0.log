@@ -1,0 +1,68 @@
+==========================================================================================
+1. frame / projector identities (sympy, exact sqrt5)
+==========================================================================================
+  A A^T = 2(phi+2) I: True;  A' A'^T = 2(3-phi) I: True (2(3-phi) = 5 - sqrt(5));  A A'^T = 0: True
+  P_par symmetric True, idempotent True, trace 3; diag {'1/2'}; off-diag ['-sqrt(5)/10', 'sqrt(5)/10']
+  P_perp == sigma(P_par): True;  P_par + P_perp = I: True;  P_par P_perp = 0: True
+  U = [A/sqrt C; A'/sqrt C'] orthogonal: max|U^T U - I| = 1.04e-16 -> |x_par|^2 + |x_perp|^2 = |v|^2
+  nearest point of U Z^6 to random y (brute force over 3^6 neighbours) == coordinatewise rounding: 2000/2000
+  caveat: with RAW frames (A, A') the Gram matrix has eigenvalues [2.7639 2.7639 2.7639 7.2361 7.2361 7.2361] (not a multiple of I): the 'standard metric' statement depends on the unit normalisation of each frame
+
+==========================================================================================
+2. injectivity, multiplication by phi, density
+==========================================================================================
+  det [A; A'] = -40*sqrt(5) = -89.442719  (nonzero => injective on Q^6, since A' v = sigma(A v) for v in Q^6)
+  Phi = A6^-1 diag(phi I, phi' I) A6 rational: True; entries ['-1/2', '1/2']
+  2 Phi - I entries ['-1', '0', '1']; symmetric True; (2Phi - I)^2 = 5 I: True  (Seidel matrix of the 6 equiangular lines)
+  Phi^k integral for k=1..6: {1: False, 2: False, 3: True, 4: False, 5: False, 6: True};  det Phi = -1, det Phi^3 = -1; Phi^3 = 2 Phi + I (phi^3 = 2 phi + 1): True
+  Phi maps D6 (F-type) into D6: True;  Phi maps D6* (B-type) into D6*: True;  Phi maps Z^6 (P-type) into Z^6: False
+  Phi^-3k e_i, i = 1..6: max/min |x_par| over the six, rank of their x_par images, max |coord|:
+    k=1: |x_par| in [1.6693e-01, 1.6693e-01]  rank 3  max|coord| 2   (phi^-3k/sqrt2 = 1.6693e-01)
+    k=2: |x_par| in [3.9406e-02, 3.9406e-02]  rank 3  max|coord| 9   (phi^-3k/sqrt2 = 3.9406e-02)
+    k=3: |x_par| in [9.3024e-03, 9.3024e-03]  rank 3  max|coord| 38   (phi^-3k/sqrt2 = 9.3024e-03)
+    k=4: |x_par| in [2.1960e-03, 2.1960e-03]  rank 3  max|coord| 161   (phi^-3k/sqrt2 = 2.1960e-03)
+    k=5: |x_par| in [5.1841e-04, 5.1841e-04]  rank 3  max|coord| 682   (phi^-3k/sqrt2 = 5.1841e-04)
+    k=6: |x_par| in [1.2238e-04, 1.2238e-04]  rank 3  max|coord| 2889   (phi^-3k/sqrt2 = 1.2238e-04)
+  brute force min |x_par| over nonzero v, |v|_inf <= B: [(1, 0.397943731575365), (2, 0.16692526771109462), (3, 0.16692526771109462)]  (decreasing, consistent with density)
+
+==========================================================================================
+3. I_h generated from scratch; 6D signed-permutation realisation
+==========================================================================================
+  candidate generator h orthogonal: True, det 1, trace 1/2 + sqrt(5)/2
+    generator -> D integer signed perm: True;  g A = A D and sigma(g) A' = A' D exactly: True
+    generator -> D integer signed perm: True;  g A = A D and sigma(g) A' = A' D exactly: True
+    generator -> D integer signed perm: True;  g A = A D and sigma(g) A' = A' D exactly: True
+    generator -> D integer signed perm: True;  g A = A D and sigma(g) A' = A' D exactly: True
+  closure of <g3, g2, h, -1> in 6D: order 120
+  3D images g = A D A^T / C orthogonal (max err 5.6e-17); |{det}| = [-1, 1]
+  (trace D, trace g, order, det g): count
+    (6, 3.0, 1, 1): 1
+    (-2, -1.0, 2, 1): 15
+    (0, 0.0, 3, 1): 20
+    (1, 1.618034, 5, 1): 12
+    (1, -0.618034, 5, 1): 12
+    (-6, -3.0, 2, -1): 1
+    (2, 1.0, 2, -1): 15
+    (0, 0.0, 6, -1): 20
+    (-1, -1.618034, 10, -1): 12
+    (-1, 0.618034, 10, -1): 12
+
+==========================================================================================
+4. exact scan of all 46080 signed permutations
+==========================================================================================
+  S_off = 2 sqrt5 (P_par - I/2) is an integer matrix, entries [-1, 0, 1]; P_perp = I/2 - S_off/(2 sqrt5)
+  scanned 46080 signed permutations: preserve E_par 120, exchange E_par <-> E_perp 120
+  preserving set == group generated in step 3: True
+  preserving set == module6d.build_group() D(g) set (from Hill's matrices): True; module6d closure flag True
+  swap elements satisfy D P_par D^T = P_perp: True;  preserve+swap closed (order 240): True;  swap set = coset of I_h: True
+  orders of the 120 swapping elements: {4: 80, 12: 40};  swapping elements commuting with all of I_h: 0
+  swap D: A D = k A' for a 3x3 k (D induces x -> k sigma(x) on the module): True; k k^T = c I: True, c in [2.618033989] (phi^2 = 2.618033989) -> sigma-semilinear similarity of ratio phi
+  literature cross-check: Zappa-Dykeman-Twarock, Acta Cryst A 70 (2014) 417, Prop. 4.1: the 192 crystallographic representations of I in B6 form ONE conjugacy class => |N_B6(I)| = 46080/192 = 240; here |preserve + swap| = 240
+
+==========================================================================================
+5. character check against T1u + T2u
+==========================================================================================
+  expected chi_{T1u+T2u}: {'E': 6, 'C5': 1, 'C5^2': 1, 'C3': 0, 'C2': -2, 'i': -6, 'S10': -1, 'S10^3': -1, 'S6': 0, 'sigma': 2}
+  observed (trace D by class signature above) -- see section 3 table
+
+elapsed 12.0s

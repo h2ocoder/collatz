@@ -75,6 +75,8 @@ The Collatz conjecture reduces to two independent claims:
 
 **The entire no-cycle proof reduces to one convergent: $(S = 41, E = 65)$.**
 
+> **Status note (2026-09-29).** $(41, 65)$ was never open: maximising the cycle-equation numerator gives $n_0 \le 2^{E-S}(3^S - 2^S)/(2^E - 3^S) = 1.46 \cdot 10^9$ for this convergent, inside Barina's verified $2^{71}$ (J. Supercomputing 2025), so the MITM computation was unnecessary. The same crude bound with $2^{71}$ excludes every $S \le 115$; the slack inequality in `research/investigate-ternary-llms/Why 3x+1 is Special.md` §2 pushes any cycle to $S \ge 7.2\cdot10^{10}$ (Hercher–Puchert). The rows below marked "Counting" and "PROVED (second moment)" remain expected-count arguments, per the 2026-09 audit — the no-cycles front is **not** closed. See `docs/Explorations/Hopf Fibration.md` for the cycle equation in Paper 2's line/pencil language.
+
 **What the DP revealed (2026-04-02):**
 - $g = 19 \times 29 \times 17021 \times 44835377399$ (four prime factors)
 - Exact DP mod $19 \times 29 \times 17021 = 9378571$: the distribution of $T$ is **perfectly uniform**. Zeros occur at exactly rate $1/m$ for every modulus tested.

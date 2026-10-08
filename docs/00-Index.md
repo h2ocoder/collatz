@@ -42,6 +42,9 @@ Findings from notebook investigations:
 - **Ascending Convergent Elimination**: All cycle candidates with 3^S > 2^E eliminated (C>0 forces n<0). Half of all convergents killed for free.
 - **First Convergent Eliminated**: No 13-step cycle exists. All 91 parity words checked; none have 13 | C. Gap=13 ruled out.
 - **Divisibility Obstruction Conjecture**: For gap g = 2^E - 3^S > 1, g never divides 2^E * C. Would prove no non-trivial cycles.
+- [[Gaussian Embedding]]: z(n) = n + d·i in Z[i]; z(n)² is the orbital triple; each subgroup is a ray of slope 3^s/2^(k-s).
+- [[Hopf Fibration]]: orbital_triple(n) is the Hopf map at z(n); each (k, s) genus converges onto one Hopf fibre. Linking number 1 for every pair carries no information; the bundle is trivial over any countable base. Paper 2's Stopping Circles are coaxal pencils through 0 and F = C·G(m), not fibres. **Pythagorean lifts**: n² + d(n)² = □ is a Pell equation per class — Set₃ provably empty, other classes empty-or-infinite and decidable; smallest lift n = 241145955 (Set₆). Lean formalisation in `lean/CollatzHopf`; paper draft in `my-writings/2026-hopf-dropping-classes/`.
+- [[Thirty-Six]]: what the facts about 36 = 2²·3² say about Collatz (five skeptic-checked threads, `scripts/thirty_six/`). cos 36° = φ/2 is the mixing rate of the map modulo 5 because the chain there has an exact folded-pentagon quotient, and 5 is the only modulus with an all-real spectrum. 36 = T₈ is the triangular number of the unit cell 9 − 8 = 1, which holds the −5 cycle. Triangular numbers carry the natural dropping-class law exactly; squares meet two classes for 3x+1 and infinitely many for 3x−1. The eight solutions of φ(x) = 36 are the eight splittings of the lattice point (2,2). Everything is sign-blind or residue-only; N(s) results are mostly Winkler 2026 (arXiv:2609.22303).
 
 ## Research Plans
 - [[path-to-proof]] — structured roadmap toward proving the Collatz conjecture

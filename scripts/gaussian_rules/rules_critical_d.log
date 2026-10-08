@@ -1,0 +1,28 @@
+
+==============================================================================================================
+(d) N(mu) = 16: hex family A crit 3^2.5 = 15.588, square family A (tier 3) crit 2^4 = 16
+==============================================================================================================
+Why: the direction is read mod pi^2 = 3 on the hex lattice (2 forced pi-divisions + geometric tail 1/(3-1) = 1/2 -> 3^2.5),
+  and mod lam^3 = 2+2i on the square lattice (3 forced lam-divisions + tail 1/(2-1) = 1 -> 2^4).  Both are 'forced + tail'
+  with the tail 1/(N(p)-1); the numbers 15.59 and 16 are close by accident of 3^2.5 vs 2^4 (log ratio 0.026).
+  But 16 = N(lam^4) is the norm of a POWER OF lam: no multiplier coprime to lam has even norm, so N(mu) = 16 forces mu = 4u in (lam^3).
+  Hex N(mu) = 16 is mu = 4u with 2 inert (coprime to pi): a genuine marginal rule.  Square mu = 4u is degenerate:
+  direction rule mu = 4u, all rho (R = 20): convergent fraction [0.0], cycles [0], expansion outputs coprime to lam [1.0]
+  -> tier 0 (pure growth x16 in norm per step), 100%% divergent, no cycles: the N(mu) = 16 direction rule is not marginal, it is trivial.
+  modulus rule make_rule(lam^3, mu = 4): offsets c(z) = [(0, 0)] (4z is already in (lam^3), 4 = -lam^4): z -> 4z -> 3 divisions -> -lam z -> -z,
+  so every coprime point lies on a 10-cycle {z, -z}: convergent fraction 1.000, cycles 420 in R = 20 (= half the 840 coprime points).  Degenerate, not marginal.
+  The nearest coprime norms are 13 (0.81 x 16) and 17 (1.06 x 16).
+
+EDGE-OF-CHAOS PROBES (tier-3 direction rule, rho = -direction(mu); hex N = 16 showed 44 cycles of length 28, excursions to 5e11,
+  200k-step wanderers at 1e13, mostly eventually divergent).  Deep probe: 300 starts (|a|,|b| <= 1000, seed 2), 100k steps, cap 1e30.
+  mu = 3+2i  rho = -1 N = 13 (0.812 x 16): R40 conv 100.0%   7 cyc | R80 conv 100.0% undec  0.0%   7 cyc (lengths [(16, 1), (38, 6)]) | deep: cycle 100.0% diverge  0.0% undecided  0.0%, max log10 N 10.3, median/max steps to cycle 233/837
+  mu = 2+3i  rho = -i N = 13 (0.812 x 16): R40 conv 100.0%   4 cyc | R80 conv 100.0% undec  0.0%   4 cyc (lengths [(16, 1), (76, 3)]) | deep: cycle 100.0% diverge  0.0% undecided  0.0%, max log10 N 10.8, median/max steps to cycle 258/875
+  mu = 4+1i  rho = -i N = 17 (1.062 x 16): R40 conv  57.7%   3 cyc | R80 conv  50.0% undec  0.0%   3 cyc (lengths [(10, 2), (204, 1)]) | deep: cycle 32.7% diverge 67.3% undecided  0.0%, max log10 N 30.3, median/max steps to cycle 512/9731
+  mu = 1+4i  rho = -1 N = 17 (1.062 x 16): R40 conv  58.2%   5 cyc | R80 conv  50.1% undec  0.0%   5 cyc (lengths [(20, 1), (51, 4)]) | deep: cycle 32.0% diverge 68.0% undecided  0.0%, max log10 N 30.3, median/max steps to cycle 511/5125
+  mu = 5+0i  rho = -1 N = 25 (1.562 x 16): R40 conv  23.9%  29 cyc | R80 conv  13.6% undec  0.0%  29 cyc (lengths [(10, 2), (68, 13), (175, 8), (282, 4), (632, 2)]) | deep: cycle  1.3% diverge 98.7% undecided  0.0%, max log10 N 30.5, median/max steps to cycle 376/633
+  mu = 4+3i  rho = i  N = 25 (1.562 x 16): R40 conv   7.0%   2 cyc | R80 conv   3.3% undec  0.0%   2 cyc (lengths [(12, 2)]) | deep: cycle  0.3% diverge 99.7% undecided  0.0%, max log10 N 30.5, median/max steps to cycle 129/129
+  modulus rule make_rule(lam^3, mu) (same crit 16, offsets from the Voronoi cell instead of units):
+    mu = 3+2i  N = 13: R80 conv 100.0% undec  0.0%   7 cyc | deep: cycle 100.0% diverge  0.0% undecided  0.0%, max log10 N 10.3
+    mu = 4+1i  N = 17: R80 conv  50.0% undec  0.0%   3 cyc | deep: cycle 32.7% diverge 67.3% undecided  0.0%, max log10 N 30.3
+    mu = 5+0i  N = 25: R80 conv  13.6% undec  0.0%  29 cyc | deep: cycle  1.3% diverge 98.7% undecided  0.0%, max log10 N 30.5
+part d: 11s

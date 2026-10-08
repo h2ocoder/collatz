@@ -1,0 +1,33 @@
+cached split primes <= 4000000: N = 141448 ; all A^2 - AB + B^2 = p: True
+T1  arg(pi) of the cached representative: min -29.985649 deg, max -0.024878 deg ; all in (-30, 0]: True
+    exact a_7(p) = Tr(pi^6), a_13(p) = Tr(pi^12) computed for all primes; |lambda_7| <= 1: True ; |lambda_13| <= 1: True
+T2  theta6 = +phi_p/pi : max circular error 3.56e-14 ; primes satisfying it to 1e-9: 141448 of 141448
+    theta6 = {-phi_p/pi} (the build agent's statement): max circular error 0.500 ; primes satisfying it to 1e-9: 0 of 141448 ; median |error| 0.250
+    reason: the cache stores arg(pi) in (-30 deg, 0], so 6 arg(pi) = -phi_p and theta6 = {-6 arg(pi)/pi} = +phi_p/pi.
+    For the conjugate representative pibar (arg in [0, 30 deg)) one gets theta6 -> 1 - theta6 = {-phi_p/pi}: the
+    statement is representative-dependent, true for pibar, false for every cached pi.  Convention-free content:
+    phi6 = min(phi_p, pi - phi_p)/pi : max error 3.57e-14 ; cos(pi phi6) = |lambda_7| : max error 7.22e-16
+T3  cos(2 pi theta6) = a_13(p)/(2 p^6)  [normalised eigenvalue of 3.13.b.a, no folding, no sign]: max error 1.41e-15
+    e^{2 pi i theta6} = conj(pi^12)/p^6 (complex, exact integers): max |error| 1.86e-15   -> e^{2 pi i theta6} = conj(chi_2(pi)) holds
+    double angle: lambda_13 = 2 lambda_7^2 - 1 : max error 1.11e-15
+T4  N Re W_m(theta6) vs Hecke sums (chi_{2m}(P) = e^{12 i m arg P}; the two conjugates give the same cosine):
+    N =  16892, x =  399979: max |N Re W_m - S^split_{2m}/2| over m = 1..12 = 1.32e-12 ; inert ideals with q^2 <= x: 59 (+1 ramified)
+      m=1: S^split_2 = -23.3, S^all_2 = +36.7 ; m=2: S^split_4 = -6.5, S^all_4 = +53.5 ; sqrt(2N) = 184 ; sqrt(x)/log x = 49.0
+    N = 141448, x = 3999949: max |N Re W_m - S^split_{2m}/2| over m = 1..12 = 1.37e-11 ; inert ideals with q^2 <= x: 154 (+1 ramified)
+      m=1: S^split_2 = -54.9, S^all_2 = +100.1 ; m=2: S^split_4 = -322.4, S^all_4 = -167.4 ; sqrt(2N) = 532 ; sqrt(x)/log x = 131.6
+    => the identity is exact for the sum over SPLIT (degree-one) prime ideals only; the all-prime-ideal Hecke sum differs by
+       pi_inert(sqrt x) + 1, which at x = 4e6 is larger than |S^split_2| itself.  (For the GL(2)/Q form, sum_{p<=x} a_{2m}(p)/p^{6m}
+       over rational primes = S^split_{2m} + 1 [p = 3]; inert rational primes contribute a(q) = 0.)
+T5  Im W_m: N Im W_m with cache convention / with pibar for all / with a random conjugate per prime (iid scale sqrt(N/2) = 266):
+    m = 1: N Im W_m = +18.1 / -18.1 / +192.3 ; N Re W_m = -27.4 (cache) = -27.4 (random conjugates): Re invariant, Im is convention
+    m = 2: N Im W_m = +134.9 / -134.9 / +364.9 ; N Re W_m = -161.2 (cache) = -161.2 (random conjugates): Re invariant, Im is convention
+    m = 3: N Im W_m = +69.1 / -69.1 / -173.2 ; N Re W_m = -94.7 (cache) = -94.7 (random conjugates): Re invariant, Im is convention
+    (cache convention puts theta6 = phi_p/pi in (0,1), so sum sin(2 pi m theta6) is the odd-harmonic content of a half-circle-supported
+     density, cf. README 'Direction 1'; it carries no Hecke-character information.)
+T6  model grid (G = 4096, cell-centred): max relative |c(theta) - c(1 - theta)| = 0.00e+00 ; direct model_count(t) vs model_count(1-t): ['1008.7/1008.7', '77.946/77.946', '235.88/235.88', '568.46/568.46', '53.094/53.094', '236.71/236.71']
+    -> c(theta6) = f(phi6) = f(arccos|lambda_7|/pi) = f(arccos(lambda_13)/(2 pi)) for the TONGUE MODEL count.  The observed cycle-class
+       count is matched by the model only to ~1.3x (README 'Tongue model'); no evidence here that the observed count depends on p through theta6 alone.
+T7  2p^3 - |a_7(p)| >= 2p^3(1 - cos(6 asin(1/(2 sqrt p)))): min ratio gap/bound = 0.999999999959 ; equality (1e-9) at 290 primes, cuban primes 290, equality set == cuban set: True
+    (For a CM form |a(p)| <= 2 p^{(k-1)/2} is the trivial bound |pi^6 + pibar^6| <= 2|pi|^6 (Hecke), not Deligne's theorem; calling it
+     'the Deligne bound' is harmless but misattributes the difficulty.)
+runtime 1.2s

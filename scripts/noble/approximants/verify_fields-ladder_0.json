@@ -1,0 +1,3152 @@
+{
+ "per_orbit": {
+  "T": {
+   "orbit": "T",
+   "family": "tet",
+   "deg": 1,
+   "minpoly_theta": [
+    1,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {}
+  },
+  "O": {
+   "orbit": "O",
+   "family": "oct",
+   "deg": 1,
+   "minpoly_theta": [
+    1,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {}
+  },
+  "C": {
+   "orbit": "C",
+   "family": "oct",
+   "deg": 1,
+   "minpoly_theta": [
+    1,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {}
+  },
+  "I": {
+   "orbit": "I",
+   "family": "ico",
+   "deg": 2,
+   "minpoly_theta": [
+    -1,
+    -1,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    1,
+    1
+   ],
+   "quadratic_field_sqrt": 5
+  },
+  "ID": {
+   "orbit": "ID",
+   "family": "ico",
+   "deg": 2,
+   "minpoly_theta": [
+    -1,
+    -1,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    1,
+    1
+   ],
+   "quadratic_field_sqrt": 5
+  },
+  "D": {
+   "orbit": "D",
+   "family": "ico",
+   "deg": 2,
+   "minpoly_theta": [
+    1,
+    -3,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    1,
+    1
+   ],
+   "quadratic_field_sqrt": 5
+  },
+  "tO-1": {
+   "orbit": "tO-1",
+   "family": "oct",
+   "a_used": "2.147899035704787354",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 2.14789903570479,
+   "deg": 3,
+   "minpoly_theta": [
+    -1,
+    0,
+    -1,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    3
+   ],
+   "cubic_disc": -31
+  },
+  "tC-1": {
+   "orbit": "tC-1",
+   "family": "oct",
+   "a_used": "1.0",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 1.0,
+   "deg": 2,
+   "minpoly_theta": [
+    -1,
+    -2,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2
+   ],
+   "quadratic_field_sqrt": 2
+  },
+  "rC-1": {
+   "orbit": "rC-1",
+   "family": "oct",
+   "a_used": "1.0",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 1.0,
+   "deg": 2,
+   "minpoly_theta": [
+    -1,
+    -2,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2
+   ],
+   "quadratic_field_sqrt": 2
+  },
+  "tI-1": {
+   "orbit": "tI-1",
+   "family": "ico",
+   "a_used": "0.25599806014774729339",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.25599806014774,
+   "deg": 4,
+   "minpoly_theta": [
+    -9,
+    -18,
+    5,
+    14,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 4,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    2,
+    5,
+    10
+   ]
+  },
+  "tI-2": {
+   "orbit": "tI-2",
+   "family": "ico",
+   "a_used": "0.27201964951406896425",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.27201964951406,
+   "deg": 4,
+   "minpoly_theta": [
+    1,
+    -6,
+    7,
+    -14,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 8,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    5
+   ]
+  },
+  "tI-3": {
+   "orbit": "tI-3",
+   "family": "ico",
+   "a_used": "0.6180339887498948482",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.61803398874989,
+   "deg": 2,
+   "minpoly_theta": [
+    1,
+    -7,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    1,
+    1
+   ],
+   "quadratic_field_sqrt": 5
+  },
+  "tI-4": {
+   "orbit": "tI-4",
+   "family": "ico",
+   "a_used": "0.86676039917386209299",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.86676039917386,
+   "deg": 4,
+   "minpoly_theta": [
+    -1,
+    -8,
+    5,
+    -6,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 8,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    5
+   ]
+  },
+  "tI-5": {
+   "orbit": "tI-5",
+   "family": "ico",
+   "a_used": "1.6180339887498948482",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 1.61803398874989,
+   "deg": 2,
+   "minpoly_theta": [
+    -5,
+    5,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    1,
+    1
+   ],
+   "quadratic_field_sqrt": 5
+  },
+  "tI-6": {
+   "orbit": "tI-6",
+   "family": "ico",
+   "a_used": "2.6180339887498948482",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 2.61803398874989,
+   "deg": 2,
+   "minpoly_theta": [
+    11,
+    -1,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    1,
+    1
+   ],
+   "quadratic_field_sqrt": 5
+  },
+  "tI-7": {
+   "orbit": "tI-7",
+   "family": "ico",
+   "a_used": "3.0204817747156299939",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 3.02048177471563,
+   "deg": 4,
+   "minpoly_theta": [
+    -9,
+    -6,
+    7,
+    -4,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 8,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    5
+   ]
+  },
+  "tD-1": {
+   "orbit": "tD-1",
+   "family": "ico",
+   "a_used": "0.53568738679187305266",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.53568738679187,
+   "deg": 4,
+   "minpoly_theta": [
+    -1,
+    -6,
+    -5,
+    -8,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 8,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    5
+   ]
+  },
+  "tD-2": {
+   "orbit": "tD-2",
+   "family": "ico",
+   "a_used": "1.0",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 1.0,
+   "deg": 2,
+   "minpoly_theta": [
+    -5,
+    -5,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    1,
+    1
+   ],
+   "quadratic_field_sqrt": 5
+  },
+  "tD-3": {
+   "orbit": "tD-3",
+   "family": "ico",
+   "a_used": "1.2720196495140689643",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 1.27201964951407,
+   "deg": 4,
+   "minpoly_theta": [
+    1,
+    -14,
+    7,
+    -6,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 8,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    5
+   ]
+  },
+  "tD-4": {
+   "orbit": "tD-4",
+   "family": "ico",
+   "a_used": "2.6180339887498948482",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 2.61803398874989,
+   "deg": 2,
+   "minpoly_theta": [
+    -11,
+    -1,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    1,
+    1
+   ],
+   "quadratic_field_sqrt": 5
+  },
+  "rD-1": {
+   "orbit": "rD-1",
+   "family": "ico",
+   "a_used": "0.30411353597566321079",
+   "a_positive_real_roots": 3,
+   "a_printed_approx": 0.30411353597566,
+   "deg": 4,
+   "minpoly_theta": [
+    -1,
+    4,
+    0,
+    -8,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 4,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    2,
+    5,
+    10
+   ]
+  },
+  "rD-2": {
+   "orbit": "rD-2",
+   "family": "ico",
+   "a_used": "0.6180339887498948482",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.61803398874989,
+   "deg": 2,
+   "minpoly_theta": [
+    4,
+    -6,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    1,
+    1
+   ],
+   "quadratic_field_sqrt": 5
+  },
+  "rD-3": {
+   "orbit": "rD-3",
+   "family": "ico",
+   "a_used": "0.7071067811865475244",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.70710678118654,
+   "deg": 4,
+   "minpoly_theta": [
+    1,
+    -2,
+    -5,
+    6,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 4,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    2,
+    5,
+    10
+   ]
+  },
+  "rD-4": {
+   "orbit": "rD-4",
+   "family": "ico",
+   "a_used": "0.78615137775742328607",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.78615137775742,
+   "deg": 4,
+   "minpoly_theta": [
+    -1,
+    4,
+    -7,
+    6,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 8,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    5
+   ]
+  },
+  "rD-5": {
+   "orbit": "rD-5",
+   "family": "ico",
+   "a_used": "1.0",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 1.0,
+   "deg": 2,
+   "minpoly_theta": [
+    -1,
+    -4,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    1,
+    1
+   ],
+   "quadratic_field_sqrt": 5
+  },
+  "rD-6": {
+   "orbit": "rD-6",
+   "family": "ico",
+   "a_used": "1.1537213755417679009",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 1.15372137554177,
+   "deg": 4,
+   "minpoly_theta": [
+    -1,
+    0,
+    4,
+    -5,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 8,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    5
+   ]
+  },
+  "rD-7": {
+   "orbit": "rD-7",
+   "family": "ico",
+   "a_used": "1.866760399173862093",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 1.86676039917386,
+   "deg": 4,
+   "minpoly_theta": [
+    1,
+    -1,
+    2,
+    -4,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 8,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    5
+   ]
+  },
+  "rD-8": {
+   "orbit": "rD-8",
+   "family": "ico",
+   "a_used": "2.4142135623730950488",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 2.41421356237309,
+   "deg": 4,
+   "minpoly_theta": [
+    1,
+    -8,
+    0,
+    4,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 4,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    2,
+    5,
+    10
+   ]
+  },
+  "sC-1": {
+   "orbit": "sC-1",
+   "family": "oct",
+   "a_used": "0.28863340344794143889",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.28863340344794,
+   "b_used": "0.36110308052864737763",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 0.36110308052865,
+   "deg": 3,
+   "minpoly_theta": [
+    -1,
+    -5,
+    -7,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "a": false,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    3
+   ],
+   "cubic_disc": -304
+  },
+  "sC-2": {
+   "orbit": "sC-2",
+   "family": "oct",
+   "a_used": "0.34324491690878088713",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.34324491690878,
+   "b_used": "1.8173540210239706201",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 1.81735402102397,
+   "deg": 4,
+   "minpoly_theta": [
+    3,
+    4,
+    -8,
+    -12,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "a": false,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    4
+   ],
+   "galois_order": 8,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    13
+   ]
+  },
+  "sC-3": {
+   "orbit": "sC-3",
+   "family": "oct",
+   "a_used": "0.4142135623730950488",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.4142135623731,
+   "b_used": "0.4142135623730950488",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 0.4142135623731,
+   "deg": 2,
+   "minpoly_theta": [
+    1,
+    -6,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2
+   ],
+   "quadratic_field_sqrt": 2
+  },
+  "sC-4": {
+   "orbit": "sC-4",
+   "family": "oct",
+   "a_used": "0.41994644680253492066",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.41994644680253,
+   "b_used": "1.2234600604854342592",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 1.22346006048543,
+   "deg": 4,
+   "minpoly_theta": [
+    1,
+    -10,
+    14,
+    -10,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "a": false,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    4
+   ],
+   "galois_order": 8,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    13
+   ]
+  },
+  "sC-5": {
+   "orbit": "sC-5",
+   "family": "oct",
+   "a_used": "0.9161259494273487353",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.91612594942735,
+   "b_used": "0.54368901269207636157",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 0.54368901269208,
+   "deg": 3,
+   "minpoly_theta": [
+    -1,
+    -1,
+    -3,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "a": false,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    3
+   ],
+   "cubic_disc": -176
+  },
+  "sC-6": {
+   "orbit": "sC-6",
+   "family": "oct",
+   "a_used": "2.2135238397193535101",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 2.21352383971935,
+   "b_used": "1.7692923542386314152",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 1.76929235423863,
+   "deg": 3,
+   "minpoly_theta": [
+    -1,
+    1,
+    -3,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "a": false,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    3
+   ],
+   "cubic_disc": -76
+  },
+  "gC-1": {
+   "orbit": "gC-1",
+   "family": "oct",
+   "a_used": "0.32423426733000353065",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.32423426733,
+   "b_used": "1.1808514781901779579",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 1.18085147819018,
+   "deg": 5,
+   "minpoly_theta": [
+    -3,
+    9,
+    -10,
+    6,
+    -11,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "a": false,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    5
+   ]
+  },
+  "gC-2": {
+   "orbit": "gC-2",
+   "family": "oct",
+   "a_used": "0.34645087475948671163",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.34645087475949,
+   "b_used": "2.3302839288436619363",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 2.33028392884366,
+   "deg": 5,
+   "minpoly_theta": [
+    -1,
+    -7,
+    -18,
+    -22,
+    -13,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "a": false,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    5
+   ]
+  },
+  "gC-3": {
+   "orbit": "gC-3",
+   "family": "oct",
+   "a_used": "0.48247861707891678682",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.48247861707892,
+   "b_used": "1.4655712318767680267",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 1.46557123187677,
+   "deg": 3,
+   "minpoly_theta": [
+    -9,
+    -9,
+    -7,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "a": false,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    3
+   ],
+   "cubic_disc": -17856
+  },
+  "sD-1": {
+   "orbit": "sD-1",
+   "family": "ico",
+   "a_used": "0.1101697432792939524",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.11016974327929,
+   "b_used": "1.277032804438277066",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 1.27703280443828,
+   "deg": 8,
+   "minpoly_theta": [
+    1,
+    -17,
+    76,
+    -172,
+    312,
+    -415,
+    326,
+    -260,
+    5
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    4,
+    4
+   ]
+  },
+  "sD-2": {
+   "orbit": "sD-2",
+   "family": "ico",
+   "a_used": "0.15888207437274291048",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.15888207437274,
+   "b_used": "0.09085618795516472144",
+   "b_positive_real_roots": 3,
+   "b_printed_approx": 0.09085618795516,
+   "deg": 8,
+   "minpoly_theta": [
+    -1,
+    -13,
+    -53,
+    -48,
+    33,
+    6,
+    -76,
+    -40,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    4,
+    4
+   ]
+  },
+  "sD-3": {
+   "orbit": "sD-3",
+   "family": "ico",
+   "a_used": "0.18996264849310509628",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.18996264849311,
+   "b_used": "0.17390637642568600975",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 1.27703280443828,
+   "deg": 8,
+   "minpoly_theta": [
+    -5,
+    -20,
+    -66,
+    -75,
+    -9,
+    49,
+    16,
+    -22,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    4,
+    4
+   ]
+  },
+  "sD-4": {
+   "orbit": "sD-4",
+   "family": "ico",
+   "a_used": "0.35261409753226212033",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.35261409753226,
+   "b_used": "1.4001064915625864362",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 1.40010649156259,
+   "deg": 4,
+   "minpoly_theta": [
+    11,
+    -23,
+    -21,
+    -17,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 8,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    5
+   ]
+  },
+  "sD-5": {
+   "orbit": "sD-5",
+   "family": "ico",
+   "a_used": "0.37043736806600326964",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.370437368066,
+   "b_used": "0.82141309534209209246",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 0.82141309534209,
+   "deg": 6,
+   "minpoly_theta": [
+    1,
+    -5,
+    15,
+    -14,
+    0,
+    15,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    3,
+    3
+   ]
+  },
+  "sD-6": {
+   "orbit": "sD-6",
+   "family": "ico",
+   "a_used": "0.37581043477225159834",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.37581043477225,
+   "b_used": "0.19445203003240391996",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 0.1944520300324,
+   "deg": 6,
+   "minpoly_theta": [
+    1,
+    4,
+    9,
+    -12,
+    -24,
+    -10,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    3,
+    3
+   ]
+  },
+  "sD-7": {
+   "orbit": "sD-7",
+   "family": "ico",
+   "a_used": "0.39720495195286780298",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.39720495195287,
+   "b_used": "1.1749068377237776533",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 1.17490683772378,
+   "deg": 8,
+   "minpoly_theta": [
+    -29,
+    -116,
+    -247,
+    -273,
+    -191,
+    -123,
+    -62,
+    -11,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    4,
+    4
+   ]
+  },
+  "sD-8": {
+   "orbit": "sD-8",
+   "family": "ico",
+   "a_used": "0.39980830181552143208",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.39980830181552,
+   "b_used": "0.52798351130866931182",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 0.52798351130867,
+   "deg": 6,
+   "minpoly_theta": [
+    -1,
+    -9,
+    -29,
+    -44,
+    -33,
+    -10,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    3,
+    3
+   ]
+  },
+  "sD-9": {
+   "orbit": "sD-9",
+   "family": "ico",
+   "a_used": "0.43168341659057925308",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.43168341659058,
+   "b_used": "0.6180339887498948482",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 0.61803398874989,
+   "deg": 4,
+   "minpoly_theta": [
+    -1,
+    1,
+    7,
+    -13,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 8,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    5
+   ]
+  },
+  "sD-10": {
+   "orbit": "sD-10",
+   "family": "ico",
+   "a_used": "0.46431261320812694734",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.46431261320813,
+   "b_used": "0.40244778596573514565",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 0.40244778596574,
+   "deg": 4,
+   "minpoly_theta": [
+    -11,
+    22,
+    -24,
+    13,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 8,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    5
+   ]
+  },
+  "sD-11": {
+   "orbit": "sD-11",
+   "family": "ico",
+   "a_used": "0.51745340992064159662",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.51745340992064,
+   "b_used": "0.86974913779692942183",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 0.86974913779693,
+   "deg": 8,
+   "minpoly_theta": [
+    -9,
+    21,
+    41,
+    -67,
+    -46,
+    43,
+    13,
+    -13,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    4,
+    4
+   ]
+  },
+  "sD-12": {
+   "orbit": "sD-12",
+   "family": "ico",
+   "a_used": "0.53568738679187305266",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.53568738679187,
+   "b_used": "1.1537213755417679009",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 1.15372137554177,
+   "deg": 4,
+   "minpoly_theta": [
+    1,
+    3,
+    -2,
+    -12,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 8,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    5
+   ]
+  },
+  "sD-13": {
+   "orbit": "sD-13",
+   "family": "ico",
+   "a_used": "0.74278421754900127652",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.742784217549,
+   "b_used": "7.5034747259215391475",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 7.50347472592154,
+   "deg": 6,
+   "minpoly_theta": [
+    -1,
+    -6,
+    -6,
+    -2,
+    -54,
+    -21,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    3,
+    3
+   ]
+  },
+  "sD-14": {
+   "orbit": "sD-14",
+   "family": "ico",
+   "a_used": "0.75529263335192922414",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.75529263335193,
+   "b_used": "0.29550282412654472972",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 0.29550282412654,
+   "deg": 8,
+   "minpoly_theta": [
+    9,
+    -15,
+    17,
+    -46,
+    -25,
+    -64,
+    5,
+    -7,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    4,
+    4
+   ]
+  },
+  "sD-15": {
+   "orbit": "sD-15",
+   "family": "ico",
+   "a_used": "0.76778224040441688801",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.76778224040442,
+   "b_used": "1.0640050892088982572",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 1.0640050892089,
+   "deg": 6,
+   "minpoly_theta": [
+    -1,
+    -4,
+    -19,
+    -34,
+    -33,
+    -5,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    3,
+    3
+   ]
+  },
+  "sD-16": {
+   "orbit": "sD-16",
+   "family": "ico",
+   "a_used": "0.86370652781918909324",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.86370652781919,
+   "b_used": "0.78083000327642940559",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 0.8677722510778,
+   "deg": 6,
+   "minpoly_theta": [
+    5,
+    5,
+    16,
+    28,
+    -16,
+    72,
+    -9
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    3,
+    3
+   ]
+  },
+  "sD-17": {
+   "orbit": "sD-17",
+   "family": "ico",
+   "a_used": "0.86777225107780248012",
+   "a_positive_real_roots": 3,
+   "a_printed_approx": 0.8677722510778,
+   "b_used": "19.021145068875358842",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 19.0211450688754,
+   "deg": 8,
+   "minpoly_theta": [
+    -1,
+    -13,
+    -53,
+    -48,
+    33,
+    6,
+    -76,
+    -40,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    4,
+    4
+   ]
+  },
+  "sD-18": {
+   "orbit": "sD-18",
+   "family": "ico",
+   "a_used": "1.0",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 1.0,
+   "b_used": "1.2882456112707371904",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 1.28824561127074,
+   "deg": 4,
+   "minpoly_theta": [
+    -1,
+    4,
+    0,
+    -8,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 4,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    2,
+    5,
+    10
+   ]
+  },
+  "sD-19": {
+   "orbit": "sD-19",
+   "family": "ico",
+   "a_used": "1.0",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 1.0,
+   "b_used": "1.6180339887498948482",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 1.6180339887499,
+   "deg": 2,
+   "minpoly_theta": [
+    -4,
+    -8,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    1,
+    1
+   ],
+   "quadratic_field_sqrt": 5
+  },
+  "sD-20": {
+   "orbit": "sD-20",
+   "family": "ico",
+   "a_used": "1.2559980601477472934",
+   "a_positive_real_roots": 3,
+   "a_printed_approx": 1.25599806014775,
+   "b_used": "0.25599806014774729339",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 0.25599806014775,
+   "deg": 4,
+   "minpoly_theta": [
+    -4,
+    -8,
+    10,
+    4,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 4,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    2,
+    5,
+    10
+   ]
+  },
+  "sD-21": {
+   "orbit": "sD-21",
+   "family": "ico",
+   "a_used": "1.2559980601477472934",
+   "a_positive_real_roots": 3,
+   "a_printed_approx": 1.25599806014775,
+   "b_used": "2.032247551122989897",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 2.03224755112299,
+   "deg": 4,
+   "minpoly_theta": [
+    -16,
+    16,
+    28,
+    4,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 4,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    2,
+    5,
+    10
+   ]
+  },
+  "sD-22": {
+   "orbit": "sD-22",
+   "family": "ico",
+   "a_used": "1.324717957244746026",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 1.324717957244746,
+   "b_used": "0.75487766624669276005",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 0.754877666246693,
+   "deg": 6,
+   "minpoly_theta": [
+    1,
+    -3,
+    10,
+    -2,
+    -12,
+    8,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    3,
+    3
+   ]
+  },
+  "sD-23": {
+   "orbit": "sD-23",
+   "family": "ico",
+   "a_used": "1.4812723982804790506",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 1.48127239828048,
+   "b_used": "2.7829203676794886126",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 2.78292036767949,
+   "deg": 8,
+   "minpoly_theta": [
+    1,
+    -14,
+    78,
+    -192,
+    199,
+    -47,
+    -27,
+    -4,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    4,
+    4
+   ]
+  },
+  "sD-24": {
+   "orbit": "sD-24",
+   "family": "ico",
+   "a_used": "2.2422977609328893367",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 2.24229776093289,
+   "b_used": "0.72159639854286134709",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 0.72159639854286,
+   "deg": 6,
+   "minpoly_theta": [
+    -1,
+    0,
+    -4,
+    -14,
+    -4,
+    -3,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    3,
+    3
+   ]
+  },
+  "sD-25": {
+   "orbit": "sD-25",
+   "family": "ico",
+   "a_used": "3.0025154108855254755",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 3.00251541088553,
+   "b_used": "0.9510880661326557679",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 0.95108806613266,
+   "deg": 6,
+   "minpoly_theta": [
+    1,
+    1,
+    -9,
+    -16,
+    -5,
+    -2,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    3,
+    3
+   ]
+  },
+  "sD-26": {
+   "orbit": "sD-26",
+   "family": "ico",
+   "a_used": "3.1783365215930339526",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 3.17833652159303,
+   "b_used": "3.5626683166001763037",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 3.56266831660018,
+   "deg": 6,
+   "minpoly_theta": [
+    1,
+    8,
+    34,
+    67,
+    56,
+    -40,
+    5
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    3,
+    3
+   ]
+  },
+  "sD-27": {
+   "orbit": "sD-27",
+   "family": "ico",
+   "a_used": "3.8217903539524492495",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 3.82179035395245,
+   "b_used": "3.1192326768687262377",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 3.11923267686873,
+   "deg": 6,
+   "minpoly_theta": [
+    1,
+    2,
+    6,
+    8,
+    23,
+    -10,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    3,
+    3
+   ]
+  },
+  "sD-28": {
+   "orbit": "sD-28",
+   "family": "ico",
+   "a_used": "5.0961293493379423792",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 5.09612934933794,
+   "b_used": "2.2601678634007391189",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 2.26016786340074,
+   "deg": 4,
+   "minpoly_theta": [
+    11,
+    -3,
+    -8,
+    6,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 8,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    5
+   ]
+  },
+  "sD-29": {
+   "orbit": "sD-29",
+   "family": "ico",
+   "a_used": "6.3204931623937270874",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 6.32049316239373,
+   "b_used": "11.844806751164253974",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 11.8448067511643,
+   "deg": 4,
+   "minpoly_theta": [
+    1,
+    -8,
+    0,
+    4,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 4,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    2,
+    5,
+    10
+   ]
+  },
+  "gD-1": {
+   "orbit": "gD-1",
+   "family": "ico",
+   "a_used": "0.011083720094805052026",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.01108372009481,
+   "b_used": "0.11212795108699849463",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 0.112127951087,
+   "deg": 10,
+   "minpoly_theta": [
+    -1,
+    16,
+    8,
+    -96,
+    -332,
+    -828,
+    -1131,
+    -1284,
+    -914,
+    -308,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    5,
+    5
+   ]
+  },
+  "gD-2": {
+   "orbit": "gD-2",
+   "family": "ico",
+   "a_used": "0.023809830286187495874",
+   "a_positive_real_roots": 3,
+   "a_printed_approx": 0.02380983028619,
+   "b_used": "0.24392803043992964463",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 0.24392803043993,
+   "deg": 12,
+   "minpoly_theta": [
+    5,
+    -5,
+    -75,
+    30,
+    304,
+    -63,
+    -1022,
+    259,
+    757,
+    -490,
+    -634,
+    -151,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    6,
+    6
+   ]
+  },
+  "gD-3": {
+   "orbit": "gD-3",
+   "family": "ico",
+   "a_used": "0.047419883069838189553",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.04741988306984,
+   "b_used": "0.6180339887498948482",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 0.61803398874989,
+   "deg": 4,
+   "minpoly_theta": [
+    -4,
+    34,
+    -97,
+    93,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 8,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    5
+   ]
+  },
+  "gD-4": {
+   "orbit": "gD-4",
+   "family": "ico",
+   "a_used": "0.051180106407743831277",
+   "a_positive_real_roots": 3,
+   "a_printed_approx": 0.05118010640774,
+   "b_used": "2.6387867137441934568",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 2.63878671374419,
+   "deg": 12,
+   "minpoly_theta": [
+    1,
+    6,
+    -9,
+    2,
+    -42,
+    78,
+    -289,
+    486,
+    42,
+    -326,
+    111,
+    -150,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    6,
+    6
+   ]
+  },
+  "gD-5": {
+   "orbit": "gD-5",
+   "family": "ico",
+   "a_used": "0.051275942867651591512",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.05127594286765,
+   "b_used": "2.6347904915106446818",
+   "b_positive_real_roots": 3,
+   "b_printed_approx": 2.63479049151064,
+   "deg": 10,
+   "minpoly_theta": [
+    5,
+    -20,
+    10,
+    -15,
+    224,
+    -336,
+    -108,
+    451,
+    -320,
+    151,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    5,
+    5
+   ]
+  },
+  "gD-6": {
+   "orbit": "gD-6",
+   "family": "ico",
+   "a_used": "0.11465912066963303137",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.11465912066963,
+   "b_used": "1.2281071445762096404",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 1.22810714457621,
+   "deg": 8,
+   "minpoly_theta": [
+    -5,
+    -10,
+    10,
+    35,
+    36,
+    -23,
+    -56,
+    -47,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    4,
+    4
+   ]
+  },
+  "gD-7": {
+   "orbit": "gD-7",
+   "family": "ico",
+   "a_used": "0.11846632569634689972",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.11846632569635,
+   "b_used": "0.076757752651479152854",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 0.07675775265148,
+   "deg": 10,
+   "minpoly_theta": [
+    -1,
+    9,
+    -13,
+    -44,
+    114,
+    -231,
+    135,
+    -174,
+    37,
+    -32,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    5,
+    5
+   ]
+  },
+  "gD-8": {
+   "orbit": "gD-8",
+   "family": "ico",
+   "a_used": "0.16274241765452028925",
+   "a_positive_real_roots": 3,
+   "a_printed_approx": 0.16274241765452,
+   "b_used": "1.6180339887498948482",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 1.6180339887499,
+   "deg": 4,
+   "minpoly_theta": [
+    -1,
+    36,
+    99,
+    36,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 4,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    5,
+    17,
+    85
+   ]
+  },
+  "gD-9": {
+   "orbit": "gD-9",
+   "family": "ico",
+   "a_used": "0.29764703511426680474",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.29764703511427,
+   "b_used": "1.4194228988508450163",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 1.41942289885085,
+   "deg": 12,
+   "minpoly_theta": [
+    -1,
+    13,
+    -56,
+    38,
+    95,
+    105,
+    151,
+    -29,
+    27,
+    -94,
+    0,
+    -21,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    6,
+    6
+   ]
+  },
+  "gD-10": {
+   "orbit": "gD-10",
+   "family": "ico",
+   "a_used": "0.31243354505701954632",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.31243354505702,
+   "b_used": "1.5037448586869603997",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 1.50374485868696,
+   "deg": 12,
+   "minpoly_theta": [
+    -1,
+    23,
+    -53,
+    147,
+    -239,
+    310,
+    -390,
+    310,
+    -239,
+    147,
+    -53,
+    23,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    6,
+    6
+   ]
+  },
+  "gD-11": {
+   "orbit": "gD-11",
+   "family": "ico",
+   "a_used": "0.3283877464629951889",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.328387746463,
+   "b_used": "1.0313727869353180285",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 1.03137278693532,
+   "deg": 10,
+   "minpoly_theta": [
+    5,
+    -5,
+    -20,
+    -45,
+    159,
+    520,
+    354,
+    -48,
+    -59,
+    21,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    5,
+    5
+   ]
+  },
+  "gD-12": {
+   "orbit": "gD-12",
+   "family": "ico",
+   "a_used": "0.35311572845753474185",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.35311572845753,
+   "b_used": "1.1057959549677248077",
+   "b_positive_real_roots": 4,
+   "b_printed_approx": 1.10579595496772,
+   "deg": 12,
+   "minpoly_theta": [
+    1,
+    -7,
+    -2,
+    88,
+    -130,
+    183,
+    -672,
+    -164,
+    -330,
+    489,
+    -182,
+    26,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    6,
+    6
+   ]
+  },
+  "gD-13": {
+   "orbit": "gD-13",
+   "family": "ico",
+   "a_used": "0.37351289802752030877",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.37351289802752,
+   "b_used": "1.5119831028580886589",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 1.51198310285809,
+   "deg": 10,
+   "minpoly_theta": [
+    1,
+    -47,
+    -37,
+    -102,
+    26,
+    -63,
+    78,
+    -28,
+    40,
+    -20,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    5,
+    5
+   ]
+  },
+  "gD-14": {
+   "orbit": "gD-14",
+   "family": "ico",
+   "a_used": "0.39234579229990406491",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.3923457922999,
+   "b_used": "0.56484799220353990656",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 0.56484799220354,
+   "deg": 8,
+   "minpoly_theta": [
+    1,
+    7,
+    16,
+    24,
+    30,
+    21,
+    14,
+    12,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    4,
+    4
+   ]
+  },
+  "gD-15": {
+   "orbit": "gD-15",
+   "family": "ico",
+   "a_used": "0.55463631656376635237",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.3923457922999,
+   "b_used": "0.65986808957911868779",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 0.65986808957912,
+   "deg": 8,
+   "minpoly_theta": [
+    -19,
+    10,
+    -1,
+    -5,
+    -20,
+    -30,
+    7,
+    10,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    4,
+    4
+   ]
+  },
+  "gD-16": {
+   "orbit": "gD-16",
+   "family": "ico",
+   "a_used": "0.55463631656376635237",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.55463631656377,
+   "b_used": "1.3951623630915323151",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 1.39516236309153,
+   "deg": 8,
+   "minpoly_theta": [
+    29,
+    -29,
+    55,
+    30,
+    2,
+    50,
+    -10,
+    13,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    4,
+    4
+   ]
+  },
+  "gD-17": {
+   "orbit": "gD-17",
+   "family": "ico",
+   "a_used": "0.56207343280969104196",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.56207343280969,
+   "b_used": "1.6180339887498948482",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 1.6180339887499,
+   "deg": 4,
+   "minpoly_theta": [
+    -1,
+    -6,
+    -13,
+    -12,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 8,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    5
+   ]
+  },
+  "gD-18": {
+   "orbit": "gD-18",
+   "family": "ico",
+   "a_used": "0.58312670229375411415",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.58312670229375,
+   "b_used": "0.6180339887498948482",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 0.61803398874989,
+   "deg": 4,
+   "minpoly_theta": [
+    4,
+    -36,
+    103,
+    -99,
+    9
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 4,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    5,
+    17,
+    85
+   ]
+  },
+  "gD-19": {
+   "orbit": "gD-19",
+   "family": "ico",
+   "a_used": "0.69847844042323748225",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 0.69847844042324,
+   "b_used": "1.6180339887498948482",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 1.6180339887499,
+   "deg": 4,
+   "minpoly_theta": [
+    1,
+    -11,
+    1,
+    -11,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 8,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    5
+   ]
+  },
+  "gD-20": {
+   "orbit": "gD-20",
+   "family": "ico",
+   "a_used": "0.90356090246739491539",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 0.90356090246739,
+   "b_used": "27.994808757947568712",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 27.9948087579476,
+   "deg": 10,
+   "minpoly_theta": [
+    1,
+    -6,
+    -12,
+    -70,
+    -51,
+    -59,
+    -332,
+    -114,
+    -91,
+    -280,
+    5
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    5,
+    5
+   ]
+  },
+  "gD-21": {
+   "orbit": "gD-21",
+   "family": "ico",
+   "a_used": "0.94295635374642746993",
+   "a_positive_real_roots": 3,
+   "a_printed_approx": 0.94295635374643,
+   "b_used": "0.3061973311744524743",
+   "b_positive_real_roots": 3,
+   "b_printed_approx": 0.30619733117445,
+   "deg": 12,
+   "minpoly_theta": [
+    11,
+    58,
+    64,
+    56,
+    382,
+    260,
+    104,
+    872,
+    -401,
+    738,
+    -256,
+    128,
+    -16
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    6,
+    6
+   ]
+  },
+  "gD-22": {
+   "orbit": "gD-22",
+   "family": "ico",
+   "a_used": "1.0",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 1.0,
+   "b_used": "1.0",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 1.0,
+   "deg": 2,
+   "minpoly_theta": [
+    11,
+    6,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    1,
+    1
+   ],
+   "quadratic_field_sqrt": 5
+  },
+  "gD-23": {
+   "orbit": "gD-23",
+   "family": "ico",
+   "a_used": "1.0",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 1.0,
+   "b_used": "1.6180339887498948482",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 1.6180339887499,
+   "deg": 2,
+   "minpoly_theta": [
+    -4,
+    -8,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    1,
+    1
+   ],
+   "quadratic_field_sqrt": 5
+  },
+  "gD-24": {
+   "orbit": "gD-24",
+   "family": "ico",
+   "a_used": "1.0161181856777234495",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 1.01611818567772,
+   "b_used": "0.40106685480070269816",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 0.4010668548007,
+   "deg": 10,
+   "minpoly_theta": [
+    25,
+    -10,
+    91,
+    76,
+    -7,
+    300,
+    86,
+    -55,
+    112,
+    -23,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    5,
+    5
+   ]
+  },
+  "gD-25": {
+   "orbit": "gD-25",
+   "family": "ico",
+   "a_used": "1.0925346146633687756",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 1.09253461466337,
+   "b_used": "3.0631099995483594203",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 3.06310999954836,
+   "deg": 10,
+   "minpoly_theta": [
+    -1,
+    -4,
+    -7,
+    -5,
+    23,
+    69,
+    61,
+    23,
+    6,
+    -11,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    5,
+    5
+   ]
+  },
+  "gD-26": {
+   "orbit": "gD-26",
+   "family": "ico",
+   "a_used": "1.3175210576926824802",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 1.31752105769268,
+   "b_used": "0.26218853928855095476",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 0.26218853928855,
+   "deg": 12,
+   "minpoly_theta": [
+    -5,
+    -15,
+    -20,
+    -75,
+    -139,
+    -1483,
+    -1592,
+    493,
+    1539,
+    708,
+    61,
+    -24,
+    -4
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    6,
+    6
+   ]
+  },
+  "gD-27": {
+   "orbit": "gD-27",
+   "family": "ico",
+   "a_used": "1.6180339887498948482",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 1.6180339887499,
+   "b_used": "0.6180339887498948482",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 0.6180339887499,
+   "deg": 2,
+   "minpoly_theta": [
+    4,
+    -6,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    1,
+    1
+   ],
+   "quadratic_field_sqrt": 5
+  },
+  "gD-28": {
+   "orbit": "gD-28",
+   "family": "ico",
+   "a_used": "2.3165124291731323305",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 2.31651242917313,
+   "b_used": "2.3165124291731323305",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 2.31651242917313,
+   "deg": 4,
+   "minpoly_theta": [
+    -5,
+    -10,
+    4,
+    -6,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    2,
+    2
+   ],
+   "galois_order": 8,
+   "galois_cyclic": false,
+   "quadratic_subfields_sqrt_m": [
+    5
+   ]
+  },
+  "gD-29": {
+   "orbit": "gD-29",
+   "family": "ico",
+   "a_used": "2.8794307305763126724",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 2.87943073057631,
+   "b_used": "3.0624873879730233359",
+   "b_positive_real_roots": 1,
+   "b_printed_approx": 3.06248738797302,
+   "deg": 8,
+   "minpoly_theta": [
+    1,
+    3,
+    4,
+    12,
+    36,
+    60,
+    55,
+    15,
+    -5
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    4,
+    4
+   ]
+  },
+  "gD-30": {
+   "orbit": "gD-30",
+   "family": "ico",
+   "a_used": "4.9156590604985533516",
+   "a_positive_real_roots": 3,
+   "a_printed_approx": 4.91565906049855,
+   "b_used": "2.3443237188302375742",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 2.34432371883024,
+   "deg": 10,
+   "minpoly_theta": [
+    -1,
+    32,
+    -37,
+    174,
+    -135,
+    231,
+    -114,
+    44,
+    13,
+    -9,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    5,
+    5
+   ]
+  },
+  "gD-31": {
+   "orbit": "gD-31",
+   "family": "ico",
+   "a_used": "6.0292688601676234503",
+   "a_positive_real_roots": 3,
+   "a_printed_approx": 6.02926886016762,
+   "b_used": "2.3603983469513984707",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 2.3603983469514,
+   "deg": 12,
+   "minpoly_theta": [
+    -1,
+    -26,
+    -182,
+    -489,
+    -330,
+    164,
+    -672,
+    -183,
+    -130,
+    -88,
+    -2,
+    7,
+    1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    6,
+    6
+   ]
+  },
+  "gD-32": {
+   "orbit": "gD-32",
+   "family": "ico",
+   "a_used": "6.0751116809454181257",
+   "a_positive_real_roots": 3,
+   "a_printed_approx": 6.07511168094542,
+   "b_used": "3.3889610655540374623",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 3.38896106555404,
+   "deg": 12,
+   "minpoly_theta": [
+    100,
+    -510,
+    199,
+    2587,
+    -3703,
+    -471,
+    1668,
+    -22,
+    -242,
+    86,
+    -11,
+    4,
+    -1
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    6,
+    6
+   ]
+  },
+  "gD-33": {
+   "orbit": "gD-33",
+   "family": "ico",
+   "a_used": "6.223509274599758068",
+   "a_positive_real_roots": 3,
+   "a_printed_approx": 6.22350927459976,
+   "b_used": "2.2949078934331604953",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 2.29490789343316,
+   "deg": 12,
+   "minpoly_theta": [
+    -1,
+    151,
+    634,
+    490,
+    -757,
+    -259,
+    1022,
+    63,
+    -304,
+    -30,
+    75,
+    5,
+    -5
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    6,
+    6
+   ]
+  },
+  "gD-34": {
+   "orbit": "gD-34",
+   "family": "ico",
+   "a_used": "6.5535207289088351427",
+   "a_positive_real_roots": 3,
+   "a_printed_approx": 6.55352072890884,
+   "b_used": "11.708566661129796549",
+   "b_positive_real_roots": 3,
+   "b_printed_approx": 11.7085666611298,
+   "deg": 12,
+   "minpoly_theta": [
+    -5,
+    -85,
+    -339,
+    -303,
+    -323,
+    -857,
+    807,
+    -782,
+    495,
+    -346,
+    155,
+    -42,
+    4
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    6,
+    6
+   ]
+  },
+  "gD-35": {
+   "orbit": "gD-35",
+   "family": "ico",
+   "a_used": "8.6615452995877385973",
+   "a_positive_real_roots": 1,
+   "a_printed_approx": 8.66154529958774,
+   "b_used": "4.487648311447792561",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 4.48764831144779,
+   "deg": 10,
+   "minpoly_theta": [
+    -1,
+    -4,
+    -25,
+    -53,
+    -81,
+    -163,
+    -49,
+    -105,
+    50,
+    15,
+    -5
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    5,
+    5
+   ]
+  },
+  "gD-36": {
+   "orbit": "gD-36",
+   "family": "ico",
+   "a_used": "8.6816038860778320774",
+   "a_positive_real_roots": 3,
+   "a_printed_approx": 8.68160388607783,
+   "b_used": "4.4917115884119401022",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 4.49171158841194,
+   "deg": 12,
+   "minpoly_theta": [
+    -1,
+    48,
+    174,
+    472,
+    864,
+    1320,
+    1416,
+    1272,
+    696,
+    208,
+    0,
+    -96,
+    16
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    6,
+    6
+   ]
+  },
+  "gD-37": {
+   "orbit": "gD-37",
+   "family": "ico",
+   "a_used": "8.8889728153874424818",
+   "a_positive_real_roots": 3,
+   "a_printed_approx": 8.88897281538744,
+   "b_used": "7.0485769740502601841",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 7.04857697405026,
+   "deg": 12,
+   "minpoly_theta": [
+    4,
+    42,
+    155,
+    346,
+    495,
+    782,
+    807,
+    857,
+    -323,
+    303,
+    -339,
+    85,
+    -5
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    6,
+    6
+   ]
+  },
+  "gD-38": {
+   "orbit": "gD-38",
+   "family": "ico",
+   "a_used": "13.522033185389362357",
+   "a_positive_real_roots": 2,
+   "a_printed_approx": 13.5220331853894,
+   "b_used": "19.120350091160104991",
+   "b_positive_real_roots": 2,
+   "b_printed_approx": 19.1203500911601,
+   "deg": 12,
+   "minpoly_theta": [
+    -4,
+    2,
+    -81,
+    206,
+    -143,
+    1115,
+    493,
+    1517,
+    1006,
+    -40,
+    90,
+    0,
+    -5
+   ],
+   "minpoly_irreducible_exact": true,
+   "in_F": {
+    "sqrt5": true,
+    "a": true,
+    "b": true
+   },
+   "factor_degrees_over_Q(sqrt5)": [
+    6,
+    6
+   ]
+  }
+ },
+ "tally_bucket": {
+  "Q": 3,
+  "Q(sqrt5)": 41,
+  "cubic over Q": 6,
+  "Q(sqrt2)": 3,
+  "quadratic over Q(sqrt5)": 37,
+  "higher": 41,
+  "cubic over Q(sqrt5)": 15
+ },
+ "tally_degree": {
+  "1": 3,
+  "2": 44,
+  "3": 6,
+  "4": 39,
+  "5": 2,
+  "8": 13,
+  "6": 15,
+  "10": 10,
+  "12": 14
+ },
+ "quadratic_split": {
+  "V4 Q(sqrt5, sqrt2)": 12,
+  "non-Galois (|Gal|=8)": 23,
+  "V4 Q(sqrt5, sqrt17)": 2
+ },
+ "degree_diffs": [],
+ "duplicate_orbits": []
+}

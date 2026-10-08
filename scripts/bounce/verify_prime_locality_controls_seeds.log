@@ -1,0 +1,29 @@
+[   0.0s] arrays
+[   3.8s] multi-seed random-subset control
+  30 seeds x 999 samples of 10000 odd n:  r(mean_st, predictor)
+  predictor       individual r    mean r    sd r      min      max   (1-r^2)/sqrt(M)  z(probe)  z(seed777)
+  frac 3 mod 4         +0.4703   +0.4724  0.0226   +0.440   +0.520            0.0246    -0.98    -3.12
+  frac 7 mod 8         +0.5021   +0.5054  0.0195   +0.467   +0.541            0.0237    +1.18    -3.31
+  mean v2(3n+1)        -0.3325   -0.3362  0.0376   -0.419   -0.247            0.0281    +1.14    +0.94
+  frac 2 mod 3         -0.0003   +0.0030  0.0365   -0.057   +0.115            0.0316    +0.25    +0.60
+  n_primes             +0.0004   +0.0084  0.0296   -0.045   +0.087            0.0316    -1.71    +1.24
+[  14.8s] eta^2 bias at large k
+  [1e5,1e6): L = 900000, var = 3167, flat per-bit increment (median k<=10) = 37.63 steps^2
+    k   observed incr   excess over flat   bias increment 2^(k-1)/L*var   excess - bias
+    11           38.11               0.48                           3.60           -3.12
+    12           40.87               3.25                           7.21           -3.96
+    13           47.40               9.77                          14.41           -4.64
+    14           59.36              21.74                          28.82           -7.09
+    15           80.55              42.92                          57.64          -14.72
+    16          129.51              91.88                         115.29          -23.41
+    eta^2 at k=16: raw 0.24373; bias-corrected 0.17091; linear extrapolation 16*flat/var = 0.19012
+  [1e6,1e7): L = 9000000, var = 3773, flat per-bit increment (median k<=10) = 38.17 steps^2
+    k   observed incr   excess over flat   bias increment 2^(k-1)/L*var   excess - bias
+    11           38.22               0.05                           0.43           -0.38
+    12           38.31               0.14                           0.86           -0.72
+    13           38.80               0.63                           1.72           -1.09
+    14           39.98               1.81                           3.43           -1.62
+    15           42.59               4.42                           6.87           -2.44
+    16           48.31              10.14                          13.74           -3.60
+    eta^2 at k=16: raw 0.16647; bias-corrected 0.15919; linear extrapolation 16*flat/var = 0.16185
+[  16.4s] saved verify_prime_locality_controls_seeds.json

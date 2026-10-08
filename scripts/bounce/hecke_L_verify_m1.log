@@ -1,0 +1,24 @@
+== A. Euler-product coefficients vs lattice sum, n <= 3000 ==
+  a(1..21) Euler : [1, 0, -27, 64, 0, 0, -286, 0, 729, 0, 0, -1728, 506, 0, 0, 4096, 0, 0, -10582, 0, 7722]
+  a(1..21) lattice: [1, 0, -27, 64, 0, 0, -286, 0, 729, 0, 0, -1728, 506, 0, 0, 4096, 0, 0, -10582, 0, 7722]
+  mismatches: [] count 0
+  vs hecke_L_zeros.py first 30: identical
+  split a_p vs 2 p^{3m} cos(6 m arg pi), p<500: worst rel diff 2.5e-14
+  Ramanujan |a_p| <= 2 p^{(k-1)/2} violations: []
+== B. theta-series Fricke test g(1/y) / (y^k g(y)) ==
+  N= 3: y=0.45: 1.0  y=0.60: 1.0  y=0.80: 1.0  y=1.25: 1.0  y=1.70: 1.0  y=2.50: 1.0
+  N=27: y=0.45: 887088.02165860537143  y=0.60: 3079.3667375920606619  y=0.80: 28.085479094746847121  y=1.25: 0.035605588091500306567  y=1.70: 0.00022834864866936957563  y=2.50: 7.2804074059022557514e-8
+  N=3: max |ratio - 1| = 0.0
+  N=27: min over y of min(|r-1|,|r+1|) = 0.96439
+== C. Lambda by numerical quadrature of the theta integral (N=3, eps=+1) ==
+  L_mod(k/2) quadrature = (0.802526987512832 + 0.0j)   (build agent: (0.802526987512832 + 0.0j))
+  L_mod(k-1): direct(NMAX=3000) 0.977171948852085   quadrature (0.977171948904234 + 0.0j)   rel 5.3e-11
+  gamma=6.5102065870 : Z(g-1e-3)=+1.333e-03 Z(g)=-3.901e-13 Z(g+1e-3)=-1.333e-03 sign change True ; quadrature root 6.5102065870037 (|diff| 2.9e-13)
+  gamma=10.6440251698 : Z(g-1e-3)=-1.905e-03 Z(g)=+1.622e-13 Z(g+1e-3)=+1.904e-03 sign change True ; quadrature root 10.6440251698182 (|diff| 8.5e-14)
+  gamma=12.4712982199 : Z(g-1e-3)=+2.291e-03 Z(g)=-7.950e-13 Z(g+1e-3)=-2.293e-03 sign change True ; quadrature root 12.4712982199286 (|diff| 3.5e-13)
+  sign changes of Z on (0, gamma_1) grid step 0.25: 0 ; Z(0+) = 0.802674
+== D. zero count theta(T)/pi (N=3) ==
+  T=20: theta/pi = 5.9312 ; Stirling (T/pi)log(sqrtN T/2pi e)+(k-1)/4 = 6.0019
+  T=40: theta/pi = 19.2938 ; Stirling (T/pi)log(sqrtN T/2pi e)+(k-1)/4 = 19.3293
+== E. theoretical root number: g(1/y) = i^{k-1}(-1)^m y^k g(y); i^{6m}(-1)^m = (-1)^m(-1)^m = +1 for all m ==
+saved hecke_L_verify_m1.json

@@ -1,0 +1,38 @@
+verify resonance-cycles: 74 primes 5 <= q <= 900 from resonance.jsonl
+
+== A. exact identities on the full R = 60 window, all 74 primes ==
+  points checked 1083360 x (4 units): rounding identity failures 0, step(uz)=u step(z) failures 0, step_{u mu} = u step_mu (coprime) failures 0, = step_mu (p|z) failures 0  [22.5 s]
+
+== B. independent sweep at R = 60 (own code), record-by-record comparison with resonance.jsonl ==
+  per-prime agreement with jsonl: #classes 74/74, e_q multiset 74/74, holonomy histogram 74/74, #cycles 74/74, divergence 0: 74/74  [6.4 s]
+  classes 6994: e = e_q ord(h) 6994/6994; cycles with an extra division (len != 2e) 0; holonomy == nearest unit to rho^e_q (complex argmin) 6994/6994
+  nearest-unit holonomy FORCED by the trivial kick bound e_q/sqrt2 < |rho^e - h_2nd| sqrt(minN): 6861/6994 (98.1%); the rest is empirical
+
+== E. holonomy-order statistics (orders 1/2/4), robustness ==
+  pooled: 1: 962 (13.8%), 2: 1185 (16.9%), 4: 4847 (69.3%); uniform-over-units baseline 25/25/50%
+  largest primes by class count (q, #classes, order-4 fraction): [(241, 929, 0.999), (13, 291, 0.979), (449, 207, 0.923), (193, 197, 0.046), (761, 193, 0.725)]
+  excluding q = 241 (929 classes, all order 4): order-4 fraction 64.6% of 6065
+  unweighted per-prime mean order-4 fraction 0.640, median 0.687, IQR [0.476, 0.836]; order-1 mean 0.175, order-2 mean 0.185
+  per-prime order-4 fraction range [0.03, 1.00]: 19 primes below 0.5, 14 above 0.9
+  hex 'generators' = order 6 (phi(6) = 2 of 6 units, baseline 33%): 68.3% = 2.05x baseline; here order 4 (phi(4) = 2 of 4, baseline 50%): 69.3% = 1.39x baseline -> 'equal' only as raw percentages
+
+== C/D. holonomy-formula counterexample search beyond the 74 primes ==
+  901 < q <= 4000, R = 30: 195 primes (0 with divergence > 0), 13738 classes, extra-division cycles 0, nearest-unit holonomy violations 0, forced by trivial bound 13469 (98.0%), min (d_2nd - d_actual) margin 0.4173 at (3613, (0, -22), 43, '-1')  [5.2 s]
+  4001 < q <= 20000, R = 8 (small-norm classes): 856 primes (0 with divergence > 0), 17627 classes, extra-division cycles 0, nearest-unit holonomy violations 0, forced by trivial bound 16952 (96.2%), min (d_2nd - d_actual) margin 0.4748 at (13241, (-8, 0), 15, '-i')  [2.3 s]
+  5 <= q <= 900, R = 12 (small-norm classes): 74 primes (0 with divergence > 0), 1749 classes, extra-division cycles 0, nearest-unit holonomy violations 0, forced by trivial bound 1672 (95.6%), min (d_2nd - d_actual) margin 0.4424 at (761, (-10, 0), 20, 'i')  [0.4 s]
+
+  classes (74 primes, R = 60) with the smallest sqrt(minN)/e_q (most exposed to a holonomy mismatch): (q, e_q, minN, ord h, nearest ok, forced)
+    (41, 114, 400, 2, True, False)
+    (421, 254, 5618, 4, True, False)
+    (761, 240, 5281, 1, True, False)
+    (613, 270, 6845, 1, True, False)
+    (181, 269, 7069, 4, True, False)
+    (577, 114, 1346, 2, True, False)
+    (269, 42, 185, 4, True, False)
+    (761, 248, 6565, 1, True, False)
+    (733, 94, 953, 4, True, False)
+    (229, 42, 200, 4, True, False)
+    (577, 209, 5242, 4, True, False)
+    (181, 165, 3394, 2, True, False)
+
+wrote verify_resonance-cycles_1.json

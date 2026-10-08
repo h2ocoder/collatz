@@ -1,0 +1,40 @@
+[   0.0s] Collatz arrays to 1e8
+[  13.8s]   st iteration 50, active 1100629
+[  14.9s]   st iteration 100, active 179754
+[  15.1s]   st iteration 150, active 34603
+[  15.1s]   st iteration 200, active 9202
+[  15.1s]   st iteration 250, active 2395
+[  15.1s]   st iteration 300, active 578
+[  15.1s]   st iteration 350, active 179
+[  15.1s]   st iteration 400, active 47
+[  15.1s]   st iteration 450, active 16
+[  15.1s]   st iteration 500, active 4
+[  15.1s]   st iteration 550, active 3
+[  15.1s]   st iteration 600, active 1
+[  21.5s] done: max tot 949 at n = 63728127 (expect 949 at 63728127)
+[  21.6s] sieve
+[  22.2s] pi(1e8) = 5761455 (expect 5761455)
+[  22.8s] === R1 baseline (same processing): [1e+06, 9994999) ===
+  n = 2998333; sd tot_res 62.29; sd D_500 5.444 (Poisson 8.071)
+  tail poor5pct  tot_res: mean minus overall = +1.0337 (null sd 0.4696, z = +2.20, p_shift = 0.020, n = 149917; mean ln n mask 15.3819 vs all 15.3735)
+  tail poor5pct  st     : mean minus overall = -0.0138 (null sd 0.0220, z = -0.63, p_shift = 0.570, n = 149917; mean ln n mask 15.3819 vs all 15.3735)
+  tail rich5pct  tot_res: mean minus overall = +0.4040 (null sd 0.4802, z = +0.84, p_shift = 0.417, n = 149917; mean ln n mask 15.3912 vs all 15.3735)
+  tail rich5pct  st     : mean minus overall = +0.0224 (null sd 0.0228, z = +0.98, p_shift = 0.337, n = 149917; mean ln n mask 15.3912 vs all 15.3735)
+  tail anom10pct tot_res: mean minus overall = +0.7668 (null sd 0.3064, z = +2.50, p_shift = 0.003, n = 299834; mean ln n mask 15.3834 vs all 15.3735)
+  tail anom10pct st     : mean minus overall = +0.0101 (null sd 0.0139, z = +0.73, p_shift = 0.540, n = 299834; mean ln n mask 15.3834 vs all 15.3735)
+  r(D_500, tot_res) = -0.00203; shift-null sd 0.00199 (3.4x iid); p_shift = 0.290
+  r(D_500, st) = +0.00033
+  gaps: 585777 primes; r(u, tot_res(p)) = -0.00086 (iid 95% half-width 0.00256); r(u, st) = -0.00113; isolated(u>3, n=18809) minus typical tot_res = -0.343 [-1.257,+0.572]
+[  29.5s] === R2 pre-registered replication: [1e+07, 99994999) ===
+  n = 29998333; sd tot_res 67.09; sd D_500 5.462 (Poisson 7.526)
+  tail poor5pct  tot_res: mean minus overall = +0.1244 (null sd 0.1870, z = +0.67, p_shift = 0.540, n = 1499917; mean ln n mask 17.7017 vs all 17.6765)
+  tail poor5pct  st     : mean minus overall = +0.0078 (null sd 0.0069, z = +1.13, p_shift = 0.267, n = 1499917; mean ln n mask 17.7017 vs all 17.6765)
+  tail rich5pct  tot_res: mean minus overall = +0.1434 (null sd 0.1919, z = +0.75, p_shift = 0.457, n = 1499917; mean ln n mask 17.7063 vs all 17.6765)
+  tail rich5pct  st     : mean minus overall = -0.0009 (null sd 0.0070, z = -0.12, p_shift = 0.920, n = 1499917; mean ln n mask 17.7063 vs all 17.6765)
+  tail anom10pct tot_res: mean minus overall = +0.1295 (null sd 0.1287, z = +1.01, p_shift = 0.357, n = 2999834; mean ln n mask 17.7042 vs all 17.6765)
+  tail anom10pct st     : mean minus overall = +0.0027 (null sd 0.0051, z = +0.53, p_shift = 0.607, n = 2999834; mean ln n mask 17.7042 vs all 17.6765)
+  r(D_500, tot_res) = +0.00060; shift-null sd 0.00083 (4.5x iid); p_shift = 0.490
+  r(D_500, st) = -0.00004
+  gaps: 5096607 primes; r(u, tot_res(p)) = -0.00004 (iid 95% half-width 0.00087); r(u, st) = -0.00029; isolated(u>3, n=174676) minus typical tot_res = -0.167 [-0.492,+0.158]
+[ 101.7s] saved prime_locality_replicate_results.json
+EXIT 0

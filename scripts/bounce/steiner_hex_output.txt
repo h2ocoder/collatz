@@ -1,0 +1,279 @@
+=== 1. Non-resonant pairs: per-cycle Lambda vs kick bound  (R = 40) ===
+  p7   N(mu)=  9 mu=-3-3w    x=1.1292    6 cycles, div   0.0%
+      len  249 e  117 k  132 minN     1072  Lam 0.2151  r -0.2151  1st 3.6390  rig 3.6676  step 0.8414  ratio 0.06  arg -0.036  conv -  Leg -  exact True
+      len  249 e  117 k  132 minN     1072  Lam 0.2151  r -0.2151  1st 3.6390  rig 3.6676  step 0.8414  ratio 0.06  arg -0.036  conv -  Leg -  exact True
+      len  108 e   51 k   57 minN       25  Lam 1.1416  r -1.1416  1st 10.3872  rig 10.9550  step 3.3862  ratio 0.11  arg -0.158  conv -  Leg -  exact True
+      len  108 e   51 k   57 minN       25  Lam 1.1416  r -1.1416  1st 10.3872  rig 10.9550  step 3.3862  ratio 0.11  arg -0.158  conv -  Leg -  exact True
+      len    6 e    3 k    3 minN        1  Lam 0.7539  r -0.7539  1st 3.0551  rig 4.2700  step 2.0000  ratio 0.25  arg -1.000  conv Y  Leg -  exact True
+      len    6 e    3 k    3 minN        1  Lam 0.7539  r -0.7539  1st 3.0551  rig 4.2700  step 2.0000  ratio 0.25  arg -1.000  conv Y  Leg -  exact True
+  p7   N(mu)= 13 mu=-4-3w    x=1.3181   10 cycles, div  93.8%
+      len   21 e    9 k   12 minN      108  Lam 0.2664  r +0.2664  1st 0.7338  rig 0.7492  step 0.3576  ratio 0.36  arg +0.098  conv Y  Leg -  exact True
+      len   21 e    9 k   12 minN      108  Lam 0.2664  r +0.2664  1st 0.7338  rig 0.7492  step 0.3576  ratio 0.36  arg +0.098  conv Y  Leg -  exact True
+      len   21 e    9 k   12 minN       43  Lam 0.2664  r +0.2664  1st 1.1629  rig 1.2022  step 0.5742  ratio 0.23  arg +0.098  conv Y  Leg -  exact True
+      len   21 e    9 k   12 minN       43  Lam 0.2664  r +0.2664  1st 1.1629  rig 1.2022  step 0.5742  ratio 0.23  arg +0.098  conv Y  Leg -  exact True
+      len   21 e    9 k   12 minN       31  Lam 0.2664  r +0.2664  1st 1.3696  rig 1.4246  step 0.6632  ratio 0.19  arg +0.098  conv Y  Leg -  exact True
+      len   21 e    9 k   12 minN       31  Lam 0.2664  r +0.2664  1st 1.3696  rig 1.4246  step 0.6632  ratio 0.19  arg +0.098  conv Y  Leg -  exact True
+  p7   N(mu)= 13 mu=-4-1w    x=1.3181    3 cycles, div  96.5%
+      len    4 e    2 k    2 minN        1  Lam 1.2381  r -1.2381  1st 1.6946  rig 2.2042  step 1.1094  ratio 0.73  arg -0.182  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 1.2381  r -1.2381  1st 1.6946  rig 2.2042  step 1.1094  ratio 0.73  arg -0.182  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 1.2381  r -1.2381  1st 1.6946  rig 2.2042  step 1.1094  ratio 0.73  arg -0.182  conv Y  Leg -  exact True
+  p7   N(mu)= 16 mu=-4-4w    x=1.4248    1 cycles, div  98.9%
+      len   30 e   12 k   18 minN        1  Lam 1.7553  r +1.7553  1st 9.1652  rig 11.5458  step 4.7321  ratio 0.19  arg +0.281  conv Y  Leg -  exact True
+  p13  N(mu)= 16 mu=-4-4w    x=1.0810   14 cycles, div   4.8%
+      len  516 e  248 k  268 minN     1351  Lam 0.1956  r -0.1956  1st 7.0227  rig 7.0729  step 1.0451  ratio 0.03  arg -0.081  conv -  Leg -  exact True
+      len  516 e  248 k  268 minN     1351  Lam 0.1956  r -0.1956  1st 7.0227  rig 7.0729  step 1.0451  ratio 0.03  arg -0.081  conv -  Leg -  exact True
+      len  516 e  248 k  268 minN     1351  Lam 0.1956  r -0.1956  1st 7.0227  rig 7.0729  step 1.0451  ratio 0.03  arg -0.081  conv -  Leg -  exact True
+      len   50 e   24 k   26 minN     1191  Lam 0.1466  r +0.1466  1st 0.7238  rig 0.7293  step 0.2901  ratio 0.20  arg -0.023  conv Y  Leg -  exact True
+      len   50 e   24 k   26 minN     1191  Lam 0.1466  r +0.1466  1st 0.7238  rig 0.7293  step 0.2901  ratio 0.20  arg -0.023  conv Y  Leg -  exact True
+      len   50 e   24 k   26 minN     1191  Lam 0.1466  r +0.1466  1st 0.7238  rig 0.7293  step 0.2901  ratio 0.20  arg -0.023  conv Y  Leg -  exact True
+  p13  N(mu)= 19 mu=-5-3w    x=1.1480    5 cycles, div  90.3%
+      len   39 e   18 k   21 minN        7  Lam 0.8640  r +0.8640  1st 6.4981  rig 7.1663  step 2.7229  ratio 0.13  arg +0.117  conv Y  Leg -  exact True
+      len   39 e   18 k   21 minN        7  Lam 0.8640  r +0.8640  1st 6.4981  rig 7.1663  step 2.7229  ratio 0.13  arg +0.117  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 0.7590  r -0.7590  1st 1.9103  rig 2.5970  step 1.5894  ratio 0.40  arg +0.792  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 0.7590  r -0.7590  1st 1.9103  rig 2.5970  step 1.5894  ratio 0.40  arg +0.792  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 0.7590  r -0.7590  1st 1.9103  rig 2.5970  step 1.5894  ratio 0.40  arg +0.792  conv Y  Leg -  exact True
+  p13  N(mu)= 19 mu=-5-2w    x=1.1480    6 cycles, div  90.0%
+      len    4 e    2 k    2 minN        3  Lam 0.7590  r -0.7590  1st 1.1029  rig 1.2903  step 0.9177  ratio 0.69  arg +0.332  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        3  Lam 0.7590  r -0.7590  1st 1.1029  rig 1.2903  step 0.9177  ratio 0.69  arg +0.332  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        3  Lam 0.7590  r -0.7590  1st 1.1029  rig 1.2903  step 0.9177  ratio 0.69  arg +0.332  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 0.7590  r -0.7590  1st 1.9103  rig 2.5970  step 0.9177  ratio 0.40  arg +0.332  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 0.7590  r -0.7590  1st 1.9103  rig 2.5970  step 0.9177  ratio 0.40  arg +0.332  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 0.7590  r -0.7590  1st 1.9103  rig 2.5970  step 0.9177  ratio 0.40  arg +0.332  conv Y  Leg -  exact True
+  p13  N(mu)= 21 mu=-5-4w    x=1.1870    5 cycles, div  87.8%
+      len   48 e   22 k   26 minN       48  Lam 0.2908  r -0.2908  1st 2.8849  rig 2.9838  step 0.8221  ratio 0.10  arg -0.017  conv Y  Leg -  exact True
+      len   48 e   22 k   26 minN       48  Lam 0.2908  r -0.2908  1st 2.8849  rig 2.9838  step 0.8221  ratio 0.10  arg -0.017  conv Y  Leg -  exact True
+      len   48 e   22 k   26 minN       48  Lam 0.2908  r -0.2908  1st 2.8849  rig 2.9838  step 0.8221  ratio 0.10  arg -0.017  conv Y  Leg -  exact True
+      len   27 e   12 k   15 minN        1  Lam 1.9400  r +1.9400  1st 10.9022  rig 14.5346  step 4.1732  ratio 0.18  arg +0.363  conv -  Leg -  exact True
+      len   27 e   12 k   15 minN        1  Lam 1.9400  r +1.9400  1st 10.9022  rig 14.5346  step 4.1732  ratio 0.18  arg +0.363  conv -  Leg -  exact True
+  p13  N(mu)= 21 mu=-5-1w    x=1.1870    6 cycles, div  91.2%
+      len    4 e    2 k    2 minN        3  Lam 0.9591  r -0.9591  1st 1.0491  rig 1.2167  step 0.8729  ratio 0.91  arg -0.105  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        3  Lam 0.9591  r -0.9591  1st 1.0491  rig 1.2167  step 0.8729  ratio 0.91  arg -0.105  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        3  Lam 0.9591  r -0.9591  1st 1.0491  rig 1.2167  step 0.8729  ratio 0.91  arg -0.105  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 0.9591  r -0.9591  1st 1.8170  rig 2.4224  step 0.8729  ratio 0.53  arg -0.105  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 0.9591  r -0.9591  1st 1.8170  rig 2.4224  step 0.8729  ratio 0.53  arg -0.105  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 0.9591  r -0.9591  1st 1.8170  rig 2.4224  step 0.8729  ratio 0.53  arg -0.105  conv Y  Leg -  exact True
+  p19  N(mu)= 25 mu=-5-5w    x=1.0932    9 cycles, div  83.9%
+      len  471 e  225 k  246 minN     3073  Lam 0.0849  r +0.0849  1st 4.0858  rig 4.1045  step 0.5527  ratio 0.02  arg +0.006  conv -  Leg -  exact True
+      len  471 e  225 k  246 minN     3073  Lam 0.0849  r +0.0849  1st 4.0858  rig 4.1045  step 0.5527  ratio 0.02  arg +0.006  conv -  Leg -  exact True
+      len  207 e   99 k  108 minN       73  Lam 0.6693  r -0.6693  1st 11.6641  rig 12.0217  step 3.4397  ratio 0.06  arg -0.151  conv Y  Leg -  exact True
+      len  207 e   99 k  108 minN       73  Lam 0.6693  r -0.6693  1st 11.6641  rig 12.0217  step 3.4397  ratio 0.06  arg -0.151  conv Y  Leg -  exact True
+      len   88 e   42 k   46 minN       36  Lam 0.2514  r +0.2514  1st 7.0465  rig 7.3597  step 1.3146  ratio 0.04  arg +0.052  conv -  Leg -  exact True
+      len   88 e   42 k   46 minN       36  Lam 0.2514  r +0.2514  1st 7.0465  rig 7.3597  step 1.3146  ratio 0.04  arg +0.052  conv -  Leg -  exact True
+  p19  N(mu)= 28 mu=-6-4w    x=1.1317    5 cycles, div  95.0%
+      len   51 e   24 k   27 minN       52  Lam 0.4731  r -0.4731  1st 3.1658  rig 3.2750  step 1.1854  ratio 0.15  arg -0.187  conv Y  Leg -  exact True
+      len   51 e   24 k   27 minN       52  Lam 0.4731  r -0.4731  1st 3.1658  rig 3.2750  step 1.1854  ratio 0.15  arg -0.187  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 0.7755  r -0.7755  1st 1.9024  rig 2.5820  step 1.3093  ratio 0.41  arg +0.610  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 0.7755  r -0.7755  1st 1.9024  rig 2.5820  step 1.3093  ratio 0.41  arg +0.610  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 0.7755  r -0.7755  1st 1.9024  rig 2.5820  step 1.3093  ratio 0.41  arg +0.610  conv Y  Leg -  exact True
+  p19  N(mu)= 28 mu=-6-2w    x=1.1317   12 cycles, div  83.9%
+      len  102 e   48 k   54 minN       76  Lam 0.9461  r -0.9461  1st 5.2372  rig 5.3855  step 2.1789  ratio 0.18  arg +0.223  conv Y  Leg -  exact True
+      len  102 e   48 k   54 minN       64  Lam 0.9461  r -0.9461  1st 5.7071  rig 5.8838  step 1.9655  ratio 0.17  arg +0.223  conv Y  Leg -  exact True
+      len  102 e   48 k   54 minN       19  Lam 0.9461  r -0.9461  1st 10.4745  rig 11.0912  step 3.3906  ratio 0.09  arg +0.223  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        4  Lam 0.7755  r -0.7755  1st 0.9512  rig 1.0862  step 0.7559  ratio 0.82  arg -0.150  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        4  Lam 0.7755  r -0.7755  1st 0.9512  rig 1.0862  step 0.7559  ratio 0.82  arg -0.150  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        4  Lam 0.7755  r -0.7755  1st 0.9512  rig 1.0862  step 0.7559  ratio 0.82  arg -0.150  conv Y  Leg -  exact True
+  p19  N(mu)= 39 mu=-7-5w    x=1.2442    4 cycles, div  98.5%
+      len   54 e   24 k   30 minN       91  Lam 0.4077  r +0.4077  1st 2.0277  rig 2.0718  step 0.7409  ratio 0.20  arg -0.154  conv Y  Leg -  exact True
+      len   54 e   24 k   30 minN       67  Lam 0.4077  r +0.4077  1st 2.3631  rig 2.4233  step 0.9465  ratio 0.17  arg -0.154  conv Y  Leg -  exact True
+      len   54 e   24 k   30 minN       61  Lam 0.4077  r +0.4077  1st 2.4766  rig 2.5428  step 1.2275  ratio 0.16  arg -0.154  conv Y  Leg -  exact True
+      len   54 e   24 k   30 minN       28  Lam 0.4077  r +0.4077  1st 3.6555  rig 3.8022  step 1.6001  ratio 0.11  arg -0.154  conv Y  Leg -  exact True
+  p19  N(mu)= 39 mu=-7-2w    x=1.2442    3 cycles, div  99.8%
+      len    4 e    2 k    2 minN        1  Lam 1.4382  r -1.4382  1st 1.6119  rig 2.0632  step 1.2810  ratio 0.89  arg -0.255  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 1.4382  r -1.4382  1st 1.6119  rig 2.0632  step 1.2810  ratio 0.89  arg -0.255  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 1.4382  r -1.4382  1st 1.6119  rig 2.0632  step 1.2810  ratio 0.89  arg -0.255  conv Y  Leg -  exact True
+  p31  N(mu)= 37 mu=-7-4w    x=1.0515    8 cycles, div  75.6%
+      len  234 e  114 k  120 minN      724  Lam 0.4338  r +0.4338  1st 4.4780  rig 4.5226  step 1.3975  ratio 0.10  arg +0.065  conv Y  Leg -  exact True
+      len  234 e  114 k  120 minN      247  Lam 0.4338  r +0.4338  1st 7.6667  rig 7.7985  step 2.5186  ratio 0.06  arg +0.065  conv Y  Leg -  exact True
+      len  234 e  114 k  120 minN       63  Lam 0.4338  r +0.4338  1st 15.1804  rig 15.7094  step 3.3466  ratio 0.03  arg +0.065  conv Y  Leg -  exact True
+      len  234 e  114 k  120 minN       63  Lam 0.4338  r +0.4338  1st 15.1804  rig 15.7094  step 3.3466  ratio 0.03  arg +0.065  conv Y  Leg -  exact True
+      len   24 e   12 k   12 minN        3  Lam 2.1232  r -2.1232  1st 7.3227  rig 8.7361  step 3.7487  ratio 0.29  arg -0.887  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 0.3539  r -0.3539  1st 2.1139  rig 3.0071  step 1.7398  ratio 0.17  arg +0.899  conv Y  Leg -  exact True
+  p31  N(mu)= 37 mu=-7-3w    x=1.0515    5 cycles, div  64.6%
+      len  117 e   57 k   60 minN      588  Lam 0.2169  r +0.2169  1st 2.4845  rig 2.5120  step 0.7967  ratio 0.09  arg +0.076  conv Y  Leg -  exact True
+      len  117 e   57 k   60 minN      588  Lam 0.2169  r +0.2169  1st 2.4845  rig 2.5120  step 0.7967  ratio 0.09  arg +0.076  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 0.3539  r -0.3539  1st 2.1139  rig 3.0071  step 1.1390  ratio 0.17  arg +0.570  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 0.3539  r -0.3539  1st 2.1139  rig 3.0071  step 1.1390  ratio 0.17  arg +0.570  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 0.3539  r -0.3539  1st 2.1139  rig 3.0071  step 1.1390  ratio 0.17  arg +0.570  conv Y  Leg -  exact True
+  p31  N(mu)= 39 mu=-7-5w    x=1.0669    4 cycles, div  93.5%
+      len   87 e   42 k   45 minN       49  Lam 0.6598  r +0.6598  1st 6.1769  rig 6.4158  step 1.7526  ratio 0.11  arg +0.018  conv Y  Leg -  exact True
+      len   87 e   42 k   45 minN       49  Lam 0.6598  r +0.6598  1st 6.1769  rig 6.4158  step 1.7526  ratio 0.11  arg +0.018  conv Y  Leg -  exact True
+      len    6 e    3 k    3 minN        1  Lam 0.6887  r -0.6887  1st 3.0884  rig 4.3384  step 2.5420  ratio 0.22  arg -1.312  conv Y  Leg -  exact True
+      len    6 e    3 k    3 minN        1  Lam 0.6887  r -0.6887  1st 3.0884  rig 4.3384  step 2.5420  ratio 0.22  arg -1.312  conv Y  Leg -  exact True
+  p31  N(mu)= 39 mu=-7-2w    x=1.0669   15 cycles, div  93.7%
+      len    4 e    2 k    2 minN        7  Lam 0.4591  r -0.4591  1st 0.7782  rig 0.8654  step 0.6405  ratio 0.59  arg +0.250  conv Y  Leg Y  exact True
+      len    4 e    2 k    2 minN        7  Lam 0.4591  r -0.4591  1st 0.7782  rig 0.8654  step 0.6405  ratio 0.59  arg +0.250  conv Y  Leg Y  exact True
+      len    4 e    2 k    2 minN        7  Lam 0.4591  r -0.4591  1st 0.7782  rig 0.8654  step 0.6405  ratio 0.59  arg +0.250  conv Y  Leg Y  exact True
+      len    4 e    2 k    2 minN        7  Lam 0.4591  r -0.4591  1st 0.7782  rig 0.8654  step 0.6405  ratio 0.59  arg +0.250  conv Y  Leg Y  exact True
+      len    4 e    2 k    2 minN        7  Lam 0.4591  r -0.4591  1st 0.7782  rig 0.8654  step 0.6405  ratio 0.59  arg +0.250  conv Y  Leg Y  exact True
+      len    4 e    2 k    2 minN        7  Lam 0.4591  r -0.4591  1st 0.7782  rig 0.8654  step 0.6405  ratio 0.59  arg +0.250  conv Y  Leg Y  exact True
+  p31  N(mu)= 43 mu=-7-6w    x=1.0953    3 cycles, div  92.1%
+      len  138 e   66 k   72 minN        4  Lam 0.9921  r -0.9921  1st 32.3541  rig 37.1157  step 10.4236  ratio 0.03  arg -1.137  conv -  Leg -  exact True
+      len    6 e    3 k    3 minN        1  Lam 0.9816  r -0.9816  1st 2.9413  rig 4.0426  step 1.8300  ratio 0.33  arg -0.866  conv Y  Leg -  exact True
+      len    6 e    3 k    3 minN        1  Lam 0.9816  r -0.9816  1st 2.9413  rig 4.0426  step 1.8300  ratio 0.33  arg -0.866  conv Y  Leg -  exact True
+  p31  N(mu)= 43 mu=-7-1w    x=1.0953   15 cycles, div  93.0%
+      len    4 e    2 k    2 minN        7  Lam 0.6544  r -0.6544  1st 0.7411  rig 0.8197  step 0.6100  ratio 0.88  arg -0.047  conv Y  Leg Y  exact True
+      len    4 e    2 k    2 minN        7  Lam 0.6544  r -0.6544  1st 0.7411  rig 0.8197  step 0.6100  ratio 0.88  arg -0.047  conv Y  Leg Y  exact True
+      len    4 e    2 k    2 minN        7  Lam 0.6544  r -0.6544  1st 0.7411  rig 0.8197  step 0.6100  ratio 0.88  arg -0.047  conv Y  Leg Y  exact True
+      len    4 e    2 k    2 minN        7  Lam 0.6544  r -0.6544  1st 0.7411  rig 0.8197  step 0.6100  ratio 0.88  arg -0.047  conv Y  Leg Y  exact True
+      len    4 e    2 k    2 minN        7  Lam 0.6544  r -0.6544  1st 0.7411  rig 0.8197  step 0.6100  ratio 0.88  arg -0.047  conv Y  Leg Y  exact True
+      len    4 e    2 k    2 minN        7  Lam 0.6544  r -0.6544  1st 0.7411  rig 0.8197  step 0.6100  ratio 0.88  arg -0.047  conv Y  Leg Y  exact True
+  p31  N(mu)= 49 mu=-8-5w    x=1.1333    8 cycles, div  96.3%
+      len   96 e   45 k   51 minN     1477  Lam 0.0014  r +0.0014  1st 1.0754  rig 1.0819  step 0.2740  ratio 0.00  arg +0.056  conv Y  Leg -  exact True
+      len   96 e   45 k   51 minN     1477  Lam 0.0014  r +0.0014  1st 1.0754  rig 1.0819  step 0.2740  ratio 0.00  arg +0.056  conv Y  Leg -  exact True
+      len   96 e   45 k   51 minN      507  Lam 0.0014  r +0.0014  1st 1.8355  rig 1.8545  step 0.4857  ratio 0.00  arg +0.056  conv Y  Leg -  exact True
+      len   96 e   45 k   51 minN      507  Lam 0.0014  r +0.0014  1st 1.8355  rig 1.8545  step 0.4857  ratio 0.00  arg +0.056  conv Y  Leg -  exact True
+      len   96 e   45 k   51 minN       91  Lam 0.0014  r +0.0014  1st 4.3326  rig 4.4403  step 0.9487  ratio 0.00  arg +0.056  conv Y  Leg -  exact True
+      len   96 e   45 k   51 minN       91  Lam 0.0014  r +0.0014  1st 4.3326  rig 4.4403  step 0.9487  ratio 0.00  arg +0.056  conv Y  Leg -  exact True
+  p31  N(mu)= 49 mu=-8-3w    x=1.1333    3 cycles, div  99.8%
+      len    4 e    2 k    2 minN        1  Lam 0.9157  r -0.9157  1st 1.8369  rig 2.4590  step 1.1429  ratio 0.50  arg +0.448  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 0.9157  r -0.9157  1st 1.8369  rig 2.4590  step 1.1429  ratio 0.50  arg +0.448  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 0.9157  r -0.9157  1st 1.8369  rig 2.4590  step 1.1429  ratio 0.50  arg +0.448  conv Y  Leg -  exact True
+  p31  N(mu)= 49 mu=-7-7w    x=1.1333    2 cycles, div  99.7%
+      len    6 e    3 k    3 minN        1  Lam 1.3735  r -1.3735  1st 2.7553  rig 3.6885  step 1.4846  ratio 0.50  arg -0.469  conv Y  Leg -  exact True
+      len    6 e    3 k    3 minN        1  Lam 1.3735  r -1.3735  1st 2.7553  rig 3.6885  step 1.4846  ratio 0.50  arg -0.469  conv Y  Leg -  exact True
+  p31  N(mu)= 52 mu=-8-6w    x=1.1506    6 cycles, div  99.3%
+      len   43 e   20 k   23 minN       49  Lam 0.0432  r -0.0432  1st 2.5473  rig 2.6320  step 0.6724  ratio 0.02  arg -0.066  conv Y  Leg -  exact True
+      len   43 e   20 k   23 minN       49  Lam 0.0432  r -0.0432  1st 2.5473  rig 2.6320  step 0.6724  ratio 0.02  arg -0.066  conv Y  Leg -  exact True
+      len   43 e   20 k   23 minN       49  Lam 0.0432  r -0.0432  1st 2.5473  rig 2.6320  step 0.6724  ratio 0.02  arg -0.066  conv Y  Leg -  exact True
+      len   43 e   20 k   23 minN       49  Lam 0.0432  r -0.0432  1st 2.5473  rig 2.6320  step 0.6724  ratio 0.02  arg -0.066  conv Y  Leg -  exact True
+      len   43 e   20 k   23 minN       49  Lam 0.0432  r -0.0432  1st 2.5473  rig 2.6320  step 0.6724  ratio 0.02  arg -0.066  conv Y  Leg -  exact True
+      len   43 e   20 k   23 minN       49  Lam 0.0432  r -0.0432  1st 2.5473  rig 2.6320  step 0.6724  ratio 0.02  arg -0.066  conv Y  Leg -  exact True
+  p31  N(mu)= 52 mu=-8-2w    x=1.1506    3 cycles, div  99.8%
+      len    4 e    2 k    2 minN        1  Lam 1.0345  r -1.0345  1st 1.7831  rig 2.3608  step 0.9608  ratio 0.58  arg +0.173  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 1.0345  r -1.0345  1st 1.7831  rig 2.3608  step 0.9608  ratio 0.58  arg +0.173  conv Y  Leg -  exact True
+      len    4 e    2 k    2 minN        1  Lam 1.0345  r -1.0345  1st 1.7831  rig 2.3608  step 0.9608  ratio 0.58  arg +0.173  conv Y  Leg -  exact True
+
+--- summary over 161 cycles, 25 (p, mu) rules ---
+  exact identity x0 (p^k - mu^e) = S holds: 161 / 161
+  |Lambda - |r|| < 1e-9: 161 / 161
+  first-order bound 2 e delta violated: 0   rigorous -2e log(1-delta) violated: 0   per-step 2 sum delta_j violated: 39   per-step rigorous -2 sum log(1-delta_j) violated: 0
+     per-step first-order exceeded: p7 N(mu)=13 e=2 k=2 minN=1 Lam=1.2381 2sum=1.1094 rig=1.2993 maxkick=0.277
+     per-step first-order exceeded: p7 N(mu)=13 e=2 k=2 minN=1 Lam=1.2381 2sum=1.1094 rig=1.2993 maxkick=0.277
+     per-step first-order exceeded: p7 N(mu)=13 e=2 k=2 minN=1 Lam=1.2381 2sum=1.1094 rig=1.2993 maxkick=0.277
+     per-step first-order exceeded: p13 N(mu)=21 e=2 k=2 minN=3 Lam=0.9591 2sum=0.8729 rig=0.9847 maxkick=0.218
+     per-step first-order exceeded: p13 N(mu)=21 e=2 k=2 minN=1 Lam=0.9591 2sum=0.8729 rig=0.9847 maxkick=0.218
+  Steiner leg (iii) test -- longest extra-free run L_max vs norm at its start (Collatz analogue would force N(start) >= N(p)^L_max):
+  p    N(mu)     e     k  #desc  L_max   N(start)     N(p)^L_max     minN
+  p13     16   248   268     18     30      43141       2.62e+33     1351
+  p13     16   248   268     18     30      43141       2.62e+33     1351
+  p13     16   248   268     18     30      43141       2.62e+33     1351
+  p31     37   114   120      6     25         63       1.92e+37       63
+  p31     37   114   120      6     25         63       1.92e+37       63
+  p19     25   225   246     21     19       3073       1.98e+24     3073
+  p19     25   225   246     21     19       3073       1.98e+24     3073
+  p19     25    42    46      4     18         36       1.04e+23       36
+  p19     25    42    46      4     18         36       1.04e+23       36
+  p19     25    42    46      4     18         36       1.04e+23       36
+  p31     37   114   120      6     18        724       6.99e+26      724
+  p31     37   114   120      6     18        247       6.99e+26      247
+  cycles with L_max >= 5 whose run-start norm is below N(p)^(L_max/4): 52 of 55 with L_max >= 5
+  ratio Lambda / first-order bound: min 0.000  p10 0.028  q1 0.101  median 0.229  q3 0.528  p90 0.731  max 0.914
+  ratio Lambda / per-step bound:    min 0.001  median 0.478  max 1.123
+  cycles with minN >= 100: 23, ratio min 0.001 median 0.059 max 0.363
+  argument defect |e arg mu - k arg p mod 2pi| <= e delta (first order): violated 0 / 161;  max |argdef|/(e delta) = 0.851
+     far-out: p19 N(mu)=25 e=225 k=246 minN=3073  Lam/2=0.0425  argdef=+0.0061  |LamC|=0.0429  e*delta=2.0429
+     far-out: p19 N(mu)=25 e=225 k=246 minN=3073  Lam/2=0.0425  argdef=+0.0061  |LamC|=0.0429  e*delta=2.0429
+     far-out: p31 N(mu)=49 e=45 k=51 minN=1477  Lam/2=0.0007  argdef=+0.0564  |LamC|=0.0564  e*delta=0.5377
+     far-out: p31 N(mu)=49 e=45 k=51 minN=1477  Lam/2=0.0007  argdef=+0.0564  |LamC|=0.0564  e*delta=0.5377
+     far-out: p13 N(mu)=16 e=248 k=268 minN=1351  Lam/2=0.0978  argdef=-0.0809  |LamC|=0.1269  e*delta=3.5114
+     far-out: p13 N(mu)=16 e=248 k=268 minN=1351  Lam/2=0.0978  argdef=-0.0809  |LamC|=0.1269  e*delta=3.5114
+     far-out: p13 N(mu)=16 e=248 k=268 minN=1351  Lam/2=0.0978  argdef=-0.0809  |LamC|=0.1269  e*delta=3.5114
+     far-out: p13 N(mu)=16 e=24 k=26 minN=1191  Lam/2=0.0733  argdef=-0.0235  |LamC|=0.0769  e*delta=0.3619
+  balanced cycles (e = k) off resonance: 90; predicted sqrt(minN) <= 2|p|/(sqrt3 |mu| |log(N(mu)/N(p))|):
+     p31 N(mu)=39 e=k=2 sqrt(minN)=2.65  ball radius 4.48  ok True
+     p31 N(mu)=39 e=k=2 sqrt(minN)=2.65  ball radius 4.48  ok True
+     p31 N(mu)=39 e=k=2 sqrt(minN)=2.65  ball radius 4.48  ok True
+     p31 N(mu)=39 e=k=2 sqrt(minN)=2.65  ball radius 4.48  ok True
+     p31 N(mu)=39 e=k=2 sqrt(minN)=2.65  ball radius 4.48  ok True
+     p31 N(mu)=39 e=k=2 sqrt(minN)=2.65  ball radius 4.48  ok True
+  all balanced cycles inside the ball: True
+  nontrivial cycles (e >= 4, k != e): 71; k/e an exact convergent of log N(mu)/log N(p): 55
+  Legendre criterion sqrt(minN) > 4 e^2 |p|/(sqrt3 |mu| log N(p)) holds for 12 cycles; of these k/e convergent: 12  (must be all)
+     Legendre: p31 N(mu)=39 e=2 k=2 minN=7 x=1.0669 k/e=1.0000
+     Legendre: p31 N(mu)=39 e=2 k=2 minN=7 x=1.0669 k/e=1.0000
+     Legendre: p31 N(mu)=39 e=2 k=2 minN=7 x=1.0669 k/e=1.0000
+     Legendre: p31 N(mu)=39 e=2 k=2 minN=7 x=1.0669 k/e=1.0000
+     Legendre: p31 N(mu)=39 e=2 k=2 minN=7 x=1.0669 k/e=1.0000
+     Legendre: p31 N(mu)=39 e=2 k=2 minN=7 x=1.0669 k/e=1.0000
+     Legendre: p31 N(mu)=43 e=2 k=2 minN=7 x=1.0953 k/e=1.0000
+     Legendre: p31 N(mu)=43 e=2 k=2 minN=7 x=1.0953 k/e=1.0000
+     Legendre: p31 N(mu)=43 e=2 k=2 minN=7 x=1.0953 k/e=1.0000
+     Legendre: p31 N(mu)=43 e=2 k=2 minN=7 x=1.0953 k/e=1.0000
+     Legendre: p31 N(mu)=43 e=2 k=2 minN=7 x=1.0953 k/e=1.0000
+     Legendre: p31 N(mu)=43 e=2 k=2 minN=7 x=1.0953 k/e=1.0000
+  actual |x - k/e| < 1/(2e^2) for 50 cycles; all convergent: True
+
+=== 2. README '56/72' reproduction (cycles2.py section C: p7,p13,p19,p31; mus_by_norm up to 1.7x threshold; R=40; e>=4, k!=e) ===
+  reproduced: 56 / 72 nontrivial cycles have k/e an exact convergent; median Dirichlet quality e^2|k/e - x| = 2.49
+
+=== 3. Two-logarithm lower bounds and the per-e ball ===
+  Lambda = e log N(mu) - k log N(p): a1 = N(p), a2 = N(mu), b1 = k, b2 = e, D = 1, log A_i = log N(.).
+  p    N(mu)      e      k | LMN95 log|L|>=   L08 log|L|>=   actual log L | sqrt(minN) <= 2e|p|/(sqrt3|mu|) * exp(-logLbound)
+  p7       9    117    132 |         -45894         -68880         -1.536 | log10 bound = 19934  (observed sqrt(minN) = 32.7)
+  p7      13      9     12 |         -53575         -80408         -1.323 | log10 bound = 23268  (observed sqrt(minN) = 10.4)
+  p7      16     12     18 |         -57912         -86917          0.563 | log10 bound = 25152  (observed sqrt(minN) = 1.0)
+  p13     16    248    268 |         -76335        -114567         -1.632 | log10 bound = 33154  (observed sqrt(minN) = 36.8)
+  p13     19     18     21 |         -81066        -121668         -0.146 | log10 bound = 35208  (observed sqrt(minN) = 2.6)
+  p13     21     22     26 |         -83822        -125804         -1.235 | log10 bound = 36405  (observed sqrt(minN) = 6.9)
+  p19     25    225    246 |        -101734        -152687         -2.466 | log10 bound = 44185  (observed sqrt(minN) = 55.4)
+  p19     28     48     54 |        -105316        -158063         -0.055 | log10 bound = 45740  (observed sqrt(minN) = 8.7)
+  p19     39     24     30 |        -115788        -173781         -0.897 | log10 bound = 50288  (observed sqrt(minN) = 9.5)
+  p31     37    114    120 |        -133099        -199762         -0.835 | log10 bound = 57806  (observed sqrt(minN) = 26.9)
+  p31     39     42     45 |        -135040        -202674         -0.416 | log10 bound = 58649  (observed sqrt(minN) = 7.0)
+  p31     43      2      2 |        -138639        -208075         -0.424 | log10 bound = 60210  (observed sqrt(minN) = 2.6)
+  p31     49     45     51 |        -143453        -215301         -6.547 | log10 bound = 62303  (observed sqrt(minN) = 38.4)
+  p31     52     20     23 |        -145644        -218589         -3.143 | log10 bound = 63253  (observed sqrt(minN) = 7.0)
+  LMN95 is in its constant regime (max = 21) while b' < e^20.86 = 1.15e+09, i.e. e <~ 1.1e+09 for p7; beyond that log|L| >= -24.34 (log b'+0.14)^2 log N(p) log N(mu).
+
+  Unconditional envelope: every cycle with e expansions has sqrt(minN) <= B(e) := 2 e |p| / (sqrt3 |mu| log N(p) ||e x||)  (first order).
+    p7 N(mu)=9: 6 cycles, envelope violations 0; envelope minima at e = [1, 7, 8, 23, 31, 271]
+    p7 N(mu)=16: 1 cycles, envelope violations 0; envelope minima at e = [1, 2, 5, 7, 33, 40, 113, 153]
+    p13 N(mu)=16: 14 cycles, envelope violations 0; envelope minima at e = [1, 12, 25, 37, 210]
+    p31 N(mu)=37: 13 cycles, envelope violations 0; envelope minima at e = [1, 19, 39, 97, 427, 1805]
+  wrote steiner_hex_envelope.png
+
+=== 4. Resonance N(mu) = N(p): e = k for all cycles?  Angle Diophantine bound.  (R = 50) ===
+  p7   mu=2-1w   theta=0.8939 theta6=0.3631  cycles  33  all e=k: True  quotient periods [1, 2, 3, 8, 11, 14, 22, 44]
+        ||e_q theta6|| <= sqrt3 e_q/(2|x0|) violated: 0 / 33;  Legendre hypothesis |x0| > sqrt3 e_q^2 holds for 0, of which h/e_q is a convergent of theta6: 0
+        LMN95 Cor.1 for |6 e theta - h| (a1 = mu/p, a2 = -1, D = 1, log A1 = 1.000, log A2 = pi): log|L| >= -42810 at e_q = 44  ->  |6 e theta - h| >= 10^-18593
+        Yamada Thm 1.2 (Laurent 2008): a = 30.22, H = 17.0  ->  log|L1| > -24204  ->  |6 e theta - h| > 10^-10512  (e_q = 44; H = 17 regime holds while b' < e^14.03 ~ 1.2e6)
+  p13  mu=3-1w   theta=0.9228 theta6=0.5367  cycles 113  all e=k: True  quotient periods [1, 2, 5, 9, 11, 13, 15, 26, 28, 54, 56]
+        ||e_q theta6|| <= sqrt3 e_q/(2|x0|) violated: 0 / 113;  Legendre hypothesis |x0| > sqrt3 e_q^2 holds for 5, of which h/e_q is a convergent of theta6: 5
+        LMN95 Cor.1 for |6 e theta - h| (a1 = mu/p, a2 = -1, D = 1, log A1 = 1.282, log A2 = pi): log|L| >= -54903 at e_q = 56  ->  |6 e theta - h| >= 10^-23845
+        Yamada Thm 1.2 (Laurent 2008): a = 30.84, H = 17.0  ->  log|L1| > -24699  ->  |6 e theta - h| > 10^-10727  (e_q = 56; H = 17 regime holds while b' < e^14.03 ~ 1.2e6)
+  p19  mu=3-2w   theta=0.8699 theta6=0.2196  cycles 102  all e=k: True  quotient periods [1, 3, 4, 5, 9, 14, 18, 19, 23, 27, 32, 36, 41, 114]
+        ||e_q theta6|| <= sqrt3 e_q/(2|x0|) violated: 0 / 102;  Legendre hypothesis |x0| > sqrt3 e_q^2 holds for 1, of which h/e_q is a convergent of theta6: 1
+        LMN95 Cor.1 for |6 e theta - h| (a1 = mu/p, a2 = -1, D = 1, log A1 = 1.472, log A2 = pi): log|L| >= -63026 at e_q = 114  ->  |6 e theta - h| >= 10^-27373
+        Yamada Thm 1.2 (Laurent 2008): a = 31.22, H = 17.0  ->  log|L1| > -25002  ->  |6 e theta - h| > 10^-10859  (e_q = 114; H = 17 regime holds while b' < e^14.03 ~ 1.2e6)
+  p31  mu=5-1w   theta=0.9503 theta6=0.7017  cycles 188  all e=k: True  quotient periods [1, 2, 3, 4, 7, 10, 17, 20, 23, 27, 30, 37, 40, 47, 84, 94, 114]
+        ||e_q theta6|| <= sqrt3 e_q/(2|x0|) violated: 0 / 188;  Legendre hypothesis |x0| > sqrt3 e_q^2 holds for 0, of which h/e_q is a convergent of theta6: 0
+        LMN95 Cor.1 for |6 e theta - h| (a1 = mu/p, a2 = -1, D = 1, log A1 = 1.717, log A2 = pi): log|L| >= -73505 at e_q = 114  ->  |6 e theta - h| >= 10^-31924
+        Yamada Thm 1.2 (Laurent 2008): a = 31.71, H = 17.0  ->  log|L1| > -25393  ->  |6 e theta - h| > 10^-11029  (e_q = 114; H = 17 regime holds while b' < e^14.03 ~ 1.2e6)
+  p37  mu=4-3w   theta=0.8595 theta6=0.1572  cycles 151  all e=k: True  quotient periods [1, 4, 5, 6, 7, 11, 13, 19, 20, 25, 26, 31, 32, 38, 44, 57, 64, 70, 77]
+        ||e_q theta6|| <= sqrt3 e_q/(2|x0|) violated: 0 / 151;  Legendre hypothesis |x0| > sqrt3 e_q^2 holds for 4, of which h/e_q is a convergent of theta6: 4
+        LMN95 Cor.1 for |6 e theta - h| (a1 = mu/p, a2 = -1, D = 1, log A1 = 1.805, log A2 = pi): log|L| >= -77292 at e_q = 77  ->  |6 e theta - h| >= 10^-33568
+        Yamada Thm 1.2 (Laurent 2008): a = 31.89, H = 17.0  ->  log|L1| > -25535  ->  |6 e theta - h| > 10^-11090  (e_q = 77; H = 17 regime holds while b' < e^14.03 ~ 1.2e6)
+  p43  mu=6-1w   theta=0.9578 theta6=0.7470  cycles 281  all e=k: True  quotient periods [1, 3, 4, 7, 8, 9, 11, 12, 15, 20, 31, 32, 35, 47, 51, 55, 59, 63, 67, 75, 79, 150]
+        ||e_q theta6|| <= sqrt3 e_q/(2|x0|) violated: 0 / 281;  Legendre hypothesis |x0| > sqrt3 e_q^2 holds for 160, of which h/e_q is a convergent of theta6: 160
+        LMN95 Cor.1 for |6 e theta - h| (a1 = mu/p, a2 = -1, D = 1, log A1 = 1.881, log A2 = pi): log|L| >= -80509 at e_q = 150  ->  |6 e theta - h| >= 10^-34965
+        Yamada Thm 1.2 (Laurent 2008): a = 32.04, H = 17.0  ->  log|L1| > -25655  ->  |6 e theta - h| > 10^-11143  (e_q = 150; H = 17 regime holds while b' < e^14.03 ~ 1.2e6)
+  p61  mu=5-4w   theta=0.8537 theta6=0.1223  cycles 224  all e=k: True  quotient periods [1, 5, 6, 7, 8, 9, 15, 16, 17, 25, 33, 41, 48, 49, 57, 58, 74, 82, 90, 99, 106]
+        ||e_q theta6|| <= sqrt3 e_q/(2|x0|) violated: 0 / 224;  Legendre hypothesis |x0| > sqrt3 e_q^2 holds for 8, of which h/e_q is a convergent of theta6: 8
+        LMN95 Cor.1 for |6 e theta - h| (a1 = mu/p, a2 = -1, D = 1, log A1 = 2.055, log A2 = pi): log|L| >= -87994 at e_q = 106  ->  |6 e theta - h| >= 10^-38216
+        Yamada Thm 1.2 (Laurent 2008): a = 32.39, H = 17.0  ->  log|L1| > -25935  ->  |6 e theta - h| > 10^-11264  (e_q = 106; H = 17 regime holds while b' < e^14.03 ~ 1.2e6)
+  p67  mu=7-2w   theta=0.9321 theta6=0.5928  cycles  95  all e=k: True  quotient periods [1, 2, 3, 5, 7, 12, 17, 22, 27, 32, 49]
+        ||e_q theta6|| <= sqrt3 e_q/(2|x0|) violated: 0 / 95;  Legendre hypothesis |x0| > sqrt3 e_q^2 holds for 4, of which h/e_q is a convergent of theta6: 4
+        LMN95 Cor.1 for |6 e theta - h| (a1 = mu/p, a2 = -1, D = 1, log A1 = 2.102, log A2 = pi): log|L| >= -90002 at e_q = 49  ->  |6 e theta - h| >= 10^-39088
+        Yamada Thm 1.2 (Laurent 2008): a = 32.48, H = 17.0  ->  log|L1| > -26010  ->  |6 e theta - h| > 10^-11297  (e_q = 49; H = 17 regime holds while b' < e^14.03 ~ 1.2e6)
+  resonance total: 1187 cycles, e = k for all: True;  max e: 684
+  resonance cycles are entirely extra-free (e = k): their minimum norm vs length (Collatz leg (iii) would force minN >= N(p)^e):
+     p19 e=684 minN=4492 |x0|=67.0  (N(p)^e = 10^875)
+     p61 e=540 minN=7167 |x0|=84.7  (N(p)^e = 10^964)
+     p31 e=504 minN=2100 |x0|=45.8  (N(p)^e = 10^752)
+     p31 e=504 minN=5683 |x0|=75.4  (N(p)^e = 10^752)
+     p31 e=504 minN=1183 |x0|=34.4  (N(p)^e = 10^752)
+     p37 e=462 minN=2304 |x0|=48.0  (N(p)^e = 10^725)
+     cycles with e >= 20 and minN <= 100: 39 of 904 with e >= 20
+wrote steiner_hex_lambda_vs_bound.png
+wrote steiner_hex_cycles.json (161 non-resonant cycles)
+EXIT 0

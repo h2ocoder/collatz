@@ -1,0 +1,80 @@
+census: 30 odd q in [3,61], cycles with min|n| <= 1e+07; value cap 1.0e+14, step cap 20000
+total cycles 14, nontrivial (s>=2) 5, 1-cycles 9
+
+[0] headline reproduction (claim: P +0.060/+0.198; q -0.767; drift -0.767; delta -0.747; lambda +0.861/+0.757)
+  P(q), d<=30                          Pearson(log(n+1),log x) = +0.060 (p=0.755)   Spearman = +0.198 (p=0.294)
+  P2(q), 2<=d<=30                      Pearson(log(n+1),log x) = -0.121 (p=0.524)   Spearman = -0.112 (p=0.557)
+  q                                    Pearson(log(n+1),log x) = -0.767 (p=0.000)   Spearman = -0.612 (p=0.000)
+  drift log2(q/4)                      Pearson(log(n+1),x) = -0.767 (p=0.000)   Spearman = -0.612 (p=0.000)
+  entropy deficit                      Pearson(log(n+1),x) = -0.747 (p=0.000)   Spearman = -0.612 (p=0.000)
+  lambda(q)                            Pearson(log(n+1),log x) = +0.861 (p=0.000)   Spearman = +0.757 (p=0.000)
+  nontrivial count vs P(q)             Pearson(log(n+1),log x) = -0.271 (p=0.147)   Spearman = -0.290 (p=0.120)
+  Mann-Whitney P | cycle vs none: U=118 p=0.170   (claim p=0.170)
+  cycle-bearing q: [3, 5, 7, 9, 15, 17, 31, 33];  q with |2^k-q|=1: [3, 5, 7, 9, 15, 17, 31, 33]
+
+[1] are q, drift, entropy-deficit distinct predictors?
+  ranks(q) == ranks(drift): True;  ranks(q) == ranks(delta): False
+  Spearman(count, q) = -0.612, (count, drift) = -0.612, (count, delta) = -0.612  -> identical by construction (monotone in q)
+  Pearson(log q, drift) = 1.0000 (drift = log2 q - 2 exactly), Pearson(log q, delta) = 0.9867
+
+[2] lambda(q) decomposition: exact 1-cycle terms vs heuristic remainder
+  sum lambda_exact (s=1, D=1) = 9 = number of q with |2^k-q| = 1 = observed 1-cycles 9
+  sum of s=1 mass on D>1 cells (cycles provably impossible) = 6.77
+  sum lambda_heur (everything except exact s=1) = 18.79 vs observed nontrivial 5
+  count vs indicator [|2^k-q|=1]       Pearson(log(n+1),x) = +0.894 (p=0.000)   Spearman = +0.991 (p=0.000)
+  count vs lambda_exact + 0 (same thing) Pearson(log(n+1),x) = +0.941 (p=0.000)   Spearman = +0.995 (p=0.000)
+  count vs lambda_heur (no exact terms) Pearson(log(n+1),log x) = +0.590 (p=0.001)   Spearman = +0.226 (p=0.231)
+  count vs lambda (full)               Pearson(log(n+1),log x) = +0.861 (p=0.000)   Spearman = +0.757 (p=0.000)
+  nontrivial count vs lambda_nt        Pearson(log(n+1),log x) = +0.623 (p=0.000)   Spearman = +0.432 (p=0.017)
+  restricted to q >= 7 (28 maps; all counts in {0,1}, all cycles are 1-cycles):
+    point-biserial(count, log P)      = +0.491 (p=0.008)
+    point-biserial(count, log lam_heur) = +0.060 (p=0.761)  <- heuristic part has no signal there either
+    point-biserial(count, [|2^k-q|=1]) = +1.000  (exact)
+  leave-out q=3,5: Spearman(count, lambda) = +0.690, Spearman(count, q) = -0.496 (p=0.007), Spearman(count, P) = +0.463
+
+[3] calibration of the Crandall-Lagarias heuristic (sum lambda vs observed)
+  all cells, all q           sum lambda =  27.79   observed =  14   Poisson tail p = 0.003
+  s>=2, all q                sum lambda =  12.03   observed =   5   Poisson tail p = 0.020
+  s>=2, q=3,5                sum lambda =   7.49   observed =   5   Poisson tail p = 0.242
+  s>=2, q>=7                 sum lambda =   4.53   observed =   0   Poisson tail p = 0.011
+  s=1, D>1 (impossible)      sum lambda =   6.77   observed =   0   Poisson tail p = 0.001
+
+[4] simulate counts ~ Poisson(lambda_q) under the Crandall-Lagarias model itself (10000 draws)
+  Spearman(count, P)         model median +0.022  95% [-0.260, +0.261]   observed +0.198   P(model <= obs) = 0.920
+  Pearson(log(n+1), log P)   model median -0.043  95% [-0.289, +0.205]   observed +0.060   P(model <= obs) = 0.793
+  Spearman(count, q)         model median -0.553  95% [-0.756, -0.290]   observed -0.612   P(model <= obs) = 0.306
+  Spearman(count, lambda)    model median +0.613  95% [+0.359, +0.797]   observed +0.757   P(model <= obs) = 0.925
+  Spearman(count, P) with exact 1-cycles deterministic + Poisson(lam_heur): median +0.083 95% [-0.137, +0.291]
+
+[5] what the n=30 null result excludes (Fisher-z 95% CI)
+  Pearson(log(n+1), log P)   r = +0.060   95% CI [-0.307, +0.411]
+  Spearman(count, P)         r = +0.198   95% CI [-0.175, +0.521]
+  Spearman(nontrivial, P)    r = -0.290   95% CI [-0.589, +0.078]
+
+[6] relative (P) vs absolute (|2^k - q^s|) closeness for the 'P > 5 and no cycle' maps
+   q   P(q)  d*   k   |2^k - q^d*|   q^d*     ||d* theta||   lambda(cell)   note
+   19    7.5   4  17           751   130321   0.0083       0.186      relative gap small, absolute divisor 751 > 1
+   23    5.3   2   9            17      529   0.0471       0.235      relative gap small, absolute divisor 17 > 1
+   29    7.0   1   5             3       29   0.1420       0.333      relative gap small, absolute divisor 3 > 1
+   35    7.7   1   5             3       35   0.1293       0.333      relative gap small, absolute divisor 3 > 1
+   39    9.3   7  37     207946793 137231006679   0.0022       0.001      relative gap small, absolute divisor 207946793 > 1
+   45   15.3   2  11            23     2025   0.0163       0.217      relative gap small, absolute divisor 23 > 1
+   51    6.4   3  17          1579   132651   0.0173       0.025      relative gap small, absolute divisor 1579 > 1
+   57   10.4   6  35      63291119 34296447249   0.0027       0.001      relative gap small, absolute divisor 63291119 > 1
+   59    8.5   1   6             5       59   0.1174       0.200      relative gap small, absolute divisor 5 > 1
+   61   14.4   1   6             3       61   0.0693       0.333      relative gap small, absolute divisor 3 > 1
+  for comparison, the cycle-bearing q (all s=1, D=1): [(3, 1), (5, 1), (7, 1), (9, 1), (15, 1), (17, 1), (31, 1), (33, 1)]
+  so P(q) ~ q^s/|2^k - q^s| rewards RELATIVE closeness; an integer s-cycle needs |2^k - q^s| to divide a numerator
+  of size ~ q^s, i.e. ABSOLUTE smallness, which is exactly the Crandall 1978 / Lagarias 1985 divisor.
+
+[7] census completeness: value cap vs q^s * M (worst-case largest element of a cycle with min <= M)
+   q   largest s with q^s*M <= cap   sum lambda over cells with s beyond that (cells the census could not certify)
+    3    14    3.62e-01   (cells with H-bound > M: 0.00e+00)
+    5    10    6.65e-01   (cells with H-bound > M: 0.00e+00)
+    7     8    1.32e-01   (cells with H-bound > M: 0.00e+00)
+    9     7    3.55e-02   (cells with H-bound > M: 0.00e+00)
+   11     6    2.13e-02   (cells with H-bound > M: 0.00e+00)
+   13     6    3.20e-02   (cells with H-bound > M: 0.00e+00)
+   61     3    2.62e-04   (cells with H-bound > M: 0.00e+00)
+
+figure: C:\repos\collatz\scripts\bounce\verify_qx1_tongues_framing.png

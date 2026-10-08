@@ -1,0 +1,27 @@
+============================== m = 1, weight 5 ==============================
+1. lattice-sum a(n) == Euler-product a(n) for n <= 3000: True ; a(1..20) = [1, -4, 0, 16, -14, 0, 0, -64, 81, 56, 0, 0, -238, 0, 0, 256, 322, -324, 0, -224]
+   build agent's coeffs_first_30 identical: True
+2. theta transformation f(i/(N y)) / ((sqrt N y)^k f(i y)) at y = [0.3, 0.45, 0.6, 0.9, 1.3]
+   N= 4 : ratios 1.0, 1.0, 1.0, 1.0, 1.0   spread 1.6e-30
+   N= 8 : ratios 1.767899851, 0.4305362078, 0.1433259682, 0.02008166989, 0.00160579158   spread 1.8e+00
+   N=16 : ratios 0.2533859577, 0.008645886004, 0.0004318375581, 1.392006378e-6, 7.303100301e-10   spread 2.5e-01
+   -> level 4 ratio constant = +1 (this IS the root number eps, since Lambda(s) = N^{s/2} int f(iy) y^s dy/y)
+3. quadrature L_mod(k/2) = (0.5200744676949 + 0.0j)  (LMFDB 0.5200744676, |diff| 9.5e-11)
+   Z(t) by quadrature at gamma_1 - 0.1, gamma_1, gamma_1 + 0.1 (LMFDB gamma_1 = 7.53515607602): 1.557e-01, 3.514e-16, -1.531e-01
+   with eps = -1 instead: Im-part Z at gamma_1 = 1.776e+02 (should be far from 0)
+============================== m = 2, weight 9 ==============================
+1. lattice-sum a(n) == Euler-product a(n) for n <= 3000: True ; a(1..20) = [1, 16, 0, 256, -1054, 0, 0, 4096, 6561, -16864, 0, 0, -478, 0, 0, 65536, -63358, 104976, 0, -269824]
+   build agent's coeffs_first_30 identical: True
+2. theta transformation f(i/(N y)) / ((sqrt N y)^k f(i y)) at y = [0.3, 0.45, 0.6, 0.9, 1.3]
+   N= 4 : ratios 1.0, 1.0, 1.0, 1.0, 1.0   spread 1.6e-30
+   N= 8 : ratios 1.248713982, 0.7115821025, 0.3835308232, 0.07501902548, 0.006386915969   spread 1.2e+00
+   N=16 : ratios 0.4789203014, 0.05338219587, 0.004573581054, 2.079535751e-5, 1.161899552e-8   spread 4.8e-01
+   -> level 4 ratio constant = +1 (this IS the root number eps, since Lambda(s) = N^{s/2} int f(iy) y^s dy/y)
+3. quadrature L_mod(k/2) = (1.684124588647 + 0.0j)  (LMFDB 1.684124588, |diff| 6.5e-10)
+   Z(t) by quadrature at gamma_1 - 0.1, gamma_1, gamma_1 + 0.1 (LMFDB gamma_1 = 4.11750878675): 1.029e-01, 1.899e-16, -1.047e-01
+   with eps = -1 instead: Im-part Z at gamma_1 = 4.735e+00 (should be far from 0)
+4. cache: max|theta4 - (1 - 4 arg p/pi)| = 0.0e+00 ; max|e^{2 pi i theta4} - conj chi_2(p)| = 1.5e-15 ; a(p)/(2p^{2m}) vs cos(4 m arg p): m=1 2.2e-16, m=2 4.4e-16  (first 2000 / 200 primes)
+   NOTE: e^{2 pi i theta4} = conj chi_2(p), i.e. the project's theta4 'm = 1' Weyl sum is the Hecke sum of chi_2 (weight 9 form), not chi_1.
+5. Gamma_1(4): dim M_k / S_k for k = 2..9: k=2: 2/0, k=3: 2/0, k=4: 3/0, k=5: 3/1, k=6: 4/1, k=7: 4/2, k=8: 5/2, k=9: 5/3
+   -> S_5(Gamma_1(4)) is 1-dimensional and weights 1-4 have no cusp forms (S_1 = 0 since M_1 = C theta^2 is not cuspidal).
+saved verify_hecke-L-explicit_0.{log,json}  (2.4s)

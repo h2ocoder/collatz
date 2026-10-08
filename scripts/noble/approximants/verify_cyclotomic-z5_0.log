@@ -1,0 +1,35 @@
+1. exact Minkowski Gram (sympy, sigma1: zeta->e^{2pi i/5}, sigma2: zeta->e^{4pi i/5})
+   G = [[2, -1/2, -1/2, -1/2], [-1/2, 2, -1/2, -1/2], [-1/2, -1/2, 2, -1/2], [-1/2, -1/2, -1/2, 2]]
+   G == (5I - J)/2 exactly: True ; det = 125/16 ; covolume sqrt(det) = 5*sqrt(5)/4 (sqrt(125)/4 = 5*sqrt(5)/4)
+   |s1|^2+|s2|^2 == Tr(z zbar)/2 on the box [-3,3]^4: max abs err 2.84e-14
+
+2. dual lattice
+   (2/5)G = I - J/5 ; inverse = [[2, 1, 1, 1], [1, 2, 1, 1], [1, 1, 2, 1], [1, 1, 1, 2]] ; det(inverse) = 5 ; det((2/5)G) = 1/5
+   Gram of e0 - ei (i=1..4) in Z^5 (a basis of A4 = {sum x = 0}): [[2, 1, 1, 1], [1, 2, 1, 1], [1, 1, 2, 1], [1, 1, 1, 2]]  == inverse: True
+   norm-2 vectors on [-3,3]^4: 20 (20 inside the provably complete box [-1,1]^4); min norm 2
+
+3. minimal vectors of (O, Tr)
+   min nonzero Tr(z zbar) on [-4,4]^4 = 4 ; #minimal = 10 ; set == mu_10: True ; all u^10 = 1: True ; next shell Tr = 6 (#20)
+   (box [-1,1]^4 is provably complete for Tr <= 4, since a_i^2 <= Tr * ((5I-J)^-1)_ii = Tr * 2/5)
+
+4(i). make_T vs exact brute force, all 40 split primes q <= 1000
+   generators found for 40/40 primes (missing: [])
+   r p == q pbar exactly: 40/40 ; max | |sigma_i(rho)| - 1 | = 2.22e-16
+   decoder output not an exact minimiser: 0 / 14400 ; exact ties (true): 0 ; ties reported by make_T: 0
+   unit equivariance T(uz) == u T(z): 0 failures / 16000
+
+4(ii). bare A4* decoder (r = 1) on ALL residues z mod q, targets z/q, q = 2..9 (ties possible)
+   q=2: 16 residues, decoder output not a minimiser: 0 ; true multi-minimiser targets 15 ; make_T tie counter 15
+   q=3: 81 residues, decoder output not a minimiser: 0 ; true multi-minimiser targets 30 ; make_T tie counter 30
+   q=4: 256 residues, decoder output not a minimiser: 0 ; true multi-minimiser targets 75 ; make_T tie counter 75
+   q=5: 625 residues, decoder output not a minimiser: 0 ; true multi-minimiser targets 74 ; make_T tie counter 74
+   q=6: 1296 residues, decoder output not a minimiser: 0 ; true multi-minimiser targets 165 ; make_T tie counter 165
+   q=7: 2401 residues, decoder output not a minimiser: 0 ; true multi-minimiser targets 330 ; make_T tie counter 330
+   q=8: 4096 residues, decoder output not a minimiser: 0 ; true multi-minimiser targets 465 ; make_T tie counter 465
+   q=9: 6561 residues, decoder output not a minimiser: 0 ; true multi-minimiser targets 720 ; make_T tie counter 720
+
+4(iii). EXHAUSTIVE over residues: rho z mod O depends only on z mod p (z -> z + p w shifts rho z by pbar w),
+        and O/p = Z/q is represented by the rational integers n = 0..q-1; so these q targets cover every z in O.
+   18470 residue targets over 40 primes: decoder not a minimiser 0 ; exact ties 0 (primes with ties: [])
+
+written C:\repos\collatz\scripts\noble\approximants\verify_cyclotomic-z5_0.json

@@ -1,0 +1,149 @@
+== V1/V2  rank of ALL vertex coordinates (own group closure, 160 digits) and exact certificate
+  group orders: {'*332': 24, '*432': 48, '*532': 120}; orbits 104; polyhedra 146
+  T      tet V=  4 |coords|=  1 r_num=1 r_exact=1 r_builder=1 [F:Q]=1 | no free parameter
+  O      oct V=  6 |coords|=  1 r_num=1 r_exact=1 r_builder=1 [F:Q]=1 | no free parameter
+  C      oct V=  8 |coords|=  1 r_num=1 r_exact=1 r_builder=1 [F:Q]=1 | no free parameter
+  I      ico V= 12 |coords|=  2 r_num=2 r_exact=2 r_builder=2 [F:Q]=2 | no free parameter
+  ID     ico V= 30 |coords|=  4 r_num=2 r_exact=2 r_builder=2 [F:Q]=2 | no free parameter
+  D      ico V= 20 |coords|=  3 r_num=2 r_exact=2 r_builder=2 [F:Q]=2 | no free parameter
+  tO-1   oct V= 24 |coords|=  2 r_num=2 r_exact=2 r_builder=2 [F:Q]=3 | deg_Q x = 3
+  tC-1   oct V= 24 |coords|=  2 r_num=2 r_exact=2 r_builder=2 [F:Q]=2 | deg_Q x = 2
+  rC-1   oct V= 24 |coords|=  2 r_num=2 r_exact=2 r_builder=2 [F:Q]=2 | deg_Q x = 2
+  tI-1   ico V= 60 |coords|=  8 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg_Q(phi) a = 2
+  tI-2   ico V= 60 |coords|=  8 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg_Q(phi) a = 2
+  tI-3   ico V= 60 |coords|=  7 r_num=2 r_exact=2 r_builder=2 [F:Q]=2 | deg_Q(phi) a = 1
+  tI-4   ico V= 60 |coords|=  8 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg_Q(phi) a = 2
+  tI-5   ico V= 60 |coords|=  6 r_num=2 r_exact=2 r_builder=2 [F:Q]=2 | deg_Q(phi) a = 1
+  tI-6   ico V= 60 |coords|=  8 r_num=2 r_exact=2 r_builder=2 [F:Q]=2 | deg_Q(phi) a = 1
+  tI-7   ico V= 60 |coords|=  8 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg_Q(phi) a = 2
+  tD-1   ico V= 60 |coords|=  8 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg_Q(phi) a = 2
+  tD-2   ico V= 60 |coords|=  6 r_num=2 r_exact=2 r_builder=2 [F:Q]=2 | deg_Q(phi) a = 1
+  tD-3   ico V= 60 |coords|=  8 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg_Q(phi) a = 2
+  tD-4   ico V= 60 |coords|=  8 r_num=2 r_exact=2 r_builder=2 [F:Q]=2 | deg_Q(phi) a = 1
+  rD-1   ico V= 60 |coords|=  8 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg_Q(phi) a = 2
+  rD-2   ico V= 60 |coords|=  6 r_num=2 r_exact=2 r_builder=2 [F:Q]=2 | deg_Q(phi) a = 1
+  rD-3   ico V= 60 |coords|=  8 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg_Q(phi) a = 2
+  rD-4   ico V= 60 |coords|=  8 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg_Q(phi) a = 2
+  rD-5   ico V= 60 |coords|=  6 r_num=2 r_exact=2 r_builder=2 [F:Q]=2 | deg_Q(phi) a = 1
+  rD-6   ico V= 60 |coords|=  8 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg_Q(phi) a = 2
+  rD-7   ico V= 60 |coords|=  8 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg_Q(phi) a = 2
+  rD-8   ico V= 60 |coords|=  8 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg_Q(phi) a = 2
+  sC-1   oct V= 24 |coords|=  3 r_num=3 r_exact=3 r_builder=3 [F:Q]=3 | deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sC-2   oct V= 24 |coords|=  3 r_num=3 r_exact=3 r_builder=3 [F:Q]=4 | deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sC-3   oct V= 24 |coords|=  3 r_num=2 r_exact=2 r_builder=2 [F:Q]=2 | deg x = 2, deg y = 2; affine test: b = (1) + (-2) * a
+  sC-4   oct V= 24 |coords|=  3 r_num=3 r_exact=3 r_builder=3 [F:Q]=4 | deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sC-5   oct V= 24 |coords|=  3 r_num=3 r_exact=3 r_builder=3 [F:Q]=3 | deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sC-6   oct V= 24 |coords|=  3 r_num=3 r_exact=3 r_builder=3 [F:Q]=3 | deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gC-1   oct V= 48 |coords|=  3 r_num=3 r_exact=3 r_builder=3 [F:Q]=5 | deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gC-2   oct V= 48 |coords|=  3 r_num=3 r_exact=3 r_builder=3 [F:Q]=5 | deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gC-3   oct V= 48 |coords|=  3 r_num=3 r_exact=3 r_builder=3 [F:Q]=3 | deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sD-1   ico V= 60 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=8 | deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sD-2   ico V= 60 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=8 | deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sD-3   ico V= 60 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=8 | deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sD-4   ico V= 60 |coords|= 15 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg x = 2, deg y = 2; affine test: b = (1/2 + sqrt(5)/2) + (1/2 - sqrt(5)/2) * a
+  sD-5   ico V= 60 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=6 | deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sD-6   ico V= 60 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=6 | deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sD-7   ico V= 60 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=8 | deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sD-8   ico V= 60 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=6 | deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sD-9   ico V= 60 |coords|= 14 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg x = 2, deg y = 1
+  sD-10  ico V= 60 |coords|= 15 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg x = 2, deg y = 2; affine test: b = (1/2 + sqrt(5)/2) + (-3/2 - sqrt(5)/2) * a
+  sD-11  ico V= 60 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=8 | deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sD-12  ico V= 60 |coords|= 14 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg x = 2, deg y = 2; affine test: b = (-1/2 + sqrt(5)/2) + (1) * a
+  sD-13  ico V= 60 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=6 | deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sD-14  ico V= 60 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=8 | deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sD-15  ico V= 60 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=6 | deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sD-16  ico V= 60 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=6 | deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sD-17  ico V= 60 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=8 | deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sD-18  ico V= 60 |coords|= 13 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg x = 1, deg y = 2
+  sD-19  ico V= 60 |coords|= 10 r_num=2 r_exact=2 r_builder=2 [F:Q]=2 | deg x = 1, deg y = 1
+  sD-20  ico V= 60 |coords|= 13 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg x = 2, deg y = 2; affine test: b = (-1) + (1) * a
+  sD-21  ico V= 60 |coords|= 13 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg x = 2, deg y = 2; affine test: b = (0) + (1/2 + sqrt(5)/2) * a
+  sD-22  ico V= 60 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=6 | deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sD-23  ico V= 60 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=8 | deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sD-24  ico V= 60 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=6 | deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sD-25  ico V= 60 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=6 | deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sD-26  ico V= 60 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=6 | deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sD-27  ico V= 60 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=6 | deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  sD-28  ico V= 60 |coords|= 15 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg x = 2, deg y = 2; affine test: b = (-7/2 + 3*sqrt(5)/2) + (-4 + 2*sqrt(5)) * a
+  sD-29  ico V= 60 |coords|= 13 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg x = 2, deg y = 2; affine test: b = (1/2 + sqrt(5)/2) + (1/2 + sqrt(5)/2) * a
+  gD-1   ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=10 | deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-2   ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=12 | deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-3   ico V=120 |coords|= 14 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg x = 2, deg y = 1
+  gD-4   ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=12 | deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-5   ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=10 | deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-6   ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=8 | deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-7   ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=10 | deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-8   ico V=120 |coords|= 14 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg x = 2, deg y = 1
+  gD-9   ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=12 | deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-10  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=12 | deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-11  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=10 | deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-12  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=12 | deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-13  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=10 | deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-14  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=8 | deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-15  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=8 | deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-16  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=8 | deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-17  ico V=120 |coords|= 14 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg x = 2, deg y = 1
+  gD-18  ico V=120 |coords|= 14 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg x = 2, deg y = 1
+  gD-19  ico V=120 |coords|= 14 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg x = 2, deg y = 1
+  gD-20  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=10 | deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-21  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=12 | deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-22  ico V=120 |coords|= 12 r_num=2 r_exact=2 r_builder=2 [F:Q]=2 | deg x = 1, deg y = 1
+  gD-23  ico V=120 |coords|= 10 r_num=2 r_exact=2 r_builder=2 [F:Q]=2 | deg x = 1, deg y = 1
+  gD-24  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=10 | deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-25  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=10 | deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-26  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=12 | deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-27  ico V=120 |coords|= 12 r_num=2 r_exact=2 r_builder=2 [F:Q]=2 | deg x = 1, deg y = 1
+  gD-28  ico V=120 |coords|= 14 r_num=4 r_exact=4 r_builder=4 [F:Q]=4 | deg x = 2, deg y = 2; affine test: b = (0) + (1) * a
+  gD-29  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=8 | deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-30  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=10 | deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-31  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=12 | deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-32  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=12 | deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-33  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=12 | deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-34  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=12 | deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-35  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=10 | deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-36  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=12 | deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-37  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=12 | deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  gD-38  ico V=120 |coords|= 15 r_num=6 r_exact=6 r_builder=6 [F:Q]=12 | deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)
+  mismatches (numeric-all-coords vs exact vs builder): []
+  max |p - IF.generating_point| = 7.11e-15
+  orbit sizes equal the polyhedra vertex counts in item1_facetings.json: True
+
+== V6 tallies over polyhedra by r (exact): {1: 3, 2: 45, 3: 9, 4: 37, 6: 52}
+  by (family, r): {('ico', 2): 41, ('ico', 4): 37, ('ico', 6): 52, ('oct', 1): 2, ('oct', 2): 4, ('oct', 3): 9, ('tet', 1): 1}
+  orbits with r > [F:Q] (should be none, coordinates/p_z lie in F): []
+  orbits with r < [F:Q] (the only cases where 'r, not [F:Q]' changes the parameter count): 42 orbits, 42 polyhedra
+     [('tO-1', 2, 3), ('sC-2', 3, 4), ('sC-4', 3, 4), ('gC-1', 3, 5), ('gC-2', 3, 5), ('sD-1', 6, 8), ('sD-2', 6, 8), ('sD-3', 6, 8), ('sD-7', 6, 8), ('sD-11', 6, 8), ('sD-14', 6, 8), ('sD-17', 6, 8), ('sD-23', 6, 8), ('gD-1', 6, 10), ('gD-2', 6, 12), ('gD-4', 6, 12), ('gD-5', 6, 10), ('gD-6', 6, 8), ('gD-7', 6, 10), ('gD-9', 6, 12), ('gD-10', 6, 12), ('gD-11', 6, 10), ('gD-12', 6, 12), ('gD-13', 6, 10), ('gD-14', 6, 8), ('gD-15', 6, 8), ('gD-16', 6, 8), ('gD-20', 6, 10), ('gD-21', 6, 12), ('gD-24', 6, 10), ('gD-25', 6, 10), ('gD-26', 6, 12), ('gD-29', 6, 8), ('gD-30', 6, 10), ('gD-31', 6, 12), ('gD-32', 6, 12), ('gD-33', 6, 12), ('gD-34', 6, 12), ('gD-35', 6, 10), ('gD-36', 6, 12), ('gD-37', 6, 12), ('gD-38', 6, 12)]
+
+== V3 tO-1 normal form (symbolic, any a)
+  N (signs matched to IF float normals) = [[1, 0, 0], [-sqrt(2)/2, sqrt(2)/2, 0], [0, -sqrt(2)/2, sqrt(2)/2]]
+  p = [0, sqrt(2)*a, sqrt(2)*(a + 1)];  p/(p_z - p_y) = [0, a, a + 1]  (claim: (0, a, 1+a)) -> [True, True, True]
+
+== V4 dimension of ALL lattice-part-equivariant placements V -> R^3 vs r (substitution maps)
+  I      |L|=24 L-orbits=1 dim(all L-equivariant placements)=2 vs r=2
+  ID     |L|=24 L-orbits=2 dim(all L-equivariant placements)=4 vs r=2
+  D      |L|=24 L-orbits=2 dim(all L-equivariant placements)=3 vs r=2
+  tO-1   |L|=48 L-orbits=1 dim(all L-equivariant placements)=2 vs r=2
+  tC-1   |L|=48 L-orbits=1 dim(all L-equivariant placements)=2 vs r=2
+  rC-1   |L|=48 L-orbits=1 dim(all L-equivariant placements)=2 vs r=2
+  tI-3   |L|=24 L-orbits=3 dim(all L-equivariant placements)=8 vs r=2
+  tI-5   |L|=24 L-orbits=3 dim(all L-equivariant placements)=8 vs r=2
+  tI-6   |L|=24 L-orbits=3 dim(all L-equivariant placements)=8 vs r=2
+  tD-2   |L|=24 L-orbits=3 dim(all L-equivariant placements)=8 vs r=2
+  tD-4   |L|=24 L-orbits=3 dim(all L-equivariant placements)=8 vs r=2
+  rD-2   |L|=24 L-orbits=3 dim(all L-equivariant placements)=8 vs r=2
+  rD-5   |L|=24 L-orbits=3 dim(all L-equivariant placements)=8 vs r=2
+  sC-3   |L|=24 L-orbits=1 dim(all L-equivariant placements)=3 vs r=2
+  sD-19  |L|=12 L-orbits=5 dim(all L-equivariant placements)=15 vs r=2
+  gD-22  |L|=24 L-orbits=5 dim(all L-equivariant placements)=15 vs r=2
+  gD-23  |L|=24 L-orbits=5 dim(all L-equivariant placements)=15 vs r=2
+  gD-27  |L|=24 L-orbits=5 dim(all L-equivariant placements)=15 vs r=2
+  orbits (all r) where general equivariant placements have MORE freedom than r: 89/104
+  lattice-part orders on vertex sets: {24: 67, 48: 8, 12: 29}
+
+== V5 is Z[phi]^3 I-invariant in Hill's frame? index of the icosahedron-vertex Z-module in Z[phi]^3
+  rotation r0*r3 has order 5; image of (1,0,0) = [-1/2 + GoldenRatio/2, -GoldenRatio/2, 1/2]
+  (m, n) with coordinate = m + n phi: [(-1/2, 1/2), (0, -1/2), (1/2, 0)]  -> in Z[phi]^3: False
+  Z-span of the 12 vertices (0,+-1,+-phi) cyclic: rank 6, Smith invariants [1, 1, 1, 2, 2, 2], index in Z[phi]^3 = 8
+  12-vertex set invariant under that rotation: True
+
+total 36s

@@ -1,0 +1,29 @@
+# verify_injectivity-square_0.py  (2026-10-03 11:36)
+[a-c] 211 split primes 5 <= q <= 3000 (exact Fractions):
+      gauss.make_rule(mu = pbar)/p == round(rho z) on |a|,|b| <= 8 coprime: mismatches 0
+      deficit M = q - #image  ==  2 * K_geo  for 211/211
+      K_geo == agent K (injectivity_square.json) for 211/211
+      injective (M = 0): [5, 13, 41, 61, 113, 181, 313, 421, 613, 761, 1013, 1201, 1301, 1741, 1861, 2113, 2381, 2521]
+      A = B + 1 primes : [5, 13, 41, 61, 113, 181, 313, 421, 613, 761, 1013, 1201, 1301, 1741, 1861, 2113, 2381, 2521]
+      injective <=> A = B + 1: holds on all 211
+      (so the K of injectivity.log [q - #image] is exactly 2x the K of injectivity_square.log: e.g. q = 17: M = 4, K_geo = 2)
+
+[d] injectivity (deficit) under units and conjugation, exact, q <= 400:
+      deficit identical for all 8 associates/conjugates of p, all 37 primes <= 400: True
+
+[e] rung A = B + 1, p = (k+1) + ki, exact residue image, ALL k (q prime or not):
+      deficit 0 for all 1 <= k <= 120 (q up to 29041, composite q included): yes
+      numpy deficit 0 for all 1 <= k <= 400 (q up to 320801, prime or not): yes
+      (the agent's k <= 3000 brute force uses the thin-strip count, which equals the independent lattice count K_geo and the image deficit/2 on every prime <= 3000 above)
+    rung B = 1, p = 2t + i, q = 4t^2 + 1 (prime or not):
+      deficit (= 2K) values for 2 <= t <= 300: [4];  t = 1 (q = 5): 0
+
+[f] all split primes 5 <= q <= 200000, numpy exact residue image:
+      split primes: 8977; injective: 87 (0.97 %); A = B + 1 primes: 87; agent list length 87
+      injective set == agent's 87-list: True
+      deficit == 2 * agent K for all primes: yes   (132.1s)
+
+[g] 'if' proof identities (integer arithmetic, k = 1..3000): q/2 - B^2 = k + 1/2 > 0; A^2 - q/2 = k + 1/2 > 0; T_Y = -(q - 1); AB = (q-1)/2
+      all identities hold: True
+
+wrote verify_injectivity-square_0.{log,json} (157.4s)

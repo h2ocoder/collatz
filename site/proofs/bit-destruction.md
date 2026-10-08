@@ -71,14 +71,15 @@ Since $\log_2 3$ is irrational, $s \cdot \log_2 3$ is never an integer for $s > 
 
 ## Connection to Roth's Theorem
 
-The slowest sets correspond to the best rational approximations $p/q$ to $\log_2 3$:
+The slowest sets correspond to the best rational approximations $p/q$ to $\log_2 3$ **from above** ($2^p > 3^q$, so $\beta(q) = p - q\log_2 3$ is small). Approximations from below, such as $19/12$ and $84/53$, have $\beta \approx 1$ and give the *fastest* drops:
 
 | $p$ | $q = s$ | $p/q$ | $\beta(s)$ |
 |-----|---------|-------|-------------|
 | 8 | 5 | 1.600 | 0.075 |
-| 19 | 12 | 1.583 | 0.020 |
+| 27 | 17 | 1.588 | 0.056 |
+| 46 | 29 | 1.586 | 0.036 |
 | 65 | 41 | 1.585 | 0.017 |
-| 84 | 53 | 1.585 | 0.003 |
+| 149 | 94 | 1.585 | 0.014 |
 | 485 | 306 | 1.585 | 0.001 |
 
 By **Roth's theorem**: for any $\varepsilon > 0$, there are finitely many rationals $p/q$ with $|\log_2 3 - p/q| < 1/q^{2+\varepsilon}$. This gives:

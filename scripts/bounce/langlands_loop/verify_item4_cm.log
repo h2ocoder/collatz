@@ -1,0 +1,41 @@
+====================================================================================================
+R1  multiplicative construction vs LMFDB traces and vs an independent ideal sum
+====================================================================================================
+a(3) from (1-w)^6 exactly: -27 ; a(7) = -286, a(13) = 506, a(19) = -10582  (pi(7) = (-3, -2))
+sector [0, 60deg) picks exactly one generator per ideal: 607 generators vs 607 = sum r(n)/6 ideals of norm <= 1000: True
+LMFDB on disk: label 3.7.b.a level 3 weight 7 char b dim 1 cm True [-3] ; 1000 traces
+  multiplicative a(n) vs LMFDB traces, n <= 1000: 0 mismatches []
+  multiplicative a(n) vs independent ideal sum sum_{N(a)=n} alpha^6, n <= 1000: 0 mismatches []
+  independent ideal sum vs LMFDB traces, n <= 1000: 0 mismatches []
+  a(4): nebentypus chi_{-3} gives 64; trivial nebentypus would give -64; LMFDB 64
+  a(9) = 729 (= a(3)^2, chi_{-3}(3) = 0); LMFDB 729
+  inert primes q <= 1000: 87, all a(q) = 0 in LMFDB: True
+  (count check) primes q = 2 mod 3 with q <= 1e5: 4807  (build agent reported 4807)
+
+====================================================================================================
+R2  numerical modular transformation law: weight 7, Gamma_0(3), nebentypus chi_{-3}
+====================================================================================================
+  gamma = [[1,0],[3,1]]  chi_{-3}(d) = +1 : max rel error over tau = 6.7e-16
+  gamma = [[2,-1],[3,-1]]  chi_{-3}(d) = -1 : max rel error over tau = 5.0e-16
+  gamma = [[1,1],[0,1]]  chi_{-3}(d) = +1 : max rel error over tau = 1.3e-15
+  gamma = [[4,1],[3,1]]  chi_{-3}(d) = +1 : max rel error over tau = 1.8e-15
+  gamma = [[5,3],[3,2]]  chi_{-3}(d) = -1 : max rel error over tau = 6.4e-15
+  gamma = [[-2,1],[3,-2]]  chi_{-3}(d) = +1 : max rel error over tau = 1.4e-15
+  gamma = [[7,2],[3,1]]  chi_{-3}(d) = +1 : max rel error over tau = 5.7e-15
+  worst relative error of f(gamma tau) = chi_{-3}(d) (c tau+d)^7 f(tau) over 7 matrices x 4 points: 2.6e-14 (q-tail bound at the lowest Im used ~ 0e+00)
+  Fricke fixed point tau0 = i/sqrt3: f(tau0) = (0.02610485485968131+0j) (|f| = 0.0261, nonzero) -> eta = 1/(3^{7/2} tau0^7) = (-0+0.9999999999999989j)
+  Fricke W_3 with eta = i: worst relative error 1.4e-15  (so f is a W_3-eigenform: consistent with a NEWFORM of level exactly 3)
+  control: S = [[0,-1],[1,0]] (level 1) relative error 1.00  -> f is NOT on SL_2(Z); the Gamma_0(3) test has power
+  W_27 eigen-test at tau = (0.02+0.2j): best relative error over eta in {1,-1,i,-i} = 0.90 (expected to fail: f is an OLDFORM at level 27, not new)
+  dim S_7(Gamma_1(3)) = dim M_7 - 2 = floor(7/3) + 1 - 2 = 1 (graded ring C[E_1,E_3], two cusps) -> f is the UNIQUE newform of weight 7 on Gamma_0(3) with chi_{-3}
+
+====================================================================================================
+R3  LMFDB live re-fetch and m = 2
+====================================================================================================
+  live LMFDB 3.7.b.a: level 3 weight 7 char b dim 1 cm [-3] traces[:8] [1, 0, -27, 64, 0, 0, -286, 0] ; identical to on-disk json: True
+  live LMFDB 3.13.b.a: level 3 weight 13 char b dim 1 cm [-3] traces[:8] [1, 0, 729, 4096, 0, 0, -153502, 0] ; identical to on-disk json: True
+  m = 2: weight 13 multiplicative a(n) (a(p) = Tr pi^12, a(3) = (1-w)^12 = 729) vs LMFDB 3.13.b.a traces n <= 1000: 0 mismatches []
+  units of Z[w]: [(1, 0), (-1, 0), (0, 1), (0, -1), (-1, -1), (1, 1)] ; u^6 = 1 for all: True ; u^k = 1 for all units iff 6 | k (k = 1..6: [False, False, False, False, False, True])
+  -> (alpha/|alpha|)^{6m} is well defined on principal ideals for every m with NO congruence condition: conductor (1), level |d_K| N(f) = 3.
+
+runtime 0.4s

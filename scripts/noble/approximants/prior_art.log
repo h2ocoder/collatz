@@ -1,0 +1,14 @@
+prior_art.py  2026-10-03 18:16:20  runtime 1.16 s
+sources: 47
+relation counts: {"instantiates": 19, "analogous": 25, "unrelated": 3}
+novelty labels:
+  known-method-new-instance    (1) field census of the 146 noble polyhedra (field of definition of each vertex set)
+  known-method-new-instance    (2) Fibonacci / Pell approximant ladders of noble polyhedra with convergence rates
+  not-found-in-literature      (3) digitised icosian-approximant rotations acting exactly (or not) on approximant vertex sets, and the permutation group they generate
+  known-method-new-instance    (4) Q(phi)-noble polyhedra = G(F) of exact Z^6 cycles
+  not-found-in-literature      (5) digitised rotations of the icosahedral module
+  known-method-new-instance    (6) resonance rules on Z[zeta5]
+Hill Table 10 tally: {"octahedral | degree-3 field": 1, "octahedral | Q": 2, "icosahedral | degree-4 field containing sqrt5 containing sqrt2": 2, "icosahedral | degree-4 field containing sqrt5": 10, "icosahedral | Q(sqrt5)": 5, "icosahedral | Q": 2, "icosahedral | Q(sqrt2)": 2}
+sqrt2 checks: [{"orbit": "rD-3 (a = 1/sqrt2 = 0 + (1/2) sqrt2)", "all_sq_distance_ratios_in_Q(sqrt5)": false, "n_distinct_sq_distances": 23, "numeric_crosscheck_distinct_sq_distances_match": true}, {"orbit": "rD-8 (a = 1 + sqrt2)", "all_sq_distance_ratios_in_Q(sqrt5)": false, "n_distinct_sq_distances": 23, "numeric_crosscheck_distinct_sq_distances_match": true}, {"orbit": "control rD-5 (a = 1)", "all_sq_distance_ratios_in_Q(sqrt5)": true, "n_distinct_sq_distances": 17, "numeric_crosscheck_distinct_sq_distances_match": true}]
+ladder constants: fib last (2178309, 1346269, 0.4472135955000073) limit 0.4472135954999579
+                  pell last (627013566048, 259717522849, 0.3535533905932738) limit 0.3535533905932738

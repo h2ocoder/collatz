@@ -1,0 +1,12 @@
+C:\repos\collatz\scripts\bounce\verify_bh_calibration_framing_extra3.py:101: RuntimeWarning: invalid value encountered in scalar divide
+  zz.append((c - q.sum()) / math.sqrt((q * (1 - q)).sum()))
+67 lines ; S vs naive Bernoulli-BH: 0.239
+   L |       pool      sum q | mean var_L/var_Bern [min,max] | S_L  (model mean [5,95]) | S by norm range (whole, [1e4,1e5), [1e5,1e6), [1e6,4e6))
+   7 |     457143     141471 | 0.724 [0.616, 0.892]         | 3.208  (0.990 [0.741, 1.286]) | 3.208  0.877  1.434  1.929
+       mean over lines of (sum q_L - BH) = -17.30  (the sieved model's mean vs Bateman-Horn)
+  30 |     315893     141472 | 0.601 [0.539, 0.742]         | 0.546  (1.012 [0.702, 1.350]) | 0.546  0.456  0.781  0.785
+       mean over lines of (sum q_L - BH) = +3.18  (the sieved model's mean vs Bateman-Horn)
+ 100 |     241010     141470 | 0.401 [0.348, 0.501]         | 0.777  (1.022 [0.731, 1.312]) | 0.777  0.524  1.010  0.870
+       mean over lines of (sum q_L - BH) = -4.55  (the sieved model's mean vs Bateman-Horn)
+ 300 |     194051     141467 | 0.229 [0.195, 0.291]         | 0.508  (1.002 [0.730, 1.283]) | 0.508  nan  0.674  0.734
+       mean over lines of (sum q_L - BH) = -0.82  (the sieved model's mean vs Bateman-Horn)

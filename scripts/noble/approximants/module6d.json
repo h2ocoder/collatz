@@ -1,0 +1,5276 @@
+{
+ "a": {
+  "tight": true,
+  "tight_perp": true,
+  "par_perp_orth": true,
+  "P_symmetric": true,
+  "P_idempotent": true,
+  "P_trace": "3",
+  "P_par_plus_P_perp_is_I": true,
+  "P_par_P_perp_zero": true,
+  "P_offdiag": [
+   "(-1/10+1/5*phi)",
+   "(1/10-1/5*phi)"
+  ],
+  "phi_matrix_integral_powers": {
+   "1": false,
+   "2": false,
+   "3": true
+  },
+  "phi3_det": -1,
+  "density_sequence": [
+   [
+    1,
+    2,
+    0.16692526771109462,
+    2.995352392457285
+   ],
+   [
+    2,
+    9,
+    0.039405710342168936,
+    12.688516351015688
+   ],
+   [
+    3,
+    38,
+    0.009302426342417722,
+    53.74941779652004
+   ],
+   [
+    4,
+    161,
+    0.002196004972504111,
+    227.68618753709586
+   ],
+   [
+    5,
+    682,
+    0.0005184064524523791,
+    964.4941679449034
+   ],
+   [
+    6,
+    2889,
+    0.00012237916266798102,
+    4085.6628593167097
+   ]
+  ],
+  "group_closed": true,
+  "rotations_closed": true,
+  "signed_perms_preserving": 120,
+  "signed_perms_swapping": 120,
+  "classes": {
+   "E": [
+    [
+     6,
+     "3",
+     1
+    ]
+   ],
+   "mirror": [
+    [
+     2,
+     "1",
+     2
+    ]
+   ],
+   "C2": [
+    [
+     -2,
+     "-1",
+     2
+    ]
+   ],
+   "C5": [
+    [
+     1,
+     "1*phi",
+     5
+    ]
+   ],
+   "C3": [
+    [
+     0,
+     "0",
+     3
+    ]
+   ],
+   "S10^3(-C5^2)": [
+    [
+     -1,
+     "(-1+1*phi)",
+     10
+    ]
+   ],
+   "C5^2": [
+    [
+     1,
+     "(1-1*phi)",
+     5
+    ]
+   ],
+   "S6(-C3)": [
+    [
+     0,
+     "0",
+     6
+    ]
+   ],
+   "S10(-C5)": [
+    [
+     -1,
+     "-1*phi",
+     10
+    ]
+   ],
+   "-E(inversion)": [
+    [
+     -6,
+     "-3",
+     2
+    ]
+   ]
+  }
+ },
+ "b": {
+  "shells": [
+   {
+    "norm": 1,
+    "n_vectors": 12,
+    "orbits": [
+     {
+      "size": 12,
+      "rep": [
+       -1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "r_par": 0.7071067811865475,
+      "r_perp": 0.7071067811865476,
+      "E_par": "I",
+      "E_perp": "I"
+     }
+    ]
+   },
+   {
+    "norm": 2,
+    "n_vectors": 60,
+    "orbits": [
+     {
+      "size": 30,
+      "rep": [
+       -1,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "r_par": 0.7434960689203689,
+      "r_perp": 1.2030019100150915,
+      "E_par": "ID",
+      "E_perp": "ID"
+     },
+     {
+      "size": 30,
+      "rep": [
+       -1,
+       -1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "r_par": 1.2030019100150913,
+      "r_perp": 0.7434960689203691,
+      "E_par": "ID",
+      "E_perp": "ID"
+     }
+    ]
+   },
+   {
+    "norm": 3,
+    "n_vectors": 160,
+    "orbits": [
+     {
+      "size": 20,
+      "rep": [
+       -1,
+       0,
+       0,
+       1,
+       1,
+       0
+      ],
+      "r_par": 0.397943731575365,
+      "r_perp": 1.685716698173176,
+      "E_par": "D",
+      "E_perp": "D"
+     },
+     {
+      "size": 20,
+      "rep": [
+       -1,
+       -1,
+       -1,
+       0,
+       0,
+       0
+      ],
+      "r_par": 1.6857166981731757,
+      "r_perp": 0.3979437315753651,
+      "E_par": "D",
+      "E_perp": "D"
+     },
+     {
+      "size": 60,
+      "rep": [
+       -1,
+       -1,
+       0,
+       1,
+       0,
+       0
+      ],
+      "r_par": 1.0260538019519454,
+      "r_perp": 1.3954259548610808,
+      "E_par": "rD-5",
+      "E_perp": "tI-5"
+     },
+     {
+      "size": 60,
+      "rep": [
+       -1,
+       -1,
+       0,
+       0,
+       -1,
+       0
+      ],
+      "r_par": 1.3954259548610801,
+      "r_perp": 1.0260538019519456,
+      "E_par": "tI-5",
+      "E_perp": "rD-5"
+     }
+    ]
+   },
+   {
+    "norm": 4,
+    "n_vectors": 252,
+    "orbits": [
+     {
+      "size": 12,
+      "rep": [
+       -2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "r_par": 1.414213562373095,
+      "r_perp": 1.4142135623730951,
+      "E_par": "I",
+      "E_perp": "I"
+     },
+     {
+      "size": 30,
+      "rep": [
+       -1,
+       -1,
+       1,
+       1,
+       0,
+       0
+      ],
+      "r_par": 0.45950584109472237,
+      "r_perp": 1.9464979789354606,
+      "E_par": "ID",
+      "E_perp": "ID"
+     },
+     {
+      "size": 30,
+      "rep": [
+       -1,
+       -1,
+       -1,
+       -1,
+       0,
+       0
+      ],
+      "r_par": 1.9464979789354602,
+      "r_perp": 0.45950584109472237,
+      "E_par": "ID",
+      "E_perp": "ID"
+     },
+     {
+      "size": 60,
+      "rep": [
+       -1,
+       -1,
+       0,
+       1,
+       0,
+       -1
+      ],
+      "r_par": 1.0514622242382672,
+      "r_perp": 1.7013016167040802,
+      "E_par": null,
+      "E_perp": null
+     },
+     {
+      "size": 60,
+      "rep": [
+       -1,
+       -1,
+       0,
+       0,
+       -1,
+       1
+      ],
+      "r_par": 1.414213562373095,
+      "r_perp": 1.4142135623730951,
+      "E_par": null,
+      "E_perp": null
+     },
+     {
+      "size": 60,
+      "rep": [
+       -1,
+       -1,
+       -1,
+       0,
+       0,
+       -1
+      ],
+      "r_par": 1.7013016167040798,
+      "r_perp": 1.0514622242382674,
+      "E_par": null,
+      "E_perp": null
+     }
+    ]
+   },
+   {
+    "norm": 5,
+    "n_vectors": 312,
+    "orbits": [
+     {
+      "size": 12,
+      "rep": [
+       -1,
+       -1,
+       0,
+       1,
+       -1,
+       1
+      ],
+      "r_par": 1.5811388300841895,
+      "r_perp": 1.58113883008419,
+      "E_par": "I",
+      "E_perp": "I"
+     },
+     {
+      "size": 60,
+      "rep": [
+       -1,
+       -1,
+       0,
+       1,
+       1,
+       -1
+      ],
+      "r_par": 0.8432945025316886,
+      "r_perp": 2.0709549444639865,
+      "E_par": "tD-2",
+      "E_perp": "rD-2"
+     },
+     {
+      "size": 60,
+      "rep": [
+       -2,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "r_par": 1.2671119954447925,
+      "r_perp": 1.8423971317280963,
+      "E_par": null,
+      "E_perp": null
+     },
+     {
+      "size": 60,
+      "rep": [
+       -1,
+       -1,
+       -1,
+       0,
+       1,
+       -1
+      ],
+      "r_par": 1.5811388300841895,
+      "r_perp": 1.5811388300841898,
+      "E_par": null,
+      "E_perp": null
+     },
+     {
+      "size": 60,
+      "rep": [
+       -2,
+       -1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "r_par": 1.842397131728096,
+      "r_perp": 1.2671119954447927,
+      "E_par": null,
+      "E_perp": null
+     },
+     {
+      "size": 60,
+      "rep": [
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       0
+      ],
+      "r_par": 2.0709549444639856,
+      "r_perp": 0.8432945025316887,
+      "E_par": "rD-2",
+      "E_perp": "tD-2"
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "T": "Q",
+   "O": "Q",
+   "C": "Q",
+   "CO": "Q",
+   "I": "Q(sqrt5)",
+   "ID": "Q(sqrt5)",
+   "D": "Q(sqrt5)",
+   "tO-1": "other",
+   "tC-1": "Q(sqrt2)",
+   "rC-1": "Q(sqrt2)",
+   "tI-1": "other",
+   "tI-2": "other",
+   "tI-3": "Q(sqrt5)",
+   "tI-4": "other",
+   "tI-5": "Q(sqrt5)",
+   "tI-6": "Q(sqrt5)",
+   "tI-7": "other",
+   "tD-1": "other",
+   "tD-2": "Q(sqrt5)",
+   "tD-3": "other",
+   "tD-4": "Q(sqrt5)",
+   "rD-1": "other",
+   "rD-2": "Q(sqrt5)",
+   "rD-3": "other",
+   "rD-4": "other",
+   "rD-5": "Q(sqrt5)",
+   "rD-6": "other",
+   "rD-7": "other",
+   "rD-8": "other",
+   "sC-1": "other",
+   "sC-2": "other",
+   "sC-3": "Q(sqrt2)",
+   "sC-4": "other",
+   "sC-5": "other",
+   "sC-6": "other",
+   "gC-1": "other",
+   "gC-2": "other",
+   "gC-3": "other",
+   "sD-1": "other",
+   "sD-2": "other",
+   "sD-3": "other",
+   "sD-4": "other",
+   "sD-5": "other",
+   "sD-6": "other",
+   "sD-7": "other",
+   "sD-8": "other",
+   "sD-9": "other",
+   "sD-10": "other",
+   "sD-11": "other",
+   "sD-12": "other",
+   "sD-13": "other",
+   "sD-14": "other",
+   "sD-15": "other",
+   "sD-16": "other",
+   "sD-17": "other",
+   "sD-18": "other",
+   "sD-19": "Q(sqrt5)",
+   "sD-20": "other",
+   "sD-21": "other",
+   "sD-22": "other",
+   "sD-23": "other",
+   "sD-24": "other",
+   "sD-25": "other",
+   "sD-26": "other",
+   "sD-27": "other",
+   "sD-28": "other",
+   "sD-29": "other",
+   "gD-1": "other",
+   "gD-2": "other",
+   "gD-3": "other",
+   "gD-4": "other",
+   "gD-5": "other",
+   "gD-6": "other",
+   "gD-7": "other",
+   "gD-8": "other",
+   "gD-9": "other",
+   "gD-10": "other",
+   "gD-11": "other",
+   "gD-12": "other",
+   "gD-13": "other",
+   "gD-14": "other",
+   "gD-15": "other",
+   "gD-16": "other",
+   "gD-17": "other",
+   "gD-18": "other",
+   "gD-19": "other",
+   "gD-20": "other",
+   "gD-21": "other",
+   "gD-22": "Q(sqrt5)",
+   "gD-23": "Q(sqrt5)",
+   "gD-24": "other",
+   "gD-25": "other",
+   "gD-26": "other",
+   "gD-27": "Q(sqrt5)",
+   "gD-28": "other",
+   "gD-29": "other",
+   "gD-30": "other",
+   "gD-31": "other",
+   "gD-32": "other",
+   "gD-33": "other",
+   "gD-34": "other",
+   "gD-35": "other",
+   "gD-36": "other",
+   "gD-37": "other",
+   "gD-38": "other"
+  },
+  "polyhedra": [
+   {
+    "hill": "T-1",
+    "orbit": "T",
+    "field": "Q",
+    "p": 3,
+    "q": 3,
+    "V": 4,
+    "E": 6,
+    "F": 4,
+    "symmetry": "*332",
+    "face_label": "triangle (equilateral)",
+    "face_regular": true,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": "tetrahedron {3,3}",
+    "lift_rep": [
+     -1,
+     1,
+     -1,
+     -1,
+     1,
+     -1
+    ],
+    "lift_norms": [
+     6
+    ],
+    "G6_order": 12,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     -1,
+     0,
+     0,
+     -1,
+     0,
+     -1
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "(1/2+1/2*phi)",
+    "second_basis_norm": 3,
+    "face_is_exact_cycle": true,
+    "cycle_generator_kinds": [
+     "C3"
+    ],
+    "cycle_generator_kinds_in_G6": [
+     "C3"
+    ],
+    "G6P_order": 12,
+    "G6_of_F_is_P": true,
+    "galois_image": "T-1",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "T"
+   },
+   {
+    "hill": "O-1",
+    "orbit": "O",
+    "field": "Q",
+    "p": 3,
+    "q": 4,
+    "V": 6,
+    "E": 12,
+    "F": 8,
+    "symmetry": "*432",
+    "face_label": "triangle (equilateral)",
+    "face_regular": true,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": "octahedron {3,4}",
+    "lift_rep": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "lift_norms": [
+     2
+    ],
+    "G6_order": 24,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "min_lift_norm": 2,
+    "min_lift_mu": "1",
+    "second_basis_norm": 2,
+    "face_is_exact_cycle": true,
+    "cycle_generator_kinds": [
+     "C3"
+    ],
+    "cycle_generator_kinds_in_G6": [
+     "C3"
+    ],
+    "G6P_order": 24,
+    "G6_of_F_is_P": true,
+    "galois_image": "O-1",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "O"
+   },
+   {
+    "hill": "C-1",
+    "orbit": "C",
+    "field": "Q",
+    "p": 4,
+    "q": 3,
+    "V": 8,
+    "E": 12,
+    "F": 6,
+    "symmetry": "*432",
+    "face_label": "regular convex 4-gon",
+    "face_regular": true,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": "cube {4,3}",
+    "lift_rep": [
+     1,
+     -1,
+     1,
+     1,
+     1,
+     -1
+    ],
+    "lift_norms": [
+     6
+    ],
+    "G6_order": 24,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "(1/2+1/2*phi)",
+    "second_basis_norm": 3,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 24,
+    "G6_of_F_is_P": true,
+    "galois_image": "C-1",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "C"
+   },
+   {
+    "hill": "I-1",
+    "orbit": "I",
+    "field": "Q(sqrt5)",
+    "p": 3,
+    "q": 5,
+    "V": 12,
+    "E": 30,
+    "F": 20,
+    "symmetry": "*532",
+    "face_label": "triangle (equilateral)",
+    "face_regular": true,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": "icosahedron {3,5}",
+    "lift_rep": [
+     -1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "lift_norms": [
+     6
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "min_lift_norm": 1,
+    "min_lift_mu": "1/2*phi",
+    "second_basis_norm": 5,
+    "face_is_exact_cycle": true,
+    "cycle_generator_kinds": [
+     "C3"
+    ],
+    "cycle_generator_kinds_in_G6": [
+     "C3"
+    ],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "I-4",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "I"
+   },
+   {
+    "hill": "I-2",
+    "orbit": "I",
+    "field": "Q(sqrt5)",
+    "p": 5,
+    "q": 5,
+    "V": 12,
+    "E": 30,
+    "F": 12,
+    "symmetry": "*532",
+    "face_label": "regular convex 5-gon",
+    "face_regular": true,
+    "vertex_figure_winding": 2,
+    "regular_polyhedron": "great dodecahedron {5,5/2}",
+    "lift_rep": [
+     -1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "lift_norms": [
+     6
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "min_lift_norm": 1,
+    "min_lift_mu": "1/2*phi",
+    "second_basis_norm": 5,
+    "face_is_exact_cycle": true,
+    "cycle_generator_kinds": [
+     "C5"
+    ],
+    "cycle_generator_kinds_in_G6": [
+     "C5"
+    ],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "I-3",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "I"
+   },
+   {
+    "hill": "I-3",
+    "orbit": "I",
+    "field": "Q(sqrt5)",
+    "p": 5,
+    "q": 5,
+    "V": 12,
+    "E": 30,
+    "F": 12,
+    "symmetry": "*532",
+    "face_label": "regular star {5/2}",
+    "face_regular": true,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": "small stellated dodecahedron {5/2,5}",
+    "lift_rep": [
+     -1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "lift_norms": [
+     6
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "min_lift_norm": 1,
+    "min_lift_mu": "1/2*phi",
+    "second_basis_norm": 5,
+    "face_is_exact_cycle": true,
+    "cycle_generator_kinds": [
+     "C5^2"
+    ],
+    "cycle_generator_kinds_in_G6": [
+     "C5^2"
+    ],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "I-2",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "I"
+   },
+   {
+    "hill": "I-4",
+    "orbit": "I",
+    "field": "Q(sqrt5)",
+    "p": 3,
+    "q": 5,
+    "V": 12,
+    "E": 30,
+    "F": 20,
+    "symmetry": "*532",
+    "face_label": "triangle (equilateral)",
+    "face_regular": true,
+    "vertex_figure_winding": 2,
+    "regular_polyhedron": "great icosahedron {3,5/2}",
+    "lift_rep": [
+     -1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "lift_norms": [
+     6
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "min_lift_norm": 1,
+    "min_lift_mu": "1/2*phi",
+    "second_basis_norm": 5,
+    "face_is_exact_cycle": true,
+    "cycle_generator_kinds": [
+     "C3"
+    ],
+    "cycle_generator_kinds_in_G6": [
+     "C3"
+    ],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "I-1",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "I"
+   },
+   {
+    "hill": "ID-1",
+    "orbit": "ID",
+    "field": "Q(sqrt5)",
+    "p": 4,
+    "q": 8,
+    "V": 30,
+    "E": 120,
+    "F": 60,
+    "symmetry": "*532",
+    "face_label": "antiparallelogram (crossed isosceles trapezoid)",
+    "face_regular": false,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "lift_norms": [
+     2
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "min_lift_norm": 2,
+    "min_lift_mu": "1",
+    "second_basis_norm": 2,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "ID-5",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "ID"
+   },
+   {
+    "hill": "ID-2",
+    "orbit": "ID",
+    "field": "Q(sqrt5)",
+    "p": 3,
+    "q": 12,
+    "V": 30,
+    "E": 180,
+    "F": 120,
+    "symmetry": "*532",
+    "face_label": "triangle (scalene)",
+    "face_regular": false,
+    "vertex_figure_winding": 3,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "lift_norms": [
+     2
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "min_lift_norm": 2,
+    "min_lift_mu": "1",
+    "second_basis_norm": 2,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "ID-6",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "ID"
+   },
+   {
+    "hill": "ID-3",
+    "orbit": "ID",
+    "field": "Q(sqrt5)",
+    "p": 4,
+    "q": 8,
+    "V": 30,
+    "E": 120,
+    "F": 60,
+    "symmetry": "*532",
+    "face_label": "antiparallelogram (crossed isosceles trapezoid)",
+    "face_regular": false,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "lift_norms": [
+     2
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "min_lift_norm": 2,
+    "min_lift_mu": "1",
+    "second_basis_norm": 2,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "ID-3",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "ID"
+   },
+   {
+    "hill": "ID-4",
+    "orbit": "ID",
+    "field": "Q(sqrt5)",
+    "p": 3,
+    "q": 12,
+    "V": 30,
+    "E": 180,
+    "F": 120,
+    "symmetry": "*532",
+    "face_label": "triangle (scalene)",
+    "face_regular": false,
+    "vertex_figure_winding": 3,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "lift_norms": [
+     2
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "min_lift_norm": 2,
+    "min_lift_mu": "1",
+    "second_basis_norm": 2,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "ID-4",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "ID"
+   },
+   {
+    "hill": "ID-5",
+    "orbit": "ID",
+    "field": "Q(sqrt5)",
+    "p": 4,
+    "q": 8,
+    "V": 30,
+    "E": 120,
+    "F": 60,
+    "symmetry": "*532",
+    "face_label": "antiparallelogram (crossed isosceles trapezoid)",
+    "face_regular": false,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "lift_norms": [
+     2
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "min_lift_norm": 2,
+    "min_lift_mu": "1",
+    "second_basis_norm": 2,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "ID-1",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "ID"
+   },
+   {
+    "hill": "ID-6",
+    "orbit": "ID",
+    "field": "Q(sqrt5)",
+    "p": 3,
+    "q": 12,
+    "V": 30,
+    "E": 180,
+    "F": 120,
+    "symmetry": "*532",
+    "face_label": "triangle (scalene)",
+    "face_regular": false,
+    "vertex_figure_winding": 5,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "lift_norms": [
+     2
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "min_lift_norm": 2,
+    "min_lift_mu": "1",
+    "second_basis_norm": 2,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "ID-2",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "ID"
+   },
+   {
+    "hill": "D-1",
+    "orbit": "D",
+    "field": "Q(sqrt5)",
+    "p": 5,
+    "q": 3,
+    "V": 20,
+    "E": 30,
+    "F": 12,
+    "symmetry": "*532",
+    "face_label": "regular convex 5-gon",
+    "face_regular": true,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": "dodecahedron {5,3}",
+    "lift_rep": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     -1
+    ],
+    "lift_norms": [
+     3
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     -1
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "1",
+    "second_basis_norm": 3,
+    "face_is_exact_cycle": true,
+    "cycle_generator_kinds": [
+     "C5"
+    ],
+    "cycle_generator_kinds_in_G6": [
+     "C5"
+    ],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "D-6",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "D"
+   },
+   {
+    "hill": "D-2",
+    "orbit": "D",
+    "field": "Q(sqrt5)",
+    "p": 3,
+    "q": 9,
+    "V": 20,
+    "E": 90,
+    "F": 60,
+    "symmetry": "*532",
+    "face_label": "triangle (isosceles)",
+    "face_regular": false,
+    "vertex_figure_winding": 2,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     -1
+    ],
+    "lift_norms": [
+     3
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     -1
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "1",
+    "second_basis_norm": 3,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "D-7",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "D"
+   },
+   {
+    "hill": "D-4",
+    "orbit": "D",
+    "field": "Q(sqrt5)",
+    "p": 4,
+    "q": 12,
+    "V": 20,
+    "E": 120,
+    "F": 60,
+    "symmetry": "*532",
+    "face_label": "hourglass (crossed isosceles trapezoid: parallel sides + diagonals)",
+    "face_regular": false,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     -1
+    ],
+    "lift_norms": [
+     3
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     -1
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "1",
+    "second_basis_norm": 3,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "D-4",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "D"
+   },
+   {
+    "hill": "D-3",
+    "orbit": "D",
+    "field": "Q(sqrt5)",
+    "p": 6,
+    "q": 6,
+    "V": 20,
+    "E": 60,
+    "F": 20,
+    "symmetry": "*532",
+    "face_label": "self-intersecting, turning number 2, isogonal",
+    "face_regular": false,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     -1
+    ],
+    "lift_norms": [
+     3
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     -1
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "1",
+    "second_basis_norm": 3,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "D-3",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "D"
+   },
+   {
+    "hill": "D-5",
+    "orbit": "D",
+    "field": "Q(sqrt5)",
+    "p": 3,
+    "q": 9,
+    "V": 20,
+    "E": 90,
+    "F": 60,
+    "symmetry": "532",
+    "face_label": "triangle (scalene)",
+    "face_regular": false,
+    "vertex_figure_winding": 2,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     -1
+    ],
+    "lift_norms": [
+     3
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     -1
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "1",
+    "second_basis_norm": 3,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 60,
+    "G6_of_F_is_P": true,
+    "galois_image": "D-5",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "D"
+   },
+   {
+    "hill": "D-6",
+    "orbit": "D",
+    "field": "Q(sqrt5)",
+    "p": 5,
+    "q": 3,
+    "V": 20,
+    "E": 30,
+    "F": 12,
+    "symmetry": "*532",
+    "face_label": "regular star {5/2}",
+    "face_regular": true,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": "great stellated dodecahedron {5/2,3}",
+    "lift_rep": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     -1
+    ],
+    "lift_norms": [
+     3
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     -1
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "1",
+    "second_basis_norm": 3,
+    "face_is_exact_cycle": true,
+    "cycle_generator_kinds": [
+     "C5^2"
+    ],
+    "cycle_generator_kinds_in_G6": [
+     "C5^2"
+    ],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "D-1",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "D"
+   },
+   {
+    "hill": "D-7",
+    "orbit": "D",
+    "field": "Q(sqrt5)",
+    "p": 3,
+    "q": 9,
+    "V": 20,
+    "E": 90,
+    "F": 60,
+    "symmetry": "*532",
+    "face_label": "triangle (isosceles)",
+    "face_regular": false,
+    "vertex_figure_winding": 4,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     -1
+    ],
+    "lift_norms": [
+     3
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     -1
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "1",
+    "second_basis_norm": 3,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "D-2",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "D"
+   },
+   {
+    "hill": "tI-3.1",
+    "orbit": "tI-3",
+    "field": "Q(sqrt5)",
+    "p": 8,
+    "q": 4,
+    "V": 60,
+    "E": 120,
+    "F": 30,
+    "symmetry": "*532",
+    "face_label": "self-intersecting, turning number 3",
+    "face_regular": false,
+    "vertex_figure_winding": 0,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     5,
+     -5,
+     1,
+     1,
+     -3,
+     -3
+    ],
+    "lift_norms": [
+     70
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     -1,
+     2,
+     0,
+     0,
+     1,
+     1
+    ],
+    "min_lift_norm": 7,
+    "min_lift_mu": "1/2*phi",
+    "second_basis_norm": 7,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "tI-3.1",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "tI-3"
+   },
+   {
+    "hill": "tI-3.2",
+    "orbit": "tI-3",
+    "field": "Q(sqrt5)",
+    "p": 6,
+    "q": 6,
+    "V": 60,
+    "E": 180,
+    "F": 60,
+    "symmetry": "*532",
+    "face_label": "self-intersecting, turning number 1",
+    "face_regular": false,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     5,
+     -5,
+     1,
+     1,
+     -3,
+     -3
+    ],
+    "lift_norms": [
+     70
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     -1,
+     2,
+     0,
+     0,
+     1,
+     1
+    ],
+    "min_lift_norm": 7,
+    "min_lift_mu": "1/2*phi",
+    "second_basis_norm": 7,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "tI-3.2",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "tI-3"
+   },
+   {
+    "hill": "tI-5.1",
+    "orbit": "tI-5",
+    "field": "Q(sqrt5)",
+    "p": 8,
+    "q": 4,
+    "V": 60,
+    "E": 120,
+    "F": 30,
+    "symmetry": "*532",
+    "face_label": "self-intersecting, turning number 1",
+    "face_regular": false,
+    "vertex_figure_winding": 0,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     3,
+     -3,
+     5,
+     5,
+     -1,
+     -1
+    ],
+    "lift_norms": [
+     70
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     1,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "(1/5+1/10*phi)",
+    "second_basis_norm": 14,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "rD-5.2",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "rD-5"
+   },
+   {
+    "hill": "tI-5.2",
+    "orbit": "tI-5",
+    "field": "Q(sqrt5)",
+    "p": 6,
+    "q": 6,
+    "V": 60,
+    "E": 180,
+    "F": 60,
+    "symmetry": "*532",
+    "face_label": "self-intersecting, turning number 0",
+    "face_regular": false,
+    "vertex_figure_winding": 0,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     3,
+     -3,
+     5,
+     5,
+     -1,
+     -1
+    ],
+    "lift_norms": [
+     70
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     1,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "(1/5+1/10*phi)",
+    "second_basis_norm": 14,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "rD-5.3",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "rD-5"
+   },
+   {
+    "hill": "tI-5.3",
+    "orbit": "tI-5",
+    "field": "Q(sqrt5)",
+    "p": 5,
+    "q": 5,
+    "V": 60,
+    "E": 150,
+    "F": 60,
+    "symmetry": "532",
+    "face_label": "self-intersecting, turning number 1",
+    "face_regular": false,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     3,
+     -3,
+     5,
+     5,
+     -1,
+     -1
+    ],
+    "lift_norms": [
+     70
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     1,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "(1/5+1/10*phi)",
+    "second_basis_norm": 14,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 60,
+    "G6_of_F_is_P": true,
+    "galois_image": "rD-5.5",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "rD-5"
+   },
+   {
+    "hill": "UNMATCHED",
+    "orbit": "tI-5",
+    "field": "Q(sqrt5)",
+    "p": 6,
+    "q": 6,
+    "V": 60,
+    "E": 180,
+    "F": 60,
+    "symmetry": "532",
+    "face_label": "self-intersecting, turning number 1",
+    "face_regular": false,
+    "vertex_figure_winding": 0,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     3,
+     -3,
+     5,
+     5,
+     -1,
+     -1
+    ],
+    "lift_norms": [
+     70
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     1,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "(1/5+1/10*phi)",
+    "second_basis_norm": 14,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 60,
+    "G6_of_F_is_P": true,
+    "galois_image": "rD-5.7",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "rD-5"
+   },
+   {
+    "hill": "tI-5.4",
+    "orbit": "tI-5",
+    "field": "Q(sqrt5)",
+    "p": 5,
+    "q": 5,
+    "V": 60,
+    "E": 150,
+    "F": 60,
+    "symmetry": "532",
+    "face_label": "self-intersecting, turning number 1",
+    "face_regular": false,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     3,
+     -3,
+     5,
+     5,
+     -1,
+     -1
+    ],
+    "lift_norms": [
+     70
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     1,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "(1/5+1/10*phi)",
+    "second_basis_norm": 14,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 60,
+    "G6_of_F_is_P": true,
+    "galois_image": "rD-5.6",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "rD-5"
+   },
+   {
+    "hill": "tI-5.5",
+    "orbit": "tI-5",
+    "field": "Q(sqrt5)",
+    "p": 5,
+    "q": 5,
+    "V": 60,
+    "E": 150,
+    "F": 60,
+    "symmetry": "532",
+    "face_label": "self-intersecting, turning number 2",
+    "face_regular": false,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     3,
+     -3,
+     5,
+     5,
+     -1,
+     -1
+    ],
+    "lift_norms": [
+     70
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     1,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "(1/5+1/10*phi)",
+    "second_basis_norm": 14,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 60,
+    "G6_of_F_is_P": true,
+    "galois_image": "rD-5.4",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "rD-5"
+   },
+   {
+    "hill": "tI-5.7",
+    "orbit": "tI-5",
+    "field": "Q(sqrt5)",
+    "p": 9,
+    "q": 3,
+    "V": 60,
+    "E": 90,
+    "F": 20,
+    "symmetry": "*532",
+    "face_label": "self-intersecting, turning number 4",
+    "face_regular": false,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     3,
+     -3,
+     5,
+     5,
+     -1,
+     -1
+    ],
+    "lift_norms": [
+     70
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     1,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "(1/5+1/10*phi)",
+    "second_basis_norm": 14,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "rD-5.1",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "rD-5"
+   },
+   {
+    "hill": "tI-6.1",
+    "orbit": "tI-6",
+    "field": "Q(sqrt5)",
+    "p": 5,
+    "q": 5,
+    "V": 60,
+    "E": 150,
+    "F": 60,
+    "symmetry": "*532",
+    "face_label": "self-intersecting, turning number 0",
+    "face_regular": false,
+    "vertex_figure_winding": 0,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     -1,
+     1,
+     11,
+     11,
+     3,
+     3
+    ],
+    "lift_norms": [
+     262
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     -2,
+     -1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "min_lift_norm": 7,
+    "min_lift_mu": "(1/11-3/22*phi)",
+    "second_basis_norm": 22,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "tD-4.1",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "tD-4"
+   },
+   {
+    "hill": "tD-2.1",
+    "orbit": "tD-2",
+    "field": "Q(sqrt5)",
+    "p": 6,
+    "q": 6,
+    "V": 60,
+    "E": 180,
+    "F": 60,
+    "symmetry": "*532",
+    "face_label": "self-intersecting, turning number 0",
+    "face_regular": false,
+    "vertex_figure_winding": 0,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     0,
+     0,
+     4,
+     1,
+     -2,
+     2
+    ],
+    "lift_norms": [
+     25
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     -1,
+     -1,
+     1,
+     0,
+     -1,
+     1
+    ],
+    "min_lift_norm": 5,
+    "min_lift_mu": "(1/5-2/5*phi)",
+    "second_basis_norm": 13,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "rD-2.1",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "rD-2"
+   },
+   {
+    "hill": "tD-4.1",
+    "orbit": "tD-4",
+    "field": "Q(sqrt5)",
+    "p": 5,
+    "q": 5,
+    "V": 60,
+    "E": 150,
+    "F": 60,
+    "symmetry": "*532",
+    "face_label": "self-intersecting, turning number 1",
+    "face_regular": false,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     0,
+     0,
+     7,
+     4,
+     -1,
+     1
+    ],
+    "lift_norms": [
+     67
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     1,
+     1,
+     2,
+     1,
+     0,
+     0
+    ],
+    "min_lift_norm": 7,
+    "min_lift_mu": "(3/11+2/11*phi)",
+    "second_basis_norm": 22,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "tI-6.1",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "tI-6"
+   },
+   {
+    "hill": "rD-2.1",
+    "orbit": "rD-2",
+    "field": "Q(sqrt5)",
+    "p": 6,
+    "q": 6,
+    "V": 60,
+    "E": 180,
+    "F": 60,
+    "symmetry": "*532",
+    "face_label": "self-intersecting, turning number 0",
+    "face_regular": false,
+    "vertex_figure_winding": 0,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     -1,
+     1,
+     1,
+     3,
+     3,
+     -1
+    ],
+    "lift_norms": [
+     22
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "min_lift_norm": 5,
+    "min_lift_mu": "(1/2+1/2*phi)",
+    "second_basis_norm": 13,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "tD-2.1",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "tD-2"
+   },
+   {
+    "hill": "rD-5.1",
+    "orbit": "rD-5",
+    "field": "Q(sqrt5)",
+    "p": 9,
+    "q": 3,
+    "V": 60,
+    "E": 90,
+    "F": 20,
+    "symmetry": "*532",
+    "face_label": "self-intersecting, turning number 2",
+    "face_regular": false,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     -3,
+     3,
+     3,
+     -1,
+     -1,
+     5
+    ],
+    "lift_norms": [
+     54
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "(1/2+1/2*phi)",
+    "second_basis_norm": 14,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "tI-5.7",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "tI-5"
+   },
+   {
+    "hill": "rD-5.2",
+    "orbit": "rD-5",
+    "field": "Q(sqrt5)",
+    "p": 8,
+    "q": 4,
+    "V": 60,
+    "E": 120,
+    "F": 30,
+    "symmetry": "*532",
+    "face_label": "self-intersecting, turning number 3",
+    "face_regular": false,
+    "vertex_figure_winding": 0,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     -3,
+     3,
+     3,
+     -1,
+     -1,
+     5
+    ],
+    "lift_norms": [
+     54
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "(1/2+1/2*phi)",
+    "second_basis_norm": 14,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "tI-5.1",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "tI-5"
+   },
+   {
+    "hill": "rD-5.4",
+    "orbit": "rD-5",
+    "field": "Q(sqrt5)",
+    "p": 5,
+    "q": 5,
+    "V": 60,
+    "E": 150,
+    "F": 60,
+    "symmetry": "532",
+    "face_label": "self-intersecting, turning number 1",
+    "face_regular": false,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     -3,
+     3,
+     3,
+     -1,
+     -1,
+     5
+    ],
+    "lift_norms": [
+     54
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "(1/2+1/2*phi)",
+    "second_basis_norm": 14,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 60,
+    "G6_of_F_is_P": true,
+    "galois_image": "tI-5.5",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "tI-5"
+   },
+   {
+    "hill": "rD-5.7",
+    "orbit": "rD-5",
+    "field": "Q(sqrt5)",
+    "p": 6,
+    "q": 6,
+    "V": 60,
+    "E": 180,
+    "F": 60,
+    "symmetry": "532",
+    "face_label": "self-intersecting, turning number 1",
+    "face_regular": false,
+    "vertex_figure_winding": 0,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     -3,
+     3,
+     3,
+     -1,
+     -1,
+     5
+    ],
+    "lift_norms": [
+     54
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "(1/2+1/2*phi)",
+    "second_basis_norm": 14,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 60,
+    "G6_of_F_is_P": true,
+    "galois_image": "UNMATCHED",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "tI-5"
+   },
+   {
+    "hill": "rD-5.5",
+    "orbit": "rD-5",
+    "field": "Q(sqrt5)",
+    "p": 5,
+    "q": 5,
+    "V": 60,
+    "E": 150,
+    "F": 60,
+    "symmetry": "532",
+    "face_label": "self-intersecting, turning number 1",
+    "face_regular": false,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     -3,
+     3,
+     3,
+     -1,
+     -1,
+     5
+    ],
+    "lift_norms": [
+     54
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "(1/2+1/2*phi)",
+    "second_basis_norm": 14,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 60,
+    "G6_of_F_is_P": true,
+    "galois_image": "tI-5.3",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "tI-5"
+   },
+   {
+    "hill": "rD-5.3",
+    "orbit": "rD-5",
+    "field": "Q(sqrt5)",
+    "p": 6,
+    "q": 6,
+    "V": 60,
+    "E": 180,
+    "F": 60,
+    "symmetry": "*532",
+    "face_label": "self-intersecting, turning number 0",
+    "face_regular": false,
+    "vertex_figure_winding": 0,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     -3,
+     3,
+     3,
+     -1,
+     -1,
+     5
+    ],
+    "lift_norms": [
+     54
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "(1/2+1/2*phi)",
+    "second_basis_norm": 14,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "tI-5.2",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "tI-5"
+   },
+   {
+    "hill": "rD-5.6",
+    "orbit": "rD-5",
+    "field": "Q(sqrt5)",
+    "p": 5,
+    "q": 5,
+    "V": 60,
+    "E": 150,
+    "F": 60,
+    "symmetry": "532",
+    "face_label": "self-intersecting, turning number 0",
+    "face_regular": false,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     -3,
+     3,
+     3,
+     -1,
+     -1,
+     5
+    ],
+    "lift_norms": [
+     54
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    "min_lift_norm": 3,
+    "min_lift_mu": "(1/2+1/2*phi)",
+    "second_basis_norm": 14,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 60,
+    "G6_of_F_is_P": true,
+    "galois_image": "tI-5.4",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "tI-5"
+   },
+   {
+    "hill": "sD-19.1",
+    "orbit": "sD-19",
+    "field": "Q(sqrt5)",
+    "p": 6,
+    "q": 6,
+    "V": 60,
+    "E": 180,
+    "F": 60,
+    "symmetry": "532",
+    "face_label": "self-intersecting, turning number 1",
+    "face_regular": false,
+    "vertex_figure_winding": 0,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     1,
+     -1,
+     2,
+     0,
+     -2,
+     1
+    ],
+    "lift_norms": [
+     11
+    ],
+    "G6_order": 60,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     1,
+     -1,
+     2,
+     0,
+     -2,
+     1
+    ],
+    "min_lift_norm": 11,
+    "min_lift_mu": "1",
+    "second_basis_norm": 11,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 60,
+    "G6_of_F_is_P": true,
+    "galois_image": "sD-19.1 (mirror)",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "sD-19"
+   },
+   {
+    "hill": "gD-22.1",
+    "orbit": "gD-22",
+    "field": "Q(sqrt5)",
+    "p": 12,
+    "q": 3,
+    "V": 120,
+    "E": 180,
+    "F": 30,
+    "symmetry": "*532",
+    "face_label": "self-intersecting, turning number 5",
+    "face_regular": false,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     -5,
+     5,
+     15,
+     7,
+     -1,
+     9
+    ],
+    "lift_norms": [
+     406
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     0,
+     1,
+     2,
+     1,
+     0,
+     1
+    ],
+    "min_lift_norm": 7,
+    "min_lift_mu": "(3/22+1/22*phi)",
+    "second_basis_norm": 35,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "gD-27.1",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "gD-27"
+   },
+   {
+    "hill": "gD-23.1",
+    "orbit": "gD-23",
+    "field": "Q(sqrt5)",
+    "p": 12,
+    "q": 3,
+    "V": 120,
+    "E": 180,
+    "F": 30,
+    "symmetry": "*532",
+    "face_label": "self-intersecting, turning number 1",
+    "face_regular": false,
+    "vertex_figure_winding": 0,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     1,
+     -1,
+     2,
+     0,
+     -2,
+     1
+    ],
+    "lift_norms": [
+     11
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     1,
+     -1,
+     2,
+     0,
+     -2,
+     1
+    ],
+    "min_lift_norm": 11,
+    "min_lift_mu": "1",
+    "second_basis_norm": 11,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "gD-23.1",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "gD-23"
+   },
+   {
+    "hill": "gD-27.1",
+    "orbit": "gD-27",
+    "field": "Q(sqrt5)",
+    "p": 12,
+    "q": 3,
+    "V": 120,
+    "E": 180,
+    "F": 30,
+    "symmetry": "*532",
+    "face_label": "self-intersecting, turning number 3",
+    "face_regular": false,
+    "vertex_figure_winding": 1,
+    "regular_polyhedron": null,
+    "lift_rep": [
+     5,
+     -5,
+     1,
+     3,
+     -1,
+     -5
+    ],
+    "lift_norms": [
+     86
+    ],
+    "G6_order": 120,
+    "single_G6_orbit": true,
+    "n_G6_orbits": 1,
+    "min_lift": [
+     2,
+     0,
+     1,
+     1,
+     0,
+     -1
+    ],
+    "min_lift_norm": 7,
+    "min_lift_mu": "(1/2+1/2*phi)",
+    "second_basis_norm": 35,
+    "face_is_exact_cycle": false,
+    "cycle_generator_kinds": [],
+    "cycle_generator_kinds_in_G6": [],
+    "G6P_order": 120,
+    "G6_of_F_is_P": true,
+    "galois_image": "gD-22.1",
+    "galois_image_valid_polyhedron": true,
+    "perp_orbit": "gD-22"
+   }
+  ],
+  "regular_found": {
+   "tetrahedron {3,3}": "T-1",
+   "octahedron {3,4}": "O-1",
+   "cube {4,3}": "C-1",
+   "icosahedron {3,5}": "I-1",
+   "great dodecahedron {5,5/2}": "I-2",
+   "small stellated dodecahedron {5/2,5}": "I-3",
+   "great icosahedron {3,5/2}": "I-4",
+   "dodecahedron {5,3}": "D-1",
+   "great stellated dodecahedron {5/2,3}": "D-6"
+  },
+  "galois_involution": {
+   "is_involution": true,
+   "fixed": [
+    "C-1",
+    "D-3",
+    "D-4",
+    "D-5",
+    "ID-3",
+    "ID-4",
+    "O-1",
+    "T-1",
+    "gD-23.1",
+    "sD-19.1",
+    "tI-3.1",
+    "tI-3.2"
+   ],
+   "pairs": [
+    [
+     "D-1",
+     "D-6"
+    ],
+    [
+     "D-2",
+     "D-7"
+    ],
+    [
+     "I-1",
+     "I-4"
+    ],
+    [
+     "I-2",
+     "I-3"
+    ],
+    [
+     "ID-1",
+     "ID-5"
+    ],
+    [
+     "ID-2",
+     "ID-6"
+    ],
+    [
+     "UNMATCHED",
+     "rD-5.7"
+    ],
+    [
+     "gD-22.1",
+     "gD-27.1"
+    ],
+    [
+     "rD-2.1",
+     "tD-2.1"
+    ],
+    [
+     "rD-5.1",
+     "tI-5.7"
+    ],
+    [
+     "rD-5.2",
+     "tI-5.1"
+    ],
+    [
+     "rD-5.3",
+     "tI-5.2"
+    ],
+    [
+     "rD-5.4",
+     "tI-5.5"
+    ],
+    [
+     "rD-5.5",
+     "tI-5.3"
+    ],
+    [
+     "rD-5.6",
+     "tI-5.4"
+    ],
+    [
+     "tD-4.1",
+     "tI-6.1"
+    ]
+   ]
+  },
+  "counts": {
+   "qphi_orbits": 18,
+   "polyhedra": 44,
+   "single_orbit": 44,
+   "face_exact_cycle": 8,
+   "G6F_is_P": 44,
+   "regular_faces": 9
+  },
+  "crosscheck_fields_ladder": {
+   "theirs": [
+    "C",
+    "D",
+    "I",
+    "ID",
+    "O",
+    "T",
+    "gD-22",
+    "gD-23",
+    "gD-27",
+    "rD-2",
+    "rD-5",
+    "sD-19",
+    "tD-2",
+    "tD-4",
+    "tI-3",
+    "tI-5",
+    "tI-6"
+   ],
+   "only_ours": [
+    "CO"
+   ],
+   "only_theirs": []
+  }
+ },
+ "c": [
+  {
+   "label": "R0 exact C5 72deg (in I, control)",
+   "q": [
+    "(1+1*phi)",
+    "1",
+    "1*phi",
+    "0"
+   ],
+   "N": "(4+4*phi)",
+   "B_denominator": 1,
+   "B_orthogonal": true,
+   "angle_par_deg": 72.0,
+   "angle_perp_deg": 144.0,
+   "axis_par": [
+    0.5257311121191336,
+    0.85065080835204,
+    5.283713600345575e-18
+   ],
+   "axis_perp": [
+    0.8506508083520399,
+    -0.5257311121191337,
+    -2.7534055382582484e-17
+   ],
+   "centraliser_order": 10,
+   "centraliser_kinds": {
+    "E": 1,
+    "S10^3(-C5^2)": 2,
+    "C5": 2,
+    "S10(-C5)": 2,
+    "C5^2": 2,
+    "-E(inversion)": 1
+   },
+   "equivariant": true,
+   "ties_window": 0,
+   "ties_closure": 0,
+   "states": 117649,
+   "lost_images": 0,
+   "starts_ending_outside": 0,
+   "n_cycles": 23569,
+   "periods": {
+    "1": 49,
+    "5": 23520
+   },
+   "exact_cycles": 23569,
+   "regular_par": {
+    "{5/1}": 23520
+   },
+   "regular_perp": {
+    "{5/2}": 23520
+   },
+   "holonomy": {
+    "C5": 23520,
+    "E": 49
+   },
+   "law_e_eq_ordh": 23569,
+   "winding_par_ok": 23520,
+   "winding_perp_ok": 23520,
+   "winding_n": 23520,
+   "err_window_par": 0.0,
+   "err_window_perp": 0.0,
+   "err_cycles_par": 0.0,
+   "err_cycles_perp": 0.0,
+   "top_basins": [
+    {
+     "e": 5,
+     "exact": true,
+     "basin": 5,
+     "r_par": 6.864736833812211,
+     "r_perp": 2.6220961466929267,
+     "w_par": 1,
+     "w_perp": 2,
+     "e_q": 1,
+     "hol": "C5",
+     "reg_par": "{5/1}",
+     "reg_perp": "{5/2}",
+     "start": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3
+     ]
+    },
+    {
+     "e": 5,
+     "exact": true,
+     "basin": 5,
+     "r_par": 6.578979480968019,
+     "r_perp": 2.3910309468933617,
+     "w_par": 1,
+     "w_perp": 2,
+     "e_q": 1,
+     "hol": "C5",
+     "reg_par": "{5/1}",
+     "reg_perp": "{5/2}",
+     "start": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -2
+     ]
+    },
+    {
+     "e": 5,
+     "exact": true,
+     "basin": 5,
+     "r_par": 6.359349827183465,
+     "r_perp": 2.3576831372136593,
+     "w_par": 1,
+     "w_perp": 2,
+     "e_q": 1,
+     "hol": "C5",
+     "reg_par": "{5/1}",
+     "reg_perp": "{5/2}",
+     "start": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1
+     ]
+    },
+    {
+     "e": 5,
+     "exact": true,
+     "basin": 5,
+     "r_par": 6.212864833391958,
+     "r_perp": 2.5298835075950663,
+     "w_par": 1,
+     "w_perp": 2,
+     "e_q": 1,
+     "hol": "C5",
+     "reg_par": "{5/1}",
+     "reg_perp": "{5/2}",
+     "start": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      0
+     ]
+    },
+    {
+     "e": 5,
+     "exact": true,
+     "basin": 5,
+     "r_par": 6.144757818783309,
+     "r_perp": 2.8708798909918523,
+     "w_par": 1,
+     "w_perp": 2,
+     "e_q": 1,
+     "hol": "C5",
+     "reg_par": "{5/1}",
+     "reg_perp": "{5/2}",
+     "start": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      1
+     ]
+    },
+    {
+     "e": 5,
+     "exact": true,
+     "basin": 5,
+     "r_par": 6.157630052625663,
+     "r_perp": 3.329202927879474,
+     "w_par": 1,
+     "w_perp": 2,
+     "e_q": 1,
+     "hol": "C5",
+     "reg_par": "{5/1}",
+     "reg_perp": "{5/2}",
+     "start": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      2
+     ]
+    }
+   ],
+   "power_check": null,
+   "F_acts_as": {
+    "linear D(g), g C5": 23520
+   },
+   "involution_factorisations": [
+    [
+     "C2",
+     4,
+     false
+    ],
+    [
+     "C3",
+     4,
+     false
+    ],
+    [
+     "C5",
+     0,
+     true
+    ],
+    [
+     "C5^2",
+     4,
+     false
+    ],
+    [
+     "S10(-C5)",
+     6,
+     true
+    ],
+    [
+     "S10^3(-C5^2)",
+     2,
+     false
+    ],
+    [
+     "S6(-C3)",
+     2,
+     false
+    ],
+    [
+     "mirror",
+     2,
+     false
+    ]
+   ],
+   "centraliser_factorisations": [
+    [
+     "C5",
+     0
+    ],
+    [
+     "S10(-C5)",
+     6
+    ]
+   ]
+  },
+  {
+   "label": "R1 36deg about a 5-fold axis (C10)",
+   "q": [
+    "(1+3*phi)",
+    "1",
+    "1*phi",
+    "0"
+   ],
+   "N": "(12+16*phi)",
+   "B_denominator": 5,
+   "B_orthogonal": true,
+   "angle_par_deg": 36.0,
+   "angle_perp_deg": 108.0,
+   "axis_par": [
+    0.5257311121191338,
+    0.8506508083520398,
+    5.589528905553001e-17
+   ],
+   "axis_perp": [
+    -0.8506508083520401,
+    0.5257311121191335,
+    -7.164629425121418e-18
+   ],
+   "centraliser_order": 10,
+   "centraliser_kinds": {
+    "E": 1,
+    "S10^3(-C5^2)": 2,
+    "C5": 2,
+    "S10(-C5)": 2,
+    "C5^2": 2,
+    "-E(inversion)": 1
+   },
+   "equivariant": true,
+   "ties_window": 0,
+   "ties_closure": 0,
+   "states": 161259,
+   "lost_images": 0,
+   "starts_ending_outside": 0,
+   "n_cycles": 16170,
+   "periods": {
+    "1": 49,
+    "10": 16121
+   },
+   "exact_cycles": 3122,
+   "regular_par": {
+    "{10/1}": 3073
+   },
+   "regular_perp": {
+    "{10/3}": 3073
+   },
+   "holonomy": {
+    "C5": 15692,
+    "S10^3(-C5^2)": 429,
+    "E": 49
+   },
+   "law_e_eq_ordh": 16170,
+   "winding_par_ok": 16121,
+   "winding_perp_ok": 16121,
+   "winding_n": 16121,
+   "err_window_par": 0.1999762003926935,
+   "err_window_perp": 0.1999762003926936,
+   "err_cycles_par": 0.19759517298259321,
+   "err_cycles_perp": 0.19759517298259321,
+   "top_basins": [
+    {
+     "e": 10,
+     "exact": false,
+     "basin": 10,
+     "r_par": 6.252053822983386,
+     "r_perp": 2.614281514102756,
+     "w_par": 1,
+     "w_perp": 3,
+     "e_q": 2,
+     "hol": "C5",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1
+     ]
+    },
+    {
+     "e": 10,
+     "exact": true,
+     "basin": 10,
+     "r_par": 6.212864833391959,
+     "r_perp": 2.5298835075950663,
+     "w_par": 1,
+     "w_perp": 3,
+     "e_q": 2,
+     "hol": "C5",
+     "reg_par": "{10/1}",
+     "reg_perp": "{10/3}",
+     "start": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      0
+     ]
+    },
+    {
+     "e": 10,
+     "exact": false,
+     "basin": 10,
+     "r_par": 6.252053822983386,
+     "r_perp": 2.614281514102756,
+     "w_par": 1,
+     "w_perp": 3,
+     "e_q": 2,
+     "hol": "C5",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      1
+     ]
+    },
+    {
+     "e": 10,
+     "exact": false,
+     "basin": 10,
+     "r_par": 6.049316002212933,
+     "r_perp": 2.0867150729991977,
+     "w_par": 1,
+     "w_perp": 3,
+     "e_q": 2,
+     "hol": "C5",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -2,
+      -1
+     ]
+    },
+    {
+     "e": 10,
+     "exact": true,
+     "basin": 10,
+     "r_par": 6.008301709967509,
+     "r_perp": 1.974920393839082,
+     "w_par": 1,
+     "w_perp": 3,
+     "e_q": 2,
+     "hol": "C5",
+     "reg_par": "{10/1}",
+     "reg_perp": "{10/3}",
+     "start": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -2,
+      0
+     ]
+    },
+    {
+     "e": 10,
+     "exact": false,
+     "basin": 10,
+     "r_par": 6.049316002212933,
+     "r_perp": 2.0867150729991972,
+     "w_par": 1,
+     "w_perp": 3,
+     "e_q": 2,
+     "hol": "C5",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -2,
+      1
+     ]
+    }
+   ],
+   "power_check": {
+    "k": 2,
+    "Bk_in_Ih": [
+     "C5"
+    ],
+    "Fk_eq_Bk_on_states": 161259,
+    "states": 161259
+   },
+   "F_acts_as": {
+    "affine D(g)v + t, g S10^3(-C5^2)": 15692,
+    "linear D(g), g S10^3(-C5^2)": 429
+   },
+   "involution_factorisations": [
+    [
+     "C2",
+     4,
+     false
+    ],
+    [
+     "C5^2",
+     4,
+     true
+    ],
+    [
+     "S10^3(-C5^2)",
+     2,
+     true
+    ],
+    [
+     "mirror",
+     2,
+     false
+    ]
+   ],
+   "centraliser_factorisations": [
+    [
+     "C5^2",
+     4
+    ],
+    [
+     "S10^3(-C5^2)",
+     2
+    ]
+   ]
+  },
+  {
+   "label": "R2 irrational angle about a 5-fold axis",
+   "q": [
+    "1",
+    "1",
+    "1*phi",
+    "0"
+   ],
+   "N": "(3+1*phi)",
+   "B_denominator": 11,
+   "B_orthogonal": true,
+   "angle_par_deg": 124.53539710459611,
+   "angle_perp_deg": 99.2276448816065,
+   "axis_par": [
+    0.5257311121191336,
+    0.8506508083520401,
+    2.3335642362029205e-16
+   ],
+   "axis_perp": [
+    0.8506508083520401,
+    -0.5257311121191336,
+    -1.8897429957515942e-17
+   ],
+   "centraliser_order": 10,
+   "centraliser_kinds": {
+    "E": 1,
+    "S10^3(-C5^2)": 2,
+    "C5": 2,
+    "S10(-C5)": 2,
+    "C5^2": 2,
+    "-E(inversion)": 1
+   },
+   "equivariant": true,
+   "ties_window": 0,
+   "ties_closure": 0,
+   "states": 1091559,
+   "lost_images": 490,
+   "starts_ending_outside": 16380,
+   "n_cycles": 3752,
+   "periods": {
+    "1": 49,
+    "3": 350,
+    "4": 175,
+    "10": 224,
+    "15": 28,
+    "20": 112,
+    "26": 70,
+    "30": 35,
+    "32": 245,
+    "35": 42,
+    "40": 231,
+    "50": 266,
+    "60": 217,
+    "65": 42,
+    "70": 28,
+    "78": 105,
+    "80": 70,
+    "84": 175,
+    "90": 14,
+    "95": 56,
+    "105": 56,
+    "110": 70,
+    "135": 70,
+    "140": 70,
+    "142": 35,
+    "150": 14,
+    "170": 35,
+    "180": 42,
+    "182": 70,
+    "210": 28,
+    "225": 42,
+    "230": 56,
+    "250": 49,
+    "300": 56,
+    "320": 35,
+    "350": 35,
+    "385": 56,
+    "400": 35,
+    "430": 14,
+    "440": 21,
+    "485": 42,
+    "530": 28,
+    "540": 14,
+    "630": 14,
+    "680": 28,
+    "990": 42,
+    "1100": 49,
+    "1240": 14,
+    "1300": 28,
+    "1370": 49,
+    "1480": 21
+   },
+   "exact_cycles": 49,
+   "regular_par": {},
+   "regular_perp": {},
+   "holonomy": {
+    "E": 1249,
+    "C5^2": 1334,
+    "C5": 1124,
+    "S10(-C5)": 10,
+    "S10^3(-C5^2)": 10,
+    "-E(inversion)": 25
+   },
+   "law_e_eq_ordh": 3752,
+   "winding_par_ok": 2548,
+   "winding_perp_ok": 2653,
+   "winding_n": 3703,
+   "err_window_par": 0.1696618630806462,
+   "err_window_perp": 0.24358586378640593,
+   "err_cycles_par": 0.16961867074148246,
+   "err_cycles_perp": 0.24352385195266765,
+   "top_basins": [
+    {
+     "e": 1100,
+     "exact": false,
+     "basin": 440,
+     "r_par": 3.944362337486491,
+     "r_perp": 4.289376698562705,
+     "w_par": 379,
+     "w_perp": 303,
+     "e_q": 220,
+     "hol": "C5",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -3,
+      -3,
+      -2,
+      3,
+      -3,
+      -2
+     ]
+    },
+    {
+     "e": 1100,
+     "exact": false,
+     "basin": 440,
+     "r_par": 3.656048321871179,
+     "r_perp": 4.018338751031304,
+     "w_par": 379,
+     "w_perp": 303,
+     "e_q": 220,
+     "hol": "C5",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -3,
+      -3,
+      -2,
+      3,
+      -2,
+      -2
+     ]
+    },
+    {
+     "e": 1100,
+     "exact": false,
+     "basin": 440,
+     "r_par": 3.475680451745617,
+     "r_perp": 3.8495773811630203,
+     "w_par": 379,
+     "w_perp": 303,
+     "e_q": 220,
+     "hol": "C5",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -3,
+      -3,
+      -2,
+      3,
+      -1,
+      -2
+     ]
+    },
+    {
+     "e": 1100,
+     "exact": false,
+     "basin": 440,
+     "r_par": 3.414041242786422,
+     "r_perp": 3.792160681677289,
+     "w_par": 379,
+     "w_perp": 303,
+     "e_q": 110,
+     "hol": "S10^3(-C5^2)",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -3,
+      -3,
+      -2,
+      3,
+      0,
+      -2
+     ]
+    },
+    {
+     "e": 1100,
+     "exact": false,
+     "basin": 440,
+     "r_par": 3.475680451745617,
+     "r_perp": 3.8495773811630203,
+     "w_par": 379,
+     "w_perp": 303,
+     "e_q": 220,
+     "hol": "C5",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -3,
+      -3,
+      -2,
+      3,
+      1,
+      -2
+     ]
+    },
+    {
+     "e": 1100,
+     "exact": false,
+     "basin": 440,
+     "r_par": 3.656048321871179,
+     "r_perp": 4.018338751031304,
+     "w_par": 379,
+     "w_perp": 303,
+     "e_q": 220,
+     "hol": "C5",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -3,
+      -3,
+      -2,
+      3,
+      2,
+      -2
+     ]
+    }
+   ],
+   "power_check": null,
+   "F_acts_as": {
+    "digital (no affine I_h-symmetry)": 3633,
+    "affine D(g)v + t, g S10^3(-C5^2)": 28,
+    "affine D(g)v + t, g S10(-C5)": 42
+   },
+   "involution_factorisations": [
+    [
+     "C2",
+     4,
+     false
+    ],
+    [
+     "mirror",
+     2,
+     false
+    ]
+   ],
+   "centraliser_factorisations": []
+  },
+  {
+   "label": "R3 90deg about a 2-fold axis",
+   "q": [
+    "1",
+    "1",
+    "0",
+    "0"
+   ],
+   "N": "2",
+   "B_denominator": 2,
+   "B_orthogonal": true,
+   "angle_par_deg": 90.0,
+   "angle_perp_deg": 90.0,
+   "axis_par": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axis_perp": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "centraliser_order": 4,
+   "centraliser_kinds": {
+    "E": 1,
+    "mirror": 1,
+    "C2": 1,
+    "-E(inversion)": 1
+   },
+   "equivariant": true,
+   "ties_window": 352800,
+   "ties_closure": 15370080,
+   "states": 3902665,
+   "lost_images": 33072,
+   "starts_ending_outside": 66720,
+   "n_cycles": 15073,
+   "periods": {
+    "1": 49,
+    "4": 15024
+   },
+   "exact_cycles": 15073,
+   "regular_par": {
+    "{4/1}": 15024
+   },
+   "regular_perp": {
+    "{4/1}": 15024
+   },
+   "holonomy": {
+    "C2": 15024,
+    "E": 49
+   },
+   "law_e_eq_ordh": 15073,
+   "winding_par_ok": 15024,
+   "winding_perp_ok": 15024,
+   "winding_n": 15024,
+   "err_window_par": 0.37484381507705117,
+   "err_window_perp": 0.37484381507705133,
+   "err_cycles_par": 0.0,
+   "err_cycles_perp": 0.0,
+   "top_basins": [
+    {
+     "e": 4,
+     "exact": true,
+     "basin": 8,
+     "r_par": 5.372487455592492,
+     "r_perp": 1.0660105719463127,
+     "w_par": 1,
+     "w_perp": 1,
+     "e_q": 2,
+     "hol": "C2",
+     "reg_par": "{4/1}",
+     "reg_perp": "{4/1}",
+     "start": [
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1
+     ]
+    },
+    {
+     "e": 4,
+     "exact": true,
+     "basin": 8,
+     "r_par": 5.372487455592492,
+     "r_perp": 1.0660105719463124,
+     "w_par": 1,
+     "w_perp": 1,
+     "e_q": 2,
+     "hol": "C2",
+     "reg_par": "{4/1}",
+     "reg_perp": "{4/1}",
+     "start": [
+      -3,
+      -3,
+      -3,
+      -1,
+      1,
+      1
+     ]
+    },
+    {
+     "e": 4,
+     "exact": true,
+     "basin": 8,
+     "r_par": 5.372487455592492,
+     "r_perp": 1.0660105719463124,
+     "w_par": 1,
+     "w_perp": 1,
+     "e_q": 2,
+     "hol": "C2",
+     "reg_par": "{4/1}",
+     "reg_perp": "{4/1}",
+     "start": [
+      -3,
+      -3,
+      -1,
+      -3,
+      -1,
+      -1
+     ]
+    },
+    {
+     "e": 4,
+     "exact": true,
+     "basin": 8,
+     "r_par": 5.372487455592492,
+     "r_perp": 1.0660105719463124,
+     "w_par": 1,
+     "w_perp": 1,
+     "e_q": 2,
+     "hol": "C2",
+     "reg_par": "{4/1}",
+     "reg_perp": "{4/1}",
+     "start": [
+      -3,
+      -3,
+      -1,
+      -3,
+      1,
+      1
+     ]
+    },
+    {
+     "e": 4,
+     "exact": true,
+     "basin": 8,
+     "r_par": 2.719810448634374,
+     "r_perp": 4.754222452041899,
+     "w_par": 1,
+     "w_perp": 1,
+     "e_q": 2,
+     "hol": "C2",
+     "reg_par": "{4/1}",
+     "reg_perp": "{4/1}",
+     "start": [
+      -3,
+      -3,
+      1,
+      3,
+      -1,
+      -1
+     ]
+    },
+    {
+     "e": 4,
+     "exact": true,
+     "basin": 8,
+     "r_par": 2.719810448634374,
+     "r_perp": 4.754222452041899,
+     "w_par": 1,
+     "w_perp": 1,
+     "e_q": 2,
+     "hol": "C2",
+     "reg_par": "{4/1}",
+     "reg_perp": "{4/1}",
+     "start": [
+      -3,
+      -3,
+      1,
+      3,
+      1,
+      1
+     ]
+    }
+   ],
+   "power_check": {
+    "k": 2,
+    "Bk_in_Ih": [
+     "C2"
+    ],
+    "Fk_eq_Bk_on_states": 60145,
+    "states": 3902665
+   },
+   "F_acts_as": {
+    "digital (no affine I_h-symmetry)": 15024
+   },
+   "involution_factorisations": [
+    [
+     "C2",
+     4,
+     false
+    ],
+    [
+     "C3",
+     4,
+     false
+    ],
+    [
+     "S6(-C3)",
+     2,
+     false
+    ],
+    [
+     "mirror",
+     2,
+     false
+    ]
+   ],
+   "centraliser_factorisations": [],
+   "half_up": {
+    "n_cycles": 28048,
+    "periods": {
+     "1": 49,
+     "4": 27999
+    },
+    "exact": 13992,
+    "equivariant": false
+   }
+  },
+  {
+   "label": "R4 60deg about a 3-fold axis",
+   "q": [
+    "3",
+    "1",
+    "1",
+    "1"
+   ],
+   "N": "12",
+   "B_denominator": 3,
+   "B_orthogonal": true,
+   "angle_par_deg": 60.00000000000001,
+   "angle_perp_deg": 60.00000000000001,
+   "axis_par": [
+    0.5773502691896257,
+    0.577350269189626,
+    0.5773502691896257
+   ],
+   "axis_perp": [
+    0.5773502691896257,
+    0.577350269189626,
+    0.5773502691896257
+   ],
+   "centraliser_order": 6,
+   "centraliser_kinds": {
+    "E": 1,
+    "C3": 2,
+    "S6(-C3)": 2,
+    "-E(inversion)": 1
+   },
+   "equivariant": true,
+   "ties_window": 0,
+   "ties_closure": 0,
+   "states": 168217,
+   "lost_images": 0,
+   "starts_ending_outside": 0,
+   "n_cycles": 28077,
+   "periods": {
+    "1": 49,
+    "6": 28028
+   },
+   "exact_cycles": 3069,
+   "regular_par": {
+    "{6/1}": 3020
+   },
+   "regular_perp": {
+    "{6/1}": 3020
+   },
+   "holonomy": {
+    "C3": 27800,
+    "E": 49,
+    "S6(-C3)": 228
+   },
+   "law_e_eq_ordh": 28077,
+   "winding_par_ok": 28028,
+   "winding_perp_ok": 28028,
+   "winding_n": 28028,
+   "err_window_par": 0.22157434402332354,
+   "err_window_perp": 0.22157434402332365,
+   "err_cycles_par": 0.22371103990678728,
+   "err_cycles_perp": 0.22371103990678684,
+   "top_basins": [
+    {
+     "e": 6,
+     "exact": true,
+     "basin": 6,
+     "r_par": 6.212864833391958,
+     "r_perp": 2.5298835075950663,
+     "w_par": 1,
+     "w_perp": 1,
+     "e_q": 2,
+     "hol": "C3",
+     "reg_par": "{6/1}",
+     "reg_perp": "{6/1}",
+     "start": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      0
+     ]
+    },
+    {
+     "e": 6,
+     "exact": false,
+     "basin": 6,
+     "r_par": 5.804312522660225,
+     "r_perp": 1.9409247399809633,
+     "w_par": 1,
+     "w_perp": 1,
+     "e_q": 2,
+     "hol": "C3",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -2,
+      0
+     ]
+    },
+    {
+     "e": 6,
+     "exact": false,
+     "basin": 6,
+     "r_par": 6.065772836425879,
+     "r_perp": 1.9236604120179992,
+     "w_par": 1,
+     "w_perp": 1,
+     "e_q": 2,
+     "hol": "C3",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -3,
+      -3,
+      -3,
+      -2,
+      -3,
+      -1
+     ]
+    },
+    {
+     "e": 6,
+     "exact": false,
+     "basin": 6,
+     "r_par": 6.065772836425879,
+     "r_perp": 1.9236604120179994,
+     "w_par": 1,
+     "w_perp": 1,
+     "e_q": 2,
+     "hol": "C3",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -3,
+      -3,
+      -3,
+      -2,
+      -3,
+      0
+     ]
+    },
+    {
+     "e": 6,
+     "exact": true,
+     "basin": 6,
+     "r_par": 5.975388041541618,
+     "r_perp": 2.3010297158014783,
+     "w_par": 1,
+     "w_perp": 1,
+     "e_q": 2,
+     "hol": "C3",
+     "reg_par": "{6/1}",
+     "reg_perp": "{6/1}",
+     "start": [
+      -3,
+      -3,
+      -3,
+      -2,
+      -3,
+      1
+     ]
+    },
+    {
+     "e": 6,
+     "exact": false,
+     "basin": 6,
+     "r_par": 5.564042444966787,
+     "r_perp": 1.4017904680420903,
+     "w_par": 1,
+     "w_perp": 1,
+     "e_q": 2,
+     "hol": "C3",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -3,
+      -3,
+      -3,
+      -2,
+      -2,
+      -1
+     ]
+    }
+   ],
+   "power_check": {
+    "k": 2,
+    "Bk_in_Ih": [
+     "C3"
+    ],
+    "Fk_eq_Bk_on_states": 168217,
+    "states": 168217
+   },
+   "F_acts_as": {
+    "affine D(g)v + t, g S6(-C3)": 27800,
+    "linear D(g), g S6(-C3)": 228
+   },
+   "involution_factorisations": [
+    [
+     "C2",
+     4,
+     false
+    ],
+    [
+     "C3",
+     4,
+     true
+    ],
+    [
+     "S6(-C3)",
+     2,
+     true
+    ],
+    [
+     "mirror",
+     2,
+     false
+    ]
+   ],
+   "centraliser_factorisations": [
+    [
+     "C3",
+     4
+    ],
+    [
+     "S6(-C3)",
+     2
+    ]
+   ]
+  },
+  {
+   "label": "R5 2atan(1/2) about a 2-fold axis",
+   "q": [
+    "2",
+    "1",
+    "0",
+    "0"
+   ],
+   "N": "5",
+   "B_denominator": 5,
+   "B_orthogonal": true,
+   "angle_par_deg": 53.13010235415597,
+   "angle_perp_deg": 53.13010235415597,
+   "axis_par": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axis_perp": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "centraliser_order": 4,
+   "centraliser_kinds": {
+    "E": 1,
+    "mirror": 1,
+    "C2": 1,
+    "-E(inversion)": 1
+   },
+   "equivariant": true,
+   "ties_window": 0,
+   "ties_closure": 0,
+   "states": 283037,
+   "lost_images": 0,
+   "starts_ending_outside": 0,
+   "n_cycles": 7933,
+   "periods": {
+    "1": 413,
+    "6": 2438,
+    "7": 2844,
+    "8": 438,
+    "14": 144,
+    "20": 1248,
+    "27": 304,
+    "34": 32,
+    "36": 72
+   },
+   "exact_cycles": 49,
+   "regular_par": {},
+   "regular_perp": {},
+   "holonomy": {
+    "E": 3705,
+    "C2": 4228
+   },
+   "law_e_eq_ordh": 7933,
+   "winding_par_ok": 7783,
+   "winding_perp_ok": 7783,
+   "winding_n": 7884,
+   "err_window_par": 0.23992384125661922,
+   "err_window_perp": 0.23992384125661936,
+   "err_cycles_par": 0.2230919461437969,
+   "err_cycles_perp": 0.22309194614379732,
+   "top_basins": [
+    {
+     "e": 20,
+     "exact": false,
+     "basin": 226,
+     "r_par": 6.962896562046383,
+     "r_perp": 2.0018953220174005,
+     "w_par": 3,
+     "w_perp": 3,
+     "e_q": 10,
+     "hol": "C2",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -4,
+      1,
+      -2,
+      -3,
+      -3,
+      -4
+     ]
+    },
+    {
+     "e": 20,
+     "exact": false,
+     "basin": 226,
+     "r_par": 6.898306337839844,
+     "r_perp": 2.216889895140689,
+     "w_par": 3,
+     "w_perp": 3,
+     "e_q": 10,
+     "hol": "C2",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -4,
+      1,
+      -3,
+      -2,
+      -3,
+      -4
+     ]
+    },
+    {
+     "e": 20,
+     "exact": false,
+     "basin": 226,
+     "r_par": 2.115732155395616,
+     "r_perp": 6.929785481688059,
+     "w_par": 3,
+     "w_perp": 3,
+     "e_q": 10,
+     "hol": "C2",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      1,
+      -4,
+      3,
+      2,
+      -3,
+      -4
+     ]
+    },
+    {
+     "e": 20,
+     "exact": false,
+     "basin": 226,
+     "r_par": 1.8896839219745174,
+     "r_perp": 6.9941018978652405,
+     "w_par": 3,
+     "w_perp": 3,
+     "e_q": 10,
+     "hol": "C2",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      1,
+      -4,
+      2,
+      3,
+      -3,
+      -4
+     ]
+    },
+    {
+     "e": 20,
+     "exact": false,
+     "basin": 226,
+     "r_par": 6.898306337839844,
+     "r_perp": 2.216889895140689,
+     "w_par": 3,
+     "w_perp": 3,
+     "e_q": 10,
+     "hol": "C2",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -4,
+      1,
+      -2,
+      -3,
+      -4,
+      -3
+     ]
+    },
+    {
+     "e": 20,
+     "exact": false,
+     "basin": 226,
+     "r_par": 6.962896562046383,
+     "r_perp": 2.0018953220174005,
+     "w_par": 3,
+     "w_perp": 3,
+     "e_q": 10,
+     "hol": "C2",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -4,
+      1,
+      -3,
+      -2,
+      -4,
+      -3
+     ]
+    }
+   ],
+   "power_check": null,
+   "F_acts_as": {
+    "digital (no affine I_h-symmetry)": 7520
+   },
+   "involution_factorisations": [
+    [
+     "C2",
+     4,
+     false
+    ],
+    [
+     "mirror",
+     2,
+     false
+    ]
+   ],
+   "centraliser_factorisations": []
+  },
+  {
+   "label": "R6 generic axis (2,1,0,phi)",
+   "q": [
+    "2",
+    "1",
+    "0",
+    "1*phi"
+   ],
+   "N": "(6+1*phi)",
+   "B_denominator": 41,
+   "B_orthogonal": true,
+   "angle_par_deg": 87.1260011991462,
+   "angle_perp_deg": 60.89276863413045,
+   "axis_par": [
+    0.5257311121191336,
+    -2.3574691357618673e-17,
+    0.85065080835204
+   ],
+   "axis_perp": [
+    0.85065080835204,
+    -9.9425309683861e-17,
+    -0.5257311121191337
+   ],
+   "centraliser_order": 2,
+   "centraliser_kinds": {
+    "E": 1,
+    "-E(inversion)": 1
+   },
+   "equivariant": true,
+   "ties_window": 0,
+   "ties_closure": 0,
+   "states": 2318703,
+   "lost_images": 66,
+   "starts_ending_outside": 7394,
+   "n_cycles": 3115,
+   "periods": {
+    "1": 71,
+    "4": 694,
+    "6": 800,
+    "12": 1170,
+    "28": 24,
+    "29": 80,
+    "30": 22,
+    "54": 2,
+    "136": 118,
+    "194": 52,
+    "218": 22,
+    "334": 60
+   },
+   "exact_cycles": 19,
+   "regular_par": {
+    "{6/1}": 104
+   },
+   "regular_perp": {
+    "{6/1}": 104
+   },
+   "holonomy": {
+    "E": 3101,
+    "-E(inversion)": 14
+   },
+   "law_e_eq_ordh": 3115,
+   "winding_par_ok": 2989,
+   "winding_perp_ok": 2944,
+   "winding_n": 3096,
+   "err_window_par": 0.23807113209800734,
+   "err_window_perp": 0.26171232879196116,
+   "err_cycles_par": 0.23953176894702535,
+   "err_cycles_perp": 0.2355780157157709,
+   "top_basins": [
+    {
+     "e": 12,
+     "exact": false,
+     "basin": 638,
+     "r_par": 4.787071217462553,
+     "r_perp": 6.72853974606798,
+     "w_par": 3,
+     "w_perp": 2,
+     "e_q": 12,
+     "hol": "E",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      5,
+      0,
+      -6,
+      0,
+      -3,
+      0
+     ]
+    },
+    {
+     "e": 12,
+     "exact": false,
+     "basin": 638,
+     "r_par": 4.787071217462553,
+     "r_perp": 6.72853974606798,
+     "w_par": 3,
+     "w_perp": 2,
+     "e_q": 12,
+     "hol": "E",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -5,
+      0,
+      6,
+      0,
+      3,
+      0
+     ]
+    },
+    {
+     "e": 12,
+     "exact": false,
+     "basin": 620,
+     "r_par": 2.861400223446783,
+     "r_perp": 3.451583475567283,
+     "w_par": 3,
+     "w_perp": 2,
+     "e_q": 12,
+     "hol": "E",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -3,
+      -1,
+      2,
+      0,
+      2,
+      -1
+     ]
+    },
+    {
+     "e": 12,
+     "exact": false,
+     "basin": 620,
+     "r_par": 2.8614002234467826,
+     "r_perp": 3.451583475567283,
+     "w_par": 3,
+     "w_perp": 2,
+     "e_q": 12,
+     "hol": "E",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -3,
+      1,
+      1,
+      -2,
+      2,
+      0
+     ]
+    },
+    {
+     "e": 12,
+     "exact": false,
+     "basin": 579,
+     "r_par": 4.489704298642547,
+     "r_perp": 6.171213859595711,
+     "w_par": 3,
+     "w_perp": 2,
+     "e_q": 12,
+     "hol": "E",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      -5,
+      0,
+      4,
+      0,
+      4,
+      -1
+     ]
+    },
+    {
+     "e": 12,
+     "exact": false,
+     "basin": 579,
+     "r_par": 4.489704298642547,
+     "r_perp": 6.171213859595711,
+     "w_par": 3,
+     "w_perp": 2,
+     "e_q": 12,
+     "hol": "E",
+     "reg_par": null,
+     "reg_perp": null,
+     "start": [
+      5,
+      0,
+      -4,
+      0,
+      -4,
+      1
+     ]
+    }
+   ],
+   "power_check": null,
+   "F_acts_as": {
+    "digital (no affine I_h-symmetry)": 2940,
+    "affine D(g)v + t, g S6(-C3)": 102,
+    "linear D(g), g S6(-C3)": 2
+   },
+   "involution_factorisations": [
+    [
+     "C2",
+     4,
+     false
+    ],
+    [
+     "C3",
+     4,
+     false
+    ],
+    [
+     "S6(-C3)",
+     2,
+     false
+    ],
+    [
+     "mirror",
+     2,
+     false
+    ]
+   ],
+   "centraliser_factorisations": []
+  }
+ ],
+ "d": {
+  "rungs": [
+   {
+    "n": 1,
+    "F_n": 1,
+    "F_n+1": 1,
+    "tight_frame": true,
+    "tilted_images_eq_cyclic": true,
+    "projector_ok": true,
+    "max_principal_angle_deg": 13.282525588539043,
+    "index_AZ6_in_Z3": 2,
+    "n_linear": 24,
+    "n_isometric": 24,
+    "n_commute_with_P": 24,
+    "linear_kinds": {
+     "E": 1,
+     "mirror": 3,
+     "C2": 3,
+     "C3": 8,
+     "S6(-C3)": 8,
+     "-E(inversion)": 1
+    },
+    "n_icosahedral_edges": 30,
+    "edge_len2": {
+     "4": 6,
+     "2": 24
+    }
+   },
+   {
+    "n": 2,
+    "F_n": 1,
+    "F_n+1": 2,
+    "tight_frame": true,
+    "tilted_images_eq_cyclic": true,
+    "projector_ok": true,
+    "max_principal_angle_deg": 5.1524232343832335,
+    "index_AZ6_in_Z3": 1,
+    "n_linear": 24,
+    "n_isometric": 24,
+    "n_commute_with_P": 24,
+    "linear_kinds": {
+     "E": 1,
+     "mirror": 3,
+     "C2": 3,
+     "C3": 8,
+     "S6(-C3)": 8,
+     "-E(inversion)": 1
+    },
+    "n_icosahedral_edges": 30,
+    "edge_len2": {
+     "4": 6,
+     "6": 24
+    }
+   },
+   {
+    "n": 3,
+    "F_n": 2,
+    "F_n+1": 3,
+    "tight_frame": true,
+    "tilted_images_eq_cyclic": true,
+    "projector_ok": true,
+    "max_principal_angle_deg": 1.9725931145184357,
+    "index_AZ6_in_Z3": 1,
+    "n_linear": 24,
+    "n_isometric": 24,
+    "n_commute_with_P": 24,
+    "linear_kinds": {
+     "E": 1,
+     "mirror": 3,
+     "C2": 3,
+     "C3": 8,
+     "S6(-C3)": 8,
+     "-E(inversion)": 1
+    },
+    "n_icosahedral_edges": 30,
+    "edge_len2": {
+     "16": 6,
+     "14": 24
+    }
+   },
+   {
+    "n": 4,
+    "F_n": 3,
+    "F_n+1": 5,
+    "tight_frame": true,
+    "tilted_images_eq_cyclic": true,
+    "projector_ok": true,
+    "max_principal_angle_deg": 0.7537178793876587,
+    "index_AZ6_in_Z3": 2,
+    "n_linear": 24,
+    "n_isometric": 24,
+    "n_commute_with_P": 24,
+    "linear_kinds": {
+     "E": 1,
+     "mirror": 3,
+     "C2": 3,
+     "C3": 8,
+     "S6(-C3)": 8,
+     "-E(inversion)": 1
+    },
+    "n_icosahedral_edges": 30,
+    "edge_len2": {
+     "36": 6,
+     "38": 24
+    }
+   },
+   {
+    "n": 5,
+    "F_n": 5,
+    "F_n+1": 8,
+    "tight_frame": true,
+    "tilted_images_eq_cyclic": true,
+    "projector_ok": true,
+    "max_principal_angle_deg": 0.2879087966237332,
+    "index_AZ6_in_Z3": 1,
+    "n_linear": 24,
+    "n_isometric": 24,
+    "n_commute_with_P": 24,
+    "linear_kinds": {
+     "E": 1,
+     "mirror": 3,
+     "C2": 3,
+     "C3": 8,
+     "S6(-C3)": 8,
+     "-E(inversion)": 1
+    },
+    "n_icosahedral_edges": 30,
+    "edge_len2": {
+     "100": 6,
+     "98": 24
+    }
+   },
+   {
+    "n": 6,
+    "F_n": 8,
+    "F_n+1": 13,
+    "tight_frame": true,
+    "tilted_images_eq_cyclic": true,
+    "projector_ok": true,
+    "max_principal_angle_deg": 0.1099721652161072,
+    "index_AZ6_in_Z3": 1,
+    "n_linear": 24,
+    "n_isometric": 24,
+    "n_commute_with_P": 24,
+    "linear_kinds": {
+     "E": 1,
+     "mirror": 3,
+     "C2": 3,
+     "C3": 8,
+     "S6(-C3)": 8,
+     "-E(inversion)": 1
+    },
+    "n_icosahedral_edges": 30,
+    "edge_len2": {
+     "256": 6,
+     "258": 24
+    }
+   },
+   {
+    "n": 7,
+    "F_n": 13,
+    "F_n+1": 21,
+    "tight_frame": true,
+    "tilted_images_eq_cyclic": true,
+    "projector_ok": true,
+    "max_principal_angle_deg": 0.042005673368613,
+    "index_AZ6_in_Z3": 2,
+    "n_linear": 24,
+    "n_isometric": 24,
+    "n_commute_with_P": 24,
+    "linear_kinds": {
+     "E": 1,
+     "mirror": 3,
+     "C2": 3,
+     "C3": 8,
+     "S6(-C3)": 8,
+     "-E(inversion)": 1
+    },
+    "n_icosahedral_edges": 30,
+    "edge_len2": {
+     "676": 6,
+     "674": 24
+    }
+   },
+   {
+    "n": 8,
+    "F_n": 21,
+    "F_n+1": 34,
+    "tight_frame": true,
+    "tilted_images_eq_cyclic": true,
+    "projector_ok": true,
+    "max_principal_angle_deg": 0.016044741918692124,
+    "index_AZ6_in_Z3": 1,
+    "n_linear": 24,
+    "n_isometric": 24,
+    "n_commute_with_P": 24,
+    "linear_kinds": {
+     "E": 1,
+     "mirror": 3,
+     "C2": 3,
+     "C3": 8,
+     "S6(-C3)": 8,
+     "-E(inversion)": 1
+    },
+    "n_icosahedral_edges": 30,
+    "edge_len2": {
+     "1764": 6,
+     "1766": 24
+    }
+   },
+   {
+    "n": 9,
+    "F_n": 34,
+    "F_n+1": 55,
+    "tight_frame": true,
+    "tilted_images_eq_cyclic": true,
+    "projector_ok": true,
+    "max_principal_angle_deg": 0.006128546260590816,
+    "index_AZ6_in_Z3": 1,
+    "n_linear": 24,
+    "n_isometric": 24,
+    "n_commute_with_P": 24,
+    "linear_kinds": {
+     "E": 1,
+     "mirror": 3,
+     "C2": 3,
+     "C3": 8,
+     "S6(-C3)": 8,
+     "-E(inversion)": 1
+    },
+    "n_icosahedral_edges": 30,
+    "edge_len2": {
+     "4624": 6,
+     "4622": 24
+    }
+   },
+   {
+    "n": 10,
+    "F_n": 55,
+    "F_n+1": 89,
+    "tight_frame": true,
+    "tilted_images_eq_cyclic": true,
+    "projector_ok": true,
+    "max_principal_angle_deg": 0.0023408963193754825,
+    "index_AZ6_in_Z3": 2,
+    "n_linear": 24,
+    "n_isometric": 24,
+    "n_commute_with_P": 24,
+    "linear_kinds": {
+     "E": 1,
+     "mirror": 3,
+     "C2": 3,
+     "C3": 8,
+     "S6(-C3)": 8,
+     "-E(inversion)": 1
+    },
+    "n_icosahedral_edges": 30,
+    "edge_len2": {
+     "12100": 6,
+     "12102": 24
+    }
+   },
+   {
+    "n": 11,
+    "F_n": 89,
+    "F_n+1": 144,
+    "tight_frame": true,
+    "tilted_images_eq_cyclic": true,
+    "projector_ok": true,
+    "max_principal_angle_deg": 0.000894142347547566,
+    "index_AZ6_in_Z3": 1,
+    "n_linear": 24,
+    "n_isometric": 24,
+    "n_commute_with_P": 24,
+    "linear_kinds": {
+     "E": 1,
+     "mirror": 3,
+     "C2": 3,
+     "C3": 8,
+     "S6(-C3)": 8,
+     "-E(inversion)": 1
+    },
+    "n_icosahedral_edges": 30,
+    "edge_len2": {
+     "31684": 6,
+     "31682": 24
+    }
+   },
+   {
+    "n": 12,
+    "F_n": 144,
+    "F_n+1": 233,
+    "tight_frame": true,
+    "tilted_images_eq_cyclic": true,
+    "projector_ok": true,
+    "max_principal_angle_deg": 0.0003415308021753305,
+    "index_AZ6_in_Z3": 1,
+    "n_linear": 24,
+    "n_isometric": 24,
+    "n_commute_with_P": 24,
+    "linear_kinds": {
+     "E": 1,
+     "mirror": 3,
+     "C2": 3,
+     "C3": 8,
+     "S6(-C3)": 8,
+     "-E(inversion)": 1
+    },
+    "n_icosahedral_edges": 30,
+    "edge_len2": {
+     "82944": 6,
+     "82946": 24
+    }
+   }
+  ],
+  "angle_ratios": [
+   2.6171504862283816,
+   2.617905004037405,
+   2.6180151682742743,
+   2.6180312419007508,
+   2.618033595147853,
+   2.6180339082804522,
+   2.618034045277932,
+   2.618035400958294,
+   2.6180430633268132
+  ],
+  "five_cycle": {
+   "points_V2": [
+    [
+     -2,
+     1,
+     0
+    ],
+    [
+     0,
+     -2,
+     1
+    ],
+    [
+     -1,
+     0,
+     -2
+    ],
+    [
+     -1,
+     0,
+     2
+    ],
+    [
+     0,
+     -2,
+     -1
+    ]
+   ],
+   "lifts": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1,
+     0,
+     0,
+     0
+    ]
+   ],
+   "g_kinds": [
+    "C5^2"
+   ],
+   "par_regular": [
+    true,
+    2
+   ],
+   "perp_regular": [
+    true,
+    1
+   ],
+   "f_q_checks": {
+    "(2, 4, 3, 0)": {
+     "maps_cycle": true,
+     "agree_on_V2": 10
+    },
+    "(2, 5, 4, 0)": {
+     "maps_cycle": true,
+     "agree_on_V2": 10
+    }
+   },
+   "ladder": [
+    {
+     "n": 2,
+     "points": [
+      [
+       1,
+       -2,
+       0
+      ],
+      [
+       -2,
+       0,
+       1
+      ],
+      [
+       0,
+       -1,
+       -2
+      ],
+      [
+       0,
+       -1,
+       2
+      ],
+      [
+       -2,
+       0,
+       -1
+      ]
+     ],
+     "planarity_rel": 0.08032456635449081,
+     "radius_spread_rel": 0.08766461461877566,
+     "step_spread_rad": 0.16145451618891293
+    },
+    {
+     "n": 3,
+     "points": [
+      [
+       2,
+       -3,
+       0
+      ],
+      [
+       -3,
+       0,
+       2
+      ],
+      [
+       0,
+       -2,
+       -3
+      ],
+      [
+       0,
+       -2,
+       3
+      ],
+      [
+       -3,
+       0,
+       -2
+      ]
+     ],
+     "planarity_rel": 0.030787475226246946,
+     "radius_spread_rel": 0.03471150399371825,
+     "step_spread_rad": 0.05836627030074304
+    },
+    {
+     "n": 4,
+     "points": [
+      [
+       3,
+       -5,
+       0
+      ],
+      [
+       -5,
+       0,
+       3
+      ],
+      [
+       0,
+       -3,
+       -5
+      ],
+      [
+       0,
+       -3,
+       5
+      ],
+      [
+       -5,
+       0,
+       -3
+      ]
+     ],
+     "planarity_rel": 0.011765723898729603,
+     "radius_spread_rel": 0.013110858507303107,
+     "step_spread_rad": 0.022765771251288314
+    },
+    {
+     "n": 5,
+     "points": [
+      [
+       5,
+       -8,
+       0
+      ],
+      [
+       -8,
+       0,
+       5
+      ],
+      [
+       0,
+       -5,
+       -8
+      ],
+      [
+       0,
+       -5,
+       8
+      ],
+      [
+       -8,
+       0,
+       -5
+      ]
+     ],
+     "planarity_rel": 0.004494438765062809,
+     "radius_spread_rel": 0.005031228072622448,
+     "step_spread_rad": 0.008626268704368556
+    },
+    {
+     "n": 6,
+     "points": [
+      [
+       8,
+       -13,
+       0
+      ],
+      [
+       -13,
+       0,
+       8
+      ],
+      [
+       0,
+       -8,
+       -13
+      ],
+      [
+       0,
+       -8,
+       13
+      ],
+      [
+       -13,
+       0,
+       -8
+      ]
+     ],
+     "planarity_rel": 0.001716741359666383,
+     "radius_spread_rel": 0.0019184530826487649,
+     "step_spread_rad": 0.003305044423808745
+    },
+    {
+     "n": 7,
+     "points": [
+      [
+       13,
+       -21,
+       0
+      ],
+      [
+       -21,
+       0,
+       13
+      ],
+      [
+       0,
+       -13,
+       -21
+      ],
+      [
+       0,
+       -13,
+       21
+      ],
+      [
+       -21,
+       0,
+       -13
+      ]
+     ],
+     "planarity_rel": 0.000655737881144199,
+     "radius_spread_rel": 0.0007332715498593271,
+     "step_spread_rad": 0.001260938686670876
+    },
+    {
+     "n": 8,
+     "points": [
+      [
+       21,
+       -34,
+       0
+      ],
+      [
+       -34,
+       0,
+       21
+      ],
+      [
+       0,
+       -21,
+       -34
+      ],
+      [
+       0,
+       -21,
+       34
+      ],
+      [
+       -34,
+       0,
+       -21
+      ]
+     ],
+     "planarity_rel": 0.0002504696403779208,
+     "radius_spread_rel": 0.0002800139629603556,
+     "step_spread_rad": 0.0004818509509050273
+    },
+    {
+     "n": 9,
+     "points": [
+      [
+       34,
+       -55,
+       0
+      ],
+      [
+       -55,
+       0,
+       34
+      ],
+      [
+       0,
+       -34,
+       -55
+      ],
+      [
+       0,
+       -34,
+       55
+      ],
+      [
+       -55,
+       0,
+       -34
+      ]
+     ],
+     "planarity_rel": 9.567089267833052e-05,
+     "radius_spread_rel": 0.00010696616984474073,
+     "step_spread_rad": 0.00018401927803513018
+    },
+    {
+     "n": 10,
+     "points": [
+      [
+       55,
+       -89,
+       0
+      ],
+      [
+       -89,
+       0,
+       55
+      ],
+      [
+       0,
+       -55,
+       -89
+      ],
+      [
+       0,
+       -55,
+       89
+      ],
+      [
+       -89,
+       0,
+       -55
+      ]
+     ],
+     "planarity_rel": 3.654302944772508e-05,
+     "radius_spread_rel": 4.085593165322461e-05,
+     "step_spread_rad": 7.029369161104526e-05
+    },
+    {
+     "n": 11,
+     "points": [
+      [
+       89,
+       -144,
+       0
+      ],
+      [
+       -144,
+       0,
+       89
+      ],
+      [
+       0,
+       -89,
+       -144
+      ],
+      [
+       0,
+       -89,
+       144
+      ],
+      [
+       -144,
+       0,
+       -89
+      ]
+     ],
+     "planarity_rel": 1.3958195207058677e-05,
+     "radius_spread_rel": 1.5605797547449985e-05,
+     "step_spread_rad": 2.684913247819054e-05
+    },
+    {
+     "n": 12,
+     "points": [
+      [
+       144,
+       -233,
+       0
+      ],
+      [
+       -233,
+       0,
+       144
+      ],
+      [
+       0,
+       -144,
+       -233
+      ],
+      [
+       0,
+       -144,
+       233
+      ],
+      [
+       -233,
+       0,
+       -144
+      ]
+     ],
+     "planarity_rel": 5.331556148078835e-06,
+     "radius_spread_rel": 5.960852103361289e-06,
+     "step_spread_rad": 1.0255553573923493e-05
+    }
+   ],
+   "defect_ratios": [
+    2.609001412561836,
+    2.6167089667615953,
+    2.617840516637939,
+    2.6180057582676404,
+    2.618029869909049,
+    2.6180333878181394,
+    2.6180339010744094,
+    2.6180339759512283,
+    2.618033986890026,
+    2.618033988461015
+   ]
+  }
+ }
+}

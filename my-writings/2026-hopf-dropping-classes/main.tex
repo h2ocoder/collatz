@@ -1,0 +1,586 @@
+\documentclass[11pt]{article}
+% geometry is not installed on the build machine; set margins by hand.
+\setlength{\textwidth}{6.3in}
+\setlength{\textheight}{8.8in}
+\setlength{\oddsidemargin}{0.1in}
+\setlength{\evensidemargin}{0.1in}
+\setlength{\topmargin}{-0.3in}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newenvironment{proof}{\noindent\textit{Proof.}\ }{\hfill$\square$\par\medskip}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Set}{\mathrm{Set}}
+
+\title{Norm-Form Lifts of Collatz Dropping Pairs}
+\author{Darcy Thomas}
+\date{September 2026 --- draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an integer $n>1$ let $d(n)$ be the first Collatz iterate below $n$. We study when the
+\emph{dropping pair} $(n,d(n))$ lies on a conic of square value: for which $n$ is
+$Q_\lambda(n,d)=n^2+\lambda nd+d^2$ a perfect square? We show the question is non-degenerate
+exactly for $\lambda\in\{-1,0,1\}$, the three positive-definite forms, which are the norm forms
+of $\Z[i]$ and $\Z[\omega]$; so there are exactly three such questions. Using the affine
+structure of dropping classes (Terras, Everett) we reduce each to a Pell equation
+$W^2-4AM^2=c^2(\lambda^2-4)$ together with a single congruence $W\equiv W_0 \pmod{2A}$, where
+$A=p^2+\lambda pq+q^2$ with $p=3^{s}$, $q=2^{k-s}$, and $c$ is the subgroup intercept. A
+$q^{2}$ divides out of the naive equation, which is what makes the computation feasible. We
+prove that the congruence is never an obstruction---the identity
+$W_0^2-c^2(\lambda^2-4)=4A\,Q_\lambda(\rho,\tilde d(\rho))$ holds identically---so every
+emptiness is global, a statement that the unit orbits miss $W_0$ modulo $2A$. Each class
+therefore contains no lifts or infinitely many, decidably. We decide all $26$ affine subgroups
+with dropping time $k\le16$ for $\lambda=0$ ($19$ infinite, $6$ empty, $1$ degenerate) and all
+$14$ with $k\le13$ for each $\lambda$, and the three forms disagree: $\Set_{11}$ has Gaussian
+lifts but no Eisenstein ones, while $\Set_3$ is degenerate for $\Z[i]$ and has the smallest lift
+of all, $21^2-21\cdot16+16^2=19^2$, for $\Z[\omega]$. The smallest Gaussian lift is
+$n=241{,}145{,}955$, with $d=135{,}644{,}600$ and $n^2+d^2=276{,}678{,}205^2$, minimal by
+exhaustive search to $3\cdot10^{8}$. The question arose from the observation that the classical
+orbital triple of $n$ is the Hopf map $S^3\to S^2$ evaluated at $(n,d)/\sqrt{n^2+d^2}$; we
+record that identity and prove that the associated topology carries no arithmetic. Several
+statements are formalised in Lean~4 over Mathlib. Nothing here bears on the Collatz conjecture,
+and we explain why: every object in the framework is a norm form, and norm forms cannot
+distinguish $3x+1$ from $3x-1$.
+\end{abstract}
+
+\section{Introduction}
+
+Let $T(n)=n/2$ for even $n$ and $T(n)=3n+1$ for odd $n$. For $n>1$ the \emph{dropping time}
+$k(n)$ is the least $k\ge1$ with $T^{k}(n)<n$, and the \emph{dropping destination} is
+$d(n)=T^{k(n)}(n)$; these are the stopping time and stopping destination of
+Terras~\cite{Terras1976}, and we write $\Set_k=\{n:k(n)=k\}$ following the author's earlier
+notes~\cite{Thomas1,Thomas2}.
+
+The starting point is an identity. It was observed in~\cite{Thomas1} that
+\begin{equation}\label{eq:triple}
+(a,b,c)=\bigl(n^2-d^2,\;2nd,\;n^2+d^2\bigr)
+\end{equation}
+is a Pythagorean triple---the \emph{orbital triple} of $n$---and that it is the square of the
+Gaussian integer $z(n)=n+d\,i$. The map ``square a Gaussian integer'' is the double-angle map of
+the plane, and the double-angle map on the unit sphere is the Hopf fibration $h:S^3\to S^2$. The
+two are literally the same map: placing $z(n)$ on the real slice of $S^3$ as
+$(z_1,z_2)=(n,d)/\sqrt{c}$ gives $h(z_1,z_2)=(b,0,a)/c$ (Theorem~\ref{thm:hopf}). Each integer
+therefore sits at a specific point of a specific Hopf fibre.
+
+That observation raises one concrete arithmetic question. The lift $(n,d)/\sqrt{c}$ is a
+\emph{rational} point of $S^3$ precisely when $c=n^2+d^2$ is a perfect square. When does that
+happen? A search in~\cite{Thomas1} found no $n<2\cdot10^4$ and conjectured sparsity. The answer
+turns out to be structured, and it is the subject of this paper.
+
+Write $Q_\lambda(n,d)=n^2+\lambda nd+d^2$. Section~\ref{sec:forms} proves three things. First,
+$Q_\lambda$ is positive definite---equivalently, the resulting equation is a genuine Pell
+problem rather than a degenerate or indefinite one---exactly when $\lambda\in\{-1,0,1\}$, and
+those three forms are the norm forms of $\Z[i]$ and $\Z[\omega]$
+(Proposition~\ref{prop:three}). \emph{There are exactly three lift questions.} Second, on each
+affine subgroup the question reduces to
+\begin{equation}\label{eq:main}
+W^2-4A\,M^2=c^2(\lambda^2-4),\qquad W\equiv W_0\!\!\pmod{2A},
+\end{equation}
+with $A=p^2+\lambda pq+q^2$, $p=3^{s}$, $q=2^{k-s}$ (Theorem~\ref{thm:reduction}); a factor
+$q^{2}$ cancels from the naive form of the equation, reducing the Pell norm by $4^{k-s}$ and
+making classes with $k=16$ computable that were previously out of reach. Third, and least
+expected, the congruence in~\eqref{eq:main} is \emph{never} an obstruction: the identity
+\[
+W_0^2-c^2(\lambda^2-4)=4A\,Q_\lambda\bigl(\rho,\tilde d(\rho)\bigr)
+\]
+holds for every subgroup (Proposition~\ref{prop:nolocal}), so solvability is never decided by a
+congruence modulo $2A$. Every empty class is empty for a global reason---the unit orbits of the
+Pell equation miss the residue $W_0$---and this is why a search for local obstructions finds
+none. Consequently each class contains either no lifts or infinitely many, and which one is
+decidable (Theorem~\ref{thm:criterion}).
+
+Section~\ref{sec:comp} carries out the computation. Table~\ref{tab:gauss} decides all $26$
+affine subgroups with $k\le16$ for $\lambda=0$; Table~\ref{tab:three} decides all $14$ with
+$k\le13$ for each of the three forms. The three disagree in both directions, and the smallest
+lift of each form differs by seven orders of magnitude.
+
+Section~\ref{sec:geom} returns to the geometry: the Hopf identity, the fact that each dropping
+class converges onto a single Hopf fibre, and a pair of negative results explaining why the
+topology carries no arithmetic. It also records a theorem about the ``stopping circles''
+of~\cite{Thomas2}: within each affine subgroup they form a coaxal pencil through the origin and
+a second fixed point $F=C\cdot G(m)$ (Theorem~\ref{thm:pencil}).
+
+\paragraph{Status and prior art.} The affine structure~\eqref{eq:affine} is
+Terras--Everett~\cite{Terras1976,Everett1977}; the admissible dropping times are
+OEIS A122437 and the subgroup counts A100982; the identification of the intercepts $r(w)$ with
+minimal elements of $3x+k$ cycles is Lagarias's rational-cycle
+correspondence~\cite{Lagarias1990,OEISA226607}. The Hopf identity of Theorem~\ref{thm:hopf} is
+the classical fact that the Hopf map on real points is the Pythagorean parametrisation; we claim
+novelty only for its wiring to dropping data. What we believe is new is the lift question itself,
+the completeness statement for $\lambda$, the reduction~\eqref{eq:main} with the vanishing of the
+local obstruction, the decidability, and the computations. \emph{None of this constitutes
+progress on the Collatz conjecture}, for a reason made precise in Section~\ref{sec:disc}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Fix a \emph{dropping word} $w\in\{0,1\}^{k}$ with $s$ ones: a parity word whose proper prefixes
+all have ratio $\ge1$ and whose full ratio $m=3^{s}/2^{k-s}$ is $<1$. The set of $n$ following
+$w$ is a residue class $n\equiv\rho\pmod{q}$, $q=2^{k-s}$, intersected with $n>n^{*}$, and on it
+\begin{equation}\label{eq:affine}
+d(n)=m\,n+C,\qquad m=\frac{p}{q}=\frac{3^{s}}{2^{k-s}},\qquad C=\frac{c}{q},\qquad
+c=r(w)=\sum_{j}3^{\,s-1-j}2^{\,e_j}\in\Z_{>0},
+\end{equation}
+with $n^{*}=C/(1-m)$ and $d(n)<n$ equivalent to $n>n^{*}$
+\cite{Terras1976,Everett1977,Lagarias1985}. We call such a set an \emph{affine subgroup} and
+write $(k,s,c)$ for it, with residue $\rho$ understood. Since $n=\rho+qt$ gives
+$d=(p\rho+c)/q+pt$, we have
+\begin{equation}\label{eq:qdiv}
+q \mid p\rho+c,
+\end{equation}
+a fact used repeatedly. We write $\tilde d(x)=(px+c)/q$ for the affine extension of $d$ to all
+of $\Z$, so $d(n)=\tilde d(n)$ on the subgroup. Note $\gcd(p,q)=1$ and $p$ is odd.
+
+\section{The three norm forms and the lift equation}\label{sec:forms}
+
+\begin{definition}
+For $\lambda\in\Z$ put $Q_\lambda(n,d)=n^2+\lambda nd+d^2$. An integer $n>1$ is a
+\emph{$\lambda$-lift} if $Q_\lambda(n,d(n))$ is a perfect square.
+\end{definition}
+
+For $\lambda=0$ this says $(n,d(n))$ is a pair of legs of a Pythagorean triple, equivalently that
+the real-slice Hopf lift of $n$ is a rational point of $S^3$.
+
+\begin{proposition}\label{prop:three}
+$Q_\lambda$ has discriminant $\lambda^2-4$ and is positive definite if and only if
+$\lambda\in\{-1,0,1\}$. These three forms are exactly the norm forms of the rings of integers of
+$\Q(i)$ and $\Q(\sqrt{-3})$:
+\[
+Q_0=|n+di|^2,\qquad Q_{-1}=|n+d\omega|^2,\qquad Q_{+1}=|n-d\omega|^2,\qquad \omega=\tfrac{-1+\sqrt{-3}}{2}.
+\]
+For $|\lambda|=2$, $Q_\lambda=(n\pm d)^2$ and every $n$ is a $\lambda$-lift; for $|\lambda|\ge3$
+the form is indefinite.
+\end{proposition}
+\begin{proof}
+Immediate. The only integral binary quadratic forms with both outer coefficients $1$ and negative
+discriminant are $\lambda\in\{-1,0,1\}$, with discriminants $-3,-4,-3$.
+\end{proof}
+
+So the lift question has exactly three non-trivial instances, and they are the Gaussian and the
+two Eisenstein ones. This is worth emphasising: the $\Z[i]$ versus $\Z[\omega]$ duality that runs
+through the dropping literature is not a choice of lens here but the complete list of cases.
+
+\begin{theorem}[Reduction]\label{thm:reduction}
+Let $(k,s,c)$ be an affine subgroup with residue $\rho$, and let $\lambda\in\{-1,0,1\}$. Put
+\[
+A=p^2+\lambda pq+q^2,\qquad B=c(\lambda q+2p),\qquad W_0=\frac{2A\rho+B}{q}.
+\]
+Then $W_0\in\Z$, and for $n\equiv\rho\pmod q$ the following are equivalent:
+\begin{enumerate}
+\item[(i)] $Q_\lambda(n,\tilde d(n))=M^2$ for some $M\in\Z$;
+\item[(ii)] $W^2-4AM^2=c^2(\lambda^2-4)$ where $W=(2An+B)/q\in\Z$.
+\end{enumerate}
+Moreover $n\mapsto W=(2An+B)/q$ is a bijection from $\{n\equiv\rho \pmod q\}$ onto
+$\{W\equiv W_0 \pmod{2A}\}$, with inverse $n=(qW-B)/(2A)$.
+\end{theorem}
+\begin{proof}
+Multiplying $Q_\lambda(n,(pn+c)/q)$ by $q^2$ gives $An^2+Bn+c^2$, and
+\[
+4A\bigl(An^2+Bn+c^2\bigr)=(2An+B)^2-\bigl(B^2-4Ac^2\bigr),\qquad B^2-4Ac^2=c^2q^2(\lambda^2-4),
+\]
+the last by direct expansion. So $q^2Q_\lambda=M'^2$ with $M'=qM$ yields
+$(2An+B)^2-4A q^2M^2=c^2q^2(\lambda^2-4)$. Every term is divisible by $q^2$: for the first,
+$2A\rho+B\equiv 2p^2\rho+2pc=2p(p\rho+c)\equiv0 \pmod q$ by~\eqref{eq:qdiv} and $\gcd(p,q)=1$,
+and $n\equiv\rho$, so $q\mid 2An+B$. Dividing by $q^2$ gives (ii). Finally
+$n=\rho+qt$ gives $W=W_0+2At$, which is the asserted bijection.
+\end{proof}
+
+The cancellation of $q^2$ is the practical point: the naive equation has norm
+$c^2q^2(4-\lambda^2)$, which for $k=16$ is about $5\cdot10^{11}$ and defeats a general-purpose
+solver, while the reduced norm $c^2(4-\lambda^2)$ is about $4\cdot10^{6}$.
+
+\begin{proposition}[The congruence is vacuous]\label{prop:nolocal}
+With the notation of Theorem~\ref{thm:reduction},
+\[
+W_0^{\,2}-c^2(\lambda^2-4)=4A\cdot Q_\lambda\bigl(\rho,\tilde d(\rho)\bigr).
+\]
+In particular $W_0^{\,2}\equiv c^2(\lambda^2-4)\pmod{2A}$ always holds, so the necessary
+congruence implied by~\eqref{eq:main} is satisfied by every affine subgroup and can never certify
+that a class is empty.
+\end{proposition}
+\begin{proof}
+$q^2W_0^2=(2A\rho+B)^2=4A^2\rho^2+4AB\rho+B^2$ and $B^2=4Ac^2+c^2q^2(\lambda^2-4)$, so
+\[
+q^2\bigl(W_0^2-c^2(\lambda^2-4)\bigr)=4A\bigl(A\rho^2+B\rho+c^2\bigr)=4A\,q^2Q_\lambda(\rho,\tilde d(\rho)),
+\]
+using the displayed identity of the previous proof at $n=\rho$. Divide by $q^2$. The value
+$Q_\lambda(\rho,\tilde d(\rho))$ is an integer by~\eqref{eq:qdiv}.
+\end{proof}
+
+The content of Proposition~\ref{prop:nolocal} is that $W_0$ is always ``almost'' a solution: the
+pair $\bigl(W_0,\,\sqrt{Q_\lambda(\rho,\tilde d(\rho))}\bigr)$ satisfies~\eqref{eq:main} except
+that the second coordinate need not be an integer. Solvability is therefore never a congruence
+condition at the natural modulus; it is the global question of whether a genuine solution lands in
+the right residue class. This explains a negative computational finding that first looked like
+bad luck: a search for local obstructions across moduli $4,8,\dots,64$, $3,9,27$, and all primes
+below $113$ returned nothing for any subgroup.
+
+\begin{theorem}[Criterion and decidability]\label{thm:criterion}
+Let $(k,s,c,\rho)$ be an affine subgroup and $\lambda\in\{-1,0,1\}$, and suppose $4A$ is not a
+perfect square. Let $\varepsilon$ be the fundamental unit of $x^2-4Ay^2=1$ and let
+$\mathcal F$ be a complete set of representatives of the $\varepsilon$-orbits of solutions of
+$W^2-4AM^2=c^2(\lambda^2-4)$. Then:
+\begin{enumerate}
+\item[(i)] the subgroup contains a $\lambda$-lift if and only if
+$W_0$ lies in $\{\pm W\varepsilon^{t}\bmod 2A:\ (W,M)\in\mathcal F,\ t\in\Z\}$;
+\item[(ii)] the set of $\lambda$-lifts in the subgroup is empty or infinite;
+\item[(iii)] which of the two holds is decided by a finite computation.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Since $4A$ is not a square, $x^2-4Ay^2=1$ has a fundamental unit and the solutions of the
+generalised Pell equation fall into finitely many $\varepsilon$-orbits~\cite[Ch.\,VI]{Nagell}.
+Multiplication by $\varepsilon$ acts on $(W,M)$ modulo $2A$ as an invertible linear map, so along
+each orbit the residue $W\bmod 2A$ is purely periodic with period dividing the order of that map;
+(i) and (iii) follow, the computation being the enumeration of $\mathcal F$ together with one
+period of each orbit. For (ii): if $W$ occurs at $t$ it occurs at every $t+jP$, $P$ the period,
+and $|W|\to\infty$ along the orbit, so all but finitely many of the corresponding
+$n=(qW-B)/(2A)$ exceed $n^{*}$ and lie in the subgroup.
+\end{proof}
+
+\begin{theorem}[The degenerate case]\label{thm:set3}
+For $\lambda=0$, $A=4^{k-s}+9^{s}$ is a perfect square if and only if $(k-s,s)=(2,1)$, where
+$3^2+4^2=5^2$; this is $\Set_3$, and no $n\ge1$ in it is a $0$-lift.
+\end{theorem}
+\begin{proof}
+Write $a=k-s$, $b=s$, so $A=(2^{a})^2+(3^{b})^2$. If $A$ is a square then $(2^{a},3^{b})$ are the
+legs of a primitive Pythagorean triple (they are coprime), so
+$\{2^{a},3^{b}\}=\{u^2-v^2,\,2uv\}$ with $u>v$ coprime of opposite parity. As $3^{b}$ is odd,
+$2^{a}=2uv$, forcing $u=2^{i}$, $v=1$, whence $3^{b}=4^{i}-1$. For $i\ge2$, $4^{i}\equiv0\pmod 8$
+so $4^{i}-1\equiv7\pmod 8$, while $3^{b}\equiv1$ or $3\pmod 8$; hence $i=1$, $b=1$, $a=2$.
+For the second claim, $d=(3n+1)/4$ gives $16(n^2+d^2)=25n^2+6n+1$; if $25n^2+6n+1=y^2$ then
+$(25n+3)^2+16=(5y)^2$, so $5y>25n+3$, hence
+$(5y)^2\ge(25n+4)^2=(25n+3)^2+50n+7>(25n+3)^2+16$ for $n\ge1$, a contradiction.
+\end{proof}
+
+\begin{remark}
+For $\lambda=\pm1$ the analogous quantity $A=9^{s}\pm3^{s}2^{k-s}+4^{k-s}$ is a square exactly
+once in the range $s\le40$, $k-s\le60$: at $\lambda=-1$, $s=1$, $k-s=3$, where
+$9-24+64=49=7^2$. That pair is not realised by any dropping word---for $s=1$ the only admissible
+dropping time is $k=3$, since a word with one odd and three even steps would already have dropped
+at its third step---so no admissible affine subgroup is degenerate for $\lambda=\pm1$ in that
+range. We have not proved this in general.
+\end{remark}
+
+\section{Computations}\label{sec:comp}
+
+We implemented Theorem~\ref{thm:criterion} directly: the fundamental unit from the continued
+fraction of $\sqrt{4A}$, the orbit representatives from SymPy's implementation of the
+Lagrange--Matthews--Mollin algorithm, and then one period of each orbit modulo $2A$, testing both
+signs of $W$. Where an orbit hits $W_0$ at a small unit power we reconstruct $n$ exactly as a
+Python integer and verify independently, by running the Collatz orbit of $n$ to confirm
+$d(n)$ and taking an integer square root of $Q_\lambda(n,d(n))$. Every ``infinite'' entry below
+was verified this way; ``empty'' entries are closed-period proofs, and depend on the completeness
+of the orbit-representative list.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{c r r l l}
+\hline
+$(k,s)$ & $c=r(w)$ & $4A$ & lifts in the subgroup & smallest lift \\
+\hline
+$(3,1)$  & $1$ & $100=10^2$ & none, degenerate (Thm~\ref{thm:set3}) & --- \\
+$(6,2)$  & $5$ & $1348$ & infinitely many & $241{,}145{,}955$ \\
+$(8,3)$  & $19$ & $7012$ & infinitely many & $45$ digits \\
+$(8,3)$  & $23$ & $7012$ & infinitely many & $64$ digits \\
+$(11,4)$ & $65,\,73,\,85$ & $91780$ & infinitely many (all three) & $57$ digits \\
+$(13,5)$ & $227$ & $498340$ & infinitely many & $59$ digits \\
+$(13,5)$ & $211,251,259,283,287,319$ & $498340$ & none (orbits closed) & --- \\
+$(16,6)$ & $665,\dots,989$ & $6320068$ & infinitely many (all twelve) & $47$ digits \\
+\hline
+\end{tabular}
+\caption{The Gaussian lift question $n^2+d(n)^2=\square$ on all $26$ affine subgroups with
+$k\le16$: $19$ infinite, $6$ empty, $1$ degenerate, $0$ undecided. Digit counts are of the
+smallest $n$ in the subgroup.}
+\label{tab:gauss}
+\end{table}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{c r l l l}
+\hline
+$(k,s)$ & $c$ & $n^2+d^2$ & $n^2-nd+d^2$ & $n^2+nd+d^2$ \\
+\hline
+$(3,1)$  & $1$ & degenerate & \textbf{lifts}, $n=21$ & none \\
+$(6,2)$  & $5$ & lifts, $241{,}145{,}955$ & lifts, $18$ digits & lifts, $5475$ \\
+$(8,3)$  & $19$ & lifts & lifts, $116375$ & lifts \\
+$(8,3)$  & $23$ & lifts & lifts, $140875$ & lifts \\
+$(11,4)$ & $65,73,85$ & lifts (all three) & \textbf{none} (all three) & \textbf{none} (all three) \\
+$(13,5)$ & $227$ & lifts & lifts & lifts \\
+$(13,5)$ & other six & none & lifts (all six) & lifts (all six) \\
+\hline
+\multicolumn{2}{c}{totals ($14$ subgroups)} & $7$ / $6$ / $1$ deg. & $11$ / $3$ & $10$ / $4$ \\
+\hline
+\end{tabular}
+\caption{The three norm forms compared on all $14$ affine subgroups with $k\le13$
+(infinite / empty). The forms disagree in both directions.}
+\label{tab:three}
+\end{table}
+
+\begin{theorem}\label{thm:smallest}
+The smallest $n>1$ with $n^2+d(n)^2$ a perfect square is $n=241{,}145{,}955\in\Set_6$
+($n\equiv3\pmod{16}$, dropping word odd--even--odd--even--even--even), with
+\[
+d(n)=\frac{9n+5}{16}=135{,}644{,}600,\qquad n^2+d(n)^2=276{,}678{,}205^2 .
+\]
+Its orbital triple is $(39751914103702025,\ 65420293215186000,\ 76550829122022025)$, whose
+hypotenuse is $276{,}678{,}205^2$. Minimality was verified by exhaustive search over all
+$1<n<3\cdot10^{8}$.
+\end{theorem}
+\begin{proof}
+Existence is the displayed arithmetic, checked in Lean (Appendix~\ref{app:lean}); the solution
+arises from a non-trivial $\varepsilon$-orbit of $W^2-1348M^2=-100$. For minimality: even $n$
+satisfy $d(n)=n/2$, so $n^2+d^2=5n^2/4$, never a square since $5$ is not; for odd $n$,
+$n^2\equiv1\pmod 8$ forces $4\mid d$, and $3\nmid d(n)$ forces $3\mid n$. The search used these
+as a filter and an integer square root as the test.
+\end{proof}
+
+\begin{remark}[Mechanism of the $\Set_{13}$ split]
+The seven subgroups of $\Set_{13}$ share $A=124585=5\cdot24917$, yet only $c=227$ admits lifts.
+The split is not a single ideal-theoretic phenomenon but a two-stage filter. First,
+$-(cq)^2$ has primitive representations by $x^2-Ay^2$ only for $c\in\{211,227,251\}$; for
+$c\in\{259,283,287,319\}$ there are none. Second, the residue condition
+$W\equiv W_0\pmod{2A}$---equivalently $n\equiv\rho\pmod{256}$---eliminates $c=211$ ($\rho=95$)
+and $c=251$ ($\rho=39$), leaving $c=227$ ($\rho=175$). Note $x^2-Ay^2=-1$ is solvable here, so the
+norm $-1$ is available and the obstruction is not the trivial one. The interleaving of an
+archimedean condition with a $2$-adic one is the same pattern that governs the dropping classes
+themselves.
+\end{remark}
+
+\begin{remark}[Contrast between the forms]
+$\Set_{11}$ is the sharpest disagreement: all three of its subgroups have infinitely many
+Gaussian lifts and \emph{no} Eisenstein lifts of either sign. Conversely $\Set_3$, degenerate and
+empty for $\Z[i]$, contains the smallest lift of the whole paper for $\lambda=-1$:
+$21^2-21\cdot16+16^2=441-336+256=361=19^2$, with $d(21)=16$. The smallest $\lambda=+1$ lift is
+$n=5475\in\Set_6$, with $d=3080$ and $Q_{+1}=7505^2$. The three questions are genuinely
+independent.
+\end{remark}
+
+\begin{remark}[What remains open]
+The classes with $k\ge19$ are undecided: the number of affine subgroups grows as
+A100982 ($1,1,2,3,7,12,30,85,\dots$) and the orbit-representative search becomes the bottleneck.
+The emptiness verdicts inherit their certainty from the completeness of that search; the
+existence verdicts do not, being explicit verified integers. We have no conjecture for the
+asymptotic proportion of empty subgroups, and Theorem~\ref{thm:criterion} suggests the right
+model is a discrete-logarithm condition in a cyclic group of order the period of $\varepsilon$
+modulo $2A$, which would predict a density but which we have not made precise.
+\end{remark}
+
+\section{Geometric interpretation}\label{sec:geom}
+
+\subsection{The Hopf identity}
+
+Let $S^3=\{(z_1,z_2)\in\C^2:|z_1|^2+|z_2|^2=1\}$ and
+\begin{equation}\label{eq:hopf}
+h(z_1,z_2)=\bigl(2z_1\bar z_2,\ |z_1|^2-|z_2|^2\bigr)\in\C\times\R\cong\R^3 .
+\end{equation}
+It is classical~\cite{Hopf1931,Lyons2003} that $h$ maps $S^3$ onto $S^2$, that its fibres
+$h^{-1}(x)=\{e^{i\theta}(z_1,z_2)\}$ are great circles determined by the ratio
+$z_1/z_2\in\CP^1$, and that any two distinct fibres have linking number $1$.
+
+\begin{theorem}\label{thm:hopf}
+Let $n,d\in\R$ with $c=n^2+d^2\ne0$ and $(z_1,z_2)=(n,d)/\sqrt c\in S^3$. Then
+$h(z_1,z_2)=\frac1c(2nd,\,0,\,n^2-d^2)=(b,0,a)/c$. In particular, for a dropping pair
+$(n,d(n))$ the orbital triple~\eqref{eq:triple} is the Hopf map at the real-slice lift of
+$z(n)$, scaled by the hypotenuse.
+\end{theorem}
+\begin{proof}
+With $z_1,z_2$ real, $2z_1\bar z_2=2nd/c$ and $|z_1|^2-|z_2|^2=(n^2-d^2)/c$.
+\end{proof}
+
+The second coordinate vanishes identically: every integer lands on the meridian $y=0$ of $S^2$,
+and since $d<n$, on the arc where $n/d>1$.
+
+\begin{theorem}\label{thm:fibres}
+Let $(k,s,c)$ be an affine subgroup. As $n\to\infty$ through it,
+$n/d(n)\to 2^{k-s}/3^{s}$, with $n\,\bigl|\,d/n-3^{s}/2^{k-s}\bigr|=C$ exactly. Hence every
+subgroup of the class $(k,s)$ converges onto the single Hopf fibre over $2^{k-s}/3^{s}$ at rate
+$C/n$; distinct $(k,s)$ give distinct, disjoint fibres, pairwise linked once.
+\end{theorem}
+\begin{proof}
+$d/n=m+C/n$ by~\eqref{eq:affine}, and the slopes $3^{s}/2^{k-s}$ are distinct by unique
+factorisation. Disjointness and linking are the classical fibre properties.
+\end{proof}
+
+After the unitary $(z_1,z_2)\mapsto(z_1-iz_2,z_1+iz_2)/\sqrt2$ the real meridian becomes the
+equator, all dropping fibres lie on the Clifford torus, and stereographic projection shows them
+as its Villarceau circles (Figure~\ref{fig:fibres}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{hopf_fibers_villarceau.png}
+\caption{Asymptotic fibres of the six most populous classes $(k,s)$ on the Clifford torus after
+stereographic projection; grey, the fibres over the whole real meridian.}
+\label{fig:fibres}
+\end{figure}
+
+\begin{proposition}[The topology carries no arithmetic]\label{prop:negative}
+\begin{enumerate}
+\item[(i)] Any two distinct fibres have linking number $1$; the invariant is constant and
+distinguishes nothing.
+\item[(ii)] Let $B\subset S^2$ be countable. The Hopf bundle restricted to $B$ admits a global
+section. Hence for any injection of $\N$, of the set of dropping words, or of any countable
+arithmetic object into $S^2$, the phase along fibres may be chosen consistently and the Hopf
+invariant $\pi_3(S^2)=\Z$ never enters.
+\item[(iii)] With the multiplicative phase $\varphi(n)=\{\log_2 n\}$, one dropping step rotates
+the fibre coordinate by $\{\log_2(d/n)\}=\{s\log_2 3\}+\log_2(1+C/(mn))$, i.e.\ by $s$ steps of
+the irrational rotation by $\log_2 3$ up to $O(C/n)$. This is~\eqref{eq:affine} restated.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) is the Hopf link. (ii): $S^2$ is uncountable, so some $x\notin B$; $S^2\setminus\{x\}\cong\R^2$
+is contractible, every bundle over it is trivial, and a section restricts to $B$. (iii):
+$\log_2 m=s\log_2 3-(k-s)$.
+\end{proof}
+
+Part~(ii) is worth stating because it closes what looks like the promising direction. One might
+hope that a lift whose base points leave the real meridian---say $(z_1,z_2)=(z(n),z(d(n)))$,
+which does---would expose the bundle's non-triviality. It cannot: discreteness alone trivialises
+the restricted bundle. The non-constant conformal invariant of a pair of fibres is not the
+linking number but the angle between their base points, which is a monotone function of
+$\arctan(3^{s}/2^{k-s})-\arctan(3^{s'}/2^{k'-s'})$; the Hopf picture thus gives a geometric
+meaning to the ray-angle spectrum, but no new information.
+
+\subsection{Stopping circles are coaxal pencils}
+
+Following~\cite{Thomas2}, the \emph{stopping point} of $n$ is $S(n)=(d(n)-n,\,d(n))$ and the
+\emph{stopping circle} is the circle through $(0,0)$, $S(n)$, $(0,d)$, $(d-n,0)$, i.e.\ the
+circle with diameter $[0,S(n)]$. Note $S(n)$ is $z(n)=(n,d)$ after the unimodular shear
+$\left(\begin{smallmatrix}-1&1\\0&1\end{smallmatrix}\right)$: the two papers were looking at the
+same lattice point in different bases. Within an affine subgroup, \eqref{eq:affine} gives
+$S(n)=(C,C)+n\,(m-1,m)$, so the stopping points are collinear on a line $L$.
+
+\begin{theorem}\label{thm:pencil}
+Let $F$ be the foot of the perpendicular from the origin to $L$. Every stopping circle of the
+subgroup passes through the origin and through $F$, where
+\[
+F=C\cdot G(m),\qquad G(m)=(1,1)-\frac{2m-1}{2m^2-2m+1}(m-1,\,m),\qquad
+|F|=\frac{C}{\sqrt{2m^2-2m+1}} .
+\]
+Consequently the pencil points of all subgroups of a class lie on one ray through the origin,
+spaced by the intercepts $C$.
+\end{theorem}
+\begin{proof}
+By Thales, $P$ lies on the circle with diameter $[0,S]$ iff $P\cdot(P-S)=0$. For $F\in L$ and
+$S\in L$ the vector $S-F$ is parallel to the direction $v=(m-1,m)$ of $L$, and $F\perp v$, so
+$F\cdot(F-S)=-F\cdot(S-F)=0$. The formula is the projection of $(C,C)$ along $v$; note
+$2m^2-2m+1=\frac12((2m-1)^2+1)>0$. The last claim holds since $G$ depends only on $m$.
+\end{proof}
+
+For $\Set_3$ ($m=3/4$, $C=1/4$) the line is $3x+y=1$ and $F=(3/10,1/10)$; this is the ``strong
+relationship'' among the circles of a class observed empirically in~\cite{Thomas2}. So the
+stopping circles are the opposite of a fibration: within a subgroup any two of them meet twice.
+In the cyclographic model, where a circle is the point $(c_x,c_y,r)$, circles through the origin
+form the cone $r=|c|$ and each subgroup traces a branch of a conic on it.
+
+\section{Discussion}\label{sec:disc}
+
+The lift question is a self-contained piece of Diophantine geometry attached to the first step of
+the Collatz map. Its answer has the shape one expects of a Pell problem---empty or infinite per
+class, decidable, with smallest solutions whose size varies wildly---and its two surprises are
+that the family of questions is exactly three, and that no congruence ever certifies emptiness.
+
+It should not be read as progress on the conjecture, and the reason is structural rather than
+circumstantial. Every object in this framework is a norm form: $Q_\lambda$, the Pell equation it
+reduces to, the orbital triple, the Hopf image. Norm forms are insensitive to the sign of the
+additive constant. Concretely, the whole of Sections~\ref{sec:forms}--\ref{sec:geom} applies
+verbatim to the map $n\mapsto3n-1$, changing only the sign of the intercepts $c$; and the lift
+condition depends on $c$ only through $c^2$ in the Pell norm and through congruences on $\rho$.
+Since $3x-1$ has non-trivial cycles and $3x+1$ is conjectured not to, any framework that cannot
+separate them cannot decide the conjecture. This is the mirror barrier, and the present framework
+sits squarely inside it. The intercept $C$ is the one place the $+1$ enters at all, and it enters
+squared.
+
+What the framework does offer is a dictionary. The intercept $C$ appears as the rate of approach
+to a Hopf fibre (Theorem~\ref{thm:fibres}), as the distance of a pencil point along its ray
+(Theorem~\ref{thm:pencil}), as the $y$-intercept $n^{*}=C/(1-m)$ of a stopping point line, as the
+numerator $r(w)$ of Lagarias's cycle equation, and as the Pell norm $c^2(\lambda^2-4)$ of the lift
+problem. Those are five different readings of one integer, and they are exact.
+
+\appendix
+\section{Lean formalisation}\label{app:lean}
+
+Formalised in Lean~4 against Mathlib (\texttt{lean/CollatzHopf}), with no \texttt{sorry}:
+
+\medskip
+\noindent\emph{Section~\ref{sec:forms}.} The discriminant criterion of
+Proposition~\ref{prop:three}, $\lambda^2-4<0\iff\lambda\in\{-1,0,1\}$, and the degenerate
+identities $Q_{\pm2}=(n\pm d)^2$. The three ingredients of Theorem~\ref{thm:reduction}: the
+clearing of denominators $q^2Q_\lambda(n,d)=An^2+Bn+c^2$ (stated multiplicatively as
+$qd=pn+c$, so no division is needed), the completed square, and the discriminant identity
+$B^2-4Ac^2=c^2q^2(\lambda^2-4)$. Proposition~\ref{prop:nolocal} in full, as the polynomial
+identity $q^2\bigl(W_0^2-c^2(\lambda^2-4)\bigr)=4A\cdot q^2Q_\lambda(\rho,\tilde d(\rho))$
+under the hypothesis $qW_0=2A\rho+B$. The lemma $4^{i}-1=3^{b}\Rightarrow i=1$ and the
+$\Set_3$ emptiness of Theorem~\ref{thm:set3}. That $5n^2$ is never a square for $n\ne0$, hence
+that no even $n$ lifts.
+
+\medskip
+\noindent\emph{Section~\ref{sec:geom}.} The Pythagorean identity of the orbital triple; the Hopf
+identity of Theorem~\ref{thm:hopf} for arbitrary real $n,d$ with $n^2+d^2\ne0$, that the lift
+lies on $S^3$, and that $h$ is constant along $\theta\mapsto e^{i\theta}(z_1,z_2)$; the pencil
+theorem in dot-product and centre--radius forms, the formula for $|F|^2$, the collinearity of
+pencil points, and $F=(3/10,1/10)$ for $\Set_3$.
+
+\medskip
+\noindent\emph{By kernel computation.} $241145955^2+135644600^2=276678205^2$, and the Collatz
+orbit of $241145955$ first drops to $135644600$.
+
+\medskip
+\noindent\emph{Not formalised.} The classical facts about the Hopf fibration (fibres are great
+circles; linking number $1$); part~(ii) of Proposition~\ref{prop:negative}; the
+Pythagorean-triple parametrisation used in Theorem~\ref{thm:set3}; and
+Theorem~\ref{thm:criterion}, which would need the theory of generalised Pell equations.
+
+\section{Reproducibility}
+
+Module \texttt{collatz/embeddings/hopf.py} (Hopf map, fibres, linking integral, holonomy),
+\texttt{collatz/geometry.py} (stopping circles, pencil points, ray directions), notebook
+\texttt{notebooks/20-hopf-fibration.ipynb}, and \texttt{scripts/pythagorean\_lifts/}
+(\texttt{lift\_criterion.py} implements Theorem~\ref{thm:criterion};
+\texttt{rational\_lift\_brute.py} the exhaustive search of Theorem~\ref{thm:smallest};
+\texttt{norm\_form\_lifts.py} the three-form comparison; \texttt{set13\_split.py} the
+$\Set_{13}$ mechanism). Exact arithmetic throughout; floating point appears only in figures and
+in the discretised linking integral.
+
+\begin{thebibliography}{99}
+\bibitem{Terras1976} R.~Terras, A stopping time problem on the positive integers,
+\emph{Acta Arith.} 30 (1976) 241--252.
+\bibitem{Everett1977} C.~J. Everett, Iteration of the number-theoretic function $f(2n)=n$,
+$f(2n+1)=3n+2$, \emph{Adv. Math.} 25 (1977) 42--45.
+\bibitem{Lagarias1985} J.~C. Lagarias, The $3x+1$ problem and its generalizations,
+\emph{Amer. Math. Monthly} 92 (1985) 3--23.
+\bibitem{Lagarias1990} J.~C. Lagarias, The set of rational cycles for the $3x+1$ problem,
+\emph{Acta Arith.} 56 (1990) 33--53.
+\bibitem{Hopf1931} H.~Hopf, \"Uber die Abbildungen der dreidimensionalen Sph\"are auf die
+Kugelfl\"ache, \emph{Math. Ann.} 104 (1931) 637--665.
+\bibitem{Lyons2003} D.~W. Lyons, An elementary introduction to the Hopf fibration,
+\emph{Math. Mag.} 76 (2003) 87--98.
+\bibitem{Nagell} T.~Nagell, \emph{Introduction to Number Theory}, Wiley, 1951.
+\bibitem{OEISA226607} G.~H. Morley, OEIS A226607: smallest elements of primitive cycles of the
+$3x+k$ function, 2013.
+\bibitem{OEISA122437} OEIS A122437, allowable values of the dropping time in the $3x+1$ problem.
+\bibitem{OEISA100982} OEIS A100982, number of admissible dropping words.
+\bibitem{Barina2025} D.~Barina, Improved verification limit for the convergence of the Collatz
+conjecture, \emph{J. Supercomputing} (2025).
+\bibitem{Hercher2023} C.~Hercher, There are no Collatz $m$-cycles with $m\le91$,
+\emph{J. Integer Seq.} 26 (2023), Art. 23.3.5.
+\bibitem{Thomas1} D.~Thomas, The Collatz conjecture, Pythagorean triples, and the Riemann
+hypothesis, preprint (repository).
+\bibitem{Thomas2} D.~Thomas, The geometric Collatz correspondence, preprint (repository).
+\end{thebibliography}
+
+\end{document}

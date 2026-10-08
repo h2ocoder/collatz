@@ -1,0 +1,225 @@
+====================================================================================================
+ITEM 4 -- symmetry of the integer dropping / stopping classes   (S_MAX = 8, NMAX = 2^20)
+====================================================================================================
+
+(a) Terras enumeration -------------------------------------------------------------
+stopping times computed for 2 <= n <= 1048576  (max sigma = 298, mean = 5.2256 over all n, 9.4513 over odd n; density-weighted limits in (a4))
+  s   m   k   N(s)  A100982     ceil members<=NMAX   T-words (first 4)
+  0   1   1      1     None        1     524288   0
+  1   2   3      1        1        3     262143   10
+  2   4   6      1        1        6      65536   1100
+  3   5   8      2        2        8      65536   11100 11010
+  4   7  11      3        3       11      24576   1111000 1110100 1101100
+  5   8  13      7        7       13      28672   11111000 11110100 11110010 11101100
+  6  10  16     12       12       16      12288   1111110000 1111101000 1111100100 1111011000
+  7  12  19     30       30       19       7680   111111100000 111111010000 111111001000 111111000100
+  8  13  21     85       85       21      10880   1111111100000 1111111010000 1111111001000 1111111000100
+sigma values present for n <= NMAX that are <= 21 and NOT in the spectrum: []  (empty classes k = [2, 4, 5, 7, 9, 10, 12, 14, 15, 17, 18, 20])
+ESTABLISHED on 2 <= n <= 2^20: sigma(n) = k  <=>  n mod 2^{k-s} in R_k for every k in the spectrum up to 21; orbital oddity constant (= s) in every class; |R_k| = N(s) = A100982(s); classes off the spectrum A122437 are empty.
+NOTE: 'n in Set_k iff n mod 2^k in R_k' is the lift of this (R_k mod 2^k = N(s)*2^s residues); the natural modulus is 2^{k-s}.
+
+(a2) parity vectors v in {0,1}^k (uncompressed map, 'f-words') read off every member n <= 2^20, and the literal mod-2^k statement:
+  k   s   N(s) distinct v = enumerated   ones(v) == s   lift |R mod 2^k| sigma=k <=> n%2^k in lift
+  1   0      1          1         True           True                  1                   True
+  3   1      1          1         True           True                  2                   True
+  6   2      1          1         True           True                  4                   True
+  8   3      2          2         True           True                 16                   True
+ 11   4      3          3         True           True                 48                   True
+ 13   5      7          7         True           True                224                   True
+ 16   6     12         12         True           True                768                   True
+ 19   7     30         30         True           True               3840                   True
+ 21   8     85         85         True           True              21760                   True
+ESTABLISHED on 2 <= n <= 2^20: the stopping-time-k members realise exactly the N(s) enumerated parity vectors of length k, each with s ones (orbital oddity), and sigma(n) = k <=> n mod 2^k lies in the lifted set of N(s)*2^s residues.
+
+(a3) repo library cross-check: collatz.core.stopping_time / stopping_destination and collatz.dropping.orbital_oddity agree with the vectorised computation on all 2 <= n <= 2^14 and 3000 random n <= 2^20: True (0 mismatches)
+    repo 'Stopping Modulus' count vs N(s): k=1: N=1, stopping_modulus_for_class=1 (default limit) / 1 (limit 4*2^m), _dropping_modulus_count=1; k=3: N=1, stopping_modulus_for_class=1 (default limit) / 1 (limit 4*2^m), _dropping_modulus_count=1; k=6: N=1, stopping_modulus_for_class=1 (default limit) / 1 (limit 4*2^m), _dropping_modulus_count=1; k=8: N=2, stopping_modulus_for_class=2 (default limit) / 2 (limit 4*2^m), _dropping_modulus_count=2; k=11: N=3, stopping_modulus_for_class=3 (default limit) / 3 (limit 4*2^m), _dropping_modulus_count=3; k=13: N=7, stopping_modulus_for_class=7 (default limit) / 7 (limit 4*2^m), _dropping_modulus_count=7; k=16: N=12, stopping_modulus_for_class=1 (default limit) / 12 (limit 4*2^m), _dropping_modulus_count=1; k=19: N=30, stopping_modulus_for_class=1 (default limit) / 30 (limit 4*2^m), _dropping_modulus_count=1; k=21: N=85, stopping_modulus_for_class=1 (default limit) / 85 (limit 4*2^m), _dropping_modulus_count=1
+    -> with their DEFAULT search limits (max(500, 100k) resp. max(200, 50k)) both repo heuristics return a wrong modulus count for k in [16, 19, 21] (the default limit covers fewer than 2 periods of 2^m, so the period search fails and falls back to 1); with limit 4*2^m stopping_modulus_for_class equals N(s) for every class: True.  (Library defect, flagged; not edited here.)
+
+(a4) N(s) recomputed by DP for s <= 64 (agrees with the enumeration for s <= 8 and with OEIS A100982 for s <= 16).  N(s) is a power of 2 exactly for s in [0, 1, 2, 3]; N(64) = 74131102876631444255429073.
+     Density-weighted mean stopping time sum_s k(s) N(s)/2^m(s) (s <= 400; captured mass 1 - 1.72e-13) = 5.238978 over all n, and 2*E - 1 = 9.477956 over odd n -- the latter is Wagon's constant 9.47795... (OEIS A122790), i.e. Wagon's constant is the mean over ODD n.
+
+(b) Symmetry inside Aff(Z/2^m) and inside the hyperoctahedral group ------------------------
+2-GROUP OBSTRUCTION (exact).  Every natural symmetry group of the residues mod 2^m is a 2-group: Aff(Z/2^m) (order 2^(2m-1)),
+its unit part (Z/2^m)^x, the dihedral group D_{2^m} of the regular 2^m-gon (order 2^(m+1)), and the full automorphism group of the
+binary residue tree = all 2-adic isometries mod 2^m (order 2^(2^m - 1)).  Orbits of a 2-group have 2-power size, so a transitive
+action of any of them on R_k forces N(s) = |R_k| to be a power of 2: by (a4) this happens only for s in [0, 1, 2, 3], i.e. k in {1, 3, 6, 8}.
+For every class with 4 <= s <= 64 (k = 11 .. 166) NO 2-adic / affine / dihedral / tree symmetry acts transitively on the residues.
+  k   s     N |  AffStab   kern   faith orbits(affine)         trans |    B_m|T   kern   faith orbits(B_m,T-words)    trans  perm |    B_k|f   kern   faith orbits(B_k,f-words)    trans
+  1   0     1 |        1      1       1 [1]                     True |        1      1       1 [1]                     True     1 |        1      1       1 [1]                     True
+      T-word blocks of adjacent interchangeable positions: [[0]] -> prod of symmetric groups 1 (= pure-permutation stabiliser 1: True); non-constant blocks only: 1 (= faithful B_m image 1: True); a with aR=R: [1]; dihedral (a=+-1) orbit sizes [1]; translations fixing R: 1   [0.0s]
+  3   1     1 |        2      2       1 [1]                     True |        2      2       1 [1]                     True     1 |        6      6       1 [1]                     True
+      T-word blocks of adjacent interchangeable positions: [[0], [1]] -> prod of symmetric groups 1 (= pure-permutation stabiliser 1: True); non-constant blocks only: 1 (= faithful B_m image 1: True); a with aR=R: [1]; dihedral (a=+-1) orbit sizes [1]; translations fixing R: 1   [0.0s]
+  6   2     1 |        8      8       1 [1]                     True |       24     24       1 [1]                     True     4 |      720    720       1 [1]                     True
+      T-word blocks of adjacent interchangeable positions: [[0, 1], [2, 3]] -> prod of symmetric groups 4 (= pure-permutation stabiliser 4: True); non-constant blocks only: 1 (= faithful B_m image 1: True); a with aR=R: [1]; dihedral (a=+-1) orbit sizes [1]; translations fixing R: 1   [0.0s]
+  8   3     2 |        8      4       2 [2]                     True |       24     12       2 [2]                     True     4 |     2880   1440       2 [2]                     True
+      T-word blocks of adjacent interchangeable positions: [[0, 1], [2, 3], [4]] -> prod of symmetric groups 4 (= pure-permutation stabiliser 4: True); non-constant blocks only: 2 (= faithful B_m image 2: True); a with aR=R: [1]; dihedral (a=+-1) orbit sizes [2]; translations fixing R: 1   [0.3s]
+ 11   4     3 |        4      4       1 [1, 1, 1]              False |      144     24       6 [3]                     True    24 |    40320  20160       2 [1, 2]                 False
+      T-word blocks of adjacent interchangeable positions: [[0, 1], [2, 3, 4], [5, 6]] -> prod of symmetric groups 24 (= pure-permutation stabiliser 24: True); non-constant blocks only: 6 (= faithful B_m image 6: True); a with aR=R: [1]; dihedral (a=+-1) orbit sizes [1, 1, 1]; translations fixing R: 1   [3.6s]
+ 13   5     7 |        4      4       1 [1, 1, 1, 1, 1, 1, 1]  False |       72      6      12 [1, 6]                 False    24 |     5760   2880       2 [1, 2, 2, 2]           False
+      T-word blocks of adjacent interchangeable positions: [[0, 1], [2, 3, 4], [5, 6], [7]] -> prod of symmetric groups 24 (= pure-permutation stabiliser 24: True); non-constant blocks only: 12 (= faithful B_m image 12: True); a with aR=R: [1]; dihedral (a=+-1) orbit sizes [1, 1, 1, 1, 1, 1, 1]; translations fixing R: 1   [0.9s]
+ 16   6    12 |        4      4       1 12 orbits {12x1}       False |      864     24      36 [3, 9]                 False   144 |    20160  20160       1 12 orbits {12x1}       False
+      T-word blocks of adjacent interchangeable positions: [[0, 1], [2, 3, 4], [5, 6, 7], [8, 9]] -> prod of symmetric groups 144 (= pure-permutation stabiliser 144: True); non-constant blocks only: 36 (= faithful B_m image 36: True); a with aR=R: [1]; dihedral (a=+-1) orbit sizes 12 orbits {12x1}; translations fixing R: 1   [3.5s]
+ 19   7    30 |        4      4       1 30 orbits {30x1}       False |     1728     24      72 [3, 3, 6, 18]          False   288 |    40320  20160       2 18 orbits {6x1, 12x2}  False
+      T-word blocks of adjacent interchangeable positions: [[0, 1], [2, 3, 4], [5, 6, 7], [8, 9], [10, 11]] -> prod of symmetric groups 288 (= pure-permutation stabiliser 288: True); non-constant blocks only: 72 (= faithful B_m image 72: True); a with aR=R: [1]; dihedral (a=+-1) orbit sizes 30 orbits {30x1}; translations fixing R: 1   [6.6s]
+ 21   8    85 |        4      4       1 85 orbits {85x1}       False |      864      6     144 9 orbits {1x1, 1x3, 4x6, 1x9, 1x12, 1x36} False   288 |     5760   2880       2 55 orbits {25x1, 30x2} False
+      T-word blocks of adjacent interchangeable positions: [[0, 1], [2, 3, 4], [5, 6, 7], [8, 9], [10, 11], [12]] -> prod of symmetric groups 288 (= pure-permutation stabiliser 288: True); non-constant blocks only: 144 (= faithful B_m image 144: True); a with aR=R: [1]; dihedral (a=+-1) orbit sizes 85 orbits {85x1}; translations fixing R: 1   [2.3s]
+
+(b2) stabiliser of R_k in the FULL tree-automorphism group (all 2-adic isometries mod 2^m) -- the largest 'tree symmetry':
+   k= 1 s=0 N=  1: log2|Stab| =     0, orbit sizes on R_k [1], transitive True | residue tree == parity-word prefix tree under Terras: True; affine orbits inside tree orbits: True
+   k= 3 s=1 N=  1: log2|Stab| =     1, orbit sizes on R_k [1], transitive True | residue tree == parity-word prefix tree under Terras: True; affine orbits inside tree orbits: True
+   k= 6 s=2 N=  1: log2|Stab| =    11, orbit sizes on R_k [1], transitive True | residue tree == parity-word prefix tree under Terras: True; affine orbits inside tree orbits: True
+   k= 8 s=3 N=  2: log2|Stab| =    25, orbit sizes on R_k [2], transitive True | residue tree == parity-word prefix tree under Terras: True; affine orbits inside tree orbits: True
+   k=11 s=4 N=  3: log2|Stab| =   114, orbit sizes on R_k [1, 2], transitive False | residue tree == parity-word prefix tree under Terras: True; affine orbits inside tree orbits: True
+   k=13 s=5 N=  7: log2|Stab| =   232, orbit sizes on R_k [1, 2, 2, 2], transitive False | residue tree == parity-word prefix tree under Terras: True; affine orbits inside tree orbits: True
+   k=16 s=6 N= 12: log2|Stab| =   972, orbit sizes on R_k [1, 1, 2, 2, 2, 4], transitive False | residue tree == parity-word prefix tree under Terras: True; affine orbits inside tree orbits: True
+   k=19 s=7 N= 30: log2|Stab| =  3966, orbit sizes on R_k 18 orbits, max size 2, transitive False | residue tree == parity-word prefix tree under Terras: True; affine orbits inside tree orbits: True
+   k=21 s=8 N= 85: log2|Stab| =  7907, orbit sizes on R_k 55 orbits, max size 2, transitive False | residue tree == parity-word prefix tree under Terras: True; affine orbits inside tree orbits: True
+   The Terras map residue -> parity word is a tree isomorphism (r = r' mod 2^j iff the first j parities agree), confirmed above; so 'tree symmetry' of a class is the same on residues and on words, and it is transitive only for k <= 8.
+
+(b3) brute-force cross-check of the hyperoctahedral stabilisers: all n! coordinate permutations (flips forced), word length n <= 8:
+   k= 1 T-words (length 1): brute force |Stab_B1| = 1, backtracking 1  OK
+   k= 1 f-words (length 1): brute force |Stab_B1| = 1, backtracking 1  OK
+   k= 3 T-words (length 2): brute force |Stab_B2| = 2, backtracking 2  OK
+   k= 3 f-words (length 3): brute force |Stab_B3| = 6, backtracking 6  OK
+   k= 6 T-words (length 4): brute force |Stab_B4| = 24, backtracking 24  OK
+   k= 6 f-words (length 6): brute force |Stab_B6| = 720, backtracking 720  OK
+   k= 8 T-words (length 5): brute force |Stab_B5| = 24, backtracking 24  OK
+   k= 8 f-words (length 8): brute force |Stab_B8| = 2880, backtracking 2880  OK
+   k=11 T-words (length 7): brute force |Stab_B7| = 144, backtracking 144  OK
+   k=13 T-words (length 8): brute force |Stab_B8| = 72, backtracking 72  OK
+   LEMMA (exact, s >= 1): every admissible T-word starts with 1 (3^{s_1} >= 2 forces s_1 = 1) and ends with 0 (if it ended in 1,
+   3^{s-1} >= 2^{m-1} would give 3^s >= (3/2) 2^m > 2^m); every f-word starts with 10 and ends with 0.  So coordinates are never
+   all equivalent, and the B-stabiliser always has constant columns in its kernel.  What survives is a product of symmetric groups
+   on blocks of adjacent positions where the prefix condition never binds ('blocks' above; block product = pure-permutation
+   stabiliser and non-constant-block product = faithful image, for all classes: True).
+   B_m transitive on the T-words for k in [1, 3, 6, 8, 11]; B_k transitive on the f-words (the literal parity vectors in {0,1}^k) for k in [1, 3, 6, 8];
+   faithful B_k image on the f-words, by k: {1: 1, 3: 1, 6: 1, 8: 2, 11: 2, 13: 2, 16: 1, 19: 2, 21: 2}.
+
+(b) cross-check: brute force over ALL (a,b) in Aff(Z/2^k) on the lift of R_k to Z/2^k, k <= 12 (expect 4^s * |Stab mod 2^m|):
+   k= 1: |R_k mod 2^k| =   1, |Stab_{Aff(Z/2^k)}| =      1, expected 4^0 * 1 =      1  OK
+   k= 3: |R_k mod 2^k| =   2, |Stab_{Aff(Z/2^k)}| =      8, expected 4^1 * 2 =      8  OK
+   k= 6: |R_k mod 2^k| =   4, |Stab_{Aff(Z/2^k)}| =    128, expected 4^2 * 8 =    128  OK
+   k= 8: |R_k mod 2^k| =  16, |Stab_{Aff(Z/2^k)}| =    512, expected 4^3 * 8 =    512  OK
+   k=11: |R_k mod 2^k| =  48, |Stab_{Aff(Z/2^k)}| =   1024, expected 4^4 * 4 =   1024  OK
+
+(c) The 0/1-polytopes conv(T-words) (in {0,1}^m) and conv(f-words) (the literal parity vectors, in {0,1}^k) --------------
+Groups (all exact): Isom = Euclidean symmetries of the vertex set (Hamming-labelled complete graph); Aff = affine symmetries
+(Bremner et al. 2014 invariant Gram matrix); Comb = automorphisms of the vertex-facet incidence graph (the face lattice);
+G12 = automorphisms of the graph with edges at Hamming distance 1 or 2 -- the PROXY the task asked for (distance 1 never occurs:
+constant weight s), not a polytope invariant.  Every 0/1 point is a vertex of its hull, so 'vertices' = the N(s) words.
+  k   s    N en dim |  |Isom| v-orbits Isom     |   |Aff| v-orbits Aff      |   |G12| v-orbits G12      | facets edges facet sizes    f-orbits Comb      |Comb|    VT    FT
+  1   0    1  T   0 |       1 [1]               |       1 [1]               |       1 [1]               |      -     - -              -                       -  True  True
+  1   0    1  f   0 |       1 [1]               |       1 [1]               |       1 [1]               |      -     - -              -                       -  True  True
+  3   1    1  T   0 |       1 [1]               |       1 [1]               |       1 [1]               |      -     - -              -                       -  True  True
+  3   1    1  f   0 |       1 [1]               |       1 [1]               |       1 [1]               |      -     - -              -                       -  True  True
+  6   2    1  T   0 |       1 [1]               |       1 [1]               |       1 [1]               |      -     - -              -                       -  True  True
+  6   2    1  f   0 |       1 [1]               |       1 [1]               |       1 [1]               |      -     - -              -                       -  True  True
+  8   3    2  T   1 |       2 [2]               |       2 [2]               |       2 [2]               |      -     - -              -                       -  True  True
+  8   3    2  f   1 |       2 [2]               |       2 [2]               |       2 [2]               |      -     - -              -                       -  True  True
+ 11   4    3  T   2 |       6 [3]               |       6 [3]               |       6 [3]               |      3     3 [2]            [3]                     6  True  True
+ 11   4    3  f   2 |       2 [1, 2]            |       6 [3]               |       2 [1, 2]            |      3     3 [2]            [3]                     6  True  True
+ 13   5    7  T   4 |      12 [1, 6]            |      12 [1, 6]            |      12 [1, 6]            |      6    15 [4, 5, 6]      [1, 2, 3]              12 False False
+ 13   5    7  f   4 |       2 [1, 2, 2, 2]      |      12 [1, 6]            |       2 [1, 2, 2, 2]      |      6    15 [4, 5, 6]      [1, 2, 3]              12 False False
+ 16   6   12  T   5 |      36 [3, 9]            |      36 [3, 9]            |      36 [3, 9]            |     10    39 [5, 7, 9]      [1, 3, 3, 3]           36 False False
+ 16   6   12  f   6 |       1 12 orbits, max 1  |      12 [1, 2, 3, 6]      |       1 12 orbits, max 1  |      9    42 [6, 8, 9, 10,  6 orbits, max 3        12 False False
+ 19   7   30  T   7 |      72 [3, 3, 6, 18]     |      72 [3, 3, 6, 18]     |      72 [3, 3, 6, 18]     |     13   153 [11, 18, 19, 2 6 orbits, max 3        72 False False
+ 19   7   30  f   9 |       2 18 orbits, max 2  |      12 10 orbits, max 6  |       2 18 orbits, max 2  |     14   179 [15, 18, 20, 2 11 orbits, max 3       12 False False
+ 21   8   85  T   9 |     144 9 orbits, max 36  |     144 9 orbits, max 36  |     144 9 orbits, max 36  |      -     - -              -                       -     ?     ?
+ 21   8   85  f  12 |       2 55 orbits, max 2  |      12 31 orbits, max 6  |       2 55 orbits, max 2  |      -     - -              -                       -     ?     ?
+Vertex-transitive classes (k): Isom  T [1, 3, 6, 8, 11], f [1, 3, 6, 8] | Aff  T [1, 3, 6, 8, 11], f [1, 3, 6, 8, 11] | Comb (face lattice; only where facets were computed)  T [1, 3, 6, 8, 11], f [1, 3, 6, 8, 11]
+('?' = facets not computed (dimension / size limits); VT/FT = combinatorially vertex- / facet-transitive.)
+Classes with ANY vertex-transitive class polytope, (N, dim): {1: (1, 0), 3: (1, 0), 6: (1, 0), 8: (2, 1), 11: (3, 2)}.  These are a point (k = 1, 3, 6), a segment (k = 8) and a triangle (k = 11): equilateral in the T-encoding (Hamming distances [2]), isosceles in the f-encoding (distances [2, 4]; Euclidean group Z/2, but affinely and combinatorially a triangle).  A point, a segment and an equilateral triangle are regular, hence trivially 'noble'; no class with N(s) >= 7 (k >= 13) has a vertex-transitive polytope under any of the four groups (computed to k = 21).
+
+(d) Paper 2 geometry: stopping points, coaxal pencil, rays --------------------------------------
+Within a Stopping Modulus (k, s, C): d = m n + C with m = 3^s/2^(k-s); S(n) = (C,C) + n (m-1, m); F = C G(m) (repo: stopping_pencil_point).
+k= 1 s= 0 m=1/2       ray angle  45.00000 deg  intercepts C*2^m = [0]  reflection-symmetric: True  | checks: affine True, progression True, Thales True, F==lib True, angles positive & decreasing degenerate (C = 0, F = 0, parabolic pencil), exact tan^2(theta) decreasing degenerate, all members > n_F True, first>n*: True
+k= 3 s= 1 m=3/4       ray angle  18.43495 deg  intercepts C*2^m = [1]  reflection-symmetric: True  | checks: affine True, progression True, Thales True, F==lib True, angles positive & decreasing True, exact tan^2(theta) decreasing True, all members > n_F True, first>n*: True
+k= 6 s= 2 m=9/16      ray angle  37.87498 deg  intercepts C*2^m = [5]  reflection-symmetric: True  | checks: affine True, progression True, Thales True, F==lib True, angles positive & decreasing True, exact tan^2(theta) decreasing True, all members > n_F True, first>n*: True
+k= 8 s= 3 m=27/32     ray angle  10.49148 deg  intercepts C*2^m = [19, 23]  reflection-symmetric: True  | checks: affine True, progression True, Thales True, F==lib True, angles positive & decreasing True, exact tan^2(theta) decreasing True, all members > n_F True, first>n*: True
+k=11 s= 4 m=81/128    ray angle  30.12432 deg  intercepts C*2^m = [65, 73, 85]  reflection-symmetric: False  | checks: affine True, progression True, Thales True, F==lib True, angles positive & decreasing True, exact tan^2(theta) decreasing True, all members > n_F True, first>n*: True
+k=13 s= 5 m=243/256   ray angle   3.06229 deg  intercepts C*2^m = [211, 227, 251, 259, 283, 287, 319]  reflection-symmetric: False  | checks: affine True, progression True, Thales True, F==lib True, angles positive & decreasing True, exact tan^2(theta) decreasing True, all members > n_F True, first>n*: True
+k=16 s= 6 m=729/1024  ray angle  22.03140 deg  intercepts C*2^m = [665, 697, 745, 761, 809, 817, 881, 905]...  reflection-symmetric: False  | checks: affine True, progression True, Thales True, F==lib True, angles positive & decreasing True, exact tan^2(theta) decreasing True, all members > n_F True, first>n*: True
+k=19 s= 7 m=2187/4096 ray angle  41.11723 deg  intercepts C*2^m = [2059, 2123, 2219, 2251, 2347, 2363, 2491, 2507]...  reflection-symmetric: False  | checks: affine True, progression True, Thales True, F==lib True, angles positive & decreasing True, exact tan^2(theta) decreasing True, all members > n_F True, first>n*: True
+k=21 s= 8 m=6561/8192 ray angle  13.96019 deg  intercepts C*2^m = [6305, 6433, 6625, 6689, 6881, 6913, 7169, 7201]...  reflection-symmetric: False  | checks: affine True, progression True, Thales True, F==lib True, angles positive & decreasing True, exact tan^2(theta) decreasing True, all members > n_F True, first>n*: True
+Ray arrangement (k >= 3, 8 rays): angles in [3.06229, 41.11723] deg (sector of width 38.05494 < 180: no rotation maps it to itself); reflection-symmetric about its bisector: False
+EXACT (sympy): G(m) = (m/(2*m**2 - 2*m + 1), -(m - 1)/(2*m**2 - 2*m + 1)), i.e. the ray is the NORMAL (m, 1 - m) of the stopping-point line L (direction (m-1, m)); tan phi = -(m - 1)/m, d/dm = -1/m**2 < 0.  Library pencil_ray_direction == (m, 1-m)/(2m^2-2m+1) for every class: True.
+So phi = arctan(1/m - 1) = arctan(2^(k-s)/3^s - 1) decreases strictly from 45 deg (m -> 1/2) to 0 (m -> 1) [grid check: True, 44.9971 -> 0.0014 deg]; with m_s = 2^({s log2 3} - 1) equidistributed in (1/2, 1) (log2 3 irrational) the ray angles are dense in (0, 45) deg.
+k=1 (even n): m = 1/2, C = 0, F = 0: the pencil degenerates to circles mutually tangent at 0 (parabolic pencil); excluded from the ray count.
+
+Transitive groups on the three objects (exact statements, verified above):
+ (o)  Cardinality: Set_k is infinite, so no finite group acts transitively on it, in any action whatsoever.  The question is only
+      which INFINITE group does, and whether a finite group acts transitively on a finite object attached to the class.
+ (i)  Stopping points of one modulus (residue rho mod 2^m): {S_0 + t*Delta : t = 0,1,2,...}, Delta = (3^s - 2^m, 3^s) in Z^2 -- a
+      one-sided arithmetic progression on the line L (checked on every member <= 2^20).  It is an orbit of the translation SEMIGROUP
+      t -> t+1; its Euclidean symmetry group is the 2-element group {id, reflection in L}, which fixes every point (so acts trivially).
+      The two-sided extension (t in Z) has symmetry group D_inf x Z/2 (translations by Delta, point reflections, reflection in L),
+      transitive through its infinite translation subgroup Z; every finite subgroup has orbits of size <= 2.
+ (ii) Stopping Circles of one modulus: all pass through 0 and F (Thales; checked), a discrete subfamily of that elliptic pencil.
+      The Mobius and anti-Mobius maps preserving the pencil permute {0, F}; after sending 0 -> 0, F -> infinity they become
+      z -> lambda z or lambda/conj(z) etc., and act on the pencil parameter (angle of the image line, mod pi) through O(2).
+      EXACT: the triangle 0, F, S(n) has a right angle at F, so the circle with diameter [0, S(n)] has parameter theta_n with
+      tan^2 theta_n = |F|^2 / ((n - n_F)^2 |(m-1, m)|^2),  n_F = -C(2m-1)/(2m^2-2m+1) <= 0 < n  (checked for every modulus above).
+      So theta_n decreases strictly to 0 as n runs through the modulus, and cot theta_n is an arithmetic progression in t.
+      An element of O(2) preserving a subset of (0, pi/2) that accumulates only at 0 must fix 0 and cannot reflect, hence is the
+      identity on the pencil: the conformal stabiliser of the family fixes EVERY circle of it (it contains the hyperbolic maps fixing
+      0 and F and the reflection in the perpendicular bisector of [0, F], all acting trivially on the family).  The index shift
+      t -> t+1 is the parabolic map cot theta -> cot theta + const of the pencil's projective line: transitive (Z-action), but not
+      induced by any Mobius map of the plane preserving the pencil (those act by rotations/reflections of theta).
+      k = 1 (even n, C = 0, F = 0): the circles all touch at 0 (parabolic pencil); after inversion they are parallel lines at
+      positions proportional to 1/n, and again only the identity preserves the family.
+ (iii) Rays: one ray per class, the normal direction (m, 1 - m) of L with m = 3^s/2^(k-s) = 2^({s log2 3} - 1) in (1/2, 1), angle
+      phi = arctan(1/m - 1) in (0, 45) deg, dense as k -> infinity; every finite sub-arrangement lies in a sector of width < 45 deg, so
+      no rotation preserves it, and reflection symmetry about its bisector fails for the computed arrangement (above).  Along one
+      ray the pencil points sit at |F| = C / sqrt(2m^2 - 2m + 1), C 2^m = cycle-equation numerators (OEIS A226607; Lagarias 1990);
+      that intercept set is reflection-symmetric for k in [3, 6, 8] and no other computed class.
+ Conclusion (established): in each of the three geometric incarnations the repo uses, a dropping class or modulus is an orbit of
+ an infinite cyclic (translation / parabolic) action and its finite symmetry is trivial or acts trivially; never an orbit of a
+ finite point group.  This is the opposite of a noble polyhedron's structure.
+
+(e) What a 'polyhedron class' could honestly mean: three constructions, tested -----------------------
+(e1) A class as a vertex subset of the regular 2^m-gon (residues mod 2^m), with the cyclic group <a> of multiplication by a fixed
+     odd a acting.  For a in {-1, 3, 5}: is aR_k = R_k?  is R_k a union of <a>-orbits?  (|<a>-orbit meeting R_k| vs |its part in R_k|)
+     k= 1 N=  1  a=-1: = 1 mod 2 (trivial) | a=3: = 1 mod 2 (trivial) | a=5: = 1 mod 2 (trivial)
+     k= 3 N=  1  a=-1: |orbit of the set| 2, aR=R False, union of <a>-orbits False, meets [(1, 2)] | a=3: |orbit of the set| 2, aR=R False, union of <a>-orbits False, meets [(1, 2)] | a=5: = 1 mod 4 (trivial)
+     k= 6 N=  1  a=-1: |orbit of the set| 2, aR=R False, union of <a>-orbits False, meets [(1, 2)] | a=3: |orbit of the set| 4, aR=R False, union of <a>-orbits False, meets [(1, 4)] | a=5: |orbit of the set| 4, aR=R False, union of <a>-orbits False, meets [(1, 4)]
+     k= 8 N=  2  a=-1: |orbit of the set| 2, aR=R False, union of <a>-orbits False, meets [(1, 2), (1, 2)] | a=3: |orbit of the set| 8, aR=R False, union of <a>-orbits False, meets [(1, 8), (1, 8)] | a=5: |orbit of the set| 8, aR=R False, union of <a>-orbits False, meets [(2, 8)]
+     k=11 N=  3  a=-1: |orbit of the set| 2, aR=R False, union of <a>-orbits False, meets [(1, 2), (1, 2), (1, 2)] | a=3: |orbit of the set| 32, aR=R False, union of <a>-orbits False, meets [(2, 32), (1, 32)] | a=5: |orbit of the set| 32, aR=R False, union of <a>-orbits False, meets [(3, 32)]
+     k=13 N=  7  a=-1: |orbit of the set| 2, aR=R False, union of <a>-orbits False, meets 7 orbits, all partial: True | a=3: |orbit of the set| 64, aR=R False, union of <a>-orbits False, meets [(5, 64), (2, 64)] | a=5: |orbit of the set| 64, aR=R False, union of <a>-orbits False, meets [(7, 64)]
+     k=16 N= 12  a=-1: |orbit of the set| 2, aR=R False, union of <a>-orbits False, meets 12 orbits, all partial: True | a=3: |orbit of the set| 256, aR=R False, union of <a>-orbits False, meets [(9, 256), (3, 256)] | a=5: |orbit of the set| 256, aR=R False, union of <a>-orbits False, meets [(12, 256)]
+     k=19 N= 30  a=-1: |orbit of the set| 2, aR=R False, union of <a>-orbits False, meets 30 orbits, all partial: True | a=3: |orbit of the set| 1024, aR=R False, union of <a>-orbits False, meets [(23, 1024), (7, 1024)] | a=5: |orbit of the set| 1024, aR=R False, union of <a>-orbits False, meets [(30, 1024)]
+     k=21 N= 85  a=-1: |orbit of the set| 2, aR=R False, union of <a>-orbits False, meets 85 orbits, all partial: True | a=3: |orbit of the set| 2048, aR=R False, union of <a>-orbits False, meets [(66, 2048), (19, 2048)] | a=5: |orbit of the set| 2048, aR=R False, union of <a>-orbits False, meets [(85, 2048)]
+     Classes with aR_k = R_k for some a != 1 mod 2^m in {-1, 3, 5}: [].  The orbit {a^j R_k} of the SET is transitive by construction (a tautology, not a symmetry of the class).  With the 2-group obstruction of (b) [no affine, dihedral or tree symmetry is transitive once N(s) is not a power of 2, i.e. s >= 4 up to s = 64]:
+     VERDICT (e1): REFUTED as a source of transitive symmetry for every class with k >= 11; transitive only in the trivial cases N <= 2 (k <= 8).
+(e2) The parity-word set (T-words) under the cyclic shift of positions (Z/m acting on the m-cube):
+     k= 1: closed under shift: True; necklaces hit 1 of 1 (weight-0 necklaces of length 1); admissible words per necklace max 1; orbit sizes [1]
+     k= 3: closed under shift: False; necklaces hit 1 of 1 (weight-1 necklaces of length 2); admissible words per necklace max 1; orbit sizes [2]
+     k= 6: closed under shift: False; necklaces hit 1 of 2 (weight-2 necklaces of length 4); admissible words per necklace max 1; orbit sizes [4]
+     k= 8: closed under shift: False; necklaces hit 2 of 2 (weight-3 necklaces of length 5); admissible words per necklace max 1; orbit sizes [5]
+     k=11: closed under shift: False; necklaces hit 3 of 5 (weight-4 necklaces of length 7); admissible words per necklace max 1; orbit sizes [7]
+     k=13: closed under shift: False; necklaces hit 7 of 7 (weight-5 necklaces of length 8); admissible words per necklace max 1; orbit sizes [8]
+     k=16: closed under shift: False; necklaces hit 12 of 22 (weight-6 necklaces of length 10); admissible words per necklace max 1; orbit sizes [10]
+     k=19: closed under shift: False; necklaces hit 30 of 66 (weight-7 necklaces of length 12); admissible words per necklace max 1; orbit sizes [12]
+     k=21: closed under shift: False; necklaces hit 85 of 99 (weight-8 necklaces of length 13); admissible words per necklace max 1; orbit sizes [13]
+     LEMMA (cycle-lemma type; exact): each necklace contains AT MOST ONE admissible word.  Proof: with steps +log2(3) - 1 (for 1) and
+     -1 (for 0), prefix sums P_i, total S = s log2 3 - m in (-1, 0); a rotation starting at j is admissible iff P_j < P_{j+i} for
+     0 < i < m (periodic extension P_{l+m} = P_l + S).  Two admissible starts j1 < j2 < j1 + m would give P_j1 < P_j2 < P_{j1+m} = P_j1 + S < P_j1.
+     Hence N(s) <= #necklaces = C(m,s)/m when gcd(m,s) = 1 -- this is Winkler's upper bound C(floor(s log2 3), s-1)/s quoted in OEIS
+     A100982 (prior art; Dvoretzky-Motzkin / Raney cycle lemma).  Equality N(s) = #necklaces (every necklace hit) for s <= 64 exactly at
+     s = [1, 3, 5, 17, 29, 41] (2^m/3^s there: ['1.3333', '1.1852', '1.0535', '1.0393', '1.0253', '1.0115']).
+     OBSERVATION (s <= 64, not proved here): these are exactly the s at which m - s log2 3 reaches a new record minimum, i.e. m/s is a best upper approximation of log2 3 (2/1, 5/3, 8/5, 27/17, 46/29, 65/41): equal to the equality set: True.
+     VERDICT (e2): the class is never closed under the shift for s >= 1 (first bit 1, last bit 0): REFUTED as a symmetry.  The class is a partial transversal of the Z/m-orbits (one word per hit necklace): each necklace is a regular m-gon's worth of words on which Z/m acts simply transitively, but those orbits are not the class.
+(e3) The (k,s) rays (and pencil points) under a dihedral symmetry of the ray arrangement: rotation impossible (all rays in a sector of width < 45 deg), reflection about the bisector False -> a regular star of rays is impossible: REFUTED.
+(note) Orbit decomposition of conv(T-words) under its isometry group (each orbit spans a vertex-transitive polytope BY CONSTRUCTION -- a tautology, listed only so the pieces are on record):
+     k= 1: (point: 1 vertices, dim 0)
+     k= 3: (point: 1 vertices, dim 0)
+     k= 6: (point: 1 vertices, dim 0)
+     k= 8: (Delta1: 2 vertices, dim 1)
+     k=11: (Delta2: 3 vertices, dim 2, 3 facets of sizes [2], facet orbits [3], Hamming distances [2])
+     k=13: (point: 1 vertices, dim 0); (Delta2 x Delta1: 6 vertices, dim 3, 5 facets of sizes [3, 4], facet orbits [2, 3], Hamming distances [2, 4])
+     k=16: (Delta2: 3 vertices, dim 2, 3 facets of sizes [2], facet orbits [3], Hamming distances [2]); (Delta2 x Delta2: 9 vertices, dim 4, 6 facets of sizes [6], facet orbits [6], Hamming distances [2, 4])
+     k=19: (Delta2: 3 vertices, dim 2, 3 facets of sizes [2], facet orbits [3], Hamming distances [2]); (Delta2: 3 vertices, dim 2, 3 facets of sizes [2], facet orbits [3], Hamming distances [2]); (Delta2 x Delta1: 6 vertices, dim 3, 5 facets of sizes [3, 4], facet orbits [2, 3], Hamming distances [2, 4]); (Delta2 x Delta2 x Delta1: 18 vertices, dim 5, 8 facets of sizes [9, 12], facet orbits [2, 6], Hamming distances [2, 4, 6])
+     k=21: (point: 1 vertices, dim 0); (Delta2: 3 vertices, dim 2, 3 facets of sizes [2], facet orbits [3], Hamming distances [2]); (Delta2 x Delta1: 6 vertices, dim 3, 5 facets of sizes [3, 4], facet orbits [2, 3], Hamming distances [2, 4]); (Delta2 x Delta1: 6 vertices, dim 3, 5 facets of sizes [3, 4], facet orbits [2, 3], Hamming distances [2, 4]); (Delta2 x Delta1: 6 vertices, dim 3, 5 facets of sizes [3, 4], facet orbits [2, 3], Hamming distances [2, 4]); (Delta2 x Delta1: 6 vertices, dim 3, 5 facets of sizes [3, 4], facet orbits [2, 3], Hamming distances [2, 4]) ...
+     Every piece is a product of regular simplices (block product structure of (b)): True.  Pieces that are vertex- AND facet-transitive ('noble' in their own dimension), with the classes k containing them: {'Delta2 (dim 2)': [11, 16, 19, 21], 'Delta2 x Delta2 (dim 4)': [16, 21]}.  3-dimensional pieces (shape, facet orbit sizes): [('Delta2 x Delta1', '[2, 3]')] -- none is facet-transitive, so no noble POLYHEDRON arises even as a piece (k <= 21).
+
+figure written: C:\repos\collatz\scripts\noble\dropping_symmetry_pencil.png
+json written; total runtime 41.9s

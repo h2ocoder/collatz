@@ -1,0 +1,46 @@
+(1) q=(2, 4, 3, 0) N=29 angle=136.397 deg: orbit of (-2,1,0) closes=True length=5: [(-2, 1, 0), (0, -2, 1), (-1, 0, -2), (-1, 0, 2), (0, -2, -1)]
+(1) q=(2, 5, 4, 0) N=45 angle=145.308 deg: orbit of (-2,1,0) closes=True length=5: [(-2, 1, 0), (0, -2, 1), (-1, 0, -2), (-1, 0, 2), (0, -2, -1)]
+    same cycle for both q: True
+(2) |K1| = 12, |M1| = 12, K1 == M1: False, |K1 & M1| = 0
+    cycle subset of K1 (Koca x=1): True; cycle meets M1 (literal cyclic(0,+-1,+-2)): 0 points
+    |T_h| = 24; T_h-orbit of the cycle's vertex set == K1: True
+    O_h elements mapping M1 onto K1: 24 (determinants [-1, 1]); e.g. ((0, 2, 1), (1, 1, 1))
+    lattice_3d.phi_substitution's vertex test {sorted|v|} == {(0,1,2)} holds for K1: True, for M1: True
+(3) n=1 x=1/1 a1=1 -> (a1+a2, a2, 0) = (2, 1, 0)  listed (2, 1, 0)
+(3) n=2 x=2/1 a1=1 -> (a1+a2, a2, 0) = (3, 2, 0)  listed (3, 2, 0)
+(3) n=3 x=3/2 a1=2 -> (a1+a2, a2, 0) = (5, 3, 0)  listed (5, 3, 0)
+(3) n=4 x=5/3 a1=3 -> (a1+a2, a2, 0) = (8, 5, 0)  listed (8, 5, 0)
+    eq. (54) reproduced: True
+(4) regular icosahedron cyclic(+-phi,+-1,0): 30 edges of length 2, 20 triangles
+    2 -> phi on K1: edge lengths min 2.000000000000 max 2.000000000000 (regular: True)
+(5)-(7) ladder n: (p,q)=(F_{n+2},F_{n+1});  edge spread, RMS(same frame), RMS(Procrustes, reflections allowed), spread*q^2, RMS*q^2;  dual: #V, normal-parallel defect, edge spread;  icosidodeca: #V, 2*mid integral, #E, edge spread
+  n= 1 (      2,      1) spread 2.247e-01 rms 8.990e-02 proc 8.990e-02 | s*q^2 0.224745 r*q^2 0.089896 | dual 20 2.2e-16 3.093e-01 | id 30 True 60 2.247e-01
+  n= 2 (      3,      2) spread 6.904e-02 rms 3.443e-02 proc 3.443e-02 | s*q^2 0.276180 r*q^2 0.137706 | dual 20 0.0e+00 1.533e-01 | id 30 True 60 6.904e-02
+  n= 3 (      5,      3) spread 2.740e-02 rms 1.315e-02 proc 1.315e-02 | s*q^2 0.246621 r*q^2 0.118393 | dual 20 1.1e-16 4.876e-02 | id 30 True 60 2.740e-02
+  n= 4 (      8,      5) spread 1.015e-02 rms 5.025e-03 proc 5.025e-03 | s*q^2 0.253814 r*q^2 0.125624 | dual 20 0.0e+00 1.929e-02 | id 30 True 60 1.015e-02
+  n= 5 (     13,      8) spread 3.899e-03 rms 1.919e-03 proc 1.919e-03 | s*q^2 0.249514 r*q^2 0.122840 | dual 20 1.1e-16 7.186e-03 | id 30 True 60 3.899e-03
+  n= 6 (     21,     13) spread 1.483e-03 rms 7.331e-04 proc 7.331e-04 | s*q^2 0.250556 r*q^2 0.123900 | dual 20 1.1e-16 2.759e-03 | id 30 True 60 1.483e-03
+  n= 7 (     34,     21) spread 5.667e-04 rms 2.800e-04 proc 2.800e-04 | s*q^2 0.249929 r*q^2 0.123495 | dual 20 0.0e+00 1.050e-03 | id 30 True 60 5.667e-04
+  n= 8 (     55,     34) spread 2.163e-04 rms 1.070e-04 proc 1.070e-04 | s*q^2 0.250081 r*q^2 0.123650 | dual 20 0.0e+00 4.013e-04 | id 30 True 60 2.163e-04
+  n= 9 (     89,     55) spread 8.264e-05 rms 4.086e-05 proc 4.086e-05 | s*q^2 0.249990 r*q^2 0.123590 | dual 20 0.0e+00 1.532e-04 | id 30 True 60 8.264e-05
+  n=10 (    144,     89) spread 3.156e-05 rms 1.561e-05 proc 1.561e-05 | s*q^2 0.250012 r*q^2 0.123613 | dual 20 2.2e-16 5.853e-05 | id 30 True 60 3.156e-05
+  n=11 (    233,    144) spread 1.206e-05 rms 5.961e-06 proc 5.961e-06 | s*q^2 0.249998 r*q^2 0.123604 | dual 20 0.0e+00 2.235e-05 | id 30 True 60 1.206e-05
+  n=12 (    377,    233) spread 4.605e-06 rms 2.277e-06 proc 2.277e-06 | s*q^2 0.250002 r*q^2 0.123608 | dual 20 2.2e-16 8.538e-06 | id 30 True 60 4.605e-06
+  n=16 (   2584,   1597) spread 9.802e-08 rms 4.847e-08 proc 4.847e-08 | s*q^2 0.250000 r*q^2 0.123607 | dual 20 1.1e-16 1.817e-07 | id 30 True 60 9.802e-08
+  n=20 (  17711,  10946) spread 2.087e-09 rms 1.032e-09 proc 1.032e-09 | s*q^2 0.250000 r*q^2 0.123607 | dual 20 2.2e-16 3.869e-09 | id 30 True 60 2.087e-09
+  n=24 ( 121393,  75025) spread 4.441e-11 rms 2.196e-11 proc 2.196e-11 | s*q^2 0.250000 r*q^2 0.123607 | dual 20 0.0e+00 8.235e-11 | id 30 True 60 4.441e-11
+    predicted limit of spread*q^2 = (sqrt5/4) * (1/sqrt5) = 0.25 ; observed n=24: 0.250000
+done 0.05 s
+--- literature re-read by the verifier in this session (WebFetch; arXiv PDF via pypdf) ---
+Koca et al. arXiv:1506.04600 full text (30 pp): Sect. 4.4 eq. (53)-(54) list x = 1, 2, 3/2, 5/3 -> cyclic(+-2,+-1,0),
+  (+-3,+-2,0), (+-5,+-3,0), (+-8,+-5,0) [reproduced above]; pyritohedron: one sentence 'similar consideration can be made'
+  (no list); pseudoicosidodecahedron: parametric eq. (55) as edge midpoints, regular at x = tau, one rational example
+  x = 3/2 (Fig. 19b); Discussion asserts the three Fibonacci sequences approach the regular polyhedra.  No rates, no
+  star/noble polyhedra, no dynamics.  Koca does not cite Baez, Goucher or Jessen.
+Baez, This Week's Finds Week 241 = 20 Nov 2006 (NOT 2011): Fibonacci dodecahedra with face normals (B,A,0), credited to
+  N. Elkies and J. Dolan; the 12 vectors cyclic(+-2,+-1,0) as corners of an icosahedron; replacing 2 by the golden
+  ratio gives the regular icosahedron; by duality the icosahedron vertices are Miller indices of the dodecahedron.
+Baez, 'Fool's Gold', Azimuth, 12 Sep 2011: 2/1 and 3/2 pyritohedra in pyrite; comment by J. Kjellman citing Hintze:
+  forms (5.3.0), (13.8.0) observed; references Angell & Moore 'Projections of cubic crystals' (IUCr).
+Goucher, cp4space, 22 Sep 2013: icosahedron = hull of even perms of (+-x,+-y,0), dodecahedron from (x,z,0),(y,y,y),
+  consecutive Fibonacci; quality = normalised edge-length variance; optimality conjectured; no rates, no star polyhedra.

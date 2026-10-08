@@ -1,0 +1,193 @@
+====================================================================================================
+1. TIER-3 DIRECTION RULES, independent re-implementation, R = 40 and R = 80
+====================================================================================================
+mu coprime to lam, 1 < N(mu) <= 40: 56, norms [5, 9, 13, 17, 25, 29, 37]
+v_lam(mu + rho) over the 56 rules: {3: 32, 4: 16, 5: 8}  (>= 3 everywhere: tier 3)
+
+       mu rho   N |  conv40 ncyc ncls |  conv80 ncyc ncls | json40 json80 (conv, ncyc, ncls)
+    -2-1i  -i   5 |  100.0%    1    1 |  100.0%    1    1 |  100.0%   1  1   100.0%   1  1
+    -2+1i   i   5 |  100.0%    4    1 |  100.0%    4    1 |  100.0%   4  1   100.0%   4  1
+    -1-2i  -1   5 |  100.0%    1    1 |  100.0%    1    1 |  100.0%   1  1   100.0%   1  1
+    -1+2i  -1   5 |  100.0%    4    1 |  100.0%    4    1 |  100.0%   4  1   100.0%   4  1
+     1-2i   1   5 |  100.0%    2    1 |  100.0%    2    1 |  100.0%   2  1   100.0%   2  1
+     1+2i   1   5 |  100.0%    1    1 |  100.0%    1    1 |  100.0%   1  1   100.0%   1  1
+     2-1i  -i   5 |  100.0%    2    1 |  100.0%    2    1 |  100.0%   2  1   100.0%   2  1
+     2+1i   i   5 |  100.0%    1    1 |  100.0%    1    1 |  100.0%   1  1   100.0%   1  1
+    -3+0i  -1   9 |  100.0%   10    5 |  100.0%   10    5 |  100.0%  10  5   100.0%  10  5
+     0-3i  -i   9 |  100.0%    5    5 |  100.0%    5    5 |  100.0%   5  5   100.0%   5  5
+     0+3i   i   9 |  100.0%    5    5 |  100.0%    5    5 |  100.0%   5  5   100.0%   5  5
+     3+0i   1   9 |  100.0%   12    5 |  100.0%   12    5 |  100.0%  12  5   100.0%  12  5
+    -3-2i   1  13 |  100.0%    7    4 |  100.0%    7    4 |  100.0%   7  4   100.0%   7  4
+    -3+2i   1  13 |  100.0%    7    4 |  100.0%    7    4 |  100.0%   7  4   100.0%   7  4
+    -2-3i   i  13 |  100.0%    4    4 |  100.0%    4    4 |  100.0%   4  4   100.0%   4  4
+    -2+3i  -i  13 |  100.0%   10    4 |  100.0%   10    4 |  100.0%  10  4   100.0%  10  4
+     2-3i   i  13 |  100.0%    8    4 |  100.0%    8    4 |  100.0%   8  4   100.0%   8  4
+     2+3i  -i  13 |  100.0%    4    4 |  100.0%    4    4 |  100.0%   4  4   100.0%   4  4
+     3-2i  -1  13 |  100.0%    5    4 |  100.0%    5    4 |  100.0%   5  4   100.0%   5  4
+     3+2i  -1  13 |  100.0%    7    4 |  100.0%    7    4 |  100.0%   7  4   100.0%   7  4
+    -4-1i   i  17 |   59.3%    5    2 |   50.1%    5    2 |   59.3%   5  2    50.1%   5  2
+    -4+1i  -i  17 |   59.0%    6    2 |   50.4%    6    2 |   59.0%   6  2    50.4%   6  2
+    -1-4i   1  17 |   58.5%    5    2 |   50.0%    5    2 |   58.5%   5  2    50.0%   5  2
+    -1+4i   1  17 |   57.9%    2    2 |   50.6%    2    2 |   57.9%   2  2    50.6%   2  2
+     1-4i  -1  17 |   58.9%    2    2 |   49.9%    2    2 |   58.9%   2  2    49.9%   2  2
+     1+4i  -1  17 |   58.2%    5    2 |   50.1%    5    2 |   58.2%   5  2    50.1%   5  2
+     4-1i   i  17 |   57.9%    4    2 |   49.8%    4    2 |   57.9%   4  2    49.8%   4  2
+     4+1i  -i  17 |   57.7%    3    2 |   50.0%    3    2 |   57.7%   3  2    50.0%   3  2
+    -5+0i   1  25 |   23.9%   31   20 |   13.6%   31   20 |   23.9%  31 20    13.6%  31 20
+    -4-3i  -i  25 |    6.5%    4    1 |    3.1%    4    1 |    6.5%   4  1     3.1%   4  1
+    -4+3i   i  25 |    7.0%    1    1 |    3.2%    1    1 |    7.0%   1  1     3.2%   1  1
+    -3-4i  -1  25 |    6.6%    4    1 |    3.0%    4    1 |    6.6%   4  1     3.0%   4  1
+    -3+4i  -1  25 |    6.9%    1    1 |    3.1%    1    1 |    6.9%   1  1     3.1%   1  1
+     0-5i   i  25 |   23.5%   33   20 |   13.2%   33   20 |   23.5%  33 20    13.2%  33 20
+     0+5i  -i  25 |   24.0%   59   20 |   13.5%   59   20 |   24.0%  59 20    13.5%  59 20
+     3-4i   1  25 |    7.0%    1    1 |    3.2%    1    1 |    7.0%   1  1     3.2%   1  1
+     3+4i   1  25 |    6.9%    2    1 |    3.2%    2    1 |    6.9%   2  1     3.2%   2  1
+     4-3i  -i  25 |    6.4%    1    1 |    3.1%    1    1 |    6.4%   1  1     3.1%   1  1
+     4+3i   i  25 |    7.0%    2    1 |    3.3%    2    1 |    7.0%   2  1     3.3%   2  1
+     5+0i  -1  25 |   23.9%   29   20 |   13.6%   29   20 |   23.9%  29 20    13.6%  29 20
+    -5-2i  -1  29 |    0.0%    0    0 |    0.0%    0    0 |    0.0%   0  0     0.0%   0  0
+    -5+2i  -1  29 |    0.0%    0    0 |    0.0%    0    0 |    0.0%   0  0     0.0%   0  0
+    -2-5i  -i  29 |    0.0%    0    0 |    0.0%    0    0 |    0.0%   0  0     0.0%   0  0
+    -2+5i   i  29 |    0.0%    0    0 |    0.0%    0    0 |    0.0%   0  0     0.0%   0  0
+     2-5i  -i  29 |    0.0%    0    0 |    0.0%    0    0 |    0.0%   0  0     0.0%   0  0
+     2+5i   i  29 |    0.0%    0    0 |    0.0%    0    0 |    0.0%   0  0     0.0%   0  0
+     5-2i   1  29 |    0.0%    0    0 |    0.0%    0    0 |    0.0%   0  0     0.0%   0  0
+     5+2i   1  29 |    0.0%    0    0 |    0.0%    0    0 |    0.0%   0  0     0.0%   0  0
+    -6-1i  -i  37 |    1.5%    2    1 |    0.6%    2    1 |    1.5%   2  1     0.6%   2  1
+    -6+1i   i  37 |    1.4%    1    1 |    0.5%    1    1 |    1.4%   1  1     0.5%   1  1
+    -1-6i  -1  37 |    1.3%    1    1 |    0.6%    1    1 |    1.3%   1  1     0.6%   1  1
+    -1+6i  -1  37 |    1.3%    2    1 |    0.5%    2    1 |    1.3%   2  1     0.5%   2  1
+     1-6i   1  37 |    1.3%    2    1 |    0.6%    2    1 |    1.3%   2  1     0.6%   2  1
+     1+6i   1  37 |    1.3%    1    1 |    0.5%    1    1 |    1.3%   1  1     0.5%   1  1
+     6-1i  -i  37 |    1.4%    1    1 |    0.5%    1    1 |    1.4%   1  1     0.5%   1  1
+     6+1i   i  37 |    1.3%    2    1 |    0.5%    2    1 |    1.3%   2  1     0.5%   2  1
+(66s)  max |difference| vs JSON: {'conv40': 0.0, 'ncyc40': 0.0, 'ncls40': 0.0, 'conv80': 0.0, 'ncyc80': 0.0, 'ncls80': 0.0}
+mismatching rules: 0
+
+by norm (mean / min / max over the rules of that norm):
+   N  N/16 | conv R=40 mean[min,max] | conv R=80 mean[min,max] | ncyc40 range ncls40 range
+   5  0.31 |  100.0% [100.0, 100.0] |  100.0% [100.0, 100.0] |       (1, 4)       (1, 1)
+   9  0.56 |  100.0% [100.0, 100.0] |  100.0% [100.0, 100.0] |      (5, 12)       (5, 5)
+  13  0.81 |  100.0% [100.0, 100.0] |  100.0% [100.0, 100.0] |      (4, 10)       (4, 4)
+  17  1.06 |   58.4% [ 57.7,  59.3] |   50.1% [ 49.8,  50.6] |       (2, 6)       (2, 2)
+  25  1.56 |   12.5% [  6.4,  24.0] |    6.6% [  3.0,  13.6] |      (1, 59)      (1, 20)
+  29  1.81 |    0.0% [  0.0,   0.0] |    0.0% [  0.0,   0.0] |       (0, 0)       (0, 0)
+  37  2.31 |    1.4% [  1.3,   1.5] |    0.5% [  0.5,   0.6] |       (1, 2)       (1, 1)
+
+N = 25 split by multiplier type (rational angle mu = 5u vs 3+4i-type):
+    -5+0i 5u (angle 0 mod 90)  R40 conv  23.9% ncyc  31 ncls 20 | R80 conv  13.6% ncyc  31 ncls 20 | cycles40 (len,e,basin): [(68, 12, 0.0287), (68, 12, 0.0266), (68, 12, 0.0172), (68, 12, 0.0147), (68, 12, 0.0115), (68, 12, 0.0111)]
+    -4-3i 3+4i-type            R40 conv   6.5% ncyc   4 ncls  1 | R80 conv   3.1% ncyc   4 ncls  1 | cycles40 (len,e,basin): [(6, 1, 0.0211), (6, 1, 0.0178), (6, 1, 0.0141), (6, 1, 0.0117)]
+    -4+3i 3+4i-type            R40 conv   7.0% ncyc   1 ncls  1 | R80 conv   3.2% ncyc   1 ncls  1 | cycles40 (len,e,basin): [(24, 4, 0.0702)]
+    -3-4i 3+4i-type            R40 conv   6.6% ncyc   4 ncls  1 | R80 conv   3.0% ncyc   4 ncls  1 | cycles40 (len,e,basin): [(6, 1, 0.018), (6, 1, 0.0176), (6, 1, 0.0163), (6, 1, 0.0145)]
+    -3+4i 3+4i-type            R40 conv   6.9% ncyc   1 ncls  1 | R80 conv   3.1% ncyc   1 ncls  1 | cycles40 (len,e,basin): [(24, 4, 0.0692)]
+     0-5i 5u (angle 0 mod 90)  R40 conv  23.5% ncyc  33 ncls 20 | R80 conv  13.2% ncyc  33 ncls 20 | cycles40 (len,e,basin): [(564, 100, 0.0269), (564, 100, 0.0257), (20, 4, 0.019), (34, 6, 0.0146), (34, 6, 0.0134), (34, 6, 0.0134)]
+     0+5i 5u (angle 0 mod 90)  R40 conv  24.0% ncyc  59 ncls 20 | R80 conv  13.5% ncyc  59 ncls 20 | cycles40 (len,e,basin): [(564, 100, 0.0274), (564, 100, 0.0254), (20, 4, 0.0184), (17, 3, 0.0082), (17, 3, 0.0074), (17, 3, 0.0074)]
+     3-4i 3+4i-type            R40 conv   7.0% ncyc   1 ncls  1 | R80 conv   3.2% ncyc   1 ncls  1 | cycles40 (len,e,basin): [(24, 4, 0.07)]
+     3+4i 3+4i-type            R40 conv   6.9% ncyc   2 ncls  1 | R80 conv   3.2% ncyc   2 ncls  1 | cycles40 (len,e,basin): [(12, 2, 0.0345), (12, 2, 0.0341)]
+     4-3i 3+4i-type            R40 conv   6.4% ncyc   1 ncls  1 | R80 conv   3.1% ncyc   1 ncls  1 | cycles40 (len,e,basin): [(24, 4, 0.0644)]
+     4+3i 3+4i-type            R40 conv   7.0% ncyc   2 ncls  1 | R80 conv   3.3% ncyc   2 ncls  1 | cycles40 (len,e,basin): [(12, 2, 0.0354), (12, 2, 0.035)]
+     5+0i 5u (angle 0 mod 90)  R40 conv  23.9% ncyc  29 ncls 20 | R80 conv  13.6% ncyc  29 ncls 20 | cycles40 (len,e,basin): [(68, 12, 0.0298), (68, 12, 0.0259), (68, 12, 0.0173), (68, 12, 0.0157), (282, 50, 0.0149), (282, 50, 0.0141)]
+N = 9 (mu = 3u, also rational angle) for comparison: ncyc40 [10, 5, 5, 12] ncls40 [5, 5, 5, 5]; N = 5: ncyc40 [1, 4, 1, 4, 2, 1, 2, 1]; N = 13: ncyc40 [7, 7, 4, 10, 8, 4, 5, 7]
+
+====================================================================================================
+2. STRUCTURE: unit-equivariance, divisions per expansion
+====================================================================================================
+step(u z) = u step(z) for all units, 56 rules x 200 random z: True   (=> cycles come in unit orbits; 'classes mod units' well defined)
+
+lam-adic valuation of the expansion output mu z + rho u on random coprime z (2000 per rule), by N(mu):
+  prediction: v >= 3 always; P(v - 3 >= k) = 2^-k; mean v = 4  =>  mean log-contraction per expansion 4 log 2 = log 16
+  N =  5: mean v = 4.005  P(extra>=1,2,3) = 0.501 0.251 0.127  (n = 16000)
+  N =  9: mean v = 4.009  P(extra>=1,2,3) = 0.499 0.253 0.127  (n = 8000)
+  N = 13: mean v = 4.004  P(extra>=1,2,3) = 0.497 0.248 0.129  (n = 16000)
+  N = 17: mean v = 4.014  P(extra>=1,2,3) = 0.501 0.254 0.129  (n = 16000)
+  N = 25: mean v = 4.006  P(extra>=1,2,3) = 0.501 0.253 0.126  (n = 24000)
+  N = 29: mean v = 3.985  P(extra>=1,2,3) = 0.492 0.245 0.122  (n = 16000)
+  N = 37: mean v = 3.993  P(extra>=1,2,3) = 0.501 0.246 0.120  (n = 16000)
+smallest norm in each coprime class mod lam^3: {'i': 1, '-i': 1, '1': 1, '-1': 1} -> the unit itself is the unique smallest-norm representative;
+  so c(z) = small_rep(-mu z mod lam^3) = -direction(mu) direction(z): the tier-3 direction rule coincides with make_rule(lam^3, mu),
+  and its critical norm from the ideal formula is N(lam^3) * N(lam)^(1/(N(lam)-1)) = 8 * 2 = 16 (consistent with part (d) of the build log).
+
+====================================================================================================
+3. WINDOW DEPENDENCE of the 'convergent fraction' (supercritical rules have window-dependent basins)
+====================================================================================================
+  mu =   4+1i N = 17 (1.06 x 16): R= 20:  69.9% ( 3 cyc, und 0.0%)  R= 40:  57.7% ( 3 cyc, und 0.0%)  R= 80:  50.0% ( 3 cyc, und 0.0%)  R=120:  43.5% ( 3 cyc, und 0.0%)   (4s)
+  mu =   1+4i N = 17 (1.06 x 16): R= 20:  69.5% ( 5 cyc, und 0.0%)  R= 40:  58.2% ( 5 cyc, und 0.0%)  R= 80:  50.1% ( 5 cyc, und 0.0%)  R=120:  44.0% ( 5 cyc, und 0.0%)   (4s)
+  mu =   5+0i N = 25 (1.56 x 16): R= 20:  42.4% (29 cyc, und 0.0%)  R= 40:  23.9% (29 cyc, und 0.0%)  R= 80:  13.6% (29 cyc, und 0.0%)  R=120:   9.7% (29 cyc, und 0.0%)   (5s)
+  mu =   4+3i N = 25 (1.56 x 16): R= 20:  12.5% ( 2 cyc, und 0.0%)  R= 40:   7.0% ( 2 cyc, und 0.0%)  R= 80:   3.3% ( 2 cyc, und 0.0%)  R=120:   1.9% ( 2 cyc, und 0.0%)   (5s)
+  mu =   5+2i N = 29 (1.81 x 16): R= 20:   0.0% ( 0 cyc, und 0.0%)  R= 40:   0.0% ( 0 cyc, und 0.0%)  R= 80:   0.0% ( 0 cyc, und 0.0%)  R=120:   0.0% ( 0 cyc, und 0.0%)   (5s)
+  mu =   6+1i N = 37 (2.31 x 16): R= 20:   2.8% ( 2 cyc, und 0.0%)  R= 40:   1.3% ( 2 cyc, und 0.0%)  R= 80:   0.5% ( 2 cyc, und 0.0%)  R=120:   0.2% ( 2 cyc, und 0.0%)   (5s)
+  mu =   3+2i N = 13 (0.81 x 16): R= 20: 100.0% ( 7 cyc, und 0.0%)  R= 40: 100.0% ( 7 cyc, und 0.0%)  R= 80: 100.0% ( 7 cyc, und 0.0%)  R=120: 100.0% ( 7 cyc, und 0.0%)   (1s)
+
+deep random-start probes (200 starts, |a|,|b| <= 10^4, seed 11, 100k steps, cap 1e30) -- build agent used box 1000, seed 2, 300 starts:
+  mu =   4+1i N = 17: cycle  14.0%  diverge  86.0%  undecided   0.0%  max log10 N 30.3  median steps to cycle 746   (1s)
+  mu =   1+4i N = 17: cycle  15.5%  diverge  84.5%  undecided   0.0%  max log10 N 30.3  median steps to cycle 869   (1s)
+  mu =   5+0i N = 25: cycle   0.0%  diverge 100.0%  undecided   0.0%  max log10 N 30.5  median steps to cycle None   (0s)
+  mu =   4+3i N = 25: cycle   0.0%  diverge 100.0%  undecided   0.0%  max log10 N 30.5  median steps to cycle None   (0s)
+  mu =   5+2i N = 29: cycle   0.0%  diverge 100.0%  undecided   0.0%  max log10 N 30.6  median steps to cycle None   (0s)
+  mu =   6+1i N = 37: cycle   0.0%  diverge 100.0%  undecided   0.0%  max log10 N 30.7  median steps to cycle None   (0s)
+  mu =   3+2i N = 13: cycle 100.0%  diverge   0.0%  undecided   0.0%  max log10 N 15.3  median steps to cycle 368   (0s)
+
+====================================================================================================
+4. SMALL-CYCLE ENUMERATION (closed form), validation on N = 17 / 25, then the eight N = 29 rules
+====================================================================================================
+a cycle with e expansions, division counts k_j = 3 + x_j (x_j >= 0 extras) and directions u_j (u_0 = 1 by unit symmetry) has
+  z0 (lam^K - mu^e) = rho sum_j u_j mu^(e-1-j) lam^(K_j),  K_j = k_0 + .. + k_(j-1).  Integrality of z0 is tested exactly,
+  every integral candidate is verified by running the rule.
+  mu =   4+1i rho = -i N = 17: enumeration found  1 cycles (len,e) [(10, 2)]; R=80 sweep has 2 cycles with e <= 7 & extras <= 12: [(10, 2), (10, 2)]; missing [(10, 2)]; found-but-not-in-R80-sweep []  (12s, 227107049 candidates)
+  mu =   1+4i rho = -1 N = 17: enumeration found  1 cycles (len,e) [(20, 4)]; R=80 sweep has 1 cycles with e <= 7 & extras <= 12: [(20, 4)]; missing []; found-but-not-in-R80-sweep []  (12s, 227107049 candidates)
+  mu =  -4-1i rho =  i N = 17: enumeration found  1 cycles (len,e) [(5, 1)]; R=80 sweep has 4 cycles with e <= 7 & extras <= 12: [(5, 1), (5, 1), (5, 1), (5, 1)]; missing [(5, 1), (5, 1), (5, 1)]; found-but-not-in-R80-sweep []  (12s, 227107049 candidates)
+  mu =  -1-4i rho =  1 N = 17: enumeration found  1 cycles (len,e) [(20, 4)]; R=80 sweep has 1 cycles with e <= 7 & extras <= 12: [(20, 4)]; missing []; found-but-not-in-R80-sweep []  (12s, 227107049 candidates)
+  mu =   5+0i rho = -1 N = 25: enumeration found  1 cycles (len,e) [(10, 2)]; R=80 sweep has 2 cycles with e <= 7 & extras <= 12: [(10, 2), (10, 2)]; missing [(10, 2)]; found-but-not-in-R80-sweep []  (12s, 227107049 candidates)
+  mu =   4+3i rho =  i N = 25: enumeration found  1 cycles (len,e) [(12, 2)]; R=80 sweep has 2 cycles with e <= 7 & extras <= 12: [(12, 2), (12, 2)]; missing [(12, 2)]; found-but-not-in-R80-sweep []  (12s, 227107049 candidates)
+  mu =  -4-3i rho = -i N = 25: enumeration found  1 cycles (len,e) [(6, 1)]; R=80 sweep has 4 cycles with e <= 7 & extras <= 12: [(6, 1), (6, 1), (6, 1), (6, 1)]; missing [(6, 1), (6, 1), (6, 1)]; found-but-not-in-R80-sweep []  (12s, 227107049 candidates)
+  mu =   3+2i rho = -1 N = 13: enumeration found  1 cycles (len,e) [(16, 4)]; R=80 sweep has 1 cycles with e <= 7 & extras <= 12: [(16, 4)]; missing []; found-but-not-in-R80-sweep []  (12s, 227107049 candidates)
+
+the eight N = 29 rules:
+  mu =  -5-2i rho = -1: cycles with e <= 7, extras <= 12: 0 []  (12s, 227107049 candidates)
+  mu =  -5+2i rho = -1: cycles with e <= 7, extras <= 12: 0 []  (12s, 227107049 candidates)
+  mu =  -2-5i rho = -i: cycles with e <= 7, extras <= 12: 0 []  (12s, 227107049 candidates)
+  mu =  -2+5i rho =  i: cycles with e <= 7, extras <= 12: 0 []  (12s, 227107049 candidates)
+  mu =   2-5i rho = -i: cycles with e <= 7, extras <= 12: 0 []  (12s, 227107049 candidates)
+  mu =   2+5i rho =  i: cycles with e <= 7, extras <= 12: 0 []  (12s, 227107049 candidates)
+  mu =   5-2i rho =  1: cycles with e <= 7, extras <= 12: 0 []  (12s, 227107049 candidates)
+  mu =   5+2i rho =  1: cycles with e <= 7, extras <= 12: 0 []  (12s, 227107049 candidates)
+
+a-priori bound on |z0| for extras = 12 + 1 (K = 3e + 13), N(mu) = 29 -- if <= 80 the R = 80 sweep already covers all larger K:
+  e = 1: K >= 16  =>  |z0| <= 0.4   COMPLETE for this e (enumeration + window)
+  e = 2: K >= 19  =>  |z0| <= 1.1   COMPLETE for this e (enumeration + window)
+  e = 3: K >= 22  =>  |z0| <= 2.5   COMPLETE for this e (enumeration + window)
+  e = 4: K >= 25  =>  |z0| <= 5.6   COMPLETE for this e (enumeration + window)
+  e = 5: K >= 28  =>  |z0| <= 13.0   COMPLETE for this e (enumeration + window)
+  e = 6: K >= 31  =>  |z0| <= 38.5   COMPLETE for this e (enumeration + window)
+  e = 7: K >= 34  =>  |z0| <= no bound (2^(K/2) <= |mu|^e)   NOT complete: larger K not covered
+
+====================================================================================================
+5. HEX FAMILY A (Z[w]) -- README section 2 table re-run from explore.py (analyse.py section B conventions)
+====================================================================================================
+analyse.py section B: ONE mu per norm (first in (norm, tuple) order), rho = the unit with 3 | mu + rho, window |a|,|b| <= 30 in
+Eisenstein coordinates a + b w, run_orbit(max_steps = 2000, norm_cap = 1e14); 'converging' = fate 'cycle', undecided counted separately.
+ N(mu)       mu  rho |   cycle  diverge  undec  #cyc | memoised sweep (cap 1e15, maxlen 3000): R=30, R=40, R=80 conv (ncyc, undecided)
+     4    -2-2w   w2 |  100.0%     0.0%   0.0%     1 | R=30: 100.0% (1, und 0.0%)  R=40: 100.0% (1, und 0.0%)  R=80: 100.0% (1, und 0.0%)   (0s)
+     7    -3-2w   -w |  100.0%     0.0%   0.0%     1 | R=30: 100.0% (1, und 0.0%)  R=40: 100.0% (1, und 0.0%)  R=80: 100.0% (1, und 0.0%)   (0s)
+    13    -4-3w    1 |  100.0%     0.0%   0.0%     5 | R=30: 100.0% (5, und 0.0%)  R=40: 100.0% (5, und 0.0%)  R=80: 100.0% (5, und 0.0%)   (0s)
+    16    -4-4w  -w2 |   68.8%    31.2%   0.0%    20 | R=30:  63.1% (20, und 0.0%)  R=40:  60.1% (26, und 0.0%)  R=80:  51.3% (42, und 0.0%)   (1s)
+    19    -5-3w   -1 |   19.7%    80.3%   0.0%     3 | R=30:  13.4% (3, und 0.0%)  R=40:  11.0% (3, und 0.0%)  R=80:   6.6% (3, und 0.0%)   (2s)
+    25    -5-5w   w2 |   13.5%    86.5%   0.0%    13 | R=30:   7.3% (13, und 0.0%)  R=40:   6.7% (15, und 0.0%)  R=80:   3.7% (15, und 0.0%)   (2s)
+    28    -6-4w    w |    2.0%    98.0%   0.0%     1 | R=30:   1.2% (1, und 0.0%)  R=40:   0.7% (1, und 0.0%)  R=80:   0.2% (1, und 0.0%)   (2s)
+    31    -6-5w   -w |    5.5%    94.5%   0.0%     2 | R=30:   1.8% (2, und 0.0%)  R=40:   1.5% (2, und 0.0%)  R=80:   0.6% (2, und 0.0%)   (2s)
+    37    -7-4w  -w2 |    2.2%    97.8%   0.0%     1 | R=30:   1.3% (1, und 0.0%)  R=40:   0.7% (1, und 0.0%)  R=80:   0.2% (1, und 0.0%)   (1s)
+
+MATCHED COMPARISON (memoised sweep, cap 1e15; square maxlen 20000, hex maxlen 3000; one hex mu per norm vs mean over all square mu of that norm):
+  square crit 16 (tier 3 = lam^3 Voronoi rule); hex crit 3^2.5 = 15.59
+  square: N (N/16) R40 R80     | hex: N (N/15.59) R30 R40 R80
+   5 (0.31) 100.0% 100.0%      |  4 (0.26) 100.0% 100.0% 100.0%
+   9 (0.56) 100.0% 100.0%      |  7 (0.45) 100.0% 100.0% 100.0%
+  13 (0.81) 100.0% 100.0%      | 13 (0.83) 100.0% 100.0% 100.0%
+  17 (1.06)  58.4%  50.1%      | 16 (1.03)  63.1%  60.1%  51.3%
+  25 (1.56)  12.5%   6.6%      | 19 (1.22)  13.4%  11.0%   6.6%
+  29 (1.81)   0.0%   0.0%      | 25 (1.60)   7.3%   6.7%   3.7%
+  37 (2.31)   1.4%   0.5%      | 28 (1.80)   1.2%   0.7%   0.2%
+                               | 31 (1.99)   1.8%   1.5%   0.6%
+                               | 37 (2.37)   1.3%   0.7%   0.2%
+
+written verify_rules-critical_1.log / .json

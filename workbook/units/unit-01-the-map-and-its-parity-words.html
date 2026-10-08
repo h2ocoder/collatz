@@ -1,0 +1,81 @@
+<h1>Unit 1 · The map and its parity words</h1>
+<p class="sub">Collatz workbook for e-ink. Write in the dotted boxes. Answers are at the back.</p>
+
+<div class="note">
+<p><b>How to use this.</b> Each unit is short reading, then exercises. Do every exercise by hand before you look at the answer: the point is to build the objects yourself. Sections marked <i>skip if you know this</i> can be skipped. Statements are labelled <b>proved</b>, <b>known</b> (with a name) or <b>open</b>, and nothing here is progress on the conjecture.</p>
+</div>
+
+<h2>1. The rule</h2>
+<p>Start with a positive whole number $n$. If it is even, halve it. If it is odd, triple it and add one. Repeat. The <b>Collatz conjecture</b> (open) says you always reach 1.</p>
+<p>After an odd step the result $3n+1$ is always even, so the next step is always a halving. We fold the two together and work with the <b>shortcut map</b></p>
+$$T(n) = \begin{cases} n/2 & n \text{ even} \\ (3n+1)/2 & n \text{ odd.} \end{cases}$$
+<p>Example, starting from 7:</p>
+<p class="center">$7 \to 11 \to 17 \to 26 \to 13 \to 20 \to 10 \to 5 \to 8 \to 4 \to 2 \to 1$</p>
+
+<div class="ex">Write the orbit of 9 under $T$ until it reaches 1.</div>
+<div class="work s"></div>
+<div class="ex">Write the first six steps of the orbit of 27 under $T$.</div>
+<div class="work s"></div>
+
+<h2>2. Remainders <span class="small">(skip if you know this)</span></h2>
+<p>$a \equiv b \pmod m$ means $a$ and $b$ leave the same remainder when divided by $m$; equivalently $m$ divides $a - b$. You may add and multiply remainders: if $n \equiv 3 \pmod 4$ then $3n + 1 \equiv 3\cdot 3 + 1 = 10 \equiv 2 \pmod 4$.</p>
+<div class="ex">Suppose $n \equiv 1 \pmod 4$. Find $3n+1 \bmod 4$. Is $T(n) = (3n+1)/2$ even or odd?</div>
+<div class="work s"></div>
+<div class="ex">Suppose $n \equiv 3 \pmod 4$. Is $T(n)$ even or odd?</div>
+<div class="work s"></div>
+
+<h2>3. Parity words</h2>
+<p>Record each step of an orbit as a letter: <b>1</b> if the current number is odd, <b>0</b> if it is even. The orbit of 7 above begins $1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0$. The first $k$ letters are the <b>parity word of length $k$</b>.</p>
+<p>Exercises 3 and 4 say that the first <i>two</i> letters are decided by $n \bmod 4$:</p>
+<table>
+<tr><th>$n \bmod 4$</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><th>first two letters</th><td>0 0</td><td>1 0</td><td>0 1</td><td>1 1</td></tr>
+</table>
+<p>Four remainders, four words, each used once.</p>
+<div class="ex">Do the same modulo 8. For $n = 8, 1, 2, 3, 4, 5, 6, 7$ write the first three letters. (Use $n = 8$ for the remainder 0.) Are the eight words all different?</div>
+<table>
+<tr><th>$n$</th><td>8</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+<tr><th>word</th><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
+</table>
+<div class="work"></div>
+
+<h2>4. The first theorem</h2>
+<div class="box">
+<p><span class="label">Theorem (known: Terras 1976, Everett 1977).</span> The parity word of length $k$ depends only on $n \bmod 2^k$, and each of the $2^k$ possible words belongs to exactly one remainder.</p>
+</div>
+<p>You will prove it. The key is a formula. If the first $k$ letters of $n$ contain $s$ ones, then</p>
+$$T^k(n) = \frac{3^s\, n + C}{2^k}$$
+<p>where $C$ is a whole number that depends on the word but not on $n$. (Each odd step multiplies by 3 and adds something; each step divides by 2.)</p>
+<div class="ex">Check the formula's consequence $T^k(n + 2^k) = T^k(n) + 3^s$ on an example: compute $T^3(3)$ and $T^3(11)$. What is $s$ for the word of 3?</div>
+<div class="work s"></div>
+<div class="ex"><b>The proof.</b> Suppose $n$ and $n + 2^k$ have the same first $k$ letters, with $s$ ones. (a) Why is $T^k(n+2^k) - T^k(n) = 3^s$? (b) $3^s$ is odd. What does that say about letter number $k+1$ of the two numbers? (c) Conclude: the $2^{k+1}$ remainders modulo $2^{k+1}$ give $2^{k+1}$ different words of length $k+1$.</div>
+<div class="work l"></div>
+
+<h2>5. The first drop</h2>
+<p>The <b>stopping time</b> of $n$ is the first $k$ with $T^k(n) &lt; n$. In this project it is called the <b>dropping time</b>, and it is counted in single steps ($3n+1$ and $n/2$ separately), so the project's number is $k + s$.</p>
+<ul>
+<li>$n$ even: word 0, $T(n) = n/2 &lt; n$. Stopping time 1.</li>
+<li>$n \equiv 1 \pmod 4$, $n &gt; 1$: word 1 0, $T^2(n) = (3n+1)/4 &lt; n$. Stopping time 2.</li>
+<li>$n \equiv 3 \pmod 4$: word 1 1, $T^2(n) = (9n+5)/4 &gt; n$. Not yet.</li>
+</ul>
+<div class="ex">Let $n \equiv 3 \pmod{16}$. The word of length 4 is 1 1 0 0 (check it on $n = 3$). Use the formula to write $T^4(n)$, and show it is below $n$.</div>
+<div class="work"></div>
+<div class="ex">Find the stopping time $k$ and the number of odd steps $s$ before the drop, for $n = 11$, $n = 7$ and $n = 15$. Then give $k + s$, the project's dropping time.</div>
+<div class="work l"></div>
+
+<div class="note">
+<p><b>What is proved and what is not.</b> A residue class modulo $2^k$ fixes the word, and the word fixes the multiplier $3^s/2^k$. If $3^s &lt; 2^k$ then every <i>large enough</i> member of the class has dropped by step $k$ (proved). That every member above 1 drops at exactly the step the word predicts is Terras's <b>coefficient stopping time conjecture</b>: open, checked far beyond anything you will meet here.</p>
+</div>
+
+<div class="answers">
+<h2>Answers</h2>
+<p><b>1.</b> $9 \to 14 \to 7 \to 11 \to 17 \to 26 \to 13 \to 20 \to 10 \to 5 \to 8 \to 4 \to 2 \to 1$.</p>
+<p><b>2.</b> $27 \to 41 \to 62 \to 31 \to 47 \to 71 \to 107$.</p>
+<p><b>3.</b> $3n + 1 \equiv 4 \equiv 0 \pmod 4$, so $(3n+1)/2$ is even.</p>
+<p><b>4.</b> $3n+1 \equiv 2 \pmod 4$, so $(3n+1)/2$ is odd.</p>
+<p><b>5.</b> 8: 0 0 0. &nbsp; 1: 1 0 1. &nbsp; 2: 0 1 0. &nbsp; 3: 1 1 0. &nbsp; 4: 0 0 1. &nbsp; 5: 1 0 0. &nbsp; 6: 0 1 1. &nbsp; 7: 1 1 1. All eight are different.</p>
+<p><b>6.</b> $3 \to 5 \to 8 \to 4$, so $T^3(3) = 4$. $11 \to 17 \to 26 \to 13$, so $T^3(11) = 13$. The word of 3 is 1 1 0, so $s = 2$, and $13 - 4 = 9 = 3^2$.</p>
+<p><b>7.</b> (a) Same word means same $s$ and same $C$, so the difference is $3^s \cdot 2^k / 2^k = 3^s$. (b) The two $k$-th iterates differ by an odd number, so one is even and one is odd: the next letters differ. (c) By induction the $2^k$ remainders mod $2^k$ give all $2^k$ words. Each remainder $r$ mod $2^k$ splits into $r$ and $r + 2^k$ mod $2^{k+1}$; they share the first $k$ letters and differ in the next. So all $2^{k+1}$ words appear, once each.</p>
+<p><b>8.</b> $s = 2$, and for $n = 3$: $T^4(3) = 2$, so $(9\cdot 3 + C)/16 = 2$ gives $C = 5$. $T^4(n) = (9n + 5)/16$, which is below $n$ exactly when $5 &lt; 7n$: true for every $n \ge 1$.</p>
+<p><b>9.</b> $11 \to 17 \to 26 \to 13 \to 20 \to 10$: $k = 5$, odd steps at 11, 17, 13, so $s = 3$, dropping time 8. &nbsp; $7 \to 11 \to 17 \to 26 \to 13 \to 20 \to 10 \to 5$: $k = 7$, $s = 4$, dropping time 11. &nbsp; $15 \to 23 \to 35 \to 53 \to 80 \to 40 \to 20 \to 10$: $k = 7$, $s = 4$, dropping time 11.</p>
+</div>

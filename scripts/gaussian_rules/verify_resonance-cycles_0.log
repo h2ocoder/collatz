@@ -1,0 +1,39 @@
+verify_resonance-cycles_0: skeptical re-check of 'resonance step = round(rho z), no ties'   (2026-10-03 11:50)
+
+[E] Proof.  By construction (gauss.make_rule / small_rep) c(z) is the smallest-norm element of -mu z + (m), i.e.
+    mu z + c(z) = the nearest point k m of m Z[i] to mu z, where |mu z - k m| = |m| |mu z / m - k|, so k = round(mu z / m)
+    (componentwise nearest integer, square Voronoi cell).  Hence step(z)/m = round((mu/m) z) for EVERY mu and m;
+    with mu = pbar, m = p: rho = pbar/p = pbar^2/q and step(z)/p = round(rho z).  Ties: components of pbar^2 z / q are n/q
+    with n integer; n/q = k + 1/2  <=>  2n = (2k+1) q  =>  q | n (q odd)  =>  2n/q even: contradiction.  No ties for N(m) odd.
+
+[A] Build agent's verify_rounding (resonance.py), R = 60, q = 5, 13, 17  (expected 11712, 13516, 13780 exact):
+   q=5   p=2+1i   verify_rounding -> 11712/11712 exact; independent coprime count 11712; 121^2-1 = 14640, (q-1)/q share = 11712.0
+   q=13  p=3+2i   verify_rounding -> 13516/13516 exact; independent coprime count 13516; 121^2-1 = 14640, (q-1)/q share = 13513.8
+   q=17  p=4+1i   verify_rounding -> 13780/13780 exact; independent coprime count 13780; 121^2-1 = 14640, (q-1)/q share = 13778.8
+   reproduced: True
+
+[B] Independent check on all 74 split primes 5 <= q <= 900, window |a|,|b| <= 25, 5x5 brute-force neighbourhood:
+   190720 coprime points checked; divisibility 190720, rounding 190720, unique nearest 190720, nonzero 190720, ties 0   (3.3 s)
+   all 74 primes pass: True
+
+[C] Large primes from the cache (q <= 4e6) x random z with |a|,|b| <= 1e6, Fraction-based nearest check:
+   12000 points over 300 primes: divisibility 12000, rounding 12000, Fraction rounding 12000, unique nearest 12000, nonzero 12000, ties 0  (0.3 s)
+   pass: True
+
+[D] Beyond the claim (labelled): identity step(z) = m * round(mu z / m) for general mu and non-prime m; ties need even N(m).
+   m=p13, mu=1+i                    N(m)=13  n=1552  div 1552  round 1552  unique 1552  ties 0    -> identity holds, no ties
+   m=p13, mu=3                      N(m)=13  n=1552  div 1552  round 1552  unique 1552  ties 0    -> identity holds, no ties
+   m=p13, mu=4+5i                   N(m)=13  n=1552  div 1552  round 1552  unique 1552  ties 0    -> identity holds, no ties
+   m=p13, mu=-2+7i                  N(m)=13  n=1552  div 1552  round 1552  unique 1552  ties 0    -> identity holds, no ties
+   m=3 (inert), mu=3                N(m)=9   n=1512  div 1512  round 1512  unique 1512  ties 0    -> identity holds, no ties
+   m=(2+i)^2=3+4i, mu=mbar          N(m)=25  n=1344  div 1344  round 1344  unique 1344  ties 0    -> identity holds, no ties
+   m=(2+i)(3+2i)=4+7i, mu=mbar      N(m)=65  n=1240  div 1240  round 1240  unique 1240  ties 0    -> identity holds, no ties
+   m=lam=1+i, mu=mbar               N(m)=2   n=840   ties 0     (0.0%)  step is A nearest point in all cases: True
+   m=lam^3=2+2i, mu=mbar            N(m)=8   n=840   ties 0     (0.0%)  step is A nearest point in all cases: True
+   m=1+3i, mu=mbar                  N(m)=10  n=672   ties 0     (0.0%)  step is A nearest point in all cases: True
+   m=3+i, mu=mbar                   N(m)=10  n=672   ties 0     (0.0%)  step is A nearest point in all cases: True
+   m=lam=1+i, mu=1 (NON-resonance)  N(m)=2   n=840   ties 840   (100.0%)  step is A nearest point in all cases: True
+   m=lam^3=2+2i, mu=1 (NON-resonance) N(m)=8   n=840   ties 0     (0.0%)  step is A nearest point in all cases: True
+
+VERDICT: identity + no-ties CONFIRMED (A reproduced True, B all primes True, C large True).  Total 4.2 s
+wrote C:\repos\collatz\scripts\gaussian_rules\verify_resonance-cycles_0.json

@@ -1,0 +1,30 @@
+verify_hurwitz-24cell_1.py -- independent check of the Hurwitz residue-group claims
+====================================================================================================
+2T element orders: {1: 1, 2: 1, 3: 8, 4: 6, 6: 8} (expected {1:1, 2:1, 3:8, 4:6, 6:8})
+v_P(z) by repeated left division by pi == v_2(N(z)) on 3696 box points: mismatches 0
+k=1: |H/P^k| = 4 (4^k = 4), coprime = 3 (3*4^(k-1) = 3)
+k=2: |H/P^k| = 16 (4^k = 16), coprime = 12 (3*4^(k-1) = 12)
+k=3: |H/P^k| = 64 (4^k = 64), coprime = 48 (3*4^(k-1) = 48)
+k=4: |H/P^k| = 256 (4^k = 256), coprime = 192 (3*4^(k-1) = 192)
+----------------------------------------------------------------------------------------------------
+k=2 well-definedness of class multiplication: 0 bad of 432 random representative pairs
+P^2 == 2H on the box: mismatches 0
+2T -> (H/2H)^*: homomorphism True, image size 12 of 12, kernel ['-1', '1']
+(H/2H)^* element orders {1: 1, 2: 3, 3: 8}
+2T acting on its 4 Sylow-3 subgroups by conjugation: image 12 permutations, all even True, kernel ['-1', '1']; factors through (H/2H)^*: True  => (H/2H)^* ~= 2T/{+-1} ~= A_4 (explicit)
+----------------------------------------------------------------------------------------------------
+k=3 well-definedness of class multiplication: 0 bad of 6912 random representative pairs
+2T -> (H/P^3)^*: homomorphism True, injective True; |G| = 48; element orders {1: 1, 2: 3, 3: 8, 4: 12, 6: 24}; centre 4; central involutions outside unit image: 2
+central involutions outside 2T (smallest representative, norm): [('(0,-2,-2,-2)/2', 3), ('(0,-2,-2,2)/2', 3)]
+phi: 2T x C_2 -> (H/P^3)^*, (u, e) -> [u] c^e: bijective True, homomorphism True  => (H/P^3)^* ~= 2T x C_2 (explicit)
+element orders of 2T x C_2 computed abstractly: {1: 1, 2: 3, 3: 8, 4: 12, 6: 24}; match: True
+non-unit coprime classes mod P^3 by smallest norm: {3: 24}
+----------------------------------------------------------------------------------------------------
+each of the 12 coprime classes mod 2H contains exactly the units {u, -u}: True (fibre sizes {2: 12})
+----------------------------------------------------------------------------------------------------
+Z[i] mod lam^3 (lam^3 = (-2, 2)): 8 residues, 4 coprime; 4 units hit 4 distinct coprime classes => bijection True
+Z[w] mod 3: 9 residues, 6 coprime (to 1-w); 6 units hit 6 distinct coprime classes => bijection True
+----------------------------------------------------------------------------------------------------
+re-run of hurwitz_rule.section_a (hurwitz_rule.log untouched): k=2 {'order': 12, 'element_orders': {1: 1, 2: 3, 3: 8}, 'centre': 1, 'unit_image': 12, 'central_involutions_outside_unit_image': 0} ; k=3 {'order': 48, 'element_orders': {1: 1, 2: 3, 3: 8, 4: 12, 6: 24}, 'centre': 4, 'unit_image': 24, 'central_involutions_outside_unit_image': 2}
+build-agent numbers agree with the independent computation: True
+wrote C:\repos\collatz\scripts\noble\verify_hurwitz-24cell_1.json

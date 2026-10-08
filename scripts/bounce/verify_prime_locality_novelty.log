@@ -1,0 +1,62 @@
+[   0.0s] Collatz arrays to 1e+08
+[  65.4s] done; max tot 949 at 63728127 (expect 949 at 63728127)
+[  66.1s] pi(1e8) = 5761455 (expect 5761455)
+[  67.5s] === [1e+05,1e+06): tot ~ -3.29 + 10.510 ln n; Var(tot_res) = 3166.5; Var(st) = 110.67
+    prediction P: between-class Var(tot) per bit = (1+b ln3)^2/4 = 39.35  -> eta^2 per bit = 0.01243
+    k= 1  eta2(st)=0.16154 [frac n with st fixed by class = Terras F(1): 0.5000]   eta2(tot_res)=0.01206  between-Var(tot_res)=  38.18  (P:   39.35)
+    k= 2  eta2(st)=0.34986 [frac n with st fixed by class = Terras F(2): 0.7500]   eta2(tot_res)=0.02434  between-Var(tot_res)=  77.07  (P:   78.71)
+    k= 3  eta2(st)=0.41772 [frac n with st fixed by class = Terras F(3): 0.7500]   eta2(tot_res)=0.03646  between-Var(tot_res)= 115.46  (P:  118.06)
+    k= 4  eta2(st)=0.48779 [frac n with st fixed by class = Terras F(4): 0.8125]   eta2(tot_res)=0.04849  between-Var(tot_res)= 153.55  (P:  157.42)
+    k= 6  eta2(st)=0.60415 [frac n with st fixed by class = Terras F(6): 0.8750]   eta2(tot_res)=0.07211  between-Var(tot_res)= 228.33  (P:  236.13)
+    k= 8  eta2(st)=0.69130 [frac n with st fixed by class = Terras F(8): 0.9258]   eta2(tot_res)=0.09534  between-Var(tot_res)= 301.90  (P:  314.84)
+    k=10  eta2(st)=0.73975 [frac n with st fixed by class = Terras F(10): 0.9375]   eta2(tot_res)=0.11873  between-Var(tot_res)= 375.97  (P:  393.54)
+    k=12  eta2(st)=0.77756 [frac n with st fixed by class = Terras F(12): 0.9448]   eta2(tot_res)=0.14368  between-Var(tot_res)= 454.95  (P:  472.25)
+    linear fit eta2(tot_res) = 0.01189 k + +0.00056; max |resid| = 0.00068
+    between-class Var(tot_res) per bit = 37.64  (P = 39.35; ratio 0.956)
+    o_4: mean 2.0000 (k/2 = 2.0), var 1.0000 (k/4 = 1.0)   [stride 1]
+    o_8: mean 4.0000 (k/2 = 4.0), var 2.0000 (k/4 = 2.0)   [stride 1]
+    o_12: mean 6.0000 (k/2 = 6.0), var 3.0000 (k/4 = 3.0)   [stride 1]
+    tot ~ 61.06 + 12.172 o_12   (P: slope 1 + b ln3 = 12.547)
+[  68.7s] === [1e+06,1e+07): tot ~ -3.20 + 10.480 ln n; Var(tot_res) = 3772.9; Var(st) = 112.71
+    prediction P: between-class Var(tot) per bit = (1+b ln3)^2/4 = 39.15  -> eta^2 per bit = 0.01038
+    k= 1  eta2(st)=0.15928 [frac n with st fixed by class = Terras F(1): 0.5000]   eta2(tot_res)=0.01015  between-Var(tot_res)=  38.28  (P:   39.15)
+    k= 2  eta2(st)=0.34521 [frac n with st fixed by class = Terras F(2): 0.7500]   eta2(tot_res)=0.02026  between-Var(tot_res)=  76.44  (P:   78.29)
+    k= 3  eta2(st)=0.41226 [frac n with st fixed by class = Terras F(3): 0.7500]   eta2(tot_res)=0.03037  between-Var(tot_res)= 114.58  (P:  117.44)
+    k= 4  eta2(st)=0.48184 [frac n with st fixed by class = Terras F(4): 0.8125]   eta2(tot_res)=0.04050  between-Var(tot_res)= 152.80  (P:  156.59)
+    k= 6  eta2(st)=0.59671 [frac n with st fixed by class = Terras F(6): 0.8750]   eta2(tot_res)=0.06076  between-Var(tot_res)= 229.24  (P:  234.88)
+    k= 8  eta2(st)=0.68322 [frac n with st fixed by class = Terras F(8): 0.9258]   eta2(tot_res)=0.08099  between-Var(tot_res)= 305.56  (P:  313.17)
+    k=10  eta2(st)=0.73213 [frac n with st fixed by class = Terras F(10): 0.9375]   eta2(tot_res)=0.10122  between-Var(tot_res)= 381.89  (P:  391.46)
+    k=12  eta2(st)=0.77094 [frac n with st fixed by class = Terras F(12): 0.9448]   eta2(tot_res)=0.12150  between-Var(tot_res)= 458.41  (P:  469.76)
+    linear fit eta2(tot_res) = 0.01012 k + +0.00001; max |resid| = 0.00002
+    between-class Var(tot_res) per bit = 38.19  (P = 39.15; ratio 0.976)
+    o_4: mean 2.0000 (k/2 = 2.0), var 1.0000 (k/4 = 1.0)   [stride 5]
+    o_8: mean 4.0000 (k/2 = 4.0), var 2.0000 (k/4 = 2.0)   [stride 5]
+    o_12: mean 6.0000 (k/2 = 6.0), var 3.0001 (k/4 = 3.0)   [stride 5]
+    tot ~ 83.73 + 12.367 o_12   (P: slope 1 + b ln3 = 12.513)
+[  77.8s] === [1e+07,1e+08): tot ~ -3.65 + 10.497 ln n; Var(tot_res) = 4392.2; Var(st) = 113.37
+    prediction P: between-class Var(tot) per bit = (1+b ln3)^2/4 = 39.26  -> eta^2 per bit = 0.00894
+    k= 1  eta2(st)=0.15852 [frac n with st fixed by class = Terras F(1): 0.5000]   eta2(tot_res)=0.00883  between-Var(tot_res)=  38.80  (P:   39.26)
+    k= 2  eta2(st)=0.34363 [frac n with st fixed by class = Terras F(2): 0.7500]   eta2(tot_res)=0.01766  between-Var(tot_res)=  77.54  (P:   78.52)
+    k= 3  eta2(st)=0.41049 [frac n with st fixed by class = Terras F(3): 0.7500]   eta2(tot_res)=0.02647  between-Var(tot_res)= 116.26  (P:  117.78)
+    k= 4  eta2(st)=0.47979 [frac n with st fixed by class = Terras F(4): 0.8125]   eta2(tot_res)=0.03528  between-Var(tot_res)= 154.95  (P:  157.04)
+    k= 6  eta2(st)=0.59437 [frac n with st fixed by class = Terras F(6): 0.8750]   eta2(tot_res)=0.05287  between-Var(tot_res)= 232.22  (P:  235.57)
+    k= 8  eta2(st)=0.68059 [frac n with st fixed by class = Terras F(8): 0.9258]   eta2(tot_res)=0.07045  between-Var(tot_res)= 309.42  (P:  314.09)
+    k=10  eta2(st)=0.72971 [frac n with st fixed by class = Terras F(10): 0.9375]   eta2(tot_res)=0.08799  between-Var(tot_res)= 386.46  (P:  392.61)
+    k=12  eta2(st)=0.76835 [frac n with st fixed by class = Terras F(12): 0.9448]   eta2(tot_res)=0.10556  between-Var(tot_res)= 463.65  (P:  471.13)
+    linear fit eta2(tot_res) = 0.00879 k + +0.00008; max |resid| = 0.00004
+    between-class Var(tot_res) per bit = 38.62  (P = 39.26; ratio 0.984)
+    o_4: mean 2.0000 (k/2 = 2.0), var 1.0000 (k/4 = 1.0)   [stride 45]
+    o_8: mean 4.0000 (k/2 = 4.0), var 2.0000 (k/4 = 2.0)   [stride 45]
+    o_12: mean 6.0000 (k/2 = 6.0), var 2.9999 (k/4 = 3.0)   [stride 45]
+    tot ~ 107.42 + 12.418 o_12   (P: slope 1 + b ln3 = 12.532)
+Q3: log10(gmax/n) primes (n=586081) vs odd composites coprime 3 (n=2413919): KS D=0.00609 p=1.22e-15
+    size-matched composites (rep 0): KS D=0.00090 p=9.72e-01
+    size-matched composites (rep 1): KS D=0.00070 p=9.99e-01
+    size-matched composites (rep 2): KS D=0.00074 p=9.97e-01
+    size-matched composites (rep 3): KS D=0.00085 p=9.83e-01
+    size-matched composites (rep 4): KS D=0.00114 p=8.41e-01
+    control composites-vs-composites: KS D=0.00109 p=6.63e-01
+    frac gmax == 3n+1: primes 0.28681, composites 0.28704
+    TV distance residues mod 16: 0.00035
+    TV distance residues mod 64: 0.00110
+[  99.5s] saved verify_prime_locality_novelty.json

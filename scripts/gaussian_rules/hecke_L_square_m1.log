@@ -1,0 +1,74 @@
+== sanity check: L(s, chi_{-4}) and zeta ==
+  s=(0.7 + 3.0j)  mine=(1.38739440274087 + 0.138729574035001j)  mpmath=(1.38739440274087 + 0.138729574035001j)  |diff|=4.93e-32
+  s=(0.5 + 8.0j)  mine=(2.15736652669328 + 0.51618635979215j)  mpmath=(2.15736652669328 + 0.51618635979215j)  |diff|=4.93e-31
+  s=(0.3 + 12.5j)  mine=(0.508575959971752 - 1.12591135794513j)  mpmath=(0.508575959971752 - 1.12591135794513j)  |diff|=1.83e-29
+  s=(2.0 + 0.0j)  mine=(0.915965594177219 + 0.0j)  mpmath=(0.915965594177219 + 0.0j)  |diff|=9.86e-32
+  s=(1.0 + 0.0j)  mine=(0.785398163397448 + 0.0j)  mpmath=(0.785398163397448 + 0.0j)  |diff|=0.00e+00
+  |L(1, chi_-4) - pi/4| = 0.00e+00 (Leibniz)
+  A-independence |Lambda(A=1)-Lambda(A=1.4)| = 2.47e-32
+  zeros of L(s,chi_-4): 6.0209489047, 10.2437703042, 12.9880980123, 16.3426071046, 18.2919931961, 21.4506113440, 23.2783765205, 25.7287564251, 28.3596343430, 29.6563840146
+  |L(1/2+i gamma)| at them: 2.6e-13, 6.3e-13, 5.0e-13, 1.6e-13, 2.2e-13, 8.6e-13, 2.7e-13, 9.2e-13, 6.6e-13, 3.0e-13
+  zeta zero 1 (mpmath): (0.5 + 14.1347251417347j)
+  count check: [{'T': 10, 'found': 1, 'theta_over_pi': 1.4800758995262537}, {'T': 20, 'found': 5, 'theta_over_pi': 5.040512354441128}, {'T': 30, 'found': 10, 'theta_over_pi': 7.433945448940965}]
+== coefficients a(n) = (1/4) sum_{N(z)=n} z^4 ==
+  a(1..24): [1, -4, 0, 16, -14, 0, 0, -64, 81, 56, 0, 0, -238, 0, 0, 256, 322, -324, 0, -224, 0, 0, 0, 0]   [0.2s]
+  a(2) = -4 (expected (-4)^m = -4); inert a(q)=0, a(q^2)=q^{4m}: True; split a(p) = pi^{4m}+pibar^{4m}: True; Hecke recursion: True; multiplicativity: True
+  split traces: a(5)=-14, a(13)=-238, a(17)=322, a(29)=82, a(37)=2162, a(41)=-3038, a(53)=2482, a(61)=-6958, a(73)=1442, a(89)=-9758, a(97)=-1918, a(101)=18802
+== functional-equation test: which (N, eps)? ==
+  N= 4 eps=+1 : rel A-dependence 1.60e-31 ; L(5) smoothed vs direct rel 6.8e-14 ; L(4.5) rel 1.7e-11
+  N= 4 eps=-1 : rel A-dependence 1.86e+00 ; L(5) smoothed vs direct rel 2.8e-01 ; L(4.5) rel 3.9e-01
+  N= 8 eps=+1 : rel A-dependence 7.04e-02 ; L(5) smoothed vs direct rel 3.9e-02 ; L(4.5) rel 7.0e-02
+  N= 8 eps=-1 : rel A-dependence 6.30e-01 ; L(5) smoothed vs direct rel 1.0e-01 ; L(4.5) rel 1.7e-01
+  N=16 eps=+1 : rel A-dependence 5.42e-02 ; L(5) smoothed vs direct rel 1.9e-02 ; L(4.5) rel 4.2e-02
+  N=16 eps=-1 : rel A-dependence 1.63e-01 ; L(5) smoothed vs direct rel 2.6e-02 ; L(4.5) rel 5.6e-02
+  N=32 eps=+1 : rel A-dependence 1.84e-02 ; L(5) smoothed vs direct rel 5.0e-03 ; L(4.5) rel 1.4e-02
+  N=32 eps=-1 : rel A-dependence 2.69e-02 ; L(5) smoothed vs direct rel 5.4e-03 ; L(4.5) rel 1.5e-02
+  -> level N = 4, root number eps = +1  (best 1.6e-31, runner-up N=32 eps=+1 at 1.8e-02)
+  L_mod(k/2) = (0.52007446769493 + 0.0j) ; L(0,chi_m) = L_mod(2) = (0.399105662457717 + 0.0j) ; (L'/L)(0,chi_m) = 0.6302665466 ; L(1,chi_m) = L_mod(3) = (0.626913708591626 + 0.0j)
+== zeros on the critical line, 0 < t <= 40.0 ==
+  21 zeros in 90.7s
+  gamma_01 = 7.5351560760   (A=1.3 recomputation 7.5351560760; |diff| 3.7e-13; Z'=-1.55)
+  gamma_02 = 9.9484195813   (A=1.3 recomputation 9.9484195813; |diff| 3.7e-13; Z'=1.82)
+  gamma_03 = 12.1028359084   (A=1.3 recomputation 12.1028359084; |diff| 3.7e-13; Z'=-3.12)
+  gamma_04 = 15.1945574261   (A=1.3 recomputation 15.1945574261; |diff| 3.7e-13; Z'=3.42)
+  gamma_05 = 16.7627308402   (A=1.3 recomputation 16.7627308402; |diff| 3.7e-13; Z'=-2.62)
+  gamma_06 = 18.5547993723   (A=1.3 recomputation 18.5547993723; |diff| 3.7e-13; Z'=2.35)
+  gamma_07 = 19.8059941998   (A=1.3 recomputation 19.8059941998; |diff| 3.7e-13; Z'=-2.78)
+  gamma_08 = 21.5231999036   (A=1.3 recomputation 21.5231999036; |diff| 3.7e-13; Z'=5.32)
+  gamma_09 = 23.7953090111   (A=1.3 recomputation 23.7953090111; |diff| 3.7e-13; Z'=-5.07)
+  gamma_10 = 25.1057649207   (A=1.3 recomputation 25.1057649207; |diff| 3.7e-13; Z'=3.85)
+  gamma_11 = 26.8054221728   (A=1.3 recomputation 26.8054221728; |diff| 3.7e-13; Z'=-2.25)
+  gamma_12 = 27.5776660782   (A=1.3 recomputation 27.5776660782; |diff| 3.7e-13; Z'=2.26)
+  gamma_13 = 29.2029493743   (A=1.3 recomputation 29.2029493743; |diff| 3.7e-13; Z'=-3.98)
+  gamma_14 = 30.3653171747   (A=1.3 recomputation 30.3653171747; |diff| 3.7e-13; Z'=5.44)
+  gamma_15 = 32.1959786141   (A=1.3 recomputation 32.1959786141; |diff| 3.7e-13; Z'=-7.73)
+  gamma_16 = 33.7943051022   (A=1.3 recomputation 33.7943051022; |diff| 3.7e-13; Z'=4.79)
+  gamma_17 = 34.9183723162   (A=1.3 recomputation 34.9183723162; |diff| 1.1e-12; Z'=-3.24)
+  gamma_18 = 36.0246350938   (A=1.3 recomputation 36.0246350938; |diff| 7.1e-12; Z'=3.03)
+  gamma_19 = 37.1217817375   (A=1.3 recomputation 37.1217817375; |diff| 2.6e-11; Z'=-3.79)
+  gamma_20 = 38.6399780626   (A=1.3 recomputation 38.6399780623; |diff| 2.9e-10; Z'=3.11)
+  gamma_21 = 39.2277949189   (A=1.3 recomputation 39.2277949193; |diff| 3.7e-10; Z'=-3.84)
+  T= 5.0  found  0   theta/pi - m0/2 = 0.026   asymptotic 0.148   S(T) = -0.026
+  T=10.0  found  2   theta/pi - m0/2 = 1.441   asymptotic 1.502   S(T) = +0.559
+  T=15.0  found  3   theta/pi - m0/2 = 3.648   asymptotic 3.690   S(T) = -0.648
+  T=20.0  found  7   theta/pi - m0/2 = 6.387   asymptotic 6.418   S(T) = +0.613
+  T=25.0  found  9   theta/pi - m0/2 = 9.523   asymptotic 9.548   S(T) = -0.523
+  T=30.0  found 13   theta/pi - m0/2 = 12.978   asymptotic 12.998   S(T) = +0.022
+  T=35.0  found 17   theta/pi - m0/2 = 16.698   asymptotic 16.715   S(T) = +0.302
+  T=40.0  found 21   theta/pi - m0/2 = 20.645   asymptotic 20.661   S(T) = +0.355
+saved hecke_L_square_m1.{json,log,png}  (105.9s)
+== LMFDB comparison (reference zeros copied from the LMFDB L-function pages, 2026-10-03 via curl: LMFDB API /api/lfunc_lfunctions/?label=<label> (positive_zeros, root_number) and the L-function pages /L/ModularForm/GL2/Q/holomorphic/4/5/b/a, /4/9/b/a (central values); the Dirichlet L(s, chi_-4) page/API was behind reCAPTCHA, so chi_minus4 is left empty and mpmath is the independent check) ==
+  LMFDB 2-2e2-4.3-c4-0-0 (= newform 4.5.b.a): 10 reference zeros compared with the first 10 computed, max |diff| = 3.0e-13 ; central value LMFDB 0.5200744676 vs computed (0.52007446769493 + 0.0j)
+    # 1  LMFDB 7.535156076017816                  computed 7.5351560760  |diff| 1.5e-13
+    # 2  LMFDB 9.948419581278415                  computed 9.9484195813  |diff| 5.7e-14
+    # 3  LMFDB 12.102835908396981                 computed 12.1028359084  |diff| 1.9e-13
+    # 4  LMFDB 15.194557426052858                 computed 15.1945574261  |diff| 2.9e-13
+    # 5  LMFDB 16.762730840181533                 computed 16.7627308402  |diff| 1.4e-13
+    # 6  LMFDB 18.55479937229342                  computed 18.5547993723  |diff| 1.5e-13
+    # 7  LMFDB 19.805994199809792                 computed 19.8059941998  |diff| 7.1e-14
+    # 8  LMFDB 21.523199903580572                 computed 21.5231999036  |diff| 1.1e-13
+    # 9  LMFDB 23.795309011063303                 computed 23.7953090111  |diff| 3.0e-13
+    #10  LMFDB 25.10576492074504                  computed 25.1057649207  |diff| 1.8e-14
+  eta-quotient check (4.5.b.a = eta(z)^4 eta(2z)^2 eta(4z)^4): first 30 coefficients match the lattice sum (1/4) sum z^4 q^{N(z)}: True
+  L(s, chi_-4): LMFDB page not retrievable (reCAPTCHA); independent check = mpmath.dirichlet + findroot at each of the 10 zeros, max |dev| 3.9e-13; first zero 6.0209489047 (expected 6.0209...)
+updated hecke_L_square_m1.json with the LMFDB comparison

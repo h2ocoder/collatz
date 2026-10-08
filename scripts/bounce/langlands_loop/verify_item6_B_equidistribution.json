@@ -1,0 +1,119 @@
+{
+ "1_character": {
+  "conj chi_2(pi) = chi_2(pibar)": 4.620782372656675e-15,
+  "chi_2(pi)": 1.9999999997007532,
+  "conj chi_1(pi)": 1.9999994353499673,
+  "conj chi_1(pi)^2": 4.636427468134552e-15,
+  "frac_sign_plus": 0.4997101408291386
+ },
+ "2_units": 4.478979423118084e-15,
+ "3_weyl": {
+  "n_inert_ideals": 154,
+  "sqrtN_W_rms_m10": 0.4393994243725049,
+  "sqrtN_W_rms_m200": 0.8298493392237606,
+  "W_rep_abs_1_5": [
+   0.0002324468440055029,
+   0.001486066251604853,
+   0.00082855485822161,
+   0.0012572342084681968,
+   0.0014909204631392916
+  ]
+ },
+ "4_sato_tate": {
+  "lmfdb": {
+   "1": {
+    "mismatch_split": 0,
+    "nonzero_inert": 0,
+    "n_split_checked": 80,
+    "n_inert_checked": 87
+   },
+   "2": {
+    "mismatch_split": 0,
+    "nonzero_inert": 0,
+    "n_split_checked": 80,
+    "n_inert_checked": 87
+   }
+  },
+  "ks": {
+   "theta6, one rep": {
+    "D": 0.001038265321504847,
+    "sqrtN_D": 0.39048715661421,
+    "P_iid_D_ge": 0.9980336778216833
+   },
+   "theta6, both conjugates (2N)": {
+    "D": 0.00048286026528013157,
+    "sqrtN_D": 0.2568235661068297,
+    "P_iid_D_ge": 0.9999999264965341
+   },
+   "phi^(2)_p/pi (3.13.b.a Sato-Tate angle), one rep": {
+    "D": 0.0009657205305659383,
+    "sqrtN_D": 0.36320337032743616,
+    "P_iid_D_ge": 0.9994010832742024
+   },
+   "phi^(1)_p/pi (3.7.b.a Sato-Tate angle), one rep": {
+    "D": 0.0010382653215048193,
+    "sqrtN_D": 0.3904871566141996,
+    "P_iid_D_ge": 0.9980336778216841
+   }
+  },
+  "inert_frac": 0.5004361722792209,
+  "split_frac": 0.4995602959614332,
+  "max_err_lambda2_vs_cos2piT": 4.440892098500626e-16,
+  "frac_sign_lambda1_matches_cos_piT": 1.0
+ },
+ "4b_moments": {
+  "0": {
+   "langlands_mH": 1.0,
+   "prime_average": 1.0
+  },
+  "1": {
+   "langlands_mH": 0.0,
+   "prime_average": -0.0003782038417508823
+  },
+  "2": {
+   "langlands_mH": 0.0,
+   "prime_average": -0.0010696494772013166
+  },
+  "3": {
+   "langlands_mH": 0.0,
+   "prime_average": -0.0005622070330569063
+  },
+  "4": {
+   "langlands_mH": 1.0,
+   "prime_average": 0.9986674782180116
+  },
+  "5": {
+   "langlands_mH": 0.0,
+   "prime_average": -0.0018279980763084107
+  },
+  "6": {
+   "langlands_mH": 0.0,
+   "prime_average": -0.0028770190764002544
+  },
+  "7": {
+   "langlands_mH": 0.0,
+   "prime_average": -0.0038207741071922987
+  },
+  "8": {
+   "langlands_mH": 1.0,
+   "prime_average": 0.998397580223705
+  },
+  "9": {
+   "langlands_mH": 0.0,
+   "prime_average": -0.003825307805822857
+  },
+  "10": {
+   "langlands_mH": 0.0,
+   "prime_average": -0.0037037257698981974
+  },
+  "11": {
+   "langlands_mH": 0.0,
+   "prime_average": -0.006142219699139679
+  },
+  "12": {
+   "langlands_mH": 1.0,
+   "prime_average": 0.996830209748469
+  }
+ },
+ "5_asym_D": 0.5000009762889073
+}

@@ -1,0 +1,49 @@
+== sanity check: L(s, chi_{-3}) and zeta ==
+  s=(0.7 + 3.0j)  mine=(1.13079768570086 + 0.613403015225823j)  mpmath=(1.13079768570086 + 0.613403015225823j)  |diff|=1.97e-31
+  s=(0.5 + 8.0j)  mine=(-0.0085518256218457 - 0.0456428940738063j)  mpmath=(-0.0085518256218457 - 0.0456428940738063j)  |diff|=2.13e-30
+  s=(0.3 + 12.5j)  mine=(1.19502794511581 + 2.43764116892594j)  mpmath=(1.19502794511581 + 2.43764116892594j)  |diff|=5.86e-29
+  s=(2.0 + 0.0j)  mine=(0.781302412896486 + 0.0j)  mpmath=(0.781302412896486 + 0.0j)  |diff|=1.97e-31
+  A-independence |Lambda(A=1)-Lambda(A=1.4)| = 1.98e-32
+  zeros of L(s,chi_-3): 8.039737, 11.249206, 15.704619, 18.261997, 20.455771, 24.059415, 26.577869, 28.218165, 30.745040
+  |L(1/2+i gamma)| at them: 3.0e-13, 1.4e-13, 4.0e-13, 2.1e-14, 5.4e-13, 2.4e-14, 4.5e-14, 2.6e-14, 8.6e-13
+  zeta zero 1 (mpmath): (0.5 + 14.1347251417347j)
+  count check: [{'T': 10, 'found': 1, 'theta_over_pi': 1.0222156608300366}, {'T': 20, 'found': 4, 'theta_over_pi': 4.124791877048693}, {'T': 30, 'found': 8, 'theta_over_pi': 8.060364732852314}]
+== coefficients a(n) = (1/6) sum_{N(z)=n} z^6 ==
+  a(1..20): [1, 0, -27, 64, 0, 0, -286, 0, 729, 0, 0, -1728, 506, 0, 0, 4096, 0, 0, -10582, 0]
+== functional-equation test: which (N, eps)? ==
+  N= 3 eps=+1 : rel A-dependence 2.16e-31  L(6) smoothed (0.977171948904234 + 0.0j) vs direct (0.977171948903582 + 0.0j) (rel 6.7e-13)
+  N= 3 eps=-1 : rel A-dependence 1.83e+00  L(6) smoothed (0.700567035968631 + 0.0j) vs direct (0.977171948903582 + 0.0j) (rel 2.8e-01)
+  N=27 eps=+1 : rel A-dependence 1.43e-02  L(6) smoothed (0.980929361591624 + 0.0j) vs direct (0.977171948903582 + 0.0j) (rel 3.8e-03)
+  N=27 eps=-1 : rel A-dependence 1.84e-02  L(6) smoothed (0.973217925755513 + 0.0j) vs direct (0.977171948903582 + 0.0j) (rel 4.0e-03)
+  -> level N = 3, root number eps = +1
+  L_mod(k/2) = (0.802526987512832 + 0.0j) ; L(0,chi_m) = L_mod(3) = (0.71644245402255 + 0.0j) ; (L'/L)(0,chi_m) = 0.2739123833
+== zeros on the critical line, 0 < t <= 40.0 ==
+  19 zeros in 63.9s
+  gamma_01 = 6.5102065870   (A=1.3 recomputation 6.5102065870; |diff| 3.7e-13; Z'=-1.33)
+  gamma_02 = 10.6440251698   (A=1.3 recomputation 10.6440251698; |diff| 3.7e-13; Z'=1.9)
+  gamma_03 = 12.4712982199   (A=1.3 recomputation 12.4712982199; |diff| 3.7e-13; Z'=-2.29)
+  gamma_04 = 15.6495561197   (A=1.3 recomputation 15.6495561197; |diff| 3.7e-13; Z'=2.48)
+  gamma_05 = 16.9831580284   (A=1.3 recomputation 16.9831580284; |diff| 3.7e-13; Z'=-2.43)
+  gamma_06 = 19.1680898471   (A=1.3 recomputation 19.1680898471; |diff| 3.7e-13; Z'=3.76)
+  gamma_07 = 21.1455396321   (A=1.3 recomputation 21.1455396321; |diff| 3.7e-13; Z'=-3.63)
+  gamma_08 = 22.8104058499   (A=1.3 recomputation 22.8104058499; |diff| 3.7e-13; Z'=3.26)
+  gamma_09 = 24.3162559682   (A=1.3 recomputation 24.3162559682; |diff| 3.7e-13; Z'=-3.55)
+  gamma_10 = 25.9171915401   (A=1.3 recomputation 25.9171915401; |diff| 3.7e-13; Z'=4.7)
+  gamma_11 = 27.9816488775   (A=1.3 recomputation 27.9816488775; |diff| 3.7e-13; Z'=-3.55)
+  gamma_12 = 29.1427855015   (A=1.3 recomputation 29.1427855015; |diff| 3.7e-13; Z'=2.48)
+  gamma_13 = 30.1337512117   (A=1.3 recomputation 30.1337512117; |diff| 3.7e-13; Z'=-3.65)
+  gamma_14 = 32.3999489980   (A=1.3 recomputation 32.3999489980; |diff| 3.8e-13; Z'=5.16)
+  gamma_15 = 33.7120497966   (A=1.3 recomputation 33.7120497966; |diff| 3.7e-13; Z'=-3.01)
+  gamma_16 = 34.7046765693   (A=1.3 recomputation 34.7046765693; |diff| 3.8e-13; Z'=3)
+  gamma_17 = 35.9366778207   (A=1.3 recomputation 35.9366778207; |diff| 1.9e-12; Z'=-5.3)
+  gamma_18 = 38.0838278770   (A=1.3 recomputation 38.0838278770; |diff| 3.7e-11; Z'=4.01)
+  gamma_19 = 38.9170627376   (A=1.3 recomputation 38.9170627377; |diff| 1.5e-10; Z'=-3.01)
+  T= 5.0  found  0   theta/pi - m0/2 = 0.150   asymptotic 0.419   S(T) = -0.150
+  T=10.0  found  1   theta/pi - m0/2 = 1.405   asymptotic 1.545   S(T) = -0.405
+  T=15.0  found  3   theta/pi - m0/2 = 3.409   asymptotic 3.503   S(T) = -0.409
+  T=20.0  found  6   theta/pi - m0/2 = 5.931   asymptotic 6.002   S(T) = +0.069
+  T=25.0  found  9   theta/pi - m0/2 = 8.846   asymptotic 8.903   S(T) = +0.154
+  T=30.0  found 12   theta/pi - m0/2 = 12.078   asymptotic 12.125   S(T) = -0.078
+  T=35.0  found 16   theta/pi - m0/2 = 15.572   asymptotic 15.613   S(T) = +0.428
+  T=40.0  found 19   theta/pi - m0/2 = 19.294   asymptotic 19.329   S(T) = -0.294
+saved hecke_L_zeros_m1.json  (78.8s)

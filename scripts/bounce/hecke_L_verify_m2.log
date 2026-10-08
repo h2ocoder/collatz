@@ -1,0 +1,24 @@
+== A. Euler-product coefficients vs lattice sum, n <= 3000 ==
+  a(1..21) Euler : [1, 0, 729, 4096, 0, 0, -153502, 0, 531441, 0, 0, 2985984, -9397582, 0, 0, 16777216, 0, 0, 17886962, 0, -111902958]
+  a(1..21) lattice: [1, 0, 729, 4096, 0, 0, -153502, 0, 531441, 0, 0, 2985984, -9397582, 0, 0, 16777216, 0, 0, 17886962, 0, -111902958]
+  mismatches: [] count 0
+  vs hecke_L_zeros.py first 30: identical
+  split a_p vs 2 p^{3m} cos(6 m arg pi), p<500: worst rel diff 1.3e-14
+  Ramanujan |a_p| <= 2 p^{(k-1)/2} violations: []
+== B. theta-series Fricke test g(1/y) / (y^k g(y)) ==
+  N= 3: y=0.45: 1.0  y=0.60: 1.0  y=0.80: 1.0  y=1.25: 1.0  y=1.70: 1.0  y=2.50: 1.0
+  N=27: y=0.45: 7689.5125080743099487  y=0.60: 143.90410683784520924  y=0.80: 7.3625925046008477135  y=1.25: 0.1358217230377892596  y=1.70: 0.0055002370950315192561  y=2.50: 0.000015669601934641449841
+  N=3: max |ratio - 1| = 0.0
+  N=27: min over y of min(|r-1|,|r+1|) = 0.86418
+== C. Lambda by numerical quadrature of the theta integral (N=3, eps=+1) ==
+  L_mod(k/2) quadrature = (1.85179542595271 + 0.0j)   (build agent: (1.85179542595271 + 0.0j))
+  L_mod(k-1): direct(NMAX=3000) 1.00160666194961   quadrature (1.00160666194961 + 0.0j)   rel 2.7e-19
+  gamma=2.7726734289 : Z(g-1e-3)=+1.207e-03 Z(g)=+3.714e-13 Z(g+1e-3)=-1.207e-03 sign change True ; quadrature root 2.7726734288582 (|diff| 3.1e-13)
+  gamma=7.1520514838 : Z(g-1e-3)=-1.830e-03 Z(g)=-3.567e-13 Z(g+1e-3)=+1.830e-03 sign change True ; quadrature root 7.15205148384904 (|diff| 1.9e-13)
+  gamma=9.8228888768 : Z(g-1e-3)=+2.297e-03 Z(g)=+4.932e-14 Z(g+1e-3)=-2.298e-03 sign change True ; quadrature root 9.82288887678189 (|diff| 2.1e-14)
+  sign changes of Z on (0, gamma_1) grid step 0.25: 0 ; Z(0+) = 1.851156
+== D. zero count theta(T)/pi (N=3) ==
+  T=20: theta/pi = 7.2202 ; Stirling (T/pi)log(sqrtN T/2pi e)+(k-1)/4 = 7.5019
+  T=40: theta/pi = 20.6869 ; Stirling (T/pi)log(sqrtN T/2pi e)+(k-1)/4 = 20.8293
+== E. theoretical root number: g(1/y) = i^{k-1}(-1)^m y^k g(y); i^{6m}(-1)^m = (-1)^m(-1)^m = +1 for all m ==
+saved hecke_L_verify_m2.json

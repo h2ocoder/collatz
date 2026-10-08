@@ -1,0 +1,23 @@
+[map] class form == coordinate form on |a|,|b|<=60: OK
+[A] Kucinski Table 2: 77 representatives
+[A] mismatches: none
+[A] distinct cycles as point sets: 77 (expected 77)
+[A] period histogram: {1: 4, 2: 3, 3: 9, 5: 2, 8: 10, 11: 5, 19: 30, 46: 2, 84: 10, 103: 2} == Table 1: True
+[B] sweeping |a|,|b| <= 1600  (10246401 points)
+[B] survivors after 3000 steps: 37801   (48.8s)
+[B] alive counts: [(20, 10246401), (40, 10246401), (60, 10221761), (80, 10145377), (100, 9646919)] ... [(2960, 37801), (2980, 37801), (3000, 37801)]
+[B] distinct survivor end-points: 1222
+[B] distinct cycles met from the window: 77 ; undecided survivor points: 0
+[B] period histogram of found cycles: {1: 4, 2: 3, 3: 9, 5: 2, 8: 10, 11: 5, 19: 30, 46: 2, 84: 10, 103: 2}
+[B] cycles found but NOT in Table 2: 0
+[B] Table 2 cycles NOT met from the window: 0 []
+[B] found cycles meeting the open 2nd/4th quadrants (Thm 4a says none): 0
+[B] found cycles meeting the Thm 4(b) sets: 0
+[B] largest |coordinate| over all found cycle points: 5049568
+[C] conjugacy / invariance failures on |x|,|y|<=300: none
+[D] product identity 2^n = 3^l prod(3+1/x_j): cycles with Re != 0 throughout: 72, max |log2 residual| = 1.78e-15, Thm-1 inequality violations: 0
+[E1] repo make_rule(lam, 2+i) != Alvarado C_{2+i,-1} on |a|,|b|<=80 at 0 points
+[E2] u=1, |a|,|b|<=100: 2425 of 40400 land on a unit (6.00%; slide: ~5.6%); slowest 250 steps at [(-91, -99), (-91, -98)] (slide: 251, -91-98i & -91-99i); step counts > 200: [209, 222, 223, 232, 249, 250]
+[E3] primary odd integers P_n, n<=24: C(P_n) == (1+i)^(2n) fails 0 times
+[E4] coalescing points under C_{2+i,1} on |a|,|b|<=60: 1464 found, 0 violate a = 2b+1 mod 5
+done in 68.1s

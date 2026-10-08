@@ -1,0 +1,2275 @@
+{
+ "per_orbit": {
+  "T": {
+   "family": "tet",
+   "chiral_orbit": false,
+   "nV": 4,
+   "distinct_|coords|": 1,
+   "r_numeric_all_coords": 1,
+   "r_exact": 1,
+   "r_builder": 1,
+   "exact_note": "no free parameter",
+   "field_degree_builder": 1,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "O": {
+   "family": "oct",
+   "chiral_orbit": false,
+   "nV": 6,
+   "distinct_|coords|": 1,
+   "r_numeric_all_coords": 1,
+   "r_exact": 1,
+   "r_builder": 1,
+   "exact_note": "no free parameter",
+   "field_degree_builder": 1,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "C": {
+   "family": "oct",
+   "chiral_orbit": false,
+   "nV": 8,
+   "distinct_|coords|": 1,
+   "r_numeric_all_coords": 1,
+   "r_exact": 1,
+   "r_builder": 1,
+   "exact_note": "no free parameter",
+   "field_degree_builder": 1,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "I": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 12,
+   "distinct_|coords|": 2,
+   "r_numeric_all_coords": 2,
+   "r_exact": 2,
+   "r_builder": 2,
+   "exact_note": "no free parameter",
+   "field_degree_builder": 2,
+   "n_poly": 4,
+   "gen_point_vs_IF": 0.0
+  },
+  "ID": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 30,
+   "distinct_|coords|": 4,
+   "r_numeric_all_coords": 2,
+   "r_exact": 2,
+   "r_builder": 2,
+   "exact_note": "no free parameter",
+   "field_degree_builder": 2,
+   "n_poly": 6,
+   "gen_point_vs_IF": 0.0
+  },
+  "D": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 20,
+   "distinct_|coords|": 3,
+   "r_numeric_all_coords": 2,
+   "r_exact": 2,
+   "r_builder": 2,
+   "exact_note": "no free parameter",
+   "field_degree_builder": 2,
+   "n_poly": 7,
+   "gen_point_vs_IF": 4.440892098500626e-16
+  },
+  "tO-1": {
+   "family": "oct",
+   "chiral_orbit": false,
+   "nV": 24,
+   "distinct_|coords|": 2,
+   "r_numeric_all_coords": 2,
+   "r_exact": 2,
+   "r_builder": 2,
+   "exact_note": "deg_Q x = 3",
+   "field_degree_builder": 3,
+   "n_poly": 1,
+   "gen_point_vs_IF": 4.440892098500626e-16
+  },
+  "tC-1": {
+   "family": "oct",
+   "chiral_orbit": false,
+   "nV": 24,
+   "distinct_|coords|": 2,
+   "r_numeric_all_coords": 2,
+   "r_exact": 2,
+   "r_builder": 2,
+   "exact_note": "deg_Q x = 2",
+   "field_degree_builder": 2,
+   "n_poly": 1,
+   "gen_point_vs_IF": 4.440892098500626e-16
+  },
+  "rC-1": {
+   "family": "oct",
+   "chiral_orbit": false,
+   "nV": 24,
+   "distinct_|coords|": 2,
+   "r_numeric_all_coords": 2,
+   "r_exact": 2,
+   "r_builder": 2,
+   "exact_note": "deg_Q x = 2",
+   "field_degree_builder": 2,
+   "n_poly": 1,
+   "gen_point_vs_IF": 4.440892098500626e-16
+  },
+  "tI-1": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 60,
+   "distinct_|coords|": 8,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg_Q(phi) a = 2",
+   "field_degree_builder": 4,
+   "n_poly": 2,
+   "gen_point_vs_IF": 0.0
+  },
+  "tI-2": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 60,
+   "distinct_|coords|": 8,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg_Q(phi) a = 2",
+   "field_degree_builder": 4,
+   "n_poly": 2,
+   "gen_point_vs_IF": 0.0
+  },
+  "tI-3": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 60,
+   "distinct_|coords|": 7,
+   "r_numeric_all_coords": 2,
+   "r_exact": 2,
+   "r_builder": 2,
+   "exact_note": "deg_Q(phi) a = 1",
+   "field_degree_builder": 2,
+   "n_poly": 2,
+   "gen_point_vs_IF": 0.0
+  },
+  "tI-4": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 60,
+   "distinct_|coords|": 8,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg_Q(phi) a = 2",
+   "field_degree_builder": 4,
+   "n_poly": 2,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "tI-5": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 60,
+   "distinct_|coords|": 6,
+   "r_numeric_all_coords": 2,
+   "r_exact": 2,
+   "r_builder": 2,
+   "exact_note": "deg_Q(phi) a = 1",
+   "field_degree_builder": 2,
+   "n_poly": 7,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "tI-6": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 60,
+   "distinct_|coords|": 8,
+   "r_numeric_all_coords": 2,
+   "r_exact": 2,
+   "r_builder": 2,
+   "exact_note": "deg_Q(phi) a = 1",
+   "field_degree_builder": 2,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "tI-7": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 60,
+   "distinct_|coords|": 8,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg_Q(phi) a = 2",
+   "field_degree_builder": 4,
+   "n_poly": 1,
+   "gen_point_vs_IF": 1.7763568394002505e-15
+  },
+  "tD-1": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 60,
+   "distinct_|coords|": 8,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg_Q(phi) a = 2",
+   "field_degree_builder": 4,
+   "n_poly": 2,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "tD-2": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 60,
+   "distinct_|coords|": 6,
+   "r_numeric_all_coords": 2,
+   "r_exact": 2,
+   "r_builder": 2,
+   "exact_note": "deg_Q(phi) a = 1",
+   "field_degree_builder": 2,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "tD-3": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 60,
+   "distinct_|coords|": 8,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg_Q(phi) a = 2",
+   "field_degree_builder": 4,
+   "n_poly": 2,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "tD-4": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 60,
+   "distinct_|coords|": 8,
+   "r_numeric_all_coords": 2,
+   "r_exact": 2,
+   "r_builder": 2,
+   "exact_note": "deg_Q(phi) a = 1",
+   "field_degree_builder": 2,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "rD-1": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 60,
+   "distinct_|coords|": 8,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg_Q(phi) a = 2",
+   "field_degree_builder": 4,
+   "n_poly": 2,
+   "gen_point_vs_IF": 4.440892098500626e-16
+  },
+  "rD-2": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 60,
+   "distinct_|coords|": 6,
+   "r_numeric_all_coords": 2,
+   "r_exact": 2,
+   "r_builder": 2,
+   "exact_note": "deg_Q(phi) a = 1",
+   "field_degree_builder": 2,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "rD-3": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 60,
+   "distinct_|coords|": 8,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg_Q(phi) a = 2",
+   "field_degree_builder": 4,
+   "n_poly": 2,
+   "gen_point_vs_IF": 4.440892098500626e-16
+  },
+  "rD-4": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 60,
+   "distinct_|coords|": 8,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg_Q(phi) a = 2",
+   "field_degree_builder": 4,
+   "n_poly": 2,
+   "gen_point_vs_IF": 0.0
+  },
+  "rD-5": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 60,
+   "distinct_|coords|": 6,
+   "r_numeric_all_coords": 2,
+   "r_exact": 2,
+   "r_builder": 2,
+   "exact_note": "deg_Q(phi) a = 1",
+   "field_degree_builder": 2,
+   "n_poly": 7,
+   "gen_point_vs_IF": 0.0
+  },
+  "rD-6": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 60,
+   "distinct_|coords|": 8,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg_Q(phi) a = 2",
+   "field_degree_builder": 4,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "rD-7": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 60,
+   "distinct_|coords|": 8,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg_Q(phi) a = 2",
+   "field_degree_builder": 4,
+   "n_poly": 2,
+   "gen_point_vs_IF": 1.7763568394002505e-15
+  },
+  "rD-8": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 60,
+   "distinct_|coords|": 8,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg_Q(phi) a = 2",
+   "field_degree_builder": 4,
+   "n_poly": 2,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "sC-1": {
+   "family": "oct",
+   "chiral_orbit": true,
+   "nV": 24,
+   "distinct_|coords|": 3,
+   "r_numeric_all_coords": 3,
+   "r_exact": 3,
+   "r_builder": 3,
+   "exact_note": "deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 3,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "sC-2": {
+   "family": "oct",
+   "chiral_orbit": true,
+   "nV": 24,
+   "distinct_|coords|": 3,
+   "r_numeric_all_coords": 3,
+   "r_exact": 3,
+   "r_builder": 3,
+   "exact_note": "deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 4,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "sC-3": {
+   "family": "oct",
+   "chiral_orbit": true,
+   "nV": 24,
+   "distinct_|coords|": 3,
+   "r_numeric_all_coords": 2,
+   "r_exact": 2,
+   "r_builder": 2,
+   "exact_note": "deg x = 2, deg y = 2; affine test: b = (1) + (-2) * a",
+   "field_degree_builder": 2,
+   "n_poly": 1,
+   "gen_point_vs_IF": 4.440892098500626e-16
+  },
+  "sC-4": {
+   "family": "oct",
+   "chiral_orbit": true,
+   "nV": 24,
+   "distinct_|coords|": 3,
+   "r_numeric_all_coords": 3,
+   "r_exact": 3,
+   "r_builder": 3,
+   "exact_note": "deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 4,
+   "n_poly": 1,
+   "gen_point_vs_IF": 4.440892098500626e-16
+  },
+  "sC-5": {
+   "family": "oct",
+   "chiral_orbit": true,
+   "nV": 24,
+   "distinct_|coords|": 3,
+   "r_numeric_all_coords": 3,
+   "r_exact": 3,
+   "r_builder": 3,
+   "exact_note": "deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 3,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "sC-6": {
+   "family": "oct",
+   "chiral_orbit": true,
+   "nV": 24,
+   "distinct_|coords|": 3,
+   "r_numeric_all_coords": 3,
+   "r_exact": 3,
+   "r_builder": 3,
+   "exact_note": "deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 3,
+   "n_poly": 2,
+   "gen_point_vs_IF": 0.0
+  },
+  "gC-1": {
+   "family": "oct",
+   "chiral_orbit": false,
+   "nV": 48,
+   "distinct_|coords|": 3,
+   "r_numeric_all_coords": 3,
+   "r_exact": 3,
+   "r_builder": 3,
+   "exact_note": "deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 5,
+   "n_poly": 1,
+   "gen_point_vs_IF": 4.440892098500626e-16
+  },
+  "gC-2": {
+   "family": "oct",
+   "chiral_orbit": false,
+   "nV": 48,
+   "distinct_|coords|": 3,
+   "r_numeric_all_coords": 3,
+   "r_exact": 3,
+   "r_builder": 3,
+   "exact_note": "deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 5,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "gC-3": {
+   "family": "oct",
+   "chiral_orbit": false,
+   "nV": 48,
+   "distinct_|coords|": 3,
+   "r_numeric_all_coords": 3,
+   "r_exact": 3,
+   "r_builder": 3,
+   "exact_note": "deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 3,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "sD-1": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 8,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "sD-2": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 8,
+   "n_poly": 1,
+   "gen_point_vs_IF": 4.440892098500626e-16
+  },
+  "sD-3": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 8,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "sD-4": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg x = 2, deg y = 2; affine test: b = (1/2 + sqrt(5)/2) + (1/2 - sqrt(5)/2) * a",
+   "field_degree_builder": 4,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "sD-5": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 6,
+   "n_poly": 3,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "sD-6": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 6,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "sD-7": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 8,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "sD-8": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 6,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "sD-9": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 14,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg x = 2, deg y = 1",
+   "field_degree_builder": 4,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "sD-10": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg x = 2, deg y = 2; affine test: b = (1/2 + sqrt(5)/2) + (-3/2 - sqrt(5)/2) * a",
+   "field_degree_builder": 4,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "sD-11": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 8,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "sD-12": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 14,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg x = 2, deg y = 2; affine test: b = (-1/2 + sqrt(5)/2) + (1) * a",
+   "field_degree_builder": 4,
+   "n_poly": 1,
+   "gen_point_vs_IF": 1.7763568394002505e-15
+  },
+  "sD-13": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 6,
+   "n_poly": 1,
+   "gen_point_vs_IF": 3.552713678800501e-15
+  },
+  "sD-14": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 8,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "sD-15": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 6,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "sD-16": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 6,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "sD-17": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 8,
+   "n_poly": 1,
+   "gen_point_vs_IF": 7.105427357601002e-15
+  },
+  "sD-18": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 13,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg x = 1, deg y = 2",
+   "field_degree_builder": 4,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "sD-19": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 10,
+   "r_numeric_all_coords": 2,
+   "r_exact": 2,
+   "r_builder": 2,
+   "exact_note": "deg x = 1, deg y = 1",
+   "field_degree_builder": 2,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "sD-20": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 13,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg x = 2, deg y = 2; affine test: b = (-1) + (1) * a",
+   "field_degree_builder": 4,
+   "n_poly": 1,
+   "gen_point_vs_IF": 1.7763568394002505e-15
+  },
+  "sD-21": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 13,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg x = 2, deg y = 2; affine test: b = (0) + (1/2 + sqrt(5)/2) * a",
+   "field_degree_builder": 4,
+   "n_poly": 1,
+   "gen_point_vs_IF": 1.7763568394002505e-15
+  },
+  "sD-22": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 6,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "sD-23": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 8,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "sD-24": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 6,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "sD-25": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 6,
+   "n_poly": 3,
+   "gen_point_vs_IF": 0.0
+  },
+  "sD-26": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 6,
+   "n_poly": 1,
+   "gen_point_vs_IF": 3.552713678800501e-15
+  },
+  "sD-27": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 3, deg y = 3; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 6,
+   "n_poly": 1,
+   "gen_point_vs_IF": 3.552713678800501e-15
+  },
+  "sD-28": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg x = 2, deg y = 2; affine test: b = (-7/2 + 3*sqrt(5)/2) + (-4 + 2*sqrt(5)) * a",
+   "field_degree_builder": 4,
+   "n_poly": 1,
+   "gen_point_vs_IF": 3.552713678800501e-15
+  },
+  "sD-29": {
+   "family": "ico",
+   "chiral_orbit": true,
+   "nV": 60,
+   "distinct_|coords|": 13,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg x = 2, deg y = 2; affine test: b = (1/2 + sqrt(5)/2) + (1/2 + sqrt(5)/2) * a",
+   "field_degree_builder": 4,
+   "n_poly": 1,
+   "gen_point_vs_IF": 7.105427357601002e-15
+  },
+  "gD-1": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 10,
+   "n_poly": 1,
+   "gen_point_vs_IF": 4.440892098500626e-16
+  },
+  "gD-2": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 12,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "gD-3": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 14,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg x = 2, deg y = 1",
+   "field_degree_builder": 4,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "gD-4": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 12,
+   "n_poly": 1,
+   "gen_point_vs_IF": 1.7763568394002505e-15
+  },
+  "gD-5": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 10,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "gD-6": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 8,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "gD-7": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 10,
+   "n_poly": 1,
+   "gen_point_vs_IF": 4.440892098500626e-16
+  },
+  "gD-8": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 14,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg x = 2, deg y = 1",
+   "field_degree_builder": 4,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "gD-9": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 12,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "gD-10": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 12,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "gD-11": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 10,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "gD-12": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 12,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "gD-13": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 10,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "gD-14": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 8,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "gD-15": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 8,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "gD-16": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 8,
+   "n_poly": 1,
+   "gen_point_vs_IF": 1.7763568394002505e-15
+  },
+  "gD-17": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 14,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg x = 2, deg y = 1",
+   "field_degree_builder": 4,
+   "n_poly": 1,
+   "gen_point_vs_IF": 1.7763568394002505e-15
+  },
+  "gD-18": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 14,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg x = 2, deg y = 1",
+   "field_degree_builder": 4,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "gD-19": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 14,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg x = 2, deg y = 1",
+   "field_degree_builder": 4,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "gD-20": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 10,
+   "n_poly": 1,
+   "gen_point_vs_IF": 7.105427357601002e-15
+  },
+  "gD-21": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 12,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "gD-22": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 12,
+   "r_numeric_all_coords": 2,
+   "r_exact": 2,
+   "r_builder": 2,
+   "exact_note": "deg x = 1, deg y = 1",
+   "field_degree_builder": 2,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "gD-23": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 10,
+   "r_numeric_all_coords": 2,
+   "r_exact": 2,
+   "r_builder": 2,
+   "exact_note": "deg x = 1, deg y = 1",
+   "field_degree_builder": 2,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "gD-24": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 10,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "gD-25": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 10,
+   "n_poly": 1,
+   "gen_point_vs_IF": 1.7763568394002505e-15
+  },
+  "gD-26": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 12,
+   "n_poly": 1,
+   "gen_point_vs_IF": 8.881784197001252e-16
+  },
+  "gD-27": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 12,
+   "r_numeric_all_coords": 2,
+   "r_exact": 2,
+   "r_builder": 2,
+   "exact_note": "deg x = 1, deg y = 1",
+   "field_degree_builder": 2,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "gD-28": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 14,
+   "r_numeric_all_coords": 4,
+   "r_exact": 4,
+   "r_builder": 4,
+   "exact_note": "deg x = 2, deg y = 2; affine test: b = (0) + (1) * a",
+   "field_degree_builder": 4,
+   "n_poly": 1,
+   "gen_point_vs_IF": 1.7763568394002505e-15
+  },
+  "gD-29": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 4, deg y = 4; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 8,
+   "n_poly": 1,
+   "gen_point_vs_IF": 1.7763568394002505e-15
+  },
+  "gD-30": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 10,
+   "n_poly": 1,
+   "gen_point_vs_IF": 3.552713678800501e-15
+  },
+  "gD-31": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 12,
+   "n_poly": 1,
+   "gen_point_vs_IF": 3.552713678800501e-15
+  },
+  "gD-32": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 12,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "gD-33": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 12,
+   "n_poly": 1,
+   "gen_point_vs_IF": 3.552713678800501e-15
+  },
+  "gD-34": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 12,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "gD-35": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 5, deg y = 5; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 10,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "gD-36": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 12,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "gD-37": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 12,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  },
+  "gD-38": {
+   "family": "ico",
+   "chiral_orbit": false,
+   "nV": 120,
+   "distinct_|coords|": 15,
+   "r_numeric_all_coords": 6,
+   "r_exact": 6,
+   "r_builder": 6,
+   "exact_note": "deg x = 6, deg y = 6; affine test: 0 K-rational beta candidate(s), none gives b (gcd degree 0)",
+   "field_degree_builder": 12,
+   "n_poly": 1,
+   "gen_point_vs_IF": 0.0
+  }
+ },
+ "tallies": {
+  "by_r": {
+   "1": 3,
+   "2": 45,
+   "4": 37,
+   "3": 9,
+   "6": 52
+  },
+  "by_family_r": {
+   "tet|1": 1,
+   "oct|1": 2,
+   "ico|2": 41,
+   "oct|2": 4,
+   "ico|4": 37,
+   "oct|3": 9,
+   "ico|6": 52
+  },
+  "r_lt_degree": [
+   [
+    "tO-1",
+    2,
+    3,
+    1
+   ],
+   [
+    "sC-2",
+    3,
+    4,
+    1
+   ],
+   [
+    "sC-4",
+    3,
+    4,
+    1
+   ],
+   [
+    "gC-1",
+    3,
+    5,
+    1
+   ],
+   [
+    "gC-2",
+    3,
+    5,
+    1
+   ],
+   [
+    "sD-1",
+    6,
+    8,
+    1
+   ],
+   [
+    "sD-2",
+    6,
+    8,
+    1
+   ],
+   [
+    "sD-3",
+    6,
+    8,
+    1
+   ],
+   [
+    "sD-7",
+    6,
+    8,
+    1
+   ],
+   [
+    "sD-11",
+    6,
+    8,
+    1
+   ],
+   [
+    "sD-14",
+    6,
+    8,
+    1
+   ],
+   [
+    "sD-17",
+    6,
+    8,
+    1
+   ],
+   [
+    "sD-23",
+    6,
+    8,
+    1
+   ],
+   [
+    "gD-1",
+    6,
+    10,
+    1
+   ],
+   [
+    "gD-2",
+    6,
+    12,
+    1
+   ],
+   [
+    "gD-4",
+    6,
+    12,
+    1
+   ],
+   [
+    "gD-5",
+    6,
+    10,
+    1
+   ],
+   [
+    "gD-6",
+    6,
+    8,
+    1
+   ],
+   [
+    "gD-7",
+    6,
+    10,
+    1
+   ],
+   [
+    "gD-9",
+    6,
+    12,
+    1
+   ],
+   [
+    "gD-10",
+    6,
+    12,
+    1
+   ],
+   [
+    "gD-11",
+    6,
+    10,
+    1
+   ],
+   [
+    "gD-12",
+    6,
+    12,
+    1
+   ],
+   [
+    "gD-13",
+    6,
+    10,
+    1
+   ],
+   [
+    "gD-14",
+    6,
+    8,
+    1
+   ],
+   [
+    "gD-15",
+    6,
+    8,
+    1
+   ],
+   [
+    "gD-16",
+    6,
+    8,
+    1
+   ],
+   [
+    "gD-20",
+    6,
+    10,
+    1
+   ],
+   [
+    "gD-21",
+    6,
+    12,
+    1
+   ],
+   [
+    "gD-24",
+    6,
+    10,
+    1
+   ],
+   [
+    "gD-25",
+    6,
+    10,
+    1
+   ],
+   [
+    "gD-26",
+    6,
+    12,
+    1
+   ],
+   [
+    "gD-29",
+    6,
+    8,
+    1
+   ],
+   [
+    "gD-30",
+    6,
+    10,
+    1
+   ],
+   [
+    "gD-31",
+    6,
+    12,
+    1
+   ],
+   [
+    "gD-32",
+    6,
+    12,
+    1
+   ],
+   [
+    "gD-33",
+    6,
+    12,
+    1
+   ],
+   [
+    "gD-34",
+    6,
+    12,
+    1
+   ],
+   [
+    "gD-35",
+    6,
+    10,
+    1
+   ],
+   [
+    "gD-36",
+    6,
+    12,
+    1
+   ],
+   [
+    "gD-37",
+    6,
+    12,
+    1
+   ],
+   [
+    "gD-38",
+    6,
+    12,
+    1
+   ]
+  ],
+  "r_gt_degree": []
+ },
+ "tO_normal_form": [
+  "0",
+  "a",
+  "a + 1"
+ ],
+ "equivariant_dims": {
+  "T": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 1,
+   "equivariant_dim": 1,
+   "r": 1
+  },
+  "O": {
+   "lattice_part_order": 48,
+   "lattice_orbits": 1,
+   "equivariant_dim": 1,
+   "r": 1
+  },
+  "C": {
+   "lattice_part_order": 48,
+   "lattice_orbits": 1,
+   "equivariant_dim": 1,
+   "r": 1
+  },
+  "I": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 1,
+   "equivariant_dim": 2,
+   "r": 2
+  },
+  "ID": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 2,
+   "equivariant_dim": 4,
+   "r": 2
+  },
+  "D": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 2,
+   "equivariant_dim": 3,
+   "r": 2
+  },
+  "tO-1": {
+   "lattice_part_order": 48,
+   "lattice_orbits": 1,
+   "equivariant_dim": 2,
+   "r": 2
+  },
+  "tC-1": {
+   "lattice_part_order": 48,
+   "lattice_orbits": 1,
+   "equivariant_dim": 2,
+   "r": 2
+  },
+  "rC-1": {
+   "lattice_part_order": 48,
+   "lattice_orbits": 1,
+   "equivariant_dim": 2,
+   "r": 2
+  },
+  "tI-1": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 3,
+   "equivariant_dim": 8,
+   "r": 4
+  },
+  "tI-2": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 3,
+   "equivariant_dim": 8,
+   "r": 4
+  },
+  "tI-3": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 3,
+   "equivariant_dim": 8,
+   "r": 2
+  },
+  "tI-4": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 3,
+   "equivariant_dim": 8,
+   "r": 4
+  },
+  "tI-5": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 3,
+   "equivariant_dim": 8,
+   "r": 2
+  },
+  "tI-6": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 3,
+   "equivariant_dim": 8,
+   "r": 2
+  },
+  "tI-7": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 3,
+   "equivariant_dim": 8,
+   "r": 4
+  },
+  "tD-1": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 3,
+   "equivariant_dim": 8,
+   "r": 4
+  },
+  "tD-2": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 3,
+   "equivariant_dim": 8,
+   "r": 2
+  },
+  "tD-3": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 3,
+   "equivariant_dim": 8,
+   "r": 4
+  },
+  "tD-4": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 3,
+   "equivariant_dim": 8,
+   "r": 2
+  },
+  "rD-1": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 3,
+   "equivariant_dim": 8,
+   "r": 4
+  },
+  "rD-2": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 3,
+   "equivariant_dim": 8,
+   "r": 2
+  },
+  "rD-3": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 3,
+   "equivariant_dim": 8,
+   "r": 4
+  },
+  "rD-4": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 3,
+   "equivariant_dim": 8,
+   "r": 4
+  },
+  "rD-5": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 3,
+   "equivariant_dim": 8,
+   "r": 2
+  },
+  "rD-6": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 3,
+   "equivariant_dim": 8,
+   "r": 4
+  },
+  "rD-7": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 3,
+   "equivariant_dim": 8,
+   "r": 4
+  },
+  "rD-8": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 3,
+   "equivariant_dim": 8,
+   "r": 4
+  },
+  "sC-1": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 1,
+   "equivariant_dim": 3,
+   "r": 3
+  },
+  "sC-2": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 1,
+   "equivariant_dim": 3,
+   "r": 3
+  },
+  "sC-3": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 1,
+   "equivariant_dim": 3,
+   "r": 2
+  },
+  "sC-4": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 1,
+   "equivariant_dim": 3,
+   "r": 3
+  },
+  "sC-5": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 1,
+   "equivariant_dim": 3,
+   "r": 3
+  },
+  "sC-6": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 1,
+   "equivariant_dim": 3,
+   "r": 3
+  },
+  "gC-1": {
+   "lattice_part_order": 48,
+   "lattice_orbits": 1,
+   "equivariant_dim": 3,
+   "r": 3
+  },
+  "gC-2": {
+   "lattice_part_order": 48,
+   "lattice_orbits": 1,
+   "equivariant_dim": 3,
+   "r": 3
+  },
+  "gC-3": {
+   "lattice_part_order": 48,
+   "lattice_orbits": 1,
+   "equivariant_dim": 3,
+   "r": 3
+  },
+  "sD-1": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "sD-2": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "sD-3": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "sD-4": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 4
+  },
+  "sD-5": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "sD-6": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "sD-7": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "sD-8": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "sD-9": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 4
+  },
+  "sD-10": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 4
+  },
+  "sD-11": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "sD-12": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 4
+  },
+  "sD-13": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "sD-14": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "sD-15": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "sD-16": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "sD-17": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "sD-18": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 4
+  },
+  "sD-19": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 2
+  },
+  "sD-20": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 4
+  },
+  "sD-21": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 4
+  },
+  "sD-22": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "sD-23": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "sD-24": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "sD-25": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "sD-26": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "sD-27": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "sD-28": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 4
+  },
+  "sD-29": {
+   "lattice_part_order": 12,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 4
+  },
+  "gD-1": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-2": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-3": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 4
+  },
+  "gD-4": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-5": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-6": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-7": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-8": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 4
+  },
+  "gD-9": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-10": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-11": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-12": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-13": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-14": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-15": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-16": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-17": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 4
+  },
+  "gD-18": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 4
+  },
+  "gD-19": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 4
+  },
+  "gD-20": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-21": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-22": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 2
+  },
+  "gD-23": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 2
+  },
+  "gD-24": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-25": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-26": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-27": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 2
+  },
+  "gD-28": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 4
+  },
+  "gD-29": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-30": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-31": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-32": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-33": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-34": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-35": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-36": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-37": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  },
+  "gD-38": {
+   "lattice_part_order": 24,
+   "lattice_orbits": 5,
+   "equivariant_dim": 15,
+   "r": 6
+  }
+ },
+ "Zphi3": {
+  "image_e1": [
+   "-1/2 + GoldenRatio/2",
+   "-GoldenRatio/2",
+   "1/2"
+  ],
+  "smith": [
+   1,
+   1,
+   1,
+   2,
+   2,
+   2
+  ]
+ }
+}

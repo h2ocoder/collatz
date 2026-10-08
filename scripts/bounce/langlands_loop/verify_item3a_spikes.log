@@ -1,0 +1,119 @@
+== 1. aliasing: alias partner of m on the 4096 grid is 4096-m (and 4096+m, ...) ==
+  mean |c_{4096-m}|+|c_{4096+m}| over the band = 4.18e-04 vs mean |c_m| 3.22e-02 (ratio 0.013)
+  m in [ 100, 255]: median rel |c4-c6|/|c6| = 0.003 ; mean |c6| 3.27e-01 ; mean |c4| 3.27e-01
+  m in [ 256, 511]: median rel |c4-c6|/|c6| = 0.029 ; mean |c6| 2.43e-02 ; mean |c4| 2.47e-02
+  m in [ 512,1023]: median rel |c4-c6|/|c6| = 0.120 ; mean |c6| 5.21e-03 ; mean |c4| 5.76e-03
+  m in [1024,2000]: median rel |c4-c6|/|c6| = 0.588 ; mean |c6| 1.32e-03 ; mean |c4| 2.02e-03
+  reproduce the agent's band statistics with both coefficient sets:
+  [4096 (agent)] mean|c_m|: all 0.0327  prime 0.0248  2p 0.0614  7-smooth 0.1336 (n=142) ; corr(log|c|,log d) -0.072
+  [4096 (agent)] ratios q|m vs not: 2:1.81  3:1.26  4:1.65  5:1.28  6:1.54  12:1.87
+  [4096 (agent)] top-12 |c_m|: [120, 105, 108, 100, 112, 126, 106, 118, 122, 134, 104, 144]
+  [65536] mean|c_m|: all 0.0322  prime 0.0242  2p 0.0608  7-smooth 0.1332 (n=142) ; corr(log|c|,log d) -0.077
+  [65536] ratios q|m vs not: 2:1.83  3:1.26  4:1.66  5:1.28  6:1.55  12:1.89
+  [65536] top-12 |c_m|: [120, 105, 108, 100, 112, 126, 106, 118, 122, 134, 104, 144]
+== 2. decay confound ==
+  mean m: all band 1050 ; 7-smooth 777 ; prime 993 ; 2p 991 ; 2|m 1050
+  7-smooth density: m<=255 0.199 ; m>=1024 0.046
+  global fit log|c_m| = 9.58 -2.274 log m over the band
+  [running-median detrend] 7-smooth - rest: mean +0.170 (factor 1.19), median +0.140 ; prime - rest -0.058 ; 2p - prime +0.097 (factor 1.10)
+  [running-median detrend] corr(residual, log d(m)) = +0.013 ; q|m mean log-excess: 2:+0.06  3:+0.02  4:+0.05  5:-0.01  6:+0.03  12:+0.06
+  [running-median detrend] 7-smooth share: top decile 0.16, top 5% 0.23, base rate 0.075
+  [running-median detrend] top-25 m by detrended |c_m| (factor above local trend):
+      m=  120  x   6.6  {2: 3, 3: 1, 5: 1}
+      m=  105  x   4.9  {3: 1, 5: 1, 7: 1}
+      m=  108  x   4.7  {2: 2, 3: 3}
+      m=  240  x   4.4  {2: 4, 3: 1, 5: 1}
+      m=  112  x   3.8  {2: 4, 7: 1}
+      m=  100  x   3.7  {2: 2, 5: 2}
+      m=  360  x   3.5  {2: 3, 3: 2, 5: 1}
+      m=  374  x   3.4  {2: 1, 11: 1, 17: 1}
+      m=  378  x   3.3  {2: 1, 3: 3, 7: 1}
+      m=  224  x   3.3  {2: 5, 7: 1}
+      m=  221  x   3.2  {13: 1, 17: 1}
+      m=  180  x   3.1  {2: 2, 3: 2, 5: 1}
+      m=  210  x   3.0  {2: 1, 3: 1, 5: 1, 7: 1}
+      m=  126  x   3.0  {2: 1, 3: 2, 7: 1}
+      m=  252  x   2.9  {2: 2, 3: 2, 7: 1}
+      m=  172  x   2.9  {2: 2, 43: 1}
+      m=  318  x   2.8  {2: 1, 3: 1, 53: 1}
+      m=  238  x   2.8  {2: 1, 7: 1, 17: 1}
+      m=  158  x   2.8  {2: 1, 79: 1}
+      m=  377  x   2.8  {13: 1, 29: 1}
+      m=  216  x   2.8  {2: 3, 3: 3}
+      m=  164  x   2.7  {2: 2, 41: 1}
+      m=  106  x   2.7  {2: 1, 53: 1}
+      m=  247  x   2.7  {13: 1, 19: 1}
+      m=  122  x   2.7  {2: 1, 61: 1}
+  [power-law detrend] 7-smooth - rest: mean +0.131 (factor 1.14), median +0.066 ; prime - rest -0.069 ; 2p - prime +0.103 (factor 1.11)
+  [power-law detrend] corr(residual, log d(m)) = +0.023 ; q|m mean log-excess: 2:+0.06  3:+0.01  4:+0.05  5:-0.01  6:+0.03  12:+0.06
+  [power-law detrend] 7-smooth share: top decile 0.13, top 5% 0.23, base rate 0.075
+  [power-law detrend] top-25 m by detrended |c_m| (factor above local trend):
+      m=  120  x   9.7  {2: 3, 3: 1, 5: 1}
+      m=  108  x   5.8  {2: 2, 3: 3}
+      m=  105  x   5.7  {3: 1, 5: 1, 7: 1}
+      m=  144  x   5.3  {2: 4, 3: 2}
+      m=  240  x   5.0  {2: 4, 3: 1, 5: 1}
+      m=  112  x   5.0  {2: 4, 7: 1}
+      m=  180  x   4.9  {2: 2, 3: 2, 5: 1}
+      m=  126  x   4.8  {2: 1, 3: 2, 7: 1}
+      m=  146  x   4.8  {2: 1, 73: 1}
+      m=  142  x   4.8  {2: 1, 71: 1}
+      m=  164  x   4.7  {2: 2, 41: 1}
+      m=  158  x   4.7  {2: 1, 79: 1}
+      m=  172  x   4.6  {2: 2, 43: 1}
+      m=  134  x   4.6  {2: 1, 67: 1}
+      m=  148  x   4.5  {2: 2, 37: 1}
+      m=  166  x   4.4  {2: 1, 83: 1}
+      m=  174  x   4.4  {2: 1, 3: 1, 29: 1}
+      m=  210  x   4.3  {2: 1, 3: 1, 5: 1, 7: 1}
+      m=  140  x   4.3  {2: 2, 5: 1, 7: 1}
+      m=  100  x   4.1  {2: 2, 5: 2}
+      m=  122  x   4.1  {2: 1, 61: 1}
+      m=  186  x   3.9  {2: 1, 3: 1, 31: 1}
+      m=  118  x   3.9  {2: 1, 59: 1}
+      m=  224  x   3.8  {2: 5, 7: 1}
+      m=  188  x   3.8  {2: 2, 47: 1}
+  within-dyad: 7-smooth vs non-smooth (raw |c_m| from 65536 grid)
+    [ 100, 127] n_smooth= 7  mean ratio smooth/non 2.89  median ratio 3.86 ; mean prime 3.87e-01  mean 2p 1.11e+00 (2p/prime 2.86)
+    [ 128, 255] n_smooth=24  mean ratio smooth/non 1.32  median ratio 1.33 ; mean prime 1.31e-01  mean 2p 3.89e-01 (2p/prime 2.96)
+    [ 256, 511] n_smooth=29  mean ratio smooth/non 1.03  median ratio 1.18 ; mean prime 1.90e-02  mean 2p 2.74e-02 (2p/prime 1.44)
+    [ 512,1023] n_smooth=37  mean ratio smooth/non 1.08  median ratio 1.06 ; mean prime 5.20e-03  mean 2p 4.83e-03 (2p/prime 0.93)
+    [1024,2000] n_smooth=45  mean ratio smooth/non 1.11  median ratio 1.03 ; mean prime 1.32e-03  mean 2p 1.30e-03 (2p/prime 0.99)
+  partial corr(log|c_m|, log d(m) | log m) = +0.023  (agent's raw corr -0.077)
+== 3. divisor-sum structure: unsaturated model c0(theta) = sum_e g_e(e theta) ==
+  unsaturated grid in 2.6 s: c0 range [64.6, 7130.6], c0_0 = 229.279 (saturated c_0 = 181.756) ; max|Im| 3.4e-14
+  ghat_e(k) for e,k <= 2000 in 8.6 s
+  identity c0_m = sum_{e|m} ghat_e(m/e), m<=2000: max |err| 7.33e-07, rms 1.19e-07, max rel 1.44e-03  (established for the UNSATURATED model)
+  saturated vs unsaturated: c_0 181.76 vs 229.28 ; grid sup |c - c0| = 2794.8 at theta6 = 0.0000 ; mean |c - c0| 47.52
+    m in [   1,  12]: median |c_m - c0_m|/|c0_m| = 0.255 ; corr(c_m, c0_m) = 0.996 ; mean|c_m|/mean|c0_m| = 0.746
+    m in [  13,  63]: median |c_m - c0_m|/|c0_m| = 0.443 ; corr(c_m, c0_m) = 0.998 ; mean|c_m|/mean|c0_m| = 0.596
+    m in [  64, 127]: median |c_m - c0_m|/|c0_m| = 0.767 ; corr(c_m, c0_m) = 0.957 ; mean|c_m|/mean|c0_m| = 0.362
+    m in [ 128, 255]: median |c_m - c0_m|/|c0_m| = 1.058 ; corr(c_m, c0_m) = 0.506 ; mean|c_m|/mean|c0_m| = 0.383
+    m in [ 256, 511]: median |c_m - c0_m|/|c0_m| = 1.147 ; corr(c_m, c0_m) = 0.276 ; mean|c_m|/mean|c0_m| = 0.357
+    m in [ 512,1023]: median |c_m - c0_m|/|c0_m| = 1.137 ; corr(c_m, c0_m) = 0.176 ; mean|c_m|/mean|c0_m| = 0.637
+    m in [1024,2000]: median |c_m - c0_m|/|c0_m| = 1.757 ; corr(c_m, c0_m) = -0.094 ; mean|c_m|/mean|c0_m| = 1.359
+  unsaturated-model band statistics (same code path as the agent's):
+  [unsat 65536] mean|c_m|: all 0.0821  prime 0.0084  2p 0.0290  7-smooth 0.4941 (n=142) ; corr(log|c|,log d) 0.194
+  [unsat 65536] ratios q|m vs not: 2:3.07  3:2.27  4:2.92  5:2.13  6:3.13  12:3.35
+  [unsat 65536] top-12 |c_m|: [120, 108, 100, 112, 105, 102, 104, 126, 110, 144, 132, 140]
+  [unsat, running-median detrend] 7-smooth - rest +1.043 ; 2p - prime +0.849 ; corr(res, log d) +0.837 ; top-12: [120, 180, 240, 108, 360, 144, 288, 300, 504, 216, 336, 100]
+  ghat_e: (e, first k with |ghat_e(k)| < 1%% of |ghat_e(1)|, ghat_e(0), ghat_e(1)): (1,87,90.40,88.101) (2,62,31.88,30.730) (3,51,17.31,16.554) (4,44,11.23,10.658) (6,36,6.09,5.716) (10,28,2.82,2.595) (20,20,0.99,0.878) (50,13,0.25,0.203) (100,10,0.09,0.065) (200,7,0.03,0.020) (500,5,0.01,0.004) (1000,4,0.00,0.001)
+== 4. predictors of |c_m| on the band (65536 saturated coefficients) ==
+  log d(m)                                   raw corr -0.077 ; partial | log m +0.023 ; vs running-median residual +0.013
+  log A_m (incoherent divisor sum)           raw corr +0.821 ; partial | log m +0.029 ; vs running-median residual +0.083
+  log |c0_m| (unsaturated prediction)        raw corr +0.821 ; partial | log m +0.029 ; vs running-median residual +0.083
+  log D_3(m) = #divisors <= 3                raw corr +0.015 ; partial | log m +0.031 ; vs running-median residual +0.029
+  log D_6(m) = #divisors <= 6                raw corr +0.013 ; partial | log m +0.025 ; vs running-median residual +0.023
+  log D_12(m) = #divisors <= 12              raw corr +0.013 ; partial | log m +0.028 ; vs running-median residual +0.025
+  log D_30(m) = #divisors <= 30              raw corr +0.006 ; partial | log m +0.024 ; vs running-median residual +0.021
+  share of sum_{e|m}|ghat_e(m/e)| carried by the largest term: median 0.51 (prime m 1.00, 7-smooth 0.23)
+    m= 120: c_m +2.648  c0_m +6.670  d(m)=16  top terms (e,k,ghat): (5,24,+0.729)  (6,20,+0.724)  (4,30,+0.697)  (8,15,+0.670)
+    m= 105: c_m +2.104  c0_m +4.474  d(m)= 8  top terms (e,k,ghat): (5,21,+1.064)  (3,35,+1.033)  (7,15,+0.943)  (15,7,+0.549)
+    m= 108: c_m +2.013  c0_m +6.263  d(m)=12  top terms (e,k,ghat): (4,27,+0.999)  (6,18,+0.945)  (3,36,+0.927)  (9,12,+0.778)
+    m= 100: c_m +1.699  c0_m +5.573  d(m)= 9  top terms (e,k,ghat): (4,25,+1.257)  (5,20,+1.201)  (2,50,+0.988)  (10,10,+0.819)
+    m= 112: c_m +1.596  c0_m +4.609  d(m)=10  top terms (e,k,ghat): (4,28,+0.888)  (7,16,+0.823)  (8,14,+0.775)  (2,56,+0.546)
+    m= 126: c_m +1.169  c0_m +4.034  d(m)=12  top terms (e,k,ghat): (6,21,+0.631)  (7,18,+0.619)  (9,14,+0.574)  (3,42,+0.468)
+    m= 125: c_m +0.246  c0_m +0.994  d(m)= 4  top terms (e,k,ghat): (5,25,+0.639)  (25,5,+0.280)  (125,1,+0.044)  (1,125,+0.030)
+    m= 127: c_m -0.317  c0_m +0.068  d(m)= 2  top terms (e,k,ghat): (127,1,+0.043)  (1,127,+0.025)
+    m= 106: c_m -1.140  c0_m +1.117  d(m)= 4  top terms (e,k,ghat): (2,53,+0.739)  (1,106,+0.181)  (53,2,+0.139)  (106,1,+0.059)
+wrote verify_item3a_spikes.json

@@ -1,0 +1,25 @@
+== A. noble facetings of integer-point orbits, 0 <= x <= y <= z <= 7
+   group orders: {'*432 (Oh)': 48, '432 (O)': 24, '*332 (Td)': 24, '3*2 (Th)': 24, '332 (T)': 12}
+   distinct lattice orbits tested: 276
+   noble polyhedra found on them: 3
+     {'point': (0, 0, 1), 'group': '*432 (Oh)', 'V': 6, 'p': 3, 'q': 4, 'F': 8, 'symmetry': '*432', 'face': 'triangle (equilateral)'}
+     {'point': (1, 1, 1), 'group': '*432 (Oh)', 'V': 8, 'p': 4, 'q': 3, 'F': 6, 'symmetry': '*432', 'face': 'regular convex 4-gon'}
+     {'point': (1, 1, 1), 'group': '*332 (Td)', 'V': 4, 'p': 3, 'q': 3, 'F': 4, 'symmetry': '*332', 'face': 'triangle (equilateral)'}
+
+== B. coordinate ratios of the octahedral noble orbits (40 digits, findpoly deg <= 6, |coeff| <= 1e6)
+   tO-1  point ~ ['0.0', '3.037587947', '4.451801509']  ratio degrees [3]
+   tC-1  point ~ ['1.0', '2.414213562', '2.414213562']  ratio degrees [2, 2]
+   rC-1  point ~ ['1.0', '1.0', '2.414213562']  ratio degrees [1, 2]
+   sC-1  point ~ ['0.2886334034', '0.7993102773', '2.21352384']  ratio degrees [3, 3]  snub cube: False
+   sC-2  point ~ ['0.3432449169', '2.913371621', '4.327585183']  ratio degrees [4, 4]  snub cube: False
+   sC-3  point ~ ['0.4142135624', '1.0', '2.414213562']  ratio degrees [2, 2]  snub cube: False
+   sC-4  point ~ ['0.4199464468', '2.150180257', '3.56439382']  ratio degrees [4, 4]  snub cube: False
+   sC-5  point ~ ['0.9161259494', '1.685018325', '3.099231887']  ratio degrees [3, 3]  snub cube: True
+   sC-6  point ~ ['2.21352384', '4.715681083', '6.129894645']  ratio degrees [3, 3]  snub cube: False
+   gC-1  point ~ ['0.3242342673', '1.994210443', '3.408424005']  ratio degrees [5, 5]
+   gC-2  point ~ ['0.3464508748', '3.641970011', '5.056183573']  ratio degrees [5, 5]
+   gC-3  point ~ ['0.4824786171', '2.55510933', '3.969322892']  ratio degrees [3, 3]
+   tribonacci t = 1.8392867552141611326
+
+== C. PC(6,3,1) on the hexagonal lattice L = {v in Z^3 : x+y+z = 0 mod 3}
+    {'vertices': [(1, -1, 0), (1, 0, -1), (0, 1, -1), (-1, 1, 0), (-1, 0, 1), (0, -1, 1), (2, 0, 1), (2, 1, 0), (1, 2, 0), (0, 2, 1), (0, 1, 2), (1, 0, 2)], 'centre': ['1/2', '1/2', '1/2'], 'symmetry_group_order': 24, 'group_preserves_vertex_set': True, 'vertices_in_L': True, 'linear_parts_preserve_L': True, 'affine_maps_preserve_L': True, 'n_elements_integral_on_Z3': 12, 'example_face': [(1, -1, 0), (2, 1, 0), (-1, 1, 0), (1, 2, 0)], 'face_side_lengths': ['sqrt(5)', '3', 'sqrt(5)', '3'], 'face_plane': 'z = 0'}

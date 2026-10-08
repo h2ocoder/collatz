@@ -1,0 +1,14 @@
+grid 262144 built in 42 s
+c_0: 172.23826 (262144) vs 172.23863 (4096); max |c_m diff| m<=2000: 1.65e-03
+log-log slope of |c_m| on [512, 2000]: -2.047
+log-log slope of |c_m| on [2000, 8000]: -2.004
+log-log slope of |c_m| on [2000, 32767]: -2.012
+log-log slope of |c_m| on [8000, 32767]: -2.012
+log-log slope of |c_m| on [32768, 131071]: -3.106
+theta* = 0.003960 ; slope jump J* = 1.6615e+05 (sum of second differences x G over 5 cells); predicted A = J*/(2 pi^2) = 8417.2
+m^2 c_m = -A cos(2 pi m theta*) on [512, 2000]: A = 8464.3, corr 0.9702
+m^2 c_m = -A cos(2 pi m theta*) on [4000, 32767]: A = 8363.5, corr 0.9999
+m^2 c_m = -A cos(2 pi m theta*) on [8000, 32767]: A = 8351.0, corr 0.9999
+m^2 c_m = -A cos(2 pi m theta*) on [32768, 131071]: A = 5805.0, corr 0.9325
+sum_{1<=m<=131071} |c_m| = 2715.29 ; signed sum c_0 + 2 sum c_m = 5400.000 vs c(0) = R^2/(4 kappa^2) = 5400.0
+wrote fourier_tail.json, gauss_model_grid_262144.npz

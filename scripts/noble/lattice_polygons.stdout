@@ -1,0 +1,392 @@
+Z[i] resonance cycle polygons as 'noble faces' -- R = 60, maxlen = 60000
+
+== (a) resonance.jsonl: 74 primes, 6994 unit classes; eq = 1 classes: 526  by holonomy {'-i': 345, '1': 181}; e != ord(h) violations: 0; ncyc != 4/ord(h): 0
+   eq = 1 means the first expansion lands in U z, so the cycle is {h^j z}: h = -i -> square, h = 1 -> fixed point.
+   No eq = 1 class has h = -1 (digon) or h = +i: the rotation angle -2 arg p lies in (-90 deg, 0), so round(rho z) = -z
+   would need |1 + rho| |z| < 1/sqrt2, impossible for |1 + rho| >= sqrt2; and h = +i would need a 3/4 turn in one step.
+
+== (b) per-cycle geometry: 11065 cycles over 74 primes (all cycles, not classes); equivariance violations on the window: 0
+   checks (count of cycles satisfying / 11065):
+     w_geo==w_fit               11065
+     w_geo==w_pred(theta')      11065
+     w_geo==w_pred(theta4)      724
+     w_geo==w_pred4 mod e       724
+     selection_rule             11065
+     center==0 (h!=1)           11065
+     eq1<->regular              11065
+     crystallographic: e not in {1,2,4} => rms>0 11065
+     C4-stab==<h>               11065
+     w_geo_int                  11065
+   -> the winding number is round(e theta') with theta' = theta - 1 the SIGNED rotation per step (clockwise, negative);
+      round(e theta4) is the quotient-map prediction and agrees only mod ord(h) structure, not as the planar winding.
+   -> C4-stabiliser of every vertex set is exactly <h> (units u with uC = C are the holonomy powers): proved, confirmed.
+
+   reflections: conj o g o conj = round(rhobar .) is the digitised INVERSE rotation; when g is bijective (A = B + 1, Nouvel-Remila /
+   Roussillon-Coeurjolly, already in scripts/gaussian_rules/README.md) it is g^-1, so conjugation maps cycles to reversed cycles and D4
+   (not only C4) acts on the cycle set.  Per prime: bijective (A = B + 1)?  round(rhobar round(rho z)) = z on a window sample  |  conj(C) is a cycle (reversed) / #vertex sets
+     q=5    A-B=1   bij=True  inverse  1680/1680   conj-closed    6/6    reversed    6  
+     q=13   A-B=1   bij=True  inverse  1680/1680   conj-closed  297/297  reversed  297  <-- focus
+     q=17   A-B=3   bij=False inverse  1288/1680   conj-closed   16/31   reversed   16  
+     q=29   A-B=3   bij=False inverse  1448/1680   conj-closed   37/62   reversed   37  
+     q=37   A-B=5   bij=False inverse  1312/1680   conj-closed   20/118  reversed   20  
+     q=41   A-B=1   bij=True  inverse  1680/1680   conj-closed  204/204  reversed  204  <-- focus
+     q=53   A-B=5   bij=False inverse  1420/1680   conj-closed   12/33   reversed   12  
+     q=61   A-B=1   bij=True  inverse  1680/1680   conj-closed  140/140  reversed  140  <-- focus
+     q=73   A-B=5   bij=False inverse  1400/1680   conj-closed   17/49   reversed   17  
+     q=89   A-B=3   bij=False inverse  1384/1680   conj-closed   29/52   reversed   29  
+     q=97   A-B=5   bij=False inverse  1384/1680   conj-closed   35/124  reversed   35  
+     q=101  A-B=9   bij=False inverse  1416/1680   conj-closed   46/82   reversed   46  
+     q=109  A-B=7   bij=False inverse  1428/1680   conj-closed   21/48   reversed   21  
+     q=113  A-B=1   bij=True  inverse  1680/1680   conj-closed  180/180  reversed  180  <-- focus
+     q=137  A-B=7   bij=False inverse  1384/1680   conj-closed  137/457  reversed  137  
+     q=149  A-B=3   bij=False inverse  1500/1680   conj-closed  101/168  reversed  101  
+     q=157  A-B=5   bij=False inverse  1416/1680   conj-closed   34/89   reversed   34  
+     q=173  A-B=11  bij=False inverse  1520/1680   conj-closed   40/73   reversed   40  
+     q=181  A-B=1   bij=True  inverse  1680/1680   conj-closed  245/245  reversed  245  <-- focus
+     q=193  A-B=5   bij=False inverse  1428/1680   conj-closed  286/385  reversed  286  
+     q=197  A-B=13  bij=False inverse  1480/1680   conj-closed   89/158  reversed   89  
+     q=229  A-B=13  bij=False inverse  1504/1680   conj-closed   86/140  reversed   86  
+     q=233  A-B=5   bij=False inverse  1404/1680   conj-closed   27/57   reversed   27  
+     q=241  A-B=11  bij=False inverse  1400/1680   conj-closed  795/932  reversed  795  <-- focus
+     q=257  A-B=15  bij=False inverse  1496/1680   conj-closed  103/168  reversed  103  
+     q=269  A-B=3   bij=False inverse  1532/1680   conj-closed  133/192  reversed  133  
+     q=277  A-B=5   bij=False inverse  1436/1680   conj-closed  113/361  reversed  113  
+     q=281  A-B=11  bij=False inverse  1388/1680   conj-closed   18/48   reversed   18  
+     q=293  A-B=15  bij=False inverse  1528/1680   conj-closed   63/100  reversed   63  
+     q=313  A-B=1   bij=True  inverse  1680/1680   conj-closed  231/231  reversed  231  <-- focus
+     q=317  A-B=3   bij=False inverse  1504/1680   conj-closed   48/91   reversed   48  
+     q=337  A-B=7   bij=False inverse  1400/1680   conj-closed   49/96   reversed   49  
+     q=349  A-B=13  bij=False inverse  1428/1680   conj-closed   39/72   reversed   39  
+     q=353  A-B=9   bij=False inverse  1388/1680   conj-closed   28/72   reversed   28  
+     q=373  A-B=11  bij=False inverse  1388/1680   conj-closed   27/65   reversed   27  
+     q=389  A-B=7   bij=False inverse  1424/1680   conj-closed   91/144  reversed   91  
+     q=397  A-B=13  bij=False inverse  1412/1680   conj-closed   28/67   reversed   28  
+     q=401  A-B=19  bij=False inverse  1528/1680   conj-closed  119/176  reversed  119  
+     q=409  A-B=17  bij=False inverse  1508/1680   conj-closed   42/105  reversed   42  
+     q=421  A-B=1   bij=True  inverse  1680/1680   conj-closed  238/238  reversed  238  <-- focus
+     q=433  A-B=5   bij=False inverse  1464/1680   conj-closed   37/88   reversed   37  
+     q=449  A-B=13  bij=False inverse  1396/1680   conj-closed   82/225  reversed   82  
+     q=457  A-B=17  bij=False inverse  1456/1680   conj-closed   33/85   reversed   33  
+     q=461  A-B=9   bij=False inverse  1416/1680   conj-closed   27/84   reversed   27  
+     q=509  A-B=17  bij=False inverse  1412/1680   conj-closed  144/333  reversed  144  
+     q=521  A-B=9   bij=False inverse  1404/1680   conj-closed   23/82   reversed   23  
+     q=541  A-B=11  bij=False inverse  1396/1680   conj-closed   30/63   reversed   30  
+     q=557  A-B=5   bij=False inverse  1472/1680   conj-closed   66/96   reversed   66  
+     q=569  A-B=7   bij=False inverse  1444/1680   conj-closed   48/93   reversed   48  
+     q=577  A-B=23  bij=False inverse  1604/1680   conj-closed  168/222  reversed  168  
+     q=593  A-B=15  bij=False inverse  1400/1680   conj-closed   36/72   reversed   36  
+     q=601  A-B=19  bij=False inverse  1460/1680   conj-closed   26/66   reversed   26  
+     q=613  A-B=1   bij=True  inverse  1680/1680   conj-closed  267/267  reversed  267  
+     q=617  A-B=3   bij=False inverse  1572/1680   conj-closed  171/233  reversed  171  
+     q=641  A-B=21  bij=False inverse  1508/1680   conj-closed  114/183  reversed  114  
+     q=653  A-B=9   bij=False inverse  1432/1680   conj-closed   59/102  reversed   59  
+     q=661  A-B=19  bij=False inverse  1436/1680   conj-closed   53/145  reversed   53  
+     q=673  A-B=11  bij=False inverse  1408/1680   conj-closed   22/50   reversed   22  
+     q=677  A-B=25  bij=False inverse  1552/1680   conj-closed  199/253  reversed  199  
+     q=701  A-B=21  bij=False inverse  1460/1680   conj-closed   31/69   reversed   31  
+     q=709  A-B=7   bij=False inverse  1472/1680   conj-closed   58/148  reversed   58  
+     q=733  A-B=25  bij=False inverse  1572/1680   conj-closed   96/129  reversed   96  
+     q=757  A-B=17  bij=False inverse  1400/1680   conj-closed   26/70   reversed   26  
+     q=761  A-B=1   bij=True  inverse  1680/1680   conj-closed  318/318  reversed  318  
+     q=769  A-B=13  bij=False inverse  1392/1680   conj-closed  123/367  reversed  123  
+     q=773  A-B=5   bij=False inverse  1512/1680   conj-closed   67/116  reversed   67  
+     q=797  A-B=15  bij=False inverse  1404/1680   conj-closed   95/153  reversed   95  
+     q=809  A-B=23  bij=False inverse  1496/1680   conj-closed   52/81   reversed   52  
+     q=821  A-B=11  bij=False inverse  1424/1680   conj-closed   51/92   reversed   51  
+     q=829  A-B=17  bij=False inverse  1388/1680   conj-closed   22/55   reversed   22  
+     q=853  A-B=5   bij=False inverse  1516/1680   conj-closed   57/110  reversed   57  
+     q=857  A-B=25  bij=False inverse  1504/1680   conj-closed   51/95   reversed   51  
+     q=877  A-B=23  bij=False inverse  1448/1680   conj-closed   22/66   reversed   22  
+     q=881  A-B=9   bij=False inverse  1444/1680   conj-closed   68/98   reversed   68  
+   bijective primes (10): conj-closed 2126/2126; non-bijective primes (64): 4886/8939
+
+   isogonal (vertex-transitive under own stabiliser) polygons with e > 4: 24 -- by (q, e, h, shape, stab): [((29, 8, '-i', 'convex', '1,i,-1,-i,1*,i*,-1*,-i*'), 4), ((73, 8, '-i', 'convex', '1,i,-1,-i,1*,i*,-1*,-i*'), 2), ((97, 8, '-i', 'convex', '1,i,-1,-i,1*,i*,-1*,-i*'), 2), ((137, 8, '-i', 'convex', '1,i,-1,-i,1*,i*,-1*,-i*'), 1), ((353, 8, '-i', 'convex', '1,i,-1,-i,1*,i*,-1*,-i*'), 1), ((373, 8, '-i', 'convex', '1,i,-1,-i,1*,i*,-1*,-i*'), 3), ((797, 8, '-i', 'convex', '1,i,-1,-i,1*,i*,-1*,-i*'), 9), ((829, 8, '-i', 'convex', '1,i,-1,-i,1*,i*,-1*,-i*'), 2)]
+     example q=29 e=8 h=-i eq=2 shape=convex w=-1 isotoxal=False pts=[[-12, -5], [-12, 5], [-5, 12], [5, 12], [12, 5], [12, -5], [5, -12], [-5, -12]]
+     example q=29 e=8 h=-i eq=2 shape=convex w=-1 isotoxal=False pts=[[-2, -1], [-2, 1], [-1, 2], [1, 2], [2, 1], [2, -1], [1, -2], [-1, -2]]
+     example q=29 e=8 h=-i eq=2 shape=convex w=-1 isotoxal=False pts=[[-17, -7], [-17, 7], [-7, 17], [7, 17], [17, 7], [17, -7], [7, -17], [-7, -17]]
+     example q=29 e=8 h=-i eq=2 shape=convex w=-1 isotoxal=False pts=[[-3, -1], [-3, 1], [-1, 3], [1, 3], [3, 1], [3, -1], [1, -3], [-1, -3]]
+   (an 8-point D4-orbit {(+-a, +-b), (+-b, +-a)} of a lattice point, all on the circle of radius sqrt(a^2+b^2), traversed in angular order:
+    isogonal (D4 transitive on vertices) but NOT isotoxal (two edge lengths 2b and (a-b) sqrt2) and NOT regular -- the crystallographic
+    restriction forbids a regular octagon.  They occur only for primes whose rotation angle is near 45 deg: [(29, 43.6), (73, 41.1), (97, 47.9), (137, 40.0), (353, 50.4), (373, 42.5), (797, 45.9), (829, 40.6)])
+   degenerate (edge-through-vertex / collinear contact) polygons: 18 -- (q, e, h): [((137, 18, '1'), 8), ((229, 168, 'i'), 1), ((401, 320, '-i'), 1), ((577, 380, '-i'), 2), ((677, 236, 'i'), 1), ((677, 244, 'i'), 1), ((677, 246, '-1'), 2), ((733, 124, 'i'), 1), ((857, 68, 'i'), 1)]
+
+-- q = 13, p = 3+2i, theta' = -0.1872 (-67.4 deg/step), theta4 = 0.2513, kappa = 0.407, 297 cycles, div 0.0%
+       e   eq   h     w {e/|w|} shape               n   r(med) rms/r med ks_e/r md   n_refl  n_isog
+       4    1  -i    -1   {4/1} convex              2      1.2     0.000     0.695        2       2
+       6    3  -1    -1   {6/1} convex              2      2.2     0.072     0.463        2       0
+      16    4   i    -3  {16/3} crossed           279     51.4     0.005     0.032       53       0
+      16    8  -1    -3  {16/3} crossed            10     41.7     0.014     0.039        6       0
+      48   12  -i    -9  {48/9} crossed             4     27.3     0.025     0.103        2       0
+   checks: w_geo == w_fit == round(e theta') for all 297 cycles: True
+   symmetry classes by holonomy order: ord 2: extra symmetry = 8; ord 2: h-symmetric only = 4; ord 4: extra symmetry = 55; ord 4: h-symmetric only = 228; ord 4: regular = 2
+   shapes: {'crossed': 293, 'convex': 4}
+   isogonal polygons (vertex-transitive under own D4-stabiliser): 2; isotoxal: 2; both (= 'noble' 2D, i.e. regular or regular star): 2
+
+-- q = 41, p = 5+4i, theta' = -0.2148 (-77.3 deg/step), theta4 = 0.1409, kappa = 0.408, 204 cycles, div 0.0%
+       e   eq   h     w {e/|w|} shape               n   r(med) rms/r med ks_e/r md   n_refl  n_isog
+       4    1  -i    -1   {4/1} convex              6      2.1     0.000     0.387        4       6
+       5    5   1    -1   {5/1} convex              4      3.3     0.053     0.276        4       0
+      14    7  -1    -3  {14/3} crossed           148     43.8     0.008     0.035       72       0
+      24    6  -i    -5  {24/5} crossed             1      4.2     0.056     0.472        1       0
+      28   28   1    -6  {28/6} crossed            12     21.8     0.034     0.099       12       0
+      32    8   i    -7  {32/7} crossed             2      8.6     0.043     0.295        2       0
+      60   15  -i   -13 {60/13} crossed             1     10.6     0.042     0.298        1       0
+      80   20  -i   -17 {80/17} crossed             1     12.0     0.032     0.303        1       0
+      88   22   i   -19 {88/19} crossed             2     15.5     0.021     0.247        2       0
+     121  121   1   -26 {121/26} crossed             4     78.1     0.013     0.057        4       0
+     172   43  -i   -37 {172/37} crossed             5     37.6     0.025     0.142        5       0
+     200   50   i   -43 {200/43} crossed             3     33.1     0.030     0.174        3       0
+     228   57  -i   -49 {228/49} crossed             5     65.2     0.011     0.095        5       0
+     228  114  -1   -49 {228/49} crossed             2     24.4     0.092     0.252        2       0
+     256   64   i   -55 {256/55} crossed             4     63.4     0.016     0.104        4       0
+     284   71  -i   -61 {284/61} crossed             1     53.7     0.010     0.128        1       0
+     312   78   i   -67 {312/67} crossed             2     62.7     0.012     0.115        2       0
+     340   85  -i   -73 {340/73} crossed             1     81.9     0.011     0.092        1       0
+   checks: w_geo == w_fit == round(e theta') for all 204 cycles: True
+   symmetry classes by holonomy order: ord 1: extra symmetry = 20; ord 2: extra symmetry = 74; ord 2: h-symmetric only = 76; ord 4: extra symmetry = 28; ord 4: regular = 6
+   shapes: {'convex': 10, 'crossed': 194}
+   isogonal polygons (vertex-transitive under own D4-stabiliser): 6; isotoxal: 6; both (= 'noble' 2D, i.e. regular or regular star): 6
+
+-- q = 61, p = 6+5i, theta' = -0.2211 (-79.6 deg/step), theta4 = 0.1154, kappa = 0.408, 140 cycles, div 0.0%
+       e   eq   h     w {e/|w|} shape               n   r(med) rms/r med ks_e/r md   n_refl  n_isog
+       4    1  -i    -1   {4/1} convex              6      2.1     0.000     0.387        4       6
+       9    9   1    -2   {9/2} crossed            40     18.6     0.019     0.066       32       0
+      14    7  -1    -3  {14/3} crossed             2      4.5     0.088     0.343        2       0
+      24    6  -i    -5  {24/5} crossed             1      3.5     0.131     0.578        1       0
+      27   27   1    -6  {27/6} crossed             4     13.7     0.049     0.155        4       0
+      32    8   i    -7  {32/7} crossed             6      9.6     0.038     0.240        6       0
+      40   10  -i    -9  {40/9} crossed             1      7.2     0.049     0.357        1       0
+      68   17   i   -15 {68/15} crossed             5     21.2     0.016     0.158        5       0
+      86   43  -1   -19 {86/19} crossed            14     34.0     0.019     0.111       14       0
+     104   26   i   -23 {104/23} crossed            24     66.1     0.009     0.063       22       0
+     104   52  -1   -23 {104/23} crossed             8     59.0     0.017     0.071        4       0
+     104  104   1   -23 {104/23} crossed             4     70.5     0.021     0.059        4       0
+     113  113   1   -25 {113/25} crossed             4     73.6     0.015     0.059        4       0
+     122   61  -1   -27 {122/27} crossed             8     49.4     0.016     0.094        8       0
+     140   35   i   -31 {140/31} crossed             5     36.8     0.017     0.131        5       0
+     168   42  -i   -37 {168/37} crossed             1     27.0     0.017     0.196        1       0
+     176   44   i   -39 {176/39} crossed             2     29.5     0.017     0.184        2       0
+     276   69  -i   -61 {276/61} crossed             4     60.7     0.018     0.120        4       0
+     348   87  -i   -77 {348/77} crossed             1     60.8     0.013     0.125        1       0
+   checks: w_geo == w_fit == round(e theta') for all 140 cycles: True
+   symmetry classes by holonomy order: ord 1: asymmetric = 8; ord 1: extra symmetry = 44; ord 2: extra symmetry = 28; ord 2: h-symmetric only = 4; ord 4: extra symmetry = 48; ord 4: h-symmetric only = 2; ord 4: regular = 6
+   shapes: {'convex': 6, 'crossed': 134}
+   isogonal polygons (vertex-transitive under own D4-stabiliser): 6; isotoxal: 6; both (= 'noble' 2D, i.e. regular or regular star): 6
+
+-- q = 113, p = 8+7i, theta' = -0.2288 (-82.4 deg/step), theta4 = 0.0848, kappa = 0.408, 180 cycles, div 0.0%
+       e   eq   h     w {e/|w|} shape               n   r(med) rms/r med ks_e/r md   n_refl  n_isog
+       4    1  -i    -1   {4/1} convex             12      2.9     0.000     0.280        6      12
+       9    9   1    -2   {9/2} crossed             4      5.6     0.092     0.219        4       0
+      13   13   1    -3  {13/3} crossed             8     13.7     0.033     0.119        8       0
+      22   11  -1    -5  {22/5} crossed            14     13.0     0.039     0.147       14       0
+      32    8   i    -7  {32/7} crossed             1      4.6     0.127     0.502        1       0
+      35   35   1    -8  {35/8} crossed            24     37.5     0.018     0.067       24       0
+      40   10  -i    -9  {40/9} crossed             1      6.6     0.071     0.393        1       0
+      48   12   i   -11 {48/11} crossed            37     48.9     0.009     0.058       23       0
+      48   24  -1   -11 {48/11} crossed             2     56.8     0.013     0.050        2       0
+      48   48   1   -11 {48/11} crossed             8     32.6     0.026     0.092        8       0
+      56   14  -i   -13 {56/13} crossed             1     10.2     0.049     0.298        1       0
+      70   70   1   -16 {70/16} crossed            12     51.5     0.016     0.066       12       0
+      83   83   1   -19 {83/19} crossed             4     41.7     0.019     0.089        4       0
+      92   23  -i   -21 {92/21} crossed             5     27.4     0.020     0.143        5       0
+      92   46  -1   -21 {92/21} crossed             2     36.9     0.016     0.106        2       0
+     100   25   i   -23 {100/23} crossed             1     17.5     0.029     0.233        1       0
+     118   59  -1   -27 {118/27} crossed             6     70.5     0.020     0.063        6       0
+     118  118   1   -27 {118/27} crossed             8     74.2     0.015     0.060        8       0
+     136   34   i   -31 {136/31} crossed             1     22.3     0.016     0.214        1       0
+     188   47   i   -43 {188/43} crossed             8     46.5     0.014     0.120        8       0
+     188   94  -1   -43 {188/43} crossed             4     63.5     0.021     0.088        4       0
+     196   49  -i   -45 {196/45} crossed             1     26.2     0.030     0.218        1       0
+     232   58  -i   -53 {232/53} crossed             1     66.3     0.009     0.094        1       0
+     240   60   i   -55 {240/55} crossed             1     63.6     0.017     0.099        1       0
+     284   71  -i   -65 {284/65} crossed             1     63.2     0.027     0.109        1       0
+     328   82   i   -75 {328/75} crossed             2     70.8     0.014     0.105        2       0
+     328  164  -1   -75 {328/75} crossed             2     81.1     0.015     0.091        2       0
+     372   93  -i   -85 {372/85} crossed             1     36.9     0.028     0.214        1       0
+     380   95   i   -87 {380/87} crossed             2     63.3     0.022     0.128        2       0
+     424  106  -i   -97 {424/97} crossed             3     81.9     0.014     0.103        3       0
+     468  117   i  -107 {468/107} crossed             1     50.4     0.025     0.175        1       0
+     476  119  -i  -109 {476/109} crossed             1     77.7     0.015     0.115        1       0
+     520  130   i  -119 {520/119} crossed             1     61.5     0.025     0.151        1       0
+   checks: w_geo == w_fit == round(e theta') for all 180 cycles: True
+   symmetry classes by holonomy order: ord 1: extra symmetry = 68; ord 2: extra symmetry = 30; ord 4: extra symmetry = 56; ord 4: h-symmetric only = 14; ord 4: regular = 12
+   shapes: {'crossed': 168, 'convex': 12}
+   isogonal polygons (vertex-transitive under own D4-stabiliser): 12; isotoxal: 12; both (= 'noble' 2D, i.e. regular or regular star): 12
+
+-- q = 181, p = 10+9i, theta' = -0.2333 (-84.0 deg/step), theta4 = 0.0670, kappa = 0.408, 245 cycles, div 0.0%
+       e   eq   h     w {e/|w|} shape               n   r(med) rms/r med ks_e/r md   n_refl  n_isog
+       4    1  -i    -1   {4/1} convex             20      3.6     0.000     0.226        8      20
+      13   13   1    -3  {13/3} crossed             4      8.7     0.063     0.170        4       0
+      17   17   1    -4  {17/4} crossed             4     12.3     0.047     0.136        4       0
+      22   11  -1    -5  {22/5} crossed             2      6.7     0.098     0.284        2       0
+      30   15  -1    -7  {30/7} crossed           116     62.2     0.007     0.036       56       0
+      30   30   1    -7  {30/7} crossed             8     48.4     0.018     0.047        8       0
+      40   10  -i    -9  {40/9} crossed             1      5.7     0.125     0.450        1       0
+      43   43   1   -10 {43/10} crossed             4     28.0     0.016     0.096        4       0
+      47   47   1   -11 {47/11} crossed             8     28.1     0.029     0.102        8       0
+      48   12   i   -11 {48/11} crossed             1      7.7     0.078     0.366        1       0
+      56   14  -i   -13 {56/13} crossed            10     16.8     0.035     0.182       10       0
+      60   60   1   -14 {60/14} crossed             8     49.3     0.025     0.064        8       0
+      64   16   i   -15 {64/15} crossed             4     22.5     0.024     0.145        4       0
+      72   18  -i   -17 {72/17} crossed             1     13.2     0.049     0.262        1       0
+      73   73   1   -17 {73/17} crossed             4     46.6     0.012     0.075        4       0
+     103  103   1   -24 {103/24} crossed             4     44.7     0.020     0.093        4       0
+     116   29   i   -27 {116/27} crossed             2     35.1     0.014     0.125        2       0
+     124   31  -i   -29 {124/29} crossed             1     21.6     0.025     0.211        1       0
+     150  150   1   -35 {150/35} crossed             4     78.2     0.023     0.064        4       0
+     176   44  -i   -41 {176/41} crossed             7     36.7     0.014     0.147        7       0
+     184   46   i   -43 {184/43} crossed             3     42.0     0.015     0.132        3       0
+     210  105  -1   -49 {210/49} crossed             2     62.1     0.028     0.095        2       0
+     236   59   i   -55 {236/55} crossed             5     56.0     0.012     0.112        5       0
+     244   61  -i   -57 {244/57} crossed             1     40.8     0.011     0.156        1       0
+     296   74  -i   -69 {296/69} crossed             3     57.6     0.009     0.122        3       0
+     304   76   i   -71 {304/71} crossed             2     52.5     0.016     0.140        2       0
+     330  165  -1   -77 {330/77} crossed             4     70.8     0.028     0.107        4       0
+     356   89   i   -83 {356/83} crossed             1     72.0     0.010     0.107        1       0
+     356  178  -1   -83 {356/83} crossed             4     74.6     0.015     0.105        4       0
+     364   91  -i   -85 {364/85} crossed             2     60.8     0.015     0.132        2       0
+     416  104  -i   -97 {416/97} crossed             2     76.1     0.011     0.109        2       0
+     424  106   i   -99 {424/99} crossed             2     75.2     0.009     0.112        2       0
+    1076  269   i  -251 {1076/251} crossed             1     89.4     0.047     0.150        1       0
+   checks: w_geo == w_fit == round(e theta') for all 245 cycles: True
+   symmetry classes by holonomy order: ord 1: extra symmetry = 48; ord 2: extra symmetry = 68; ord 2: h-symmetric only = 60; ord 4: extra symmetry = 49; ord 4: regular = 20
+   shapes: {'crossed': 225, 'convex': 20}
+   isogonal polygons (vertex-transitive under own D4-stabiliser): 20; isotoxal: 20; both (= 'noble' 2D, i.e. regular or regular star): 20
+
+-- q = 241, p = 15+4i, theta' = -0.0830 (-29.9 deg/step), theta4 = 0.6682, kappa = 0.408, 932 cycles, div 0.0%
+       e   eq   h     w {e/|w|} shape               n   r(med) rms/r med ks_e/r md   n_refl  n_isog
+       1    1   1     0   {1/0} point               4      0.0     0.000     0.000        4       4
+      12    3  -i    -1  {12/1} convex            928     51.2     0.003     0.028       63       0
+   checks: w_geo == w_fit == round(e theta') for all 932 cycles: True
+   symmetry classes by holonomy order: ord 1: point = 4; ord 4: extra symmetry = 63; ord 4: h-symmetric only = 865
+   shapes: {'convex': 928, 'point': 4}
+   isogonal polygons (vertex-transitive under own D4-stabiliser): 4; isotoxal: 4; both (= 'noble' 2D, i.e. regular or regular star): 4
+
+-- q = 313, p = 13+12i, theta' = -0.2373 (-85.4 deg/step), theta4 = 0.0509, kappa = 0.408, 231 cycles, div 0.0%
+       e   eq   h     w {e/|w|} shape               n   r(med) rms/r med ks_e/r md   n_refl  n_isog
+       4    1  -i    -1   {4/1} convex             42      5.1     0.000     0.160       12      42
+      13   13   1    -3  {13/3} crossed             4      7.9     0.101     0.186        4       0
+      17   17   1    -4  {17/4} crossed             4     11.7     0.052     0.144        4       0
+      21   21   1    -5  {21/5} crossed            12     29.4     0.027     0.064       12       0
+      30   15  -1    -7  {30/7} crossed             2      9.8     0.069     0.227        2       0
+      38   19  -1    -9  {38/9} crossed            44     24.6     0.022     0.102       40       0
+      46   23  -1   -11 {46/11} crossed             2     17.1     0.053     0.162        2       0
+      56   14  -i   -13 {56/13} crossed             1      8.9     0.083     0.344        1       0
+      59   59   1   -14 {59/14} crossed            16     76.5     0.007     0.041       16       0
+      64   16   i   -15 {64/15} crossed             1     10.8     0.059     0.303        1       0
+      72   18  -i   -17 {72/17} crossed             1     12.6     0.048     0.274        1       0
+      76   76   1   -18 {76/18} crossed             4     33.7     0.029     0.106        4       0
+      80   20   i   -19 {80/19} crossed            23     54.0     0.010     0.068       17       0
+      80   40  -1   -19 {80/19} crossed             2     56.1     0.019     0.065        2       0
+      80   80   1   -19 {80/19} crossed             4     68.5     0.015     0.053        4       0
+      88   22  -i   -21 {88/21} crossed             2     23.7     0.038     0.179        2       0
+      96   24   i   -23 {96/23} crossed             1     18.0     0.056     0.222        1       0
+      97   97   1   -23 {97/23} crossed             8     65.4     0.011     0.062        8       0
+     122   61  -1   -29 {122/29} crossed             2     41.4     0.016     0.109        2       0
+     139  139   1   -33 {139/33} crossed             4     80.7     0.017     0.060        4       0
+     156   39  -i   -37 {156/37} crossed            17     62.1     0.009     0.082       15       0
+     156   78  -1   -37 {156/37} crossed             6     57.6     0.014     0.088        6       0
+     164   41   i   -39 {164/39} crossed             2     35.4     0.020     0.153        2       0
+     172   43  -i   -41 {172/41} crossed             1     30.5     0.028     0.175        1       0
+     177  177   1   -42 {177/42} crossed             4     64.7     0.014     0.084        4       0
+     198   99  -1   -47 {198/47} crossed             2     78.0     0.007     0.074        2       0
+     224   56  -i   -53 {224/53} crossed             1     35.3     0.015     0.173        1       0
+     232   58   i   -55 {232/55} crossed             7     58.1     0.011     0.107        7       0
+     240   60  -i   -57 {240/57} crossed             1     56.6     0.023     0.112        1       0
+     248   62   i   -59 {248/59} crossed             1     43.0     0.017     0.150        1       0
+     316   79   i   -75 {316/75} crossed             2     59.5     0.010     0.123        2       0
+     324   81  -i   -77 {324/77} crossed             1     55.0     0.015     0.134        1       0
+     350  175  -1   -83 {350/83} crossed             2     85.0     0.011     0.090        2       0
+     384   96   i   -91 {384/91} crossed             1     48.0     0.020     0.167        1       0
+     468  117   i  -111 {468/111} crossed             1     60.8     0.015     0.145        1       0
+     544  136  -i  -129 {544/129} crossed             1     83.0     0.011     0.115        1       0
+     636  159   i  -151 {636/151} crossed             1     67.8     0.020     0.152        1       0
+     704  176   i  -167 {704/167} crossed             1     83.8     0.016     0.129        1       0
+   checks: w_geo == w_fit == round(e theta') for all 231 cycles: True
+   symmetry classes by holonomy order: ord 1: extra symmetry = 60; ord 2: extra symmetry = 58; ord 2: h-symmetric only = 4; ord 4: extra symmetry = 59; ord 4: h-symmetric only = 8; ord 4: regular = 42
+   shapes: {'crossed': 189, 'convex': 42}
+   isogonal polygons (vertex-transitive under own D4-stabiliser): 42; isotoxal: 42; both (= 'noble' 2D, i.e. regular or regular star): 42
+
+-- q = 421, p = 15+14i, theta' = -0.2390 (-86.1 deg/step), theta4 = 0.0439, kappa = 0.408, 238 cycles, div 0.0%
+       e   eq   h     w {e/|w|} shape               n   r(med) rms/r med ks_e/r md   n_refl  n_isog
+       4    1  -i    -1   {4/1} convex             56      6.0     0.000     0.135       14      56
+      17   17   1    -4  {17/4} crossed             4     11.0     0.074     0.153        4       0
+      21   21   1    -5  {21/5} crossed             4     14.7     0.047     0.127        4       0
+      25   25   1    -6  {25/6} crossed            12     35.3     0.029     0.058       12       0
+      30   15  -1    -7  {30/7} crossed             2      9.0     0.103     0.247        2       0
+      38   19  -1    -9  {38/9} crossed             2     12.9     0.056     0.195        2       0
+      46   23  -1   -11 {46/11} crossed            34     51.2     0.011     0.054       30       0
+      54   27  -1   -13 {54/13} crossed             2     20.1     0.053     0.149        2       0
+      64   16   i   -15 {64/15} crossed             1     10.0     0.087     0.326        1       0
+      67   67   1   -16 {67/16} crossed            20     54.4     0.012     0.061       20       0
+      71   71   1   -17 {71/17} crossed             4     48.4     0.014     0.071        4       0
+      72   18  -i   -17 {72/17} crossed             1     12.0     0.064     0.290        1       0
+      80   20   i   -19 {80/19} crossed             1     13.8     0.051     0.264        1       0
+      88   22  -i   -21 {88/21} crossed            24     28.1     0.024     0.136       22       0
+      92   92   1   -22 {92/22} crossed             4     76.9     0.012     0.051        4       0
+      96   24   i   -23 {96/23} crossed             4     33.7     0.023     0.119        4       0
+      96   48  -1   -23 {96/23} crossed             2     36.4     0.045     0.110        2       0
+      96   96   1   -23 {96/23} crossed             4     49.7     0.021     0.081        4       0
+     104   26  -i   -25 {104/25} crossed             1     19.2     0.050     0.217        1       0
+     112   28   i   -27 {112/27} crossed             1     21.0     0.055     0.206        1       0
+     113  113   1   -27 {113/27} crossed             4     71.4     0.008     0.061        4       0
+     130   65  -1   -31 {130/31} crossed             2     40.6     0.016     0.115        2       0
+     138  138   1   -33 {138/33} crossed             8     71.0     0.018     0.069        8       0
+     180   45   i   -43 {180/43} crossed            12     63.1     0.010     0.087       12       0
+     180   90  -1   -43 {180/43} crossed             8     68.8     0.014     0.080        8       0
+     184  184   1   -44 {184/44} crossed             4     80.2     0.025     0.069        4       0
+     188   47  -i   -45 {188/45} crossed             3     63.9     0.012     0.088        3       0
+     196   49   i   -47 {196/47} crossed             1     34.6     0.026     0.165        1       0
+     272   68  -i   -65 {272/65} crossed             5     60.3     0.009     0.112        5       0
+     272  136  -1   -65 {272/65} crossed             2     73.1     0.013     0.092        2       0
+     280   70   i   -67 {280/67} crossed             2     55.3     0.012     0.126        2       0
+     356   89  -i   -85 {356/85} crossed             1     55.5     0.013     0.139        1       0
+     364   91   i   -87 {364/87} crossed             1     52.4     0.014     0.149        1       0
+     456  114  -i  -109 {456/109} crossed             1     66.2     0.011     0.132        1       0
+    1016  254   i  -243 {1016/243} crossed             1     77.0     0.028     0.169        1       0
+   checks: w_geo == w_fit == round(e theta') for all 238 cycles: True
+   symmetry classes by holonomy order: ord 1: extra symmetry = 68; ord 2: extra symmetry = 50; ord 2: h-symmetric only = 4; ord 4: extra symmetry = 58; ord 4: h-symmetric only = 2; ord 4: regular = 56
+   shapes: {'convex': 56, 'crossed': 182}
+   isogonal polygons (vertex-transitive under own D4-stabiliser): 56; isotoxal: 56; both (= 'noble' 2D, i.e. regular or regular star): 56
+
+== totals over all 74 primes (11065 cycles) ==
+   (i) regular / (ii) h-symmetric only / (iii) asymmetric / extra symmetry, by holonomy order:
+     ord(h) = 1: {'point': 724, 'extra symmetry': 1336, 'asymmetric': 1788}
+     ord(h) = 2: {'extra symmetry': 968, 'h-symmetric only': 1402}
+     ord(h) = 4: {'extra symmetry': 1539, 'h-symmetric only': 2963, 'regular': 345}
+   cycles whose polygon stabiliser is larger than <h> (self-conjugate cycles; conjugation maps cycles to reversed cycles when g is bijective): 3843; examples: q=5 e=8 h=-i stab=1,i,-1,-i,1*,i*,-1*,-i*; q=5 e=8 h=-i stab=1,i,-1,-i,1*,i*,-1*,-i*; q=5 e=88 h=-i stab=1,i,-1,-i,1*,i*,-1*,-i*; q=5 e=88 h=-i stab=1,i,-1,-i,1*,i*,-1*,-i*; q=5 e=20 h=-1 stab=1,-1,1*,-1*; q=5 e=20 h=-1 stab=1,-1,1*,-1*; q=13 e=16 h=i stab=1,i,-1,-i,1*,i*,-1*,-i*; q=13 e=16 h=-1 stab=1,-1,1*,-1*
+   isogonal polygons: 1093  (e values [(1, 724), (4, 345), (8, 24)]); isogonal AND isotoxal: 1069 (e values [(1, 724), (4, 345)])
+   vertex SET a single orbit of its D4-stabiliser ('noble' in the 2D sense asked for): 1093 cycles (e values [(1, 724), (4, 345), (8, 24)]; by (e, h): [((1, '1'), 724), ((4, '-i'), 345), ((8, '-i'), 24)])
+   -> 2D-noble = point, lattice square (e_q = 1), or the D4-orbit octagon {(+-a,+-b),(+-b,+-a)} (e = 8, e_q = 2, h = -i).
+   shapes: [((1, 'point'), 724), ((4, 'convex'), 345), (('>4', 'convex'), 4601), (('>4', 'crossed'), 5377), (('>4', 'degenerate'), 18)]
+   self-intersecting (crossed) polygons: 5377 of 11065; by e: [(9, 228), (11, 416), (13, 84), (14, 180), (15, 108), (16, 319), (17, 48), (18, 20), (19, 36), (20, 16), (21, 144), (22, 38), (23, 4), (24, 231), (25, 72), (26, 12), (27, 8), (28, 351), (29, 100), (30, 128)]
+   star types among crossed: [('{11/2}', 416), ('{16/3}', 319), ('{28/3}', 294), ('{24/5}', 231), ('{9/2}', 228), ('{14/3}', 172), ('{36/7}', 159), ('{30/7}', 128), ('{40/3}', 125), ('{21/4}', 120), ('{15/2}', 108), ('{29/7}', 100), ('{52/11}', 95), ('{44/7}', 78), ('{13/2}', 68)]
+
+== (e) e = 4 cycles over all primes: 345; (holonomy, shape): [(('-i', 'convex'), 345)]
+   h = +-i -> square (regular, eq = 1); h = -1 -> parallelogram z, fz, -z, -fz (diagonals bisect each other at 0): convex or collinear;
+   h = 1 (eq = 4) is the only case that CAN be a bow-tie.  Bow-ties found: 0 (all with h = 1: True)
+   The 'butterfly' in the Hofstadter plots of this project is a SPECTRUM (energy vs flux) -- a set of points in the
+   (flux, energy) plane, not a polygon; the stephanoid face is a crossed quadrilateral.  Shared content: the word only.
+
+== (c) compounds {uC : u in U} ==
+   2467 compounds (focus primes): #distinct polygons = 4/ord(h) in 2467; #C4-orbits of the compound vertex set = e_q in 2467;
+   C4-vertex-transitive iff e_q = 1 in 2467; D4-vertex-transitive compounds: 148 (with e_q > 1: 0 -- accidental reflection symmetry)
+   -> every compound is 'isohedral' (C4 permutes its 4/ord(h) polygons transitively) by construction; it is 'isogonal' iff e_q = 1,
+      i.e. iff it is a single square -- the 2D 'noble compound' is just the square again.
+
+== fit residual scaling (all cycles with e >= 5, n = 9996) ==
+   log rms = -2.665 + 0.500 log e   (random-walk kick prediction: slope 1/2); residual sd 0.48
+   rms / (kappa sqrt e): median 0.172, IQR [0.132, 0.234]  (a Brownian bridge of e steps has rms deviation about its mean ~ sqrt(1/12) = 0.289 of kappa sqrt e)
+   corr(log rms/r, log ||e theta'||) = 0.400  (radius law r|1-rho^e| ~ kappa sqrt e makes rms/r ~ 2 pi ||e theta'|| up to a constant)
+   exact mode identity Z_k (omega^k - rho) = E_k (kicks eps_j = z_{j+1} - rho z_j): max error 1.2e-13 over 9996 cycles
+   white-kick model (flat kick spectrum, iid kicks of rms kappa): rms = kappa sqrt(e) sqrt((pi^2/sin^2(pi d) - 1/d^2)/(4 pi^2)),
+   d = e theta' - k*  ->  between sqrt(1/12) = 0.289 (d = 0) and 0.386 (|d| = 1/2) times kappa sqrt e.
+   kick rms on cycles / kappa: median 0.978 IQR [0.899, 1.052];  actual rms / white-model rms (cycle's own kicks): median 0.680 IQR [0.539, 0.916]
+   WITHIN-prime slopes (prime fixed effects): log rms vs log e 0.420; white-model prediction 0.567; log(actual/white) vs log e -0.147
+   per-prime OLS slopes (72 primes with >= 10 cycles and >= 3 distinct e): median 0.495, IQR [0.331, 0.623], range [-0.065, 0.993]
+   -> the pooled slope (0.500) is NOT a clean within-prime sqrt(e) law: inside one map the deviation grows more slowly (0.420) than the
+      flat-kick model (0.567 within prime); the shortfall grows with e (actual/white falls like e^-0.147: kick spectrum increasingly depleted near k*).
+   -> slope 0.500 vs 1/2; prefactor median 0.172 is below the white-kick band [0.289, 0.386]; actual/white median 0.680 (< 1:
+      the kicks along a cycle are NOT white: their spectrum is depleted next to the resonant mode k*)
+
+wrote C:\repos\collatz\scripts\noble\lattice_polygons.log, C:\repos\collatz\scripts\noble\lattice_polygons.json, lattice_polygons_gallery.png, lattice_compounds.png, lattice_fit_scaling.png  (104.7 s)

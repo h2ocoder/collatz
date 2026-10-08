@@ -1,0 +1,72 @@
+verify_prime-angles-null_0.py  (Z[i], 2026-10-03)  N = 141502 split primes <= 4000000
+1. conventions: max|theta4 - (1 - 4 arg p/pi)| = 0.0e+00 ; max|theta4(pbar) - (1 - theta4(p))| = 5.6e-17 ; max|e^{2 pi i theta4} - conj (p/|p|)^8| = 2.2e-15 ; chi_1 unit-invariance max|(i z)^4 - z^4| = 0.0e+00 ; |A-B| odd True ; A > B > 0 True ; theta4 in (0,1) True
+   -> e^{2 pi i m theta4} = conj chi_{2m}(p) with chi_m((alpha)) = (alpha/|alpha|)^{4m}: theta4 carries only the EVEN characters; the theta4 'm = 1' Weyl sum is the chi_2 sum (weight-9 form 4.9.b.a), not chi_1 (4.5.b.a)
+
+2. KS sqrt(N) D_N of theta4 (one representative per prime) with the asymptotic Kolmogorov p-value under iid uniform:
+   N =   1000 (x =   17657): sqrt(N) D_N = 0.445 ; P_iid(K <= obs) = 0.0111
+   N =   4783 (x =   99989): sqrt(N) D_N = 0.424 ; P_iid(K <= obs) = 0.0063
+   N =  16900 (x =  399989): sqrt(N) D_N = 0.452 ; P_iid(K <= obs) = 0.0132
+   N =  50000 (x = 1301021): sqrt(N) D_N = 0.368 ; P_iid(K <= obs) = 0.0008
+   N = 100000 (x = 2752517): sqrt(N) D_N = 0.384 ; P_iid(K <= obs) = 0.0015
+   N = 141502 (x = 3999949): sqrt(N) D_N = 0.387 ; P_iid(K <= obs) = 0.0017
+   full prime-ideal set (both conjugates, u = 2 theta_p/pi, 2N = 283004): sqrt(2N) D = 0.273 (p_iid 0.0000)
+
+3. sqrt(N)|S_m| of theta4, m = 1..12: 0.32 0.40 0.42 0.24 0.41 0.20 0.57 0.44 0.64 0.73 0.71 0.83
+   claimed (build log): 0.32 0.40 0.42 0.24 0.41 0.20 0.57 0.44 0.64 0.73 0.71 0.83
+   full ideal sums |sum chi_m| / sqrt(2N), m = 1..12: 0.18 0.43 0.28 0.42 0.92 0.24 0.08 0.28 0.21 0.27 0.46 0.21
+   claimed odd m = 1,3,5,7,9,11: 0.18 0.28 0.92 0.08 0.21 0.46 ; even m: ideal sum = sqrt2 |Re S_{m/2}| -> check m=2: 0.427 vs 0.427
+   joint theta4: mean 0.492, sum of squares 3.348 (iid Gamma(12,1): P(<=) = 1.95e-04), #below Rayleigh mean 0.886: 12/12 (iid independent: 0.544^12 = 6.7e-04)
+   joint ideal : mean 0.330, sum of squares 1.822 (iid chi^2_12: P(<=) = 3.66e-04), #below half-normal mean 0.798: 11/12
+
+4. own lattice Cramer null (pool a > b > 0, a + b odd, a^2 + b^2 <= 4e6; q(n) = local prime/pool density ratio, h = max(300, 0.1 n); no 1.01 factor, no truncation)
+   pool: 784890 points ; every cached prime is a pool point with the cached (A, B): True
+   CR: pool 784890, sum q = 141544 (N = 141502), median q at n ~ 1e4 / 1e6: 0.264 / 0.184
+   CRp (primitive): pool 636617, sum q = 141545 (N = 141502), median q at n ~ 1e4 / 1e6: 0.327 / 0.227
+   CR3 (3-sieved): pool 697793, sum q = 141544 (N = 141502), median q at n ~ 1e4 / 1e6: 0.297 / 0.207
+   replica sizes: CR 140634 .. 142685 (N = 141502)   [59 s]
+   KS sqrt(N) D_N: primes 0.387 | CR mean 0.811 [5% 0.482, 95% 1.188], #replicas <= obs: 1/300 | CRp mean 0.763, 0/100 | CR3 mean 0.802, 1/100 | iid mean 0.914, 0/300
+   per-m sqrt(N)|S_m|: m | primes | CR mean [5,95] frac<=obs | CRp mean | CR3 mean | iid mean
+    1 | 0.32 | 0.79 [0.19, 1.50] 0.127 | 0.71 | 0.81 | 0.96
+    2 | 0.40 | 0.81 [0.20, 1.59] 0.173 | 0.75 | 0.88 | 0.91
+    3 | 0.42 | 0.84 [0.26, 1.57] 0.167 | 0.72 | 0.79 | 0.89
+    4 | 0.24 | 0.82 [0.19, 1.74] 0.087 | 0.88 | 0.78 | 0.92
+    5 | 0.41 | 0.82 [0.21, 1.59] 0.167 | 0.76 | 0.83 | 0.91
+    6 | 0.20 | 0.85 [0.21, 1.68] 0.033 | 0.75 | 0.81 | 0.92
+    7 | 0.57 | 0.85 [0.22, 1.47] 0.297 | 0.69 | 0.77 | 0.89
+    8 | 0.44 | 0.86 [0.19, 1.68] 0.200 | 0.69 | 0.88 | 0.92
+    9 | 0.64 | 0.80 [0.17, 1.62] 0.393 | 0.82 | 0.80 | 0.86
+   10 | 0.73 | 0.88 [0.26, 1.72] 0.417 | 0.83 | 0.79 | 0.84
+   11 | 0.71 | 0.90 [0.24, 1.57] 0.353 | 0.78 | 0.84 | 0.92
+   12 | 0.83 | 0.84 [0.21, 1.58] 0.533 | 0.72 | 0.79 | 0.89
+   #m with primes below the CR null mean: 12/12 ; below Rayleigh 0.886: 12/12
+   joint statistics (one-sided MC p = fraction of null replicas at or below the primes):
+   theta4 Weyl m=1..12    vs CR  : mean 0.492 (null 0.837, p 0.0000) ; sum sq 3.35 (null 10.63, p 0.0000) ; #below 12 (null mean 6.9, P(null >= obs) 0.0000) [R = 300]
+   theta4 Weyl m=1..12    vs CRp : mean 0.492 (null 0.759, p 0.0000) ; sum sq 3.35 (null 8.86, p 0.0000) ; #below 12 (null mean 7.8, P(null >= obs) 0.0000) [R = 100]
+   theta4 Weyl m=1..12    vs CR3 : mean 0.492 (null 0.814, p 0.0200) ; sum sq 3.35 (null 10.11, p 0.0100) ; #below 12 (null mean 7.3, P(null >= obs) 0.0200) [R = 100]
+   theta4 Weyl m=1..12    vs iid : mean 0.492 (null 0.902, p 0.0000) ; sum sq 3.35 (null 12.32, p 0.0000) ; P(null #below >= 12) 0.0000 [R = 300]
+   ideal chi_m m=1..12    vs CR  : mean 0.330 (null 0.765, p 0.0000) ; sum sq 1.82 (null 11.10, p 0.0000) ; #below 11 (null mean 7.1, P(null >= obs) 0.0133) [R = 300]
+   ideal chi_m m=1..12    vs CRp : mean 0.330 (null 0.691, p 0.0000) ; sum sq 1.82 (null 8.99, p 0.0000) ; #below 11 (null mean 7.6, P(null >= obs) 0.0300) [R = 100]
+   ideal chi_m m=1..12    vs CR3 : mean 0.330 (null 0.747, p 0.0000) ; sum sq 1.82 (null 10.46, p 0.0000) ; #below 11 (null mean 7.1, P(null >= obs) 0.0200) [R = 100]
+   correlation of sqrt(N)|S_m| across m under CR (R = 300): max |off-diagonal| = 0.150, mean = -0.012 (independence assumption of the 0.544^12 arithmetic)
+
+5. explicit-formula cross-check: full ideal sum S_1(x) = sum_{N(P) <= x} chi_1(P) vs -sum_rho x^rho/(rho log x) with the first 10 LMFDB zeros of 4.5.b.a
+   zeros used (10): 7.5352 9.9484 12.1028 15.1946 16.7627 18.5548 19.8060 21.5232 23.7953 25.1058
+   over 400 log-spaced x in [1e5, 4e6]: corr(S_1 measured, 10-zero prediction) = 0.754 (split primes only, without inert/ramified terms: 0.462)
+   rms of S_1 / (sqrt x / log x): measured 0.41, predicted (10 zeros) 0.32, residual 0.28 ; random-model scale sqrt(N) at x = 4e6 would be sqrt(2N)/(sqrt x/log x) = 4.04 in these units
+   at x = 4e6: S_1 measured 59.6 (split part -94.4, inert 155, ramified -1), predicted -20.7 ; measured/sqrt(2N) = 0.112
+   chi_2 (= theta4 Weyl m = 1) vs the first 10 LMFDB zeros of 4.9.b.a: corr = 0.859 ; rms measured 0.56, predicted 0.48, residual 0.29 (units sqrt x/log x)
+   |S_m(x)| log x / sqrt x at x = 4e6 for m = 1..12 (bounded-zero-sum scale is O(1); random scale is sqrt(log x) = 3.90): 0.72 1.73 1.15 1.71 3.70 0.97 0.32 1.12 0.84 1.08 1.86 0.84
+
+6. hex (Eisenstein) cache, N = 141448, theta6 = {-6 arg p/pi}: sqrt(N)|W_m| m = 1..12: 0.09 0.56 0.31 0.47 0.56 0.68 0.32 0.44 0.43 0.19 0.22 0.16
+   hex joint: mean 0.369, sum sq 2.00 (iid Gamma(12,1) P(<=) 1.40e-06), #below 0.886: 12/12 ; KS sqrt(N) D_N = 0.390 (p_iid 0.0020)  [README: m = 1 0.09]
+   Z[i] joint: mean 0.492, sum sq 3.35, #below 12/12 ; KS 0.387
+   excluding m = 1: hex mean 0.395 vs Z[i] mean 0.507 ; hex sum sq 2.00 vs Z[i] 3.24 (iid Gamma(11,1) P(<=): hex 8.18e-06, Z[i] 5.55e-04)
+
+7. the build's 'full prime-ideal' chi_m sums use the split primes only; the 155 inert primes p = 3 mod 4 with p^2 <= 4e6 contribute chi_m((p)) = +1 for EVERY m (and (1+i) contributes (-1)^m)
+   signed split sums / sqrt(2N), m = 1..12: -0.18 -0.43 -0.28 -0.42 -0.92 -0.24 -0.08 -0.28 +0.21 +0.27 -0.46 -0.21
+   mean over m of the signed split sums = -0.251 ; explicit-formula expectation if the zero sums are O(1): about -#inert/sqrt(2N) = -0.291 (the inert term has no counterpart in the lattice null, which is centred at 0: null mean of the signed sums -0.359, sd 0.892)
+   full Hecke sums (split + inert + ramified) / sqrt(2N), m = 1..12: +0.11 -0.13 +0.01 -0.13 -0.63 +0.05 +0.21 +0.02 +0.50 +0.56 -0.17 +0.09 ; mean |.| = 0.217, sum sq = 1.09
+   same statistic on the CR null with the identical deterministic inert/ramified offset added: mean |.| 0.713 (P(null <= primes) 0.0000), sum sq 9.61 (P 0.0000) [R = 300]
+   sign test: 10/12 split sums negative (null mean 7.8, P(null >= 10) = 0.1500) -- a Chebyshev-type bias of the split-prime character sums, forced by the inert primes through the explicit formula
+
+saved verify_prime-angles-null_0.json / .log  [59 s]

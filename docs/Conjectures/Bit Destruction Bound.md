@@ -20,9 +20,9 @@ The "slow" sets (small $\beta$) occur when $s \cdot \log_2 3$ is close to an int
 | 17  | 26.944              | 0.056       | 44      |
 | 29  | 45.964              | 0.036       | 75      |
 | 41  | 64.984              | 0.017       | 106     |
-| 53  | 83.983              | 0.003       | 137     |
+| 94  | 148.986             | 0.014       | 243     |
 
-These are governed by the **convergents of $\log_2 3$**: the best rational approximations $p/q$ to $\log_2 3$ give the slowest sets at $s = q$.
+These are governed by the best rational approximations $k/s$ to $\log_2 3$ **from above** ($2^k > 3^s$): the upper convergents and semiconvergents $8/5,\ 27/17,\ 46/29,\ 65/41,\ 149/94,\ \dots,\ 485/306$. Convergents from below (e.g. $19/12$, $84/53$) have $\{s\log_2 3\}$ just above $0$ and $\beta(s) \approx 1$: $s = 53$ gives $53\log_2 3 = 84.003$, $\beta = 0.997$, the fastest drop, not a slow set (corrected 2026-10-03, `scripts/bounce/log2_3_convergents.py`).
 
 By **Roth's theorem**: for any $\varepsilon > 0$, there are finitely many $p/q$ with $|\log_2 3 - p/q| < 1/q^{2+\varepsilon}$. This gives:
 

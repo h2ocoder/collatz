@@ -1,0 +1,33 @@
+verify_prime-angles-null_1.py  (claim (b): exclusion ladder)
+1. cache: 141502 primes; sieve primes = 1 mod 4, <= 4000000: 141502; identical arrays: True
+   A^2 + B^2 = q for all: True ; A > B > 0 for all: True ; max q = 3999949 ; min q = 5
+2. convention: max |T - ((-4 atan2(B,A)/pi) mod 1)| = 0.0e+00 ; vs gauss.rotation_theta(pbar, p)[1] on 6000 primes: max |diff| = 4.4e-16 (circular 4.4e-16)
+   T in (0, 1) for all: True ; min T = 4.513e-04 ; max T = 0.9993601812
+3. identities (float64): max |theta4 - (4/pi) asin((A-B)/sqrt(2q))| = 4.44e-16 (claim 4.4e-16) ; max |1 - theta4 - (4/pi) asin(B/sqrt q)| = 3.33e-16 (claim 3.3e-16)
+   mpmath 40 digits on 204 primes (incl. both extremal primes, first and last): max errors 2.3e-41 / 2.3e-41  -> the identities are exact (they are the addition formula sin(pi/4 - phi) = (cos phi - sin phi)/sqrt2 and sin phi = B/sqrt q)
+4. A - B odd for all: True ; min A-B = 1 ; min B = 1 ; (A+B) odd for all: True
+   theta4 >= (4/pi) asin(1/sqrt(2q)): violations 0 ; equality cases 309 = #(A = B+1) 309 ; sets identical: True
+   1 - theta4 >= (4/pi) asin(1/sqrt q): violations 0 ; equality cases 208 = #(B = 1) 208 ; sets identical: True
+   linearised bounds strict: min theta4 sqrt q - 2 sqrt2/pi = 1.886e-08 > 0: True ; min (1-theta4) sqrt q - 4/pi = 5.359e-08 > 0: True
+5. min theta4 sqrt q = 0.900316335 at q = 3979021 = (1411,1410), prime: True, A = B+1: True ; 2 sqrt2/pi = 0.900316316 ; exact (4/pi) asin(1/sqrt(2q)) sqrt q = 0.900316335
+   min (1-theta4) sqrt q = 1.273239598 at q = 3960101 = (1990,1), prime: True, B = 1: True ; 4/pi = 1.273239545 ; exact (4/pi) asin(1/sqrt q) sqrt q = 1.273239598
+   largest prime 2k^2+2k+1 <= 4e6: 3979021 (= q1: True) ; largest prime k^2+1 <= 4e6: 3960101 (= q2: True)
+   claimed 6-digit equalities: 0.900316 vs 0.900316 (same to 6 dp: True, differ at 1.9e-08) ; 1.273240 vs 1.273240 (same to 6 dp: True, differ at 5.4e-08)
+6. primes 2k^2+2k+1 (claim: A027862): [5, 13, 41, 61, 113, 181, 313, 421, 613, 761, 1013, 1201]
+   centred squares 2k^2+2k+1 (claim: A001844): [1, 5, 13, 25, 41, 61, 85, 113, 145, 181, 221, 265]
+   primes k^2+1 (claim: A002496): [2, 5, 17, 37, 101, 197, 257, 401, 577, 677, 1297, 1601]   <- note 2 = 1^2+1 is in A002496 but is ramified (A = B = 1), not in the cache
+   cached B = 1 primes start: [5, 17, 37, 101, 197, 257, 401, 577] ; cached A = B+1 primes start: [5, 13, 41, 61, 113, 181, 313, 421]
+7. both conjugates (prime ideals, N = 283004 angles): min (U sqrt q) above 0 = 0.900316 ; min ((1-U) sqrt q) below 1 = 0.900316 -> SYMMETRIC exclusion zone of half-width ~ 2 sqrt2/pi; the 4/pi gap is the second rung on both sides
+   rung positions (U sqrt q, rounded, < 4.2) seen on each side with both conjugates: [0.9, 0.91, 0.92, 1.27, 1.28, 1.29, 1.32, 2.55, 2.56, 2.58, 2.61, 2.7]
+   with the A > B > 0 representative only: side theta4 -> 0 rungs [0.9, 0.91, 0.92, 2.7, 2.71, 2.72] ; side theta4 -> 1 rungs [1.27, 1.28, 1.29, 1.32, 2.55, 2.56]
+   => 'two-sided and asymmetric (0.900 one side, 1.273 the other)' is a statement about the representative convention arg p in (0, pi/4), not about the prime-ideal angle set.
+8. hex constants quoted: 3/pi = 0.9549 ; 3 sqrt3/pi = 1.6540 ; Z[i]: 2 sqrt2/pi = 0.9003 ; 4/pi = 1.2732
+   hex cache fields: ['P', 'T', 'A', 'B']
+   hex: min theta6 sqrt p = 1.6540 (3/pi = 0.9549) ; min (1-theta6) sqrt p = 0.9549 (3 sqrt3/pi = 1.6540) ; N = 141448
+
+done in 0.2s
+9. hex cross-check: N = 141448 ; norm A^2-AB+B^2 == P: True ; A^2+AB+B^2 == P: False
+   theta6 -> 0 side: min = 1.6540 at q = 3978031 = (A,B) = (1994,-1); cuban: False ; a^2-a+1: True ; first-rung members 343: all cuban False / all a^2-a+1 True
+   theta6 -> 1 side: min = 0.9549 at q = 3984769 = (A,B) = (1153,-1152); cuban: True ; a^2-a+1: False ; first-rung members 290: all cuban True / all a^2-a+1 False
+   3/pi = 0.9549 (cuban / pi-ray / distance 1/2) ; 3 sqrt3/pi = 1.6540 (a^2-a+1 / unit ray / distance sqrt3/2)
+   hex representative arg p range: [-29.99, -0.02] deg

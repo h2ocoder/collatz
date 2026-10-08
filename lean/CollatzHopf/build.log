@@ -1,0 +1,33 @@
+⚠ [8959/8964] Replayed CollatzHopf.Dropping
+warning: CollatzHopf/Dropping.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [8960/8964] Replayed CollatzHopf.Hopf
+warning: CollatzHopf/Hopf.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [8961/8964] Replayed CollatzHopf.Pencil
+warning: CollatzHopf/Pencil.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [8962/8964] Built CollatzHopf.Pythagorean (19s)
+warning: CollatzHopf/Pythagorean.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: CollatzHopf/Pythagorean.lean:144:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+✔ [8963/8964] Built CollatzHopf (17s)
+Build completed successfully (8964 jobs).

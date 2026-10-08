@@ -1,0 +1,44 @@
+A. metadata: {'arxiv_header': 'arXiv:2607.28711v1 [math.CO] 30 Jul 2026', 'n_pages': 34, 'pdf_date_line': 'August 3, 2026'}
+B. Def2.1_head                        pages [2]
+B. Def2.1_bounded_rank3               pages [2]
+B. Def2.1_diamond                     pages [2]
+B. Def2.1_connected                   pages [2]
+B. vertex_figure_is_polygon           pages [2]
+B. Def2.2_realization                 pages [3]
+B. Def2.3_finite                      pages [3]
+B. Def2.3_faithful                    pages [3]
+B. Def2.3_planar                      pages [3]
+B. Def2.3_no_coplanar_adjacent        pages [3]
+B. nondegenerate_assumed              pages [3]
+B. symmetry_def                       pages [3]
+B. Def2.4_noble                       pages [3]
+B. Vfaced_excluded                    pages [3]
+B. wreath_excluded                    pages [3]
+B. wreath_to_stephanoid               pages [3]
+B. compound_def                       pages [3]
+B. Thm1.2_similarity                  pages [2]
+B. Sec5.2_similarity                  pages [21]
+B. selfintersection_intro             pages [1]
+B. stephanoid_selfintersecting_faces  pages [15]
+B. Sec5.3_head                        pages [21]
+B. Sec5.3_infinite                    pages [21]
+B. Sec5.3_nonfaithful                 pages [22]
+B. Sec5.3_skew                        pages [22]
+B. Sec5.3_coplanar                    pages [22]
+B. Sec5.3_abstract                    pages [22]
+B. Sec5.3_compounds                   pages [22]
+B. Sec5.3_other_ranks                 pages [22]
+B. all phrases located: True
+B. pages of Hill containing the word 'hollow': [23] (only the bibliography -> 'effectively hollow faces' is an interpretation, not Hill's wording)
+C. Hill ref [10]: Branko Gr¨ unbaum. “Polyhedra with hollow faces”. In:POLYTOPES: Abstract, Convex and Computational. Ed. by T. Bisztriczky et al. Vol. 440. Kluwer Academic Publishers, 1993, pp. 43– 70.
+D. Gruenbaum 1994 epipedal_default                         True
+D. Gruenbaum 1994 hollow_faced_named                       True
+D. Gruenbaum 1994 faces_need_not_be_planar_in_general      True
+D. Gruenbaum 1994 edge_in_positive_even_number_of_faces    True
+D. Gruenbaum 1994 vertex_can_be_revisited                  True
+D. Gruenbaum 1994 coincidences_allowed                     True
+D. Gruenbaum 1994 edges_length_0_allowed                   True
+D. Gruenbaum 1994 noble_defined                            True
+D. Gruenbaum 1994 wreath_from_crown                        True
+E. PC(6,3,1) rank-1 section sizes: {'[min,edge]': [4], '[vertex,face]': [4], '[edge,max]': [4]} (all must be [4])
+E. toy face revisiting a vertex: {'[min,edge]': [4], '[vertex,face]': [4, 6], '[edge,max]': [4]} -> edge conditions hold (4), [vertex,face] has size 6 at the revisited vertex

@@ -1,0 +1,48 @@
+=== A. small_rep minimality and N(c) <= N(p)/3 ===
+  [PASS] p7: small_rep minimal for all 225 box points (mismatches 0)
+  [PASS] p7: max N(c) = 1 <= N(p)/3 = 2.33 
+  [PASS] p13: small_rep minimal for all 729 box points (mismatches 0)
+  [PASS] p13: max N(c) = 3 <= N(p)/3 = 4.33 
+  [PASS] p19: small_rep minimal for all 1521 box points (mismatches 0)
+  [PASS] p19: max N(c) = 4 <= N(p)/3 = 6.33 
+  [PASS] p31: small_rep minimal for all 3969 box points (mismatches 0)
+  [PASS] p31: max N(c) = 7 <= N(p)/3 = 10.33 
+
+=== B. multiplicative independence of (N(p), N(mu)) ===
+  [PASS] p7 N(mu)=9: N(p)=7 prime=True, N(mu) power of N(p)=False -> independent 
+  [PASS] p7 N(mu)=13: N(p)=7 prime=True, N(mu) power of N(p)=False -> independent 
+  [PASS] p13 N(mu)=16: N(p)=13 prime=True, N(mu) power of N(p)=False -> independent 
+  [PASS] p19 N(mu)=25: N(p)=19 prime=True, N(mu) power of N(p)=False -> independent 
+  [PASS] p31 N(mu)=37: N(p)=31 prime=True, N(mu) power of N(p)=False -> independent 
+  [PASS] p31 N(mu)=49: N(p)=31 prime=True, N(mu) power of N(p)=False -> independent 
+
+=== C. two-log lower bounds and the ball (mpmath) ===
+  constant regime: 24.34*21^2 = 10733.94 ; 17.9*30^2 = 16110.0 ; boundary b' = e^20.86 = 1.14652e+9
+  [PASS] p7 N(mu)=9 (e,k)=(117,132): LMN95 log|L| >= -45894.05 (b'=120.2, log b'+0.14=4.929 < 21), L08 -68879.94, BW93 -2.622e+10; actual log Lam = -1.5365 
+  [PASS]       log10 ball first-order = 19933.61  (claimed 19934)  rigorous = 19933.61  rel diff = 0.0 
+      BW93 constant C(2,1) = 1.25594e+9
+  [PASS] p7 N(mu)=13 (e,k)=(9,12): LMN95 log|L| >= -53574.82 (b'=9.3035, log b'+0.14=2.37 < 21), L08 -80407.6, BW93 -1.558e+10; actual log Lam = -1.3228 
+  [PASS]       log10 ball first-order = 23268.13  (claimed 23268)  rigorous = 23268.13  rel diff = 0.0 
+  [PASS] p13 N(mu)=16 (e,k)=(248,268): LMN95 log|L| >= -76334.95 (b'=193.35, log b'+0.14=5.404 < 21), L08 -114567.1, BW93 -4.994e+10; actual log Lam = -1.6318 
+  [PASS]       log10 ball first-order = 33154.26  (claimed 33154)  rigorous = 33154.26  rel diff = 2.02e-46 
+  [PASS] p19 N(mu)=25 (e,k)=(225,246): LMN95 log|L| >= -101734.0 (b'=152.84, log b'+0.14=5.169 < 21), L08 -152687.1, BW93 -6.553e+10; actual log Lam = -2.4659 
+  [PASS]       log10 ball first-order = 44184.85  (claimed 44185)  rigorous = 44184.85  rel diff = 0.0 
+  [PASS] p31 N(mu)=37 (e,k)=(114,120): LMN95 log|L| >= -133099.2 (b'=66.43, log b'+0.14=4.336 < 21), L08 -199761.5, BW93 -7.456e+10; actual log Lam = -0.83512 
+  [PASS]       log10 ball first-order = 57806.33  (claimed 57806)  rigorous = 57806.33  rel diff = 2.02e-46 
+  [PASS] p31 N(mu)=49 (e,k)=(45,51): LMN95 log|L| >= -143453.3 (b'=26.209, log b'+0.14=3.406 < 21), L08 -215301.5, BW93 -6.6e+10; actual log Lam = -6.5473 
+  [PASS]       log10 ball first-order = 62302.6  (claimed 62303)  rigorous = 62302.6  rel diff = 0.0 
+
+=== D. per-cycle checks on steiner_hex_cycles.json ===
+  [PASS] Lambda = |r| to 1e-9 for all 161 cycles 
+  [PASS] Lambda <= 2 e delta (first order) for all 
+  [PASS] Lambda <= -2e log(1-delta) (rigorous) for all 
+  [PASS] first-order <= rigorous for all 
+  [PASS] all b' < e^20.86 (constant regime); max b' = 193.3 
+  cycles flagged dep (log N(mu)/log N(p) rational): 0 ; Lambda=0 cycles: 0 (must coincide with dep or e=k=0)
+  max Lambda/first-order ratio = 0.914 ; max delta = 0.528 ; cycles with delta >= 1: 0
+  worst actual per-step |log|1+u|^2| / (2|u|) is bounded by -log(1-maxkick)/maxkick = 1.312
+
+=== E. crossover: Baker ball vs trivial |x0| <= |S| (p7, N(mu)=9) ===
+  Baker ball first beats trivial ball at e = 37495 (probe reported 37495); at e = 10: triv 10^5.683, Baker 10^19932.5
+
+ALL CHECKS PASS

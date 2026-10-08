@@ -1,0 +1,547 @@
+{
+ "A_integer_orbit_sweep": {
+  "N": 7,
+  "n_orbits": 276,
+  "hits": [
+   {
+    "point": [
+     0,
+     0,
+     1
+    ],
+    "group": "*432 (Oh)",
+    "V": 6,
+    "p": 3,
+    "q": 4,
+    "F": 8,
+    "symmetry": "*432",
+    "face": "triangle (equilateral)"
+   },
+   {
+    "point": [
+     1,
+     1,
+     1
+    ],
+    "group": "*432 (Oh)",
+    "V": 8,
+    "p": 4,
+    "q": 3,
+    "F": 6,
+    "symmetry": "*432",
+    "face": "regular convex 4-gon"
+   },
+   {
+    "point": [
+     1,
+     1,
+     1
+    ],
+    "group": "*332 (Td)",
+    "V": 4,
+    "p": 3,
+    "q": 3,
+    "F": 4,
+    "symmetry": "*332",
+    "face": "triangle (equilateral)"
+   }
+  ]
+ },
+ "B_octahedral_ratio_degrees": {
+  "tO-1": {
+   "generating_point": [
+    "0.0",
+    "3.0375879469018029999",
+    "4.4518015092748980487"
+   ],
+   "ratios": [
+    {
+     "ratio": "1.4655712318767680267",
+     "min_degree_found": 3,
+     "poly": [
+      -1,
+      1,
+      0,
+      1
+     ]
+    }
+   ],
+   "rational_ratios": false
+  },
+  "tC-1": {
+   "generating_point": [
+    "1.0",
+    "2.4142135623730950488",
+    "2.4142135623730950488"
+   ],
+   "ratios": [
+    {
+     "ratio": "2.4142135623730950488",
+     "min_degree_found": 2,
+     "poly": [
+      1,
+      -2,
+      -1
+     ]
+    },
+    {
+     "ratio": "2.4142135623730950488",
+     "min_degree_found": 2,
+     "poly": [
+      1,
+      -2,
+      -1
+     ]
+    }
+   ],
+   "rational_ratios": false
+  },
+  "rC-1": {
+   "generating_point": [
+    "1.0",
+    "1.0",
+    "2.4142135623730950488"
+   ],
+   "ratios": [
+    {
+     "ratio": "1.0",
+     "min_degree_found": 1,
+     "poly": [
+      -1,
+      1
+     ]
+    },
+    {
+     "ratio": "2.4142135623730950488",
+     "min_degree_found": 2,
+     "poly": [
+      1,
+      -2,
+      -1
+     ]
+    }
+   ],
+   "rational_ratios": false
+  },
+  "sC-1": {
+   "generating_point": [
+    "0.28863340344794143889",
+    "0.79931027734625846131",
+    "2.2135238397193535101"
+   ],
+   "ratios": [
+    {
+     "ratio": "2.7692923542386314152",
+     "min_degree_found": 3,
+     "poly": [
+      1,
+      -3,
+      1,
+      -1
+     ]
+    },
+    {
+     "ratio": "7.6689801432445416234",
+     "min_degree_found": 3,
+     "poly": [
+      1,
+      -7,
+      -5,
+      -1
+     ]
+    }
+   ],
+   "rational_ratios": false,
+   "sorted_coords_over_min": [
+    "1.0",
+    "2.76929235423863",
+    "7.66898014324454"
+   ],
+   "matches_snub_cube_(1,t,t^2)": false
+  },
+  "sC-2": {
+   "generating_point": [
+    "0.34324491690878088713",
+    "2.9133716210741590523",
+    "4.3275851834472541011"
+   ],
+   "ratios": [
+    {
+     "ratio": "8.4877342024802733978",
+     "min_degree_found": 4,
+     "poly": [
+      1,
+      -10,
+      14,
+      -10,
+      1
+     ]
+    },
+    {
+     "ratio": "12.607863861236238664",
+     "min_degree_found": 4,
+     "poly": [
+      1,
+      -12,
+      -8,
+      4,
+      3
+     ]
+    }
+   ],
+   "rational_ratios": false,
+   "sorted_coords_over_min": [
+    "1.0",
+    "8.48773420248027",
+    "12.6078638612362"
+   ],
+   "matches_snub_cube_(1,t,t^2)": false
+  },
+  "sC-3": {
+   "generating_point": [
+    "0.4142135623730950488",
+    "1.0",
+    "2.4142135623730950488"
+   ],
+   "ratios": [
+    {
+     "ratio": "2.4142135623730950488",
+     "min_degree_found": 2,
+     "poly": [
+      1,
+      -2,
+      -1
+     ]
+    },
+    {
+     "ratio": "5.8284271247461900976",
+     "min_degree_found": 2,
+     "poly": [
+      1,
+      -6,
+      1
+     ]
+    }
+   ],
+   "rational_ratios": false,
+   "sorted_coords_over_min": [
+    "1.0",
+    "2.4142135623731",
+    "5.82842712474619"
+   ],
+   "matches_snub_cube_(1,t,t^2)": false
+  },
+  "sC-4": {
+   "generating_point": [
+    "0.41994644680253492066",
+    "2.1501802573628432445",
+    "3.5643938197359382933"
+   ],
+   "ratios": [
+    {
+     "ratio": "5.1201296587559652666",
+     "min_degree_found": 4,
+     "poly": [
+      1,
+      -6,
+      4,
+      2,
+      3
+     ]
+    },
+    {
+     "ratio": "8.4877342024802733978",
+     "min_degree_found": 4,
+     "poly": [
+      1,
+      -10,
+      14,
+      -10,
+      1
+     ]
+    }
+   ],
+   "rational_ratios": false,
+   "sorted_coords_over_min": [
+    "1.0",
+    "5.12012965875597",
+    "8.48773420248027"
+   ],
+   "matches_snub_cube_(1,t,t^2)": false
+  },
+  "sC-5": {
+   "generating_point": [
+    "0.9161259494273487353",
+    "1.6850183248897209345",
+    "3.0992318872628159833"
+   ],
+   "ratios": [
+    {
+     "ratio": "1.8392867552141611326",
+     "min_degree_found": 3,
+     "poly": [
+      -1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "ratio": "3.3829757679062374941",
+     "min_degree_found": 3,
+     "poly": [
+      1,
+      -3,
+      -1,
+      -1
+     ]
+    }
+   ],
+   "rational_ratios": false,
+   "sorted_coords_over_min": [
+    "1.0",
+    "1.83928675521416",
+    "3.38297576790624"
+   ],
+   "matches_snub_cube_(1,t,t^2)": true
+  },
+  "sC-6": {
+   "generating_point": [
+    "2.2135238397193535101",
+    "4.7156810828866484591",
+    "6.1298946452597435079"
+   ],
+   "ratios": [
+    {
+     "ratio": "2.1303954347672787929",
+     "min_degree_found": 3,
+     "poly": [
+      1,
+      -1,
+      -1,
+      -3
+     ]
+    },
+    {
+     "ratio": "2.7692923542386314152",
+     "min_degree_found": 3,
+     "poly": [
+      1,
+      -3,
+      1,
+      -1
+     ]
+    }
+   ],
+   "rational_ratios": false,
+   "sorted_coords_over_min": [
+    "1.0",
+    "2.13039543476728",
+    "2.76929235423863"
+   ],
+   "matches_snub_cube_(1,t,t^2)": false
+  },
+  "gC-1": {
+   "generating_point": [
+    "0.32423426733000353065",
+    "1.9942104429348702538",
+    "3.4084240053079653026"
+   ],
+   "ratios": [
+    {
+     "ratio": "6.1505233834682125745",
+     "min_degree_found": 5,
+     "poly": [
+      1,
+      -5,
+      -6,
+      -6,
+      -3,
+      -5
+     ]
+    },
+    {
+     "ratio": "10.51222633984856849",
+     "min_degree_found": 5,
+     "poly": [
+      1,
+      -11,
+      6,
+      -10,
+      9,
+      -3
+     ]
+    }
+   ],
+   "rational_ratios": false
+  },
+  "gC-2": {
+   "generating_point": [
+    "0.34645087475948671163",
+    "3.6419700111102537959",
+    "5.0561835734833488447"
+   ],
+   "ratios": [
+    {
+     "ratio": "10.51222633984856849",
+     "min_degree_found": 5,
+     "poly": [
+      1,
+      -11,
+      6,
+      -10,
+      9,
+      -3
+     ]
+    },
+    {
+     "ratio": "14.594229490670084094",
+     "min_degree_found": 5,
+     "poly": [
+      1,
+      -13,
+      -22,
+      -18,
+      -7,
+      -1
+     ]
+    }
+   ],
+   "rational_ratios": false
+  },
+  "gC-3": {
+   "generating_point": [
+    "0.48247861707891678682",
+    "2.5551093298228862131",
+    "3.9693228921959812619"
+   ],
+   "ratios": [
+    {
+     "ratio": "5.2957980714095747081",
+     "min_degree_found": 3,
+     "poly": [
+      1,
+      -5,
+      -1,
+      -3
+     ]
+    },
+    {
+     "ratio": "8.2269405351631107614",
+     "min_degree_found": 3,
+     "poly": [
+      1,
+      -7,
+      -9,
+      -9
+     ]
+    }
+   ],
+   "rational_ratios": false
+  }
+ },
+ "C_PC631_hex_lattice": {
+  "vertices": [
+   [
+    "1",
+    "-1",
+    "0"
+   ],
+   [
+    "1",
+    "0",
+    "-1"
+   ],
+   [
+    "0",
+    "1",
+    "-1"
+   ],
+   [
+    "-1",
+    "1",
+    "0"
+   ],
+   [
+    "-1",
+    "0",
+    "1"
+   ],
+   [
+    "0",
+    "-1",
+    "1"
+   ],
+   [
+    "2",
+    "0",
+    "1"
+   ],
+   [
+    "2",
+    "1",
+    "0"
+   ],
+   [
+    "1",
+    "2",
+    "0"
+   ],
+   [
+    "0",
+    "2",
+    "1"
+   ],
+   [
+    "0",
+    "1",
+    "2"
+   ],
+   [
+    "1",
+    "0",
+    "2"
+   ]
+  ],
+  "centre": [
+   "1/2",
+   "1/2",
+   "1/2"
+  ],
+  "symmetry_group_order": 24,
+  "group_preserves_vertex_set": true,
+  "vertices_in_L": true,
+  "linear_parts_preserve_L": true,
+  "affine_maps_preserve_L": true,
+  "n_elements_integral_on_Z3": 12,
+  "example_face": [
+   [
+    1,
+    -1,
+    0
+   ],
+   [
+    2,
+    1,
+    0
+   ],
+   [
+    -1,
+    1,
+    0
+   ],
+   [
+    1,
+    2,
+    0
+   ]
+  ],
+  "face_side_lengths": [
+   "sqrt(5)",
+   "3",
+   "sqrt(5)",
+   "3"
+  ],
+  "face_plane": "z = 0"
+ }
+}

@@ -1,0 +1,62 @@
+[   0.0s] Collatz st/tot to 2e8
+[ 136.7s] done; max tot below 2e8: 953 at 169941673
+[ 136.9s] sieve to 2e8
+[ 140.3s] pi(2e8) = 11078937
+[ 150.9s] === (A) scale scan on [1e7,1e8); tot ~ -3.65 + 10.497 ln n ===
+  W=1e+05: 900 windows; iid band +-0.065
+    mean_tot_res         r=-0.048 [-0.113,+0.017]  rho=-0.047  shift sd 0.033  shift p=0.144
+    mean_st              r=-0.036 [-0.101,+0.030]  rho=-0.037  shift sd 0.036  shift p=0.301
+    frac_tot_gt_p95      r=-0.032 [-0.098,+0.033]  rho=-0.009  shift sd 0.030  shift p=0.279
+    frac_totres_gt_p95   r=-0.021 [-0.086,+0.044]  rho=+0.002  shift sd 0.031  shift p=0.499
+  W=2e+05: 450 windows; iid band +-0.092
+    mean_tot_res         r=-0.076 [-0.167,+0.016]  rho=-0.059  shift sd 0.046  shift p=0.091
+    mean_st              r=-0.049 [-0.141,+0.043]  rho=-0.049  shift sd 0.049  shift p=0.314
+    frac_tot_gt_p95      r=-0.037 [-0.129,+0.055]  rho=-0.031  shift sd 0.043  shift p=0.410
+    frac_totres_gt_p95   r=-0.019 [-0.111,+0.074]  rho=-0.012  shift sd 0.045  shift p=0.673
+  W=5e+05: 180 windows; iid band +-0.146
+    mean_tot_res         r=-0.030 [-0.176,+0.116]  rho=+0.005  shift sd 0.075  shift p=0.698
+    mean_st              r=-0.088 [-0.231,+0.059]  rho=-0.070  shift sd 0.086  shift p=0.320
+    frac_tot_gt_p95      r=+0.038 [-0.109,+0.183]  rho=+0.003  shift sd 0.070  shift p=0.567
+    frac_totres_gt_p95   r=+0.082 [-0.065,+0.226]  rho=+0.094  shift sd 0.072  shift p=0.224
+  W=1e+06: 90 windows; iid band +-0.207
+    mean_tot_res         r=-0.235 [-0.422,-0.030]  rho=-0.185  shift sd 0.107  shift p=0.049 * (shift p<.05)
+    mean_st              r=-0.045 [-0.250,+0.163]  rho=-0.064  shift sd 0.116  shift p=0.710
+    frac_tot_gt_p95      r=+0.043 [-0.166,+0.247]  rho=-0.014  shift sd 0.098  shift p=0.467
+    frac_totres_gt_p95   r=+0.136 [-0.073,+0.334]  rho=+0.126  shift sd 0.098  shift p=0.186
+  W=2e+06: 45 windows; iid band +-0.292
+    mean_tot_res         r=-0.327 [-0.566,-0.037]  rho=-0.295  shift sd 0.178  shift p=0.051 *
+    mean_st              r=+0.083 [-0.215,+0.368]  rho=+0.038  shift sd 0.131  shift p=0.518
+    frac_tot_gt_p95      r=-0.023 [-0.314,+0.272]  rho=-0.064  shift sd 0.158  shift p=0.881
+    frac_totres_gt_p95   r=+0.185 [-0.115,+0.454]  rho=+0.179  shift sd 0.139  shift p=0.194
+  W=3e+06: 30 windows; iid band +-0.358
+    mean_tot_res         r=-0.193 [-0.517,+0.180]  rho=-0.240  shift sd 0.259  shift p=0.453
+    mean_st              r=-0.101 [-0.445,+0.269]  rho=-0.077  shift sd 0.155  shift p=0.459
+    frac_tot_gt_p95      r=+0.186 [-0.187,+0.512]  rho=+0.212  shift sd 0.182  shift p=0.352
+    frac_totres_gt_p95   r=+0.474 [+0.137,+0.712]  rho=+0.499  shift sd 0.177  shift p=0.031 * (shift p<.05)
+[ 183.6s] === (B) out-of-sample [1e8,2e8); tot ~ -12.68 + 10.973 ln n ===
+  W=1e+04: 10000 windows; iid band +-0.020
+    mean_tot_res         r=-0.006 [-0.026,+0.013]  rho=-0.005  shift sd 0.009  shift p=0.500
+    mean_st              r=-0.020 [-0.040,-0.000]  rho=-0.012  shift sd 0.010  shift p=0.036 * (shift p<.05)
+    frac_tot_gt_p95      r=-0.013 [-0.032,+0.007]  rho=-0.006  shift sd 0.009  shift p=0.156
+    frac_totres_gt_p95   r=-0.015 [-0.034,+0.005]  rho=-0.010  shift sd 0.009  shift p=0.113
+  W=1e+05: 1000 windows; iid band +-0.062
+    mean_tot_res         r=-0.027 [-0.089,+0.035]  rho=-0.012  shift sd 0.031  shift p=0.365
+    mean_st              r=+0.030 [-0.032,+0.091]  rho=+0.028  shift sd 0.029  shift p=0.306
+    frac_tot_gt_p95      r=-0.044 [-0.106,+0.018]  rho=-0.019  shift sd 0.030  shift p=0.131
+    frac_totres_gt_p95   r=-0.065 [-0.127,-0.004]  rho=-0.039  shift sd 0.031  shift p=0.033 * (shift p<.05)
+  W=1e+06: 100 windows; iid band +-0.196
+    mean_tot_res         r=-0.087 [-0.279,+0.111]  rho=-0.080  shift sd 0.110  shift p=0.406
+    mean_st              r=+0.177 [-0.020,+0.361]  rho=+0.187  shift sd 0.098  shift p=0.061
+    frac_tot_gt_p95      r=-0.012 [-0.208,+0.185]  rho=+0.016  shift sd 0.099  shift p=0.846
+    frac_totres_gt_p95   r=-0.065 [-0.259,+0.133]  rho=-0.075  shift sd 0.111  shift p=0.508
+[ 198.2s] === pooled W=1e6 over [1e7,2e8) (each half detrended within its range) ===
+  pooled W=1e6: 190 windows; iid band +-0.142
+    mean_tot_res         r=-0.134 [-0.271,+0.009]  rho=-0.119  shift sd 0.073  shift p=0.059
+    mean_st              r=+0.080 [-0.063,+0.219]  rho=+0.074  shift sd 0.067  shift p=0.249
+    frac_tot_gt_p95      r=+0.011 [-0.132,+0.153]  rho=+0.003  shift sd 0.070  shift p=0.831
+    frac_totres_gt_p95   r=+0.009 [-0.133,+0.151]  rho=+0.006  shift sd 0.072  shift p=0.927
+  (A) tests with shift p < 0.05: 2 of 24: [('W1000000', 'mean_tot_res', 0.04875), ('W3000000', 'frac_totres_gt_p95', 0.03075)]
+  (B) tests with shift p < 0.05: 2 of 12: [('W10000', 'mean_st', 0.036), ('W100000', 'frac_totres_gt_p95', 0.033)]
+[ 199.0s] saved C:\repos\collatz\scripts\bounce\verify_prime_locality_scales.png
+[ 199.0s] saved verify_prime_locality_scales_results.json
+EXIT 0

@@ -1,0 +1,52 @@
+=== 0. data and conventions (independent recomputation) ===
+N = 141448 split primes; |z|^2 == p for all reps: True; arg(rep) in [-29.9856, -0.0249] deg
+theta6 from the cache vs recomputed {-12 arg(z)/2pi}: max |diff| = 6.66e-16
+x_p = -6 arg(rep) in (0, pi): min 0.002605, max 3.140090 ; equals pi*theta6: max|diff| 1.8e-15
+representative Hecke angle 6 arg(rep) mod 2pi in [3.1431, 6.2806] -> all on the half circle [pi, 2pi]: True
+rational primes q <= 2000 = sqrt(4e6): 303 ; inert (q = 2 mod 3, includes q = 2): 154 ; split (1 mod 3): 148 ; ramified: 1 (q = 3)
+  inert prime ideal (q) has norm q^2 <= 4e6 iff q <= 2000 -> 154 inert ideals ; Hecke angle 6 arg(q) = 0 -> chi_m = 1 for all m
+  ramified pi = 1 - w: arg = -30.0000 deg, norm 3.000000 ; Hecke angle 6 arg mod 2pi = 3.141593 (= pi: True) -> chi_m = (-1)^m
+  number of split rational primes <= 4e6 from the cache = 141448 (cache's own count); the agent's 'full staircase' size 2N + n_inert + 1 = 283051
+
+=== 1. identity with EXACT Fourier coefficients on asymmetric sets: tests the sign of e^{-+ i m phi_j} ===
+  7 random angles                        M=     7 : max|D^_m - W_m^-/(2 pi i m)| = 2.6e-16  (with W_m^+ = sum e^{+i m phi}: 3.1e-01) ; c_0 formula 0.160053 vs exact mean of D 0.160053 (diff 5.0e-16)
+  500 random angles                      M=   500 : max|D^_m - W_m^-/(2 pi i m)| = 1.3e-13  (with W_m^+ = sum e^{+i m phi}: 1.1e+01) ; c_0 formula 5.776261 vs exact mean of D 5.776261 (diff 8.0e-15)
+  rep-only Hecke angles, first 3000 primes M=  3000 : max|D^_m - W_m^-/(2 pi i m)| = 8.2e-13  (with W_m^+ = sum e^{+i m phi}: 6.1e+02) ; c_0 formula -748.386677 vs exact mean of D -748.386677 (diff 4.5e-13)
+  rep-only Hecke angles, all N (on [pi,2pi]) M=141448 : max|D^_m - W_m^-/(2 pi i m)| = 2.4e-10  (with W_m^+ = sum e^{+i m phi}: 2.9e+04) ; c_0 formula -35346.962013 vs exact mean of D -35346.962013 (diff 7.3e-12)
+  ideal set, first 2000 primes (symmetric) M=  4000 : max|D^_m - W_m^-/(2 pi i m)| = 1.5e-12  (with W_m^+ = sum e^{+i m phi}: 1.5e-12) ; c_0 formula -0.000000 vs exact mean of D -0.000000 (diff 1.3e-13)
+  ideal set, all 2N (symmetric)          M=282896 : max|D^_m - W_m^-/(2 pi i m)| = 3.9e-10  (with W_m^+ = sum e^{+i m phi}: 3.9e-10) ; c_0 formula 0.000000 vs exact mean of D 0.000000 (diff 6.0e-12)
+  reading: with W_m = sum e^{-i m phi_j} the exact coefficients agree to machine precision on every set; the + convention fails on the
+           asymmetric sets and is indistinguishable only on the symmetric ideal set (W_m real there), as expected.
+
+--- pointwise convergence of the real form on an asymmetric set (rep-only, first 3000 primes), M modes, 2000 random test points ---
+  M=   100 : max |D_M - D| over all test points 6.470 ; over points farther than 10 pi/M from any jump 0.1299 (n=834) ; rms 1.0623
+  M=  1000 : max |D_M - D| over all test points 1.886 ; over points farther than 10 pi/M from any jump 0.0835 (n=1001) ; rms 0.3460
+  M= 10000 : max |D_M - D| over all test points 0.626 ; over points farther than 10 pi/M from any jump 0.0163 (n=1019) ; rms 0.1219
+  M=100000 : max |D_M - D| over all test points 0.491 ; over points farther than 10 pi/M from any jump 0.0257 (n=1501) ; rms 0.0332
+  M=200000 : max |D_M - D| over all test points 0.486 ; over points farther than 10 pi/M from any jump 0.0125 (n=1711) ; rms 0.0251
+  at the jump phi_1500: D(phi^-) = -749.2282, D(phi^+) = -748.2282, Fourier partial sum (M = 2e5) = -748.7283, midpoint = -748.7282
+  single-point sawtooth: max |sum_{m<=2e5} sin(m x)/(pi m) - (pi - x)/(2 pi)| on x in [0.01, 2pi-0.01] = 5.91e-05
+
+=== 2. reported numbers on the symmetric ideal set (2N = 282896) ===
+c_0 = M/2 - sum phi_j/2pi = 0.000e+00 (claim: 0)
+max |Im W_m| over m <= 2000 on the ideal set = 5.67e-10 (real as claimed) ; W_1..W_6 = [-107.09, -54.86, -52.1, -322.43, -358.4, -189.32] (agent: [-107.09, -54.86, -52.1, -322.43, -358.4, -189.32])
+EXACT coefficients m=1..5 vs W_m/(2 pi i m): max|diff| = 3.91e-10 (agent's 2^21-grid quadrature gave 6.7e-5: that was grid error, not a discrepancy)
+   m=1: exact -0.000000+17.043290i  vs  +0.000000+17.043290i
+   m=2: exact +0.000000+4.366005i  vs  -0.000000+4.366005i
+   m=3: exact -0.000000+2.763959i  vs  +0.000000+2.763959i
+   m=4: exact -0.000000+12.829111i  vs  +0.000000+12.829111i
+   m=5: exact -0.000000+11.408263i  vs  -0.000000+11.408263i
+2^21-grid quadrature reproduced: max|quad - pred| = 6.70e-05 (agent 6.7e-5) ; grid mean of D = 7.25e-12
+exact ||D||_2^2 by full-circle integration (no symmetry shortcut) = 2253.652 (agent 2253.652) ; grid 2253.645 (agent 2253.645)
+Parseval partial sums: M=5 1223.819, 20 1910.327, 100 2140.879, 1000 2241.908, 2000 2247.788 (agent 1223.819, 1910.327, 2140.879, 2241.908, 2247.788)
+reconstruction rms on the 2^21 grid vs Parseval tail sqrt(||D||^2 - sum_{m<=M} W_m^2/(2 pi^2 m^2)):
+  M=    5 : rms 32.0910 vs Parseval tail 32.0910 (diff 5.3e-05) ; max |err| 116.48 at phi = 0.0026
+  M=   20 : rms 18.5290 vs Parseval tail 18.5290 (diff 2.0e-05) ; max |err| 114.94 at phi = 0.0026
+  M=  100 : rms 10.6195 vs Parseval tail 10.6195 (diff 1.4e-05) ; max |err| 104.71 at phi = 0.0026
+  M= 1000 : rms 3.4270 vs Parseval tail 3.4269 (diff 7.4e-05) ; max |err| 41.35 at phi = 3.1401
+first-2000-prime ideal set (4000 angles): ||D||^2 piecewise-cubic 42.626658 ; pair-sum (Bernoulli B_2 kernel) ||D - c_0||^2 = 42.626658 ; c_0 = -2.3e-13 ; agent ||D||_2 = 6.529 -> squared 42.628
+rep-only set (asymmetric, N = 141448 on [pi,2pi]): c_0 = -35346.962 ; ||D - c_0||^2 = 417146223.138 ; Parseval sum to M = 100: 417146105.405, 1000: 417146217.348, 20000: 417146222.838 (fraction 1.00000)
+
+Wilbraham-Gibbs constant Si(pi)/pi - 1/2 = 0.089490 (agent 0.08949)
+
+done [146 s]

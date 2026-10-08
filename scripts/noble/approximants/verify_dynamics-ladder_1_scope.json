@@ -1,0 +1,357 @@
+{
+ "scope": {
+  "300|V|1": {
+   "order": 23040,
+   "n_gens_used": 4,
+   "transitive": true,
+   "perfect": false,
+   "orbits": [
+    12
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 17944,
+   "n_distinct_perms": 216,
+   "equals_exact_action": false,
+   "perms_outside_exact": 156,
+   "ties": 0,
+   "outside_minN": 2
+  },
+  "300|V|2": {
+   "order": 60,
+   "n_gens_used": 3,
+   "transitive": true,
+   "perfect": true,
+   "orbits": [
+    12
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 4284,
+   "n_distinct_perms": 60,
+   "equals_exact_action": true,
+   "perms_outside_exact": 0,
+   "ties": 0,
+   "outside_minN": null
+  },
+  "300|V|3": {
+   "order": 60,
+   "n_gens_used": 3,
+   "transitive": true,
+   "perfect": true,
+   "orbits": [
+    12
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 1460,
+   "n_distinct_perms": 60,
+   "equals_exact_action": true,
+   "perms_outside_exact": 0,
+   "ties": 0,
+   "outside_minN": null
+  },
+  "300|V|4": {
+   "order": 60,
+   "n_gens_used": 3,
+   "transitive": true,
+   "perfect": true,
+   "orbits": [
+    12
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 428,
+   "n_distinct_perms": 60,
+   "equals_exact_action": true,
+   "perms_outside_exact": 0,
+   "ties": 0,
+   "outside_minN": null
+  },
+  "300|V|5": {
+   "order": 60,
+   "n_gens_used": 3,
+   "transitive": true,
+   "perfect": true,
+   "orbits": [
+    12
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 204,
+   "n_distinct_perms": 60,
+   "equals_exact_action": true,
+   "perms_outside_exact": 0,
+   "ties": 0,
+   "outside_minN": null
+  },
+  "300|V|6": {
+   "order": 60,
+   "n_gens_used": 3,
+   "transitive": true,
+   "perfect": true,
+   "orbits": [
+    12
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 156,
+   "n_distinct_perms": 60,
+   "equals_exact_action": true,
+   "perms_outside_exact": 0,
+   "ties": 0,
+   "outside_minN": null
+  },
+  "300|D|2": {
+   "order": 60,
+   "n_gens_used": 3,
+   "transitive": true,
+   "perfect": true,
+   "orbits": [
+    20
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 2508,
+   "n_distinct_perms": 60,
+   "equals_exact_action": true,
+   "perms_outside_exact": 0,
+   "ties": 0,
+   "outside_minN": null
+  },
+  "300|D|3": {
+   "order": 60,
+   "n_gens_used": 3,
+   "transitive": true,
+   "perfect": true,
+   "orbits": [
+    20
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 1444,
+   "n_distinct_perms": 60,
+   "equals_exact_action": true,
+   "perms_outside_exact": 0,
+   "ties": 0,
+   "outside_minN": null
+  },
+  "300|D|4": {
+   "order": 60,
+   "n_gens_used": 3,
+   "transitive": true,
+   "perfect": true,
+   "orbits": [
+    20
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 588,
+   "n_distinct_perms": 60,
+   "equals_exact_action": true,
+   "perms_outside_exact": 0,
+   "ties": 0,
+   "outside_minN": null
+  },
+  "300|D|5": {
+   "order": 60,
+   "n_gens_used": 3,
+   "transitive": true,
+   "perfect": true,
+   "orbits": [
+    20
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 204,
+   "n_distinct_perms": 60,
+   "equals_exact_action": true,
+   "perms_outside_exact": 0,
+   "ties": 0,
+   "outside_minN": null
+  },
+  "300|D|6": {
+   "order": 60,
+   "n_gens_used": 3,
+   "transitive": true,
+   "perfect": true,
+   "orbits": [
+    20
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 204,
+   "n_distinct_perms": 60,
+   "equals_exact_action": true,
+   "perms_outside_exact": 0,
+   "ties": 0,
+   "outside_minN": null
+  },
+  "700|V|1": {
+   "order": 23040,
+   "n_gens_used": 4,
+   "transitive": true,
+   "perfect": false,
+   "orbits": [
+    12
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 92424,
+   "n_distinct_perms": 216,
+   "equals_exact_action": false,
+   "perms_outside_exact": 156,
+   "ties": 0,
+   "outside_minN": 2
+  },
+  "700|V|2": {
+   "order": 60,
+   "n_gens_used": 3,
+   "transitive": true,
+   "perfect": true,
+   "orbits": [
+    12
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 22476,
+   "n_distinct_perms": 60,
+   "equals_exact_action": true,
+   "perms_outside_exact": 0,
+   "ties": 0,
+   "outside_minN": null
+  },
+  "700|V|3": {
+   "order": 60,
+   "n_gens_used": 3,
+   "transitive": true,
+   "perfect": true,
+   "orbits": [
+    12
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 8172,
+   "n_distinct_perms": 60,
+   "equals_exact_action": true,
+   "perms_outside_exact": 0,
+   "ties": 0,
+   "outside_minN": null
+  },
+  "700|V|4": {
+   "order": 60,
+   "n_gens_used": 3,
+   "transitive": true,
+   "perfect": true,
+   "orbits": [
+    12
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 2396,
+   "n_distinct_perms": 60,
+   "equals_exact_action": true,
+   "perms_outside_exact": 0,
+   "ties": 0,
+   "outside_minN": null
+  },
+  "700|V|5": {
+   "order": 60,
+   "n_gens_used": 3,
+   "transitive": true,
+   "perfect": true,
+   "orbits": [
+    12
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 588,
+   "n_distinct_perms": 60,
+   "equals_exact_action": true,
+   "perms_outside_exact": 0,
+   "ties": 0,
+   "outside_minN": null
+  },
+  "700|V|6": {
+   "order": 60,
+   "n_gens_used": 3,
+   "transitive": true,
+   "perfect": true,
+   "orbits": [
+    12
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 300,
+   "n_distinct_perms": 60,
+   "equals_exact_action": true,
+   "perms_outside_exact": 0,
+   "ties": 0,
+   "outside_minN": null
+  },
+  "700|D|2": {
+   "order": 60,
+   "n_gens_used": 3,
+   "transitive": true,
+   "perfect": true,
+   "orbits": [
+    20
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 12108,
+   "n_distinct_perms": 60,
+   "equals_exact_action": true,
+   "perms_outside_exact": 0,
+   "ties": 0,
+   "outside_minN": null
+  },
+  "700|D|3": {
+   "order": 60,
+   "n_gens_used": 3,
+   "transitive": true,
+   "perfect": true,
+   "orbits": [
+    20
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 6756,
+   "n_distinct_perms": 60,
+   "equals_exact_action": true,
+   "perms_outside_exact": 0,
+   "ties": 0,
+   "outside_minN": null
+  },
+  "700|D|4": {
+   "order": 60,
+   "n_gens_used": 3,
+   "transitive": true,
+   "perfect": true,
+   "orbits": [
+    20
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 2460,
+   "n_distinct_perms": 60,
+   "equals_exact_action": true,
+   "perms_outside_exact": 0,
+   "ties": 0,
+   "outside_minN": null
+  },
+  "700|D|5": {
+   "order": 60,
+   "n_gens_used": 3,
+   "transitive": true,
+   "perfect": true,
+   "orbits": [
+    20
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 908,
+   "n_distinct_perms": 60,
+   "equals_exact_action": true,
+   "perms_outside_exact": 0,
+   "ties": 0,
+   "outside_minN": null
+  },
+  "700|D|6": {
+   "order": 60,
+   "n_gens_used": 3,
+   "transitive": true,
+   "perfect": true,
+   "orbits": [
+    20
+   ],
+   "alt_or_sym": false,
+   "n_q_permuting": 348,
+   "n_distinct_perms": 60,
+   "equals_exact_action": true,
+   "perms_outside_exact": 0,
+   "ties": 0,
+   "outside_minN": null
+  }
+ },
+ "seconds": 34.5
+}

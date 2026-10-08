@@ -1,0 +1,31 @@
+== 1-2. square lattice (gauss_model_grid_262144.npz) ==
+  [square] model copy vs cached grid at 164 sample points: max |diff| = 0.00e+00
+  [square] G = 262144: c_0 = 172.23826 ; max |Im c_m| = 3.3e-14 ; Nyquist c_{G/2} = 0.00e+00
+  [square] c(0): model at theta = 0 = 5400.000000 ; formula R^2/(4 kappa^2) = 5400.000000 ; c_0 + 2 S + c_{G/2} = 5400.000006 ; closed-form cot sum = 5400.000006  (discretisation error 5.8e-06)
+  [square] S = sum_{1<=m<G/2} c_m = 2613.88087 vs (c(0) - c_0)/2 = 2613.88087 (diff 2.9e-06) ; A = sum |c_m| = 2715.2880 ; N = negative mass = 50.7036 (1.87 % of A; 65481 negative / 65590 positive m)
+  [square] A - (S + 2N) = -4.5e-13 (exact decomposition) ; A/S = 1.03880 ; A partial sums: m<=12: 862.46 (31.8%) ; m<=63: 2371.51 (87.3%) ; m<=200: 2668.52 (98.3%) ; m<=1000: 2709.92 (99.8%) ; m<=2000: 2712.65 (99.9%) ; m<=32767: 2715.18 (100.0%) ; m<=131071: 2715.29 (100.0%)
+  [square] c(0) = 5400.0 vs pool cap (2R+1)^2/4 = 3660.2 (ratio 1.475) and disc cap pi R^2/4 = 2827.4: the e = 1 term is NOT capped by the window
+== 1-2. hex lattice (bounce/langlands_loop/item3_grid_262144.npz) ==
+  [hex] model copy vs cached grid at 164 sample points: max |diff| = 9.09e-13
+  [hex] cached 'cm' vs recomputed: max |diff| = 2.66e-14
+  [hex] G = 262144: c_0 = 181.75601 ; max |Im c_m| = 2.7e-14 ; Nyquist c_{G/2} = 0.00e+00
+  [hex] c(0): model at theta = 0 = 4335.761360 ; formula R^2/(6 kappa^2) = 4335.761360 ; c_0 + 2 S + c_{G/2} = 4335.761377 ; closed-form cot sum = 4335.761377  (discretisation error 1.8e-05)
+  [hex] S = sum_{1<=m<G/2} c_m = 2077.00269 vs (c(0) - c_0)/2 = 2077.00268 (diff 8.9e-06) ; A = sum |c_m| = 2146.6522 ; N = negative mass = 34.8248 (1.62 % of A; 65535 negative / 65536 positive m)
+  [hex] A - (S + 2N) = -9.1e-13 (exact decomposition) ; A/S = 1.03353 ; A partial sums: m<=12: 877.19 (40.9%) ; m<=63: 2001.69 (93.2%) ; m<=200: 2129.09 (99.2%) ; m<=1000: 2144.02 (99.9%) ; m<=2000: 2145.33 (99.9%) ; m<=32767: 2146.59 (100.0%) ; m<=131071: 2146.65 (100.0%)
+  [hex] c(0) = 4335.8 vs pool cap (2R+1)^2/6 = 2440.2 (ratio 1.777) and disc cap pi R^2/6 = 1885.0: the e = 1 term is NOT capped by the window
+  [hex 65536 grid, the README's source] sum_{m<=32767} |c_m| = 2146.549 (README: 2147) ; c_0 = 181.75601 (README: 181.756)
+== 3. kappa: Voronoi second moments ==
+  unit square: <r^2> = 0.166667 (exact 1/6 = 0.166667) -> kappa_sq = 0.40825 (code: sqrt(1/6) = 0.40825)
+  hexagon inradius 1/2: area = 0.866003 (exact sqrt3/2 = 0.866025), <r^2> = 0.138885 (exact 5/36 = 0.138889) -> kappa_hex = 0.37267 (code: 0.372)
+  gauss.kappa_rms(p = 28+15i, q = 1009) = 0.40825  (continuum sqrt(1/6) = 0.40825 ; 1.9 s)
+  c(0): square R^2/(4/6) = 5400.00 ; hex R^2/(6 * 0.372^2) = 4335.76 (code) vs R^2/(6 * 5/36) = 4320.00 (exact Voronoi) ; ratio 1.2455 (code) vs 1.2500 (exact) = 5/4 ; (6/4)(0.372/kappa_sq)^2 = 1.2455
+== 4. is c(0) a realised 'saturated count'? ==
+  square: smallest cached ||theta4|| = 0.000451 at q = 3979021 (sqrt(q) ||theta4|| = 0.9003) ; model c = 5370.8 (e = 1 term n_1 = 5370.8) ; pool cap 3660.2 ; disc cap 2827.4
+  (resonance_analyse.log line 57 lists the same ceilings: pool cap 3660.2, exclusion model at h/n = 0: 5400.0 ; saturation_probe.log: observed e = 1 classes 2450 at theta4 = 0.0064 vs model 2196)
+== 5. the ratios ==
+  A_sq/A_hex = 1.2649 (claim 1.265 used README 2147: 1.2647) ; S_sq/S_hex = 1.2585 ; c(0)_sq/c(0)_hex = 1.2455 (code kappas) ; exact-geometry 5/4 = 1.25
+  exact decomposition A = (c(0) - c_0)/2 + 2N:  square 2715.29 = (5400.0 - 172.24)/2 + 2*50.70 ; hex 2146.65 = (4335.76 - 181.76)/2 + 2*34.82
+  so A_sq/A_hex - c(0)_sq/c(0)_hex = 0.0194: from c_0 (172.24 vs 181.76) and from 2N (101.4 vs 69.6); neither is 'decay'
+  claim's quoted numbers: 2715.29/2613.88 = 1.0388 (3.9%) ; 2147/2077.0 = 1.0337 (3.4%) ; 50.7/2715.29 = 0.0187 (1.9%)
+  share of A from m <= 63: square 87.3% hex 93.2% ; m <= 200: square 98.3% hex 99.2%
+wrote verify_resonance-cycles_3.json (3 s)

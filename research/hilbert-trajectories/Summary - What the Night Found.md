@@ -67,7 +67,7 @@ The pair chain ([[Coalescence and the Pair Chain]]). It is exact, small, and nob
 
 ## Open, concrete
 
-1. Prove that the pair chain is recurrent to (0, 0), or find its return exponent.
+1. Prove that the pair chain is recurrent to (0, 0). The note reduces it to a reflected fair walk in d carrying an offset ρ = c/3^d that follows the random 3x−1 recursion; what is missing is control of the parity of c and of the dependence between ρ and d.
 2. Does 3^m Σπ² grow exactly linearly? Identify the slope 0.47 as a cross-correlation constant of the 3-adic density.
 3. The limit function g(φ) of the survivor prefactor.
 4. Does E_k change sign past k ≈ 50, as the (4/3)^k versus 2^(k/2) comparison predicts?

@@ -96,7 +96,26 @@ Standard errors are 0.003 to 0.005. So 61% of 64-bit integers and 90% of 2048-bi
 
 Pairs that do not merge early still meet near the end of their orbits, when the values are small: for 40-bit n the pairs not merged by step 60 first meet at a median step of 208, against a median total stopping time of 184 for all n.
 
-## 5. Locality profile — Verified
+## 5. Why a square-root law is what one should expect — algebra Proved here, conclusion Heuristic
+
+Put ρ = c/3^d, so that y/3^d = x + ρ: the second orbit is the first one shifted by ρ and scaled by 3^d. The four rules become
+
+    x even:  ρ → ρ/2 + [c odd] / (2·3^(d+1))
+    x odd:   ρ → (3ρ − 1)/2 + [c even] / (2·3^d)
+
+(with a change of sign, and a division by 3, when the two orbits swap names at d = 0). Checked exactly on 40,000 random states.
+
+So, up to corrections of size 3^(−d), **the scaled offset ρ follows ρ → ρ/2 or (3ρ − 1)/2 according to a fair coin that does not depend on ρ.** That is the random affine recursion of the 3x−1 map, the mirror of the one in `Information Radius.md` §6 (SCRUM-65), where the same recursion with +1 carries the law of word horizons. It contracts on average, so ρ settles into a stationary law with the same 1/t Kesten–Goldie tail. Meanwhile d takes a fair ±1 step whenever c is odd.
+
+The picture is then a recurrent random walk in d that carries an offset bounded in law. Each return of d to 0 presents an integer c = ρ with some fixed chance of being 0, and first returns of a fair walk have a j^(−1/2) tail. That is the measured law. Making this a proof needs two things I have not done: control of how often c is odd, and independence, in the limit, of ρ from the excursions of d.
+
+**In the Schwarzschild dictionary's terms.** Write each orbit as T^j(n) = (3^s n + C)/2^j and let ζ = C/3^s, the word mass of `Word Horizons.md`. The two orbits coincide for a whole class at step j iff they have tripled equally often and
+
+    ζ(word of n) − ζ(word of n + δ) = δ.
+
+Two neighbours merge when the difference of their word masses equals their distance. Checked on 20,950 merges of (n, n+1) for n < 20,000 with no exception.
+
+## 6. Locality profile — Verified
 
 Share of n with n and n+δ merged within 26 steps (exact, all residues mod 2²⁶):
 

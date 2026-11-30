@@ -48,7 +48,7 @@ Self-contained HTML in `web/`, also published as private artifacts (only the own
 | Collatz Hilbert Explorer | `web/hilbert-explorer.html` | https://claude.ai/artifact/Ua63L6DGkUrbc3pkLUkCTV |
 | Collatz Pair Walk | `web/pair-walk.html` | https://claude.ai/artifact/PKjomXnjYqd1NsEmobqFf2 |
 | Collatz Halton Square | `web/halton-square.html` | https://claude.ai/artifact/RJ4WR2WbBPx9sMSpEngqWB |
-| Hilbert Trajectories Report | `web/report.html` | see the summary message of the session |
+| Hilbert Trajectories Report | `web/report.html` (figures from `results/`, served as `fig/…`) | https://claude.ai/artifact/DN8h3qAuZnXJ2RzJ4ivXAD |
 
 The pages are written for the artifact viewer, which wraps them in a document skeleton. To open one from disk, wrap it in `<!doctype html><meta charset="utf-8">` first.
 

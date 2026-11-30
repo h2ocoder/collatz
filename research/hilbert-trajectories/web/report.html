@@ -102,6 +102,7 @@ code { font-family: var(--mono); font-size: 0.86em; }
     <tbody><tr><td>share of n not yet merged with n+1</td><td class="n">0.875</td><td class="n">0.680</td><td class="n">0.564</td><td class="n">0.336</td><td class="n">0.160</td><td class="n">0.057</td><td class="n">0.036</td></tr></tbody></table></div>
   <p>The first three columns are exact. The rest are simulated. Beyond 20,000 steps the share falls like 11.3 divided by the square root of the step count, the return law of a fair random walk. If that holds for integers too, the share of integers with the same total stopping time as their neighbour rises slowly toward 1. Measured on random integers: 56% at 40 bits, 61% at 64, 74% at 256, 84% at 1024 and 90% at 2048, each within 1.5 points of what the walk predicts. Two 40-bit integers a million apart still agree 14.5% of the time; unrelated ones agree 0.8% of the time.</p>
   <figure><img src="fig/h05_coalescence.png" alt="Merging of n and n+1 over time, by distance, and agreement of total stopping times"><figcaption>Left: merged share against steps. Middle: merged within 26 steps by distance. Right: equal total stopping times for 40-bit integers.</figcaption></figure>
+  <figure><img src="fig/h05c_integer_check.png" alt="Share of integers whose total stopping time differs from their successor, by size, against the pair chain"><figcaption>Random integers from 64 to 2048 bits (points, with two standard errors) against the walk run for 4.82 × bits steps (line).</figcaption></figure>
   <a class="try" href="https://claude.ai/artifact/PKjomXnjYqd1NsEmobqFf2">Open the pair walk →</a>
 
   <h2>5. Magnitude and direction</h2>
@@ -148,5 +149,5 @@ code { font-family: var(--mono); font-size: 0.86em; }
     <li>A proper literature search on consecutive equal stopping times before calling the pair chain new.</li>
   </ul>
 
-  <p class="foot">Notes, scripts and raw numbers are in <code>research/hilbert-trajectories/</code>; start with <code>Summary - What the Night Found.md</code>. Every script writes its figures and a JSON of its numbers, and the claims were re-derived by an independent reviewer before this page was written. The three linked pages are private until you share them.</p>
+  <p class="foot">Notes, scripts and raw numbers are in <code>research/hilbert-trajectories/</code>; start with <code>Summary - What the Night Found.md</code>. Every script writes its figures and a JSON of its numbers. The three linked pages are private until you share them.</p>
 </div>

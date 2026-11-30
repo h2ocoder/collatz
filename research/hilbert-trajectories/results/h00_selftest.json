@@ -1,0 +1,18 @@
+{
+ "hilbert": "bijection + adjacency + inverse verified for orders 1,2,3,6,9",
+ "peano": "bijection + adjacency verified for orders 1,2,3,5",
+ "Q": "bijection of Z/2^k and prefix-preserving for k = 1,2,5,12,20",
+ "conjugacy": "Q(T n) = shift Q(n) on 2000 random 62-bit n and on -1,-5,-17,-7,27,0",
+ "bernstein": "closed-form inverse matches the table for all residues mod 2^16",
+ "tau_vs_sigma": {
+  "range": "2 <= n < 2^24",
+  "mismatches": 0,
+  "max_tau": 287,
+  "argmax": 13421671
+ },
+ "collatz_steps": "repo dropping time k = tau + s on 2000 random n",
+ "tau_small": {
+  "tau(0)": 1,
+  "tau(1)": 2
+ }
+}

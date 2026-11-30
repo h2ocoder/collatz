@@ -1,0 +1,32 @@
+{
+ "samples": 20000,
+ "bits_of_n": 44,
+ "steps": 56,
+ "by_flipped_bit": {
+  "12": {
+   "samples_used": 20000,
+   "bottom_edge_violations": 0,
+   "parity_violations": 0,
+   "mean_width_growth_bits_per_step": 0.7740495454545456,
+   "predicted": 0.792481250360578,
+   "share_of_bits_differing_after_decoupling": 0.3985557692307692
+  },
+  "24": {
+   "samples_used": 20000,
+   "bottom_edge_violations": 0,
+   "parity_violations": 0,
+   "mean_width_growth_bits_per_step": 0.7959199604743085,
+   "predicted": 0.792481250360578,
+   "share_of_bits_differing_after_decoupling": 0.4480730769230769
+  },
+  "36": {
+   "samples_used": 20000,
+   "bottom_edge_violations": 0,
+   "parity_violations": 0,
+   "mean_width_growth_bits_per_step": 0.7947879551820727,
+   "predicted": 0.792481250360578,
+   "share_of_bits_differing_after_decoupling": 0.48673717948717937
+  }
+ },
+ "frame_change_identity_checks": 2000
+}

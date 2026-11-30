@@ -43,7 +43,7 @@ Trajectories that literally fill space exist: rational cycles that visit every c
 | 9 | The parity-vector portrait is biased at every level k ≤ 34, and the bias is the footprint of the negative cycles | Verified to k = 28 for the explanation |
 | 10 | Integer points of the never-dropping set in [−10⁶, 2²⁴): exactly −1, −5, −17 | Verified |
 | 11 | One flipped bit is a wave packet whose edges move at the dictionary's c = 1 and g = 0.2075 | Verified. The bottom edge is the SCRUM-65 causal cone |
-| 12 | The unmerged share of (n, n+1) decays like 11.3·j^(−1/2) (measured exponent 0.485 on 12,000–100,000 steps), so the share of n with the same total stopping time as n+1 should tend to 1 like 1 − C/√(log n) | **Conjecture**, from a 100,000-step simulation |
+| 12 | The unmerged share of (n, n+1) decays like 11.3·j^(−1/2) (measured exponent 0.485 on 12,000–100,000 steps), so the share of n with the same total stopping time as n+1 should tend to 1 like 1 − C/√(log n). On real integers the share is 61%, 74%, 84%, 90% at 64, 256, 1024, 2048 bits, each within 0.015 of the chain's prediction | **Conjecture** for the limit; the figures are Verified |
 | 13 | The survivor-count prefactor converges to a function of the rotation phase | **Conjecture**; within-bin spread 7.4% → 0.75% |
 
 ## Negative results

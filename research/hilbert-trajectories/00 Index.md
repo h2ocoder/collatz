@@ -68,7 +68,8 @@ The pages are written for the artifact viewer, which wraps them in a document sk
 | `h03c_portrait_negative_cycles.py` | H3: the bias split by negative cycles | 30 s |
 | `h04_bit_spacetime.py` | H4: light cone of a flipped bit; frame-change identity | 20 s |
 | `h05_coalescence.py` | H5: exhaustive merge densities mod 2³² and 2²⁶, pair chain, Monte Carlo on integers | 16 min |
-| `h05b_pair_chain_tail.py` | H5: 64,000 exact walks of the pair chain for 12,000 steps; redraws the figures | 10 s |
+| `h05b_pair_chain_tail.py` | H5: 64,000 exact walks of the pair chain for 12,000 steps; redraws the figures. With arguments `100000 8000 long`: 32,000 walks for 100,000 steps | 10 s / 15 s |
+| `h05c_integer_check.py` | H5: equal total stopping times of n and n+1 for random integers of 64 to 2048 bits, against the chain | 5 s |
 | `h06_magnitude_direction.py` | H6: parallel orbits, words in the half-plane, squeeze factors | 5 s |
 | `h07_halton_square.py` | H7: stationary law mod 3^m (m ≤ 17), 5^m, 7^m; dimensions; Peano picture | 3 min, 4 GB |
 | `h08_debruijn_cycles.py` | H8: all De Bruijn cycles for k ≤ 5 in exact arithmetic; coverage by a real orbit | 10 s |

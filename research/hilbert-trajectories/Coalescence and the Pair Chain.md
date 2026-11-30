@@ -15,7 +15,7 @@ created: 2026-11-30
 
 Between the two sits one exact object. **The relative position of two orbits is an affine map, y = 3^d x + c**, and it moves as a Markov chain driven by fair coins. Merging is the return of that chain to (0, 0).
 
-Scripts: `scripts/h05_coalescence.py` (16 minutes), `scripts/h05b_pair_chain_tail.py`. Numbers: `results/h05_coalescence.json`, `results/h05b_pair_chain_tail.json`, `results/h05b_pair_chain_tail_long.json`.
+Scripts: `scripts/h05_coalescence.py` (16 minutes), `scripts/h05b_pair_chain_tail.py`, `scripts/h05c_integer_check.py`. Numbers: `results/h05_coalescence.json`, `results/h05b_pair_chain_tail.json`, `results/h05b_pair_chain_tail_long.json`.
 
 ![[results/h05_coalescence.png]]
 
@@ -82,6 +82,18 @@ The local exponent steepens and then stops: 0.23 on 60–1000, 0.33 on 250–400
 
 The first column does not move with size, as it should not. The second grows with size and follows the chain.
 
+**The prediction tested on big integers — Verified.** Random integers of 64 to 2048 bits, Python big integers, each orbit run to 1 (`scripts/h05c_integer_check.py`):
+
+| size of n (bits) | 64 | 128 | 256 | 512 | 1024 | 2048 |
+|---|---|---|---|---|---|---|
+| samples | 20,000 | 20,000 | 12,000 | 8,000 | 6,000 | 4,000 |
+| total stopping time differs from that of n+1 | 0.393 | 0.329 | 0.256 | 0.192 | 0.156 | 0.103 |
+| chain's unmerged share at 4.82 × bits steps | 0.379 | 0.315 | 0.252 | 0.196 | 0.148 | 0.109 |
+
+Standard errors are 0.003 to 0.005. So 61% of 64-bit integers and 90% of 2048-bit integers have the same total stopping time as their successor, and the chain predicts each figure to within about 0.015.
+
+![[results/h05c_integer_check.png]]
+
 Pairs that do not merge early still meet near the end of their orbits, when the values are small: for 40-bit n the pairs not merged by step 60 first meet at a median step of 208, against a median total stopping time of 184 for all n.
 
 ## 5. Locality profile — Verified
@@ -116,6 +128,7 @@ Garner (1985) gave sufficient conditions, by parity vectors, for consecutive int
 .venv/bin/python research/hilbert-trajectories/scripts/h05_coalescence.py
 .venv/bin/python research/hilbert-trajectories/scripts/h05b_pair_chain_tail.py
 .venv/bin/python research/hilbert-trajectories/scripts/h05b_pair_chain_tail.py 100000 8000 long
+.venv/bin/python research/hilbert-trajectories/scripts/h05c_integer_check.py
 ```
 
 ## Related

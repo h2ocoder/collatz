@@ -49,6 +49,7 @@ Environment: `.venv/bin/python` (Python 3.13, numpy, numba, scipy, matplotlib), 
 
 ## Progress log
 <!-- newest first -->
+- **2026-11-30 (H5c)** — The chain's prediction on real integers: share of n whose total stopping time differs from that of n+1 is 0.393, 0.329, 0.256, 0.192, 0.156, 0.103 at 64, 128, 256, 512, 1024, 2048 bits; the chain at 4.82 × bits steps gives 0.379, 0.315, 0.252, 0.196, 0.148, 0.109. Label: Verified.
 - **2026-11-30 (library)** — `collatz/hilbert.py` (Hilbert curve, three layouts, parity-vector map and inverse, coefficient stopping time, pair chain, `classify_range` DataFrame) and `tests/test_hilbert.py` (22 tests; whole suite 337 passing). numba declared as the optional `research` extra.
 - **2026-11-30 (H5b, long)** — Pair chain to 100,000 steps (32,000 walks): unmerged share 0.079, 0.057, 0.043, 0.036 at 20,000, 40,000, 70,000, 100,000; exponent 0.485 on 12,000–100,000 and 0.51 on the last stretch; share × √j flat at 11.3. Label: Verified (simulation); the j^(−1/2) law stays a Conjecture.
 - **2026-11-30 (H10)** — Three interactive pages in `web/` and published as private artifacts: Collatz Hilbert Explorer, Collatz Pair Walk, Collatz Halton Square. Each was run in a headless browser (no console errors, no horizontal overflow at 400 px) and its numbers match the Python results.

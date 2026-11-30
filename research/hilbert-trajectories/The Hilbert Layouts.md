@@ -8,7 +8,7 @@ created: 2026-11-30
 
 **Question.** Put the integers on a Hilbert curve and colour them by dropping class. What do you see, and does the picture depend on the order in which the integers are laid along the curve?
 
-**Answer.** It depends completely on the order, and there are three natural ones. In natural order the picture is a fine texture with no large-scale structure at all. In 2-adic order (bits reversed) or parity order (position = parity vector) the dropping classes become nested squares and the undecided integers collect in a fractal corner. The fractal structure of the dropping classes is real, and it lives in the low bits.
+**Answer.** It depends completely on the order. There are three natural ones, and a fourth built from the map itself. In natural order the picture is a fine texture with no large-scale structure at all. In 2-adic order (bits reversed) or parity order (position = parity vector) the dropping classes become nested squares and the undecided integers collect in a fractal corner. The fractal structure of the dropping classes is real, and it lives in the low bits.
 
 Scripts: `scripts/h01_layouts.py`, `scripts/h01b_tree_order_layout.py`. Numbers: `results/h01_layouts.json`, `results/h01b_tree_order_layout.json`.
 

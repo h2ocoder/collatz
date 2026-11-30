@@ -74,6 +74,12 @@ The pages are written for the artifact viewer, which wraps them in a document sk
 | `h08_debruijn_cycles.py` | H8: all De Bruijn cycles for k ≤ 5 in exact arithmetic; coverage by a real orbit | 10 s |
 | `h09_toeplitz.py` | H9: Toeplitz checks, turtle curves, never-dropping negative integers | 5 min |
 
+## In the core library
+
+`collatz/hilbert.py` holds dependency-light versions of the reusable pieces: the Hilbert curve, the three layouts, the parity-vector map and its inverse, the coefficient stopping time, and the pair chain (`pair_step`, `pair_states`, `pair_merge_probability`), with `classify_range` returning a DataFrame. `tests/test_hilbert.py` (22 tests) checks them, including the pair chain against brute force and against real orbits of both signs.
+
+The research scripts additionally need numba: `pip install -e ".[research]"`.
+
 ## Related work in this repo
 
 - On `main`: `docs/Explorations/Nested Dropping Sets.md` (the alphabet, the 3-adic keys), `docs/Conjectures/Affine Orbit Structure.md`, `research/investigate-ternary-llms/` (admissible-sequence DP, Winkler tail, the 5-state Terras machine), `site/explore/sturmian-fractals.md`.

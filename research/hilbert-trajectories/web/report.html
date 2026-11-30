@@ -1,0 +1,152 @@
+<title>Hilbert Trajectories Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column. Answers first, then one section per finding: claim, numbers, label, figure. */
+:root {
+  --bg: #f6f8fa; --surface: #ffffff; --ink: #14181d; --ink2: #5a6572; --line: #e2e6eb;
+  --accent: #257de0; --hot: #f47230; --matte: #ffffff; --tint: #eef3f9;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1013; --surface: #161a1f; --ink: #eceff2; --ink2: #98a2ad; --line: #2a3037;
+  --accent: #4a9af0; --hot: #f0803f; --matte: #ffffff; --tint: #1b222a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d1013; --surface: #161a1f; --ink: #eceff2; --ink2: #98a2ad; --line: #2a3037;
+  --accent: #4a9af0; --hot: #f0803f; --matte: #ffffff; --tint: #1b222a; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 36px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); margin: 0 0 8px; }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 14px; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.4rem; line-height: 1.2; margin: 52px 0 10px; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 1.02rem; margin: 0 0 4px; }
+p { margin: 0 0 14px; max-width: 68ch; }
+.lede { font-size: 1.08rem; color: var(--ink2); }
+.caveat { border-left: 3px solid var(--hot); padding: 2px 0 2px 16px; margin: 22px 0 0; color: var(--ink); }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 30px; }
+@media (max-width: 640px) { .answers { grid-template-columns: minmax(0, 1fr); } }
+.answer { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.answer .q { font-size: 0.82rem; color: var(--ink2); margin: 0 0 6px; }
+.answer p { margin: 0; font-size: 0.95rem; }
+.pill { display: inline-block; font: 500 0.72rem var(--body); letter-spacing: 0.02em; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--tint); color: var(--ink); margin: 0 6px 6px 0; white-space: nowrap; }
+.pill.c { border-color: var(--hot); }
+.labels { margin: 4px 0 12px; }
+figure { margin: 18px 0 8px; }
+figure img { display: block; width: 100%; height: auto; background: var(--matte); border: 1px solid var(--line); border-radius: 8px; padding: 8px; box-sizing: border-box; }
+figcaption { font-size: 0.84rem; color: var(--ink2); margin-top: 8px; max-width: 72ch; }
+.try { display: inline-block; font-weight: 500; margin: 2px 0 6px; }
+.scroll { overflow-x: auto; margin: 10px 0 16px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th { text-align: left; font-weight: 600; color: var(--ink2); padding: 8px 12px; border-bottom: 1px solid var(--line); }
+td { padding: 7px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n, th.n { text-align: right; font-family: var(--mono); font-size: 0.86rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+ul { margin: 0 0 14px; padding-left: 1.2em; max-width: 68ch; }
+li { margin-bottom: 6px; }
+code { font-family: var(--mono); font-size: 0.86em; }
+.foot { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 0.86rem; }
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">Overnight run · 30 November 2026 · research/hilbert-trajectories</p>
+  <h1>Collatz on a Hilbert curve: what one night found</h1>
+  <p class="lede">Nine experiments on four questions: can the trajectories be laid on a Hilbert curve, is there a Hilbert-like object underneath them, what does locality mean here, and is the null-cone paper relevant.</p>
+  <p class="caveat"><strong>No proof is claimed or approached.</strong> Nearly everything below is true equally for −1, −5 and −17, whose orbits never drop, so none of it can decide the conjecture. Each item carries a label saying what kind of statement it is.</p>
+
+  <div class="answers">
+    <div class="answer"><p class="q">Map the trajectories onto a Hilbert curve</p><p>Done three ways. The order along the curve is the whole story: natural order gives texture, the low bits give a fractal.</p></div>
+    <div class="answer"><p class="q">Is there a Hilbert-like object underneath?</p><p>Two. A Hilbert curve needs 4 states. The dropping classes need about 0.32·d² at depth d, and the parity map needs 4<sup>d−1</sup>.</p></div>
+    <div class="answer"><p class="q">What is locality here?</p><p>Shared low bits give a shared past. Being close in the ordinary sense gives a shared future: n and n+1 merge 48% of the time within 60 steps, whatever their size.</p></div>
+    <div class="answer"><p class="q">Is arXiv:2611.34924 relevant?</p><p>By analogy only. It is a quantum-gravity paper. Its vocabulary of diamonds, corner frames and relative boosts fits what was found.</p></div>
+  </div>
+
+  <h2>1. Three orders on one curve</h2>
+  <div class="labels"><span class="pill">Verified</span><span class="pill">Proved here</span></div>
+  <p>Each residue mod 2<sup>20</sup> gets one cell of a 1024 × 1024 Hilbert curve, coloured by how many odd steps come before its orbit first drops. Knowing 8 leading bits of the position explains 94% of the colour in 2-adic or parity order and 0.00% in natural order. A random shuffle scores 0.02%, so natural order is <em>less</em> clustered than chance.</p>
+  <p>The 2-adic and parity orders score identically to every digit. The parity map only rearranges sub-squares inside squares.</p>
+  <figure><img src="fig/h01_layouts.png" alt="The same residues laid on a Hilbert curve in natural, 2-adic and parity order"><figcaption>Top: all 1,048,576 residues. Bottom: zooms. Orange cells are the 2.6% not decided by 20 bits.</figcaption></figure>
+  <a class="try" href="https://claude.ai/artifact/Ua63L6DGkUrbc3pkLUkCTV">Open the Hilbert explorer →</a>
+
+  <h2>2. The dropping classes are an escape-time fractal</h2>
+  <div class="labels"><span class="pill">Known</span><span class="pill">Verified</span><span class="pill">Proved here</span></div>
+  <p>In parity coordinates a word is alive while its path stays above a line of slope log 2 / log 3. The dropping classes are the escape-time level sets, like the colour bands around a Julia set. What is left over has box dimension 0.94996, which is 1.90 of 2 on the Hilbert square. The dimension was already in your SCRUM-30 note. New here: agreement to five digits at depth 20,000, and the exact share that never drops under 5x+1 (17.6%) and 7x+1 (30.1%).</p>
+  <p>It is not self-similar. A self-similar fractal has a fixed list of sub-pieces. This one has about 0.3155·d² distinct sub-trees at depth d, and the count would be linear if log₂3 were rational. That makes it the mildest kind of fractal that is not self-similar.</p>
+  <figure><img src="fig/h02_escape_q357.png" alt="Escape-time pictures for 3x+1, 5x+1 and 7x+1"><figcaption>The rule never mentions the +1, so the left panel is the same for 3x−1. Above multiplier 4 the orange set gains area.</figcaption></figure>
+
+  <h2>3. How far from a Hilbert curve</h2>
+  <div class="labels"><span class="pill">Proved here</span><span class="pill">Verified</span><span class="pill">Dead end</span></div>
+  <p>A Hilbert curve is a digit-by-digit translation done by a machine with four states. Collatz has the same kind of machine with far more states, and its state is an affine map: a multiplier 3<sup>s</sup> and a carry.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>object</th><th class="n">states needed at depth d</th></tr></thead>
+    <tbody>
+      <tr><td>multiplying by 3</td><td class="n">3</td></tr>
+      <tr><td>Hilbert curve</td><td class="n">4</td></tr>
+      <tr><td>one Collatz step</td><td class="n">5</td></tr>
+      <tr><td>the dropping tree</td><td class="n">≈ 0.3155 d²</td></tr>
+      <tr><td>the parity map (all steps at once)</td><td class="n">4<sup>d−1</sup></td></tr>
+      <tr><td>a generic scramble</td><td class="n">2<sup>2^d − 1</sup></td></tr>
+    </tbody></table></div>
+  <p>Negative result: visiting the cells in parity order gives a path as jumpy as a random scramble of the same type (mean jump 1.652 cells against 1.655 ± 0.001). There is no hidden continuity.</p>
+  <p>One oddity turned into a small result. The parity map is slightly biased at every level up to 34, and the bias is the footprint of the negative cycles: integers below zero that have already fallen into the loops at −1, −5 and −17 account for more than all of it.</p>
+  <figure><img src="fig/h03_scrambled_curve.png" alt="A Hilbert curve, the Collatz-scrambled path and a random scramble"><figcaption>256 cells visited in three orders. All three finish each square before leaving it.</figcaption></figure>
+
+  <h2>4. Locality: two orbits, one walk</h2>
+  <div class="labels"><span class="pill">Proved here</span><span class="pill">Verified</span><span class="pill c">Conjecture</span></div>
+  <p>This is the finding I would look at first. For n and n+δ the two iterates always satisfy y = 3<sup>d</sup>·x + c. The pair (d, c) follows four simple rules driven by fair coin flips, and the orbits have merged exactly when it returns to (0, 0). The rules reproduce an exhaustive count over all residues mod 2<sup>22</sup> to the last digit.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>steps</th><th class="n">3</th><th class="n">8</th><th class="n">32</th><th class="n">500</th><th class="n">4000</th><th class="n">12000</th></tr></thead>
+    <tbody><tr><td>share of n not yet merged with n+1</td><td class="n">0.875</td><td class="n">0.680</td><td class="n">0.564</td><td class="n">0.336</td><td class="n">0.160</td><td class="n">0.098</td></tr></tbody></table></div>
+  <p>The first three columns are exact. The rest are simulated, and the decay is heading toward a square-root law, the return law of a fair random walk. If that holds, the share of integers with the same total stopping time as their neighbour rises slowly toward 1. Measured: 50.5%, 53.8%, 56.1% for 24-, 32- and 40-bit numbers. Two 40-bit integers a million apart still agree 14.5% of the time; unrelated ones agree 0.8% of the time.</p>
+  <figure><img src="fig/h05_coalescence.png" alt="Merging of n and n+1 over time, by distance, and agreement of total stopping times"><figcaption>Left: merged share against steps. Middle: merged within 26 steps by distance. Right: equal total stopping times for 40-bit integers.</figcaption></figure>
+  <a class="try" href="https://claude.ai/artifact/PKjomXnjYqd1NsEmobqFf2">Open the pair walk →</a>
+
+  <h2>5. Magnitude and direction</h2>
+  <div class="labels"><span class="pill">Known</span><span class="pill">Verified</span></div>
+  <p>Your idea survives in an exact form. All integers in one dropping class have the same direction: their orbits are one profile shifted by log n. A word is a 2 × 2 matrix [[3<sup>s</sup>, C], [0, 2<sup>e</sup>]]. Its action is a squeeze, not a rotation: it stretches the 2-adic direction by 2<sup>e</sup> and compresses the 3-adic and real ones, with product 1. The low bits are the direction and get spent. The high bits are the magnitude and pass through.</p>
+  <figure><img src="fig/h06_magnitude_direction.png" alt="Parallel orbits in one class, the common direction, and parity words as points of the half-plane"><figcaption>Left and middle: five members of the class 39 mod 256, from 295 to 207,360,039. Right: every parity word as a point; dropping is crossing the line at 1.</figcaption></figure>
+
+  <h2>6. A flipped bit, and the null-cone paper</h2>
+  <div class="labels"><span class="pill">Known</span><span class="pill">Verified</span><span class="pill">Analogy</span></div>
+  <p>Flip one bit of n and the disturbance is a wave packet. Its lower edge falls exactly one bit per step, with no exception in 60,000 runs. Its upper edge drifts at 0.2075. Those are the two speeds c and g of your Schwarzschild dictionary, and the packet's widening is the ledger c = g + m.</p>
+  <p>The paper (Chandrasekaran, <em>An algebraic quantization of gravity from the null cone</em>) has no arithmetic in it. Read as an analogy it supplies three words the dictionary lacked. A dropping round is a <em>diamond</em>: the low e bits over e steps. What it hands the rest of the number is a <em>corner frame</em>: the map m → 3<sup>s</sup>m + b and nothing else. And two orbits are compared by their <em>relative boost</em>, which is the d of section 4. No theorem transfers.</p>
+  <figure><img src="fig/h04_light_cone.png" alt="Probability that each bit differs after flipping one bit, against step and position"><figcaption>Rows are steps, columns are bit positions. When the packet reaches bit 0 the two parity sequences part.</figcaption></figure>
+
+  <h2>7. The other prime: a square that Collatz folds</h2>
+  <div class="labels"><span class="pill">Known</span><span class="pill">Verified</span><span class="pill c">Conjecture</span></div>
+  <p>The hunch about vectors mod p is right for p = 3 and empty for the others. With bits reversed across and base-3 digits reversed up, the integers are the Halton points, and one step stretches the square sideways and squeezes it vertically. The rows settle into one fixed law, the Syracuse distribution studied by Tao.</p>
+  <p>That law fills the 3-adic direction, and it sits on a threshold. Its density is not square-integrable: the squared norm grows by 0.47 at every level up to 17. Its one sharp peak is at −1. For 5x+1 and 7x+1 the same law is a fractal dust of dimension 0.86 and 0.71. Filling needs a multiplier below 4, which is also when orbits shrink on average.</p>
+  <figure><img src="fig/h07_peano_density.png" alt="The 3-adic stationary law on a Peano curve and the growth of its squared norm"><figcaption>Left: 531,441 residues mod 3<sup>12</sup> on a Peano curve; the blank third is the multiples of 3. Right: the squared norm by level.</figcaption></figure>
+  <a class="try" href="https://claude.ai/artifact/RJ4WR2WbBPx9sMSpEngqWB">Open the Halton square →</a>
+
+  <h2>8. Trajectories that fill space</h2>
+  <div class="labels"><span class="pill">Proved here</span><span class="pill">Verified</span></div>
+  <p>Read a De Bruijn sequence as a list of odd and even steps. Exactly one rational number follows it, its orbit is periodic, and it visits every residue class mod 2<sup>k</sup> once per period. The smallest case is the familiar loop 1 → 2. The next is 20/7 → 10/7 → 5/7 → 11/7. All 2068 such cycles for k up to 5 were checked in exact arithmetic. Real integer orbits fill residue space only at the rate of random draws.</p>
+  <figure><img src="fig/h08_debruijn.png" alt="A De Bruijn cycle on the Hilbert layout and coverage of residue classes by a real orbit"><figcaption>Left: one period of an order-8 cycle, 256 cells each visited once. Right: a 4000-bit orbit against random visits.</figcaption></figure>
+
+  <h2>What did not work</h2>
+  <ul>
+    <li><strong>No dragon.</strong> The natural Collatz analogue of the paperfolding sequence draws a random-walk-like curve, not a self-similar one.</li>
+    <li><strong>No continuity.</strong> No layout makes one Collatz step short, and the Collatz-scrambled curve is as jumpy as a random one.</li>
+    <li><strong>Natural order is not fractal.</strong> The fractal lives in the low bits.</li>
+    <li><strong>Other primes add nothing</strong> beyond the Chinese remainder theorem.</li>
+    <li><strong>A formula I guessed</strong> for the fine structure of the survivor counts is wrong by up to 11%.</li>
+  </ul>
+  <figure><img src="fig/h09_dragons.png" alt="Turtle curves of the paperfolding sequence, the Collatz analogue and coin flips"><figcaption>The dragon curve never crosses itself. The Collatz curve revisits points as often as coin flips do.</figcaption></figure>
+
+  <h2>New, known, and open</h2>
+  <p><strong>Already known or already in your repo:</strong> the conjugacy with the shift, the dimension 0.95, the 5x+1 contrast, the causal cone, the Schwarzschild dictionary, the Syracuse law and its entropy, De Bruijn graphs, rational cycles.</p>
+  <p><strong>New to the repo, as far as one night's search can tell:</strong> the pair chain and its exact densities, the state counts, the subtree count, the De Bruijn cycles, the square-integrability threshold and the peak at −1, the negative-cycle footprint. Several are short enough to be folklore.</p>
+  <p><strong>Open and concrete:</strong></p>
+  <ul>
+    <li>Prove the pair chain returns to (0, 0), or find its return exponent.</li>
+    <li>Does the squared norm of the 3-adic density grow exactly linearly, and what is the constant 0.47?</li>
+    <li>Does the bias of the parity map change sign past level 50, as the negative-cycle count predicts?</li>
+    <li>A proper literature search on consecutive equal stopping times before calling the pair chain new.</li>
+  </ul>
+
+  <p class="foot">Notes, scripts and raw numbers are in <code>research/hilbert-trajectories/</code>; start with <code>Summary - What the Night Found.md</code>. Every script writes its figures and a JSON of its numbers, and the claims were re-derived by an independent reviewer before this page was written. The three linked pages are private until you share them.</p>
+</div>

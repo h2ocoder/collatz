@@ -114,7 +114,7 @@ for (m, orb), col in zip(orbits.items(), shades):
 ax.set_xlabel("Terras step")
 ax.set_ylabel("log2 of the orbit value")
 ax.set_title(f"One class (n = {r} mod {2 ** e}): parallel orbits")
-ax.legend(loc="center right", title="magnitude", fontsize=8)
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, title="magnitude", fontsize=8)
 ax = axes[1]
 for (m, orb), col in zip(orbits.items(), shades):
     ax.plot(range(e + 1), [math.log2(orb[j] / orb[0]) for j in range(e + 1)], color=col, marker="o", ms=3.5)
@@ -123,7 +123,7 @@ ax.axhline(0, color=hstyle.AXIS, lw=0.8)
 ax.set_xlabel("Terras step")
 ax.set_ylabel("log2 (orbit value / n)")
 ax.set_title("Divided by the magnitude: one direction")
-ax.text(0.3, -0.33, "orange: the word's profile log2 a_j\n(first value below 0 = the drop)", color=hstyle.INK2, fontsize=8.5)
+ax.text(0.1, 1.78, "orange: the word's profile log2 a_j\n(first value below 0 is the drop)", color=hstyle.INK2, fontsize=8.5)
 ax = axes[2]
 alive = pts[:, 3] == 0
 first = pts[:, 3] == 1

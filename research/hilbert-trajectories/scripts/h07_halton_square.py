@@ -202,7 +202,7 @@ from matplotlib.lines import Line2D  # noqa: E402
 
 fig.legend(handles=[Line2D([], [], marker="o", ls="", color=hstyle.BLUE, label="started even"),
                     Line2D([], [], marker="o", ls="", color=hstyle.ORANGE, label="started odd")],
-           loc="lower center", ncol=2, bbox_to_anchor=(0.5, -0.04))
+           loc="lower center", ncol=2, bbox_to_anchor=(0.5, -0.11))
 fig.suptitle("Collatz on the Halton square: stretch along the 2-adic axis, squeeze along the 3-adic axis",
              x=0.01, ha="left", fontweight="bold", fontsize=12)
 fig.tight_layout(rect=(0, 0.02, 1, 0.95))

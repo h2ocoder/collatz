@@ -1,0 +1,216 @@
+<title>Collatz Pair Walk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a worked example on top (two orbits and their relative state), the measured laws below. */
+:root {
+  --bg: #f6f8fa; --surface: #ffffff; --ink: #14181d; --ink2: #5a6572; --line: #e2e6eb; --axis: #c2c8cf;
+  --accent: #257de0; --hot: #f47230; --wash: #eaf2fd;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1013; --surface: #161a1f; --ink: #eceff2; --ink2: #98a2ad; --line: #2a3037; --axis: #47505a;
+  --accent: #4a9af0; --hot: #f0803f; --wash: #16263a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d1013; --surface: #161a1f; --ink: #eceff2; --ink2: #98a2ad; --line: #2a3037; --axis: #47505a;
+  --accent: #4a9af0; --hot: #f0803f; --wash: #16263a; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-family: var(--display); font-weight: 600; font-size: 1.7rem; letter-spacing: -0.01em; margin: 0 0 6px; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.15rem; margin: 34px 0 6px; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 0.95rem; margin: 0 0 2px; }
+p { margin: 0 0 12px; max-width: 68ch; }
+.lede, .sub { color: var(--ink2); }
+.sub { font-size: 0.86rem; margin-bottom: 8px; }
+form { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; margin: 18px 0 14px; }
+.ctl { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.ctl label { font-size: 0.8rem; color: var(--ink2); }
+input[type="text"] { font: 500 0.9rem var(--mono); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+#n { width: min(360px, 78vw); } #delta { width: 110px; }
+button { font: 500 0.88rem var(--body); border-radius: 8px; padding: 8px 14px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.verdict { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 16px; margin-bottom: 18px; }
+.verdict.late { border-left-color: var(--hot); }
+.verdict strong { font-family: var(--display); font-size: 1.05rem; }
+.verdict span { display: block; color: var(--ink2); font-size: 0.88rem; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 720px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 14px 8px; min-width: 0; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--body); font-size: 11px; fill: var(--ink2); }
+.tip { font-family: var(--mono); font-size: 0.8rem; color: var(--ink2); min-height: 1.3em; margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-top: 18px; max-height: 420px; overflow-y: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+th { position: sticky; top: 0; background: var(--surface); text-align: right; font-weight: 600; color: var(--ink2); padding: 8px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 5px 12px; text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--line); white-space: nowrap; }
+tr.merge td { background: var(--wash); }
+th:first-child, td:first-child { text-align: left; }
+.rules td, .rules th { font-family: var(--body); text-align: left; white-space: normal; }
+.rules td:last-child { font-family: var(--mono); }
+details { margin: 8px 0 0; font-size: 0.86rem; color: var(--ink2); }
+summary { cursor: pointer; }
+.foot { margin-top: 30px; color: var(--ink2); font-size: 0.82rem; max-width: 80ch; }
+</style>
+
+<div class="wrap">
+  <h1>Two orbits, one walk</h1>
+  <p class="lede">Take n and a neighbour n + δ. At every step their iterates satisfy y = 3<sup>d</sup>·x + c for whole numbers d and c. The pair (d, c) is the distance between the two orbits. They have merged when it returns to (0, 0).</p>
+
+  <form id="f" autocomplete="off">
+    <div class="ctl"><label for="n">n, a whole number</label><input type="text" id="n" inputmode="numeric" value="1203695245365269195812145528"></div>
+    <div class="ctl"><label for="delta">distance δ</label><input type="text" id="delta" inputmode="numeric" value="1"></div>
+    <button type="submit" class="primary" id="go">Compare</button>
+    <button type="button" id="rand">Random 120-bit n</button>
+  </form>
+
+  <div class="verdict" id="verdict" role="status"><strong id="v-head"></strong><span id="v-sub"></span></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Direction mismatch d</h3>
+      <p class="sub">How many more times one orbit has tripled than the other. The sizes differ by the factor 3<sup>d</sup>.</p>
+      <svg id="ch-d" viewBox="0 0 460 210" role="img" aria-label="d against step"></svg>
+      <p class="tip" id="tip-d">hover the chart</p>
+    </div>
+    <div class="card">
+      <h3>Size of the offset c</h3>
+      <p class="sub">Bits in |c|. While d = 0 and c is even the orbits run in parallel and c shrinks or grows with them.</p>
+      <svg id="ch-c" viewBox="0 0 460 210" role="img" aria-label="bits of c against step"></svg>
+      <p class="tip" id="tip-c">hover the chart</p>
+    </div>
+  </div>
+
+  <div class="scroll" tabindex="0" aria-label="step by step table">
+    <table id="steps"><thead><tr><th>step</th><th>x</th><th>y</th><th>d</th><th>c</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <h2>What the walk does in the long run</h2>
+  <p>The parity of x is a fair coin and the parity of y is that coin plus the parity of c, so (d, c) is a Markov chain with four rules. Its absorption probabilities match an exhaustive count over all residues mod 2<sup>22</sup> exactly.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Share of n not yet merged with n+1</h3>
+      <p class="sub">64,000 simulated walks, 12,000 steps. Both axes logarithmic. The slope is still steepening toward −½, the return law of a fair random walk.</p>
+      <svg id="ch-s" viewBox="0 0 460 230" role="img" aria-label="unmerged share against steps"></svg>
+      <p class="tip" id="tip-s">hover a point</p>
+    </div>
+    <div class="card">
+      <h3>Share merged within 26 steps, by distance δ</h3>
+      <p class="sub">Exact, over all residues mod 2<sup>26</sup>. Powers of two stand out: the difference is carried in parallel before the orbits part.</p>
+      <svg id="ch-b" viewBox="0 0 460 230" role="img" aria-label="merged share by distance"></svg>
+      <p class="tip" id="tip-b">hover a bar</p>
+    </div>
+  </div>
+  <details><summary>The numbers behind both charts</summary>
+    <div class="scroll" style="max-height:none"><table id="data"><thead><tr><th>steps</th><th>not yet merged</th><th>δ</th><th>merged within 26</th></tr></thead><tbody></tbody></table></div>
+  </details>
+
+  <h2>The four rules</h2>
+  <div class="scroll" style="max-height:none"><table class="rules"><thead><tr><th>c</th><th>x</th><th>what happens</th><th>new (d, c)</th></tr></thead><tbody>
+    <tr><td>even</td><td>even</td><td>both halve</td><td>(d, c/2)</td></tr>
+    <tr><td>even</td><td>odd</td><td>both triple</td><td>(d, (3c + 1 − 3^d)/2)</td></tr>
+    <tr><td>odd</td><td>even</td><td>only y triples</td><td>(d + 1, (3c + 1)/2)</td></tr>
+    <tr><td>odd</td><td>odd</td><td>only x triples</td><td>(d − 1, (c − 3^(d−1))/2)</td></tr>
+  </tbody></table></div>
+  <p class="foot">When d would go below 0 the two orbits swap names. Steps are n → n/2 or (3n+1)/2. What is proved: the rules, and that merging for a whole residue class happens exactly when the chain reaches (0, 0). What is measured: the curves above. What is conjectured: that the chain always returns, so the share of integers with the same total stopping time as their neighbour creeps toward 1 as the integers grow. It holds for negative integers too and says nothing about whether orbits reach 1. From <code>research/hilbert-trajectories/Coalescence and the Pair Chain.md</code>.</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent, text) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+  function T(v) { return (v & 1n) ? (3n * v + 1n) >> 1n : v >> 1n; }
+  function bits(v) { if (v < 0n) v = -v; return v === 0n ? 0 : v.toString(2).length; }
+  function short(v) { var s = v.toString(); return s.length > 26 ? s.slice(0, 12) + "…" + s.slice(-6) + " (" + (s[0] === "-" ? s.length - 1 : s.length) + " digits)" : s; }
+
+  function run(n, delta) {
+    var x = n, y = n + delta, sx = 0, sy = 0, rows = [], merged = -1;
+    for (var j = 0; j <= 600; j++) {
+      var d = sy - sx, c = d >= 0 ? y - (3n ** BigInt(d)) * x : x - (3n ** BigInt(-d)) * y;
+      rows.push({ j: j, x: x, y: y, d: d, c: c });
+      if (j > 0 && x === y && merged < 0) { merged = j; break; }
+      if (x === 1n && y === 1n) break;
+      if (x & 1n) sx++; if (y & 1n) sy++;
+      x = T(x); y = T(y);
+    }
+    return { rows: rows, merged: merged };
+  }
+
+  function axes(svg, x0, x1, y0, y1, xl, yl, xt, yt, fx, fy) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var W = 460, H = +svg.getAttribute("viewBox").split(" ")[3], L = 44, R = 12, Tp = 24, B = 34;
+    var sx = function (v) { return L + (fx(v) - fx(x0)) / (fx(x1) - fx(x0)) * (W - L - R); };
+    var sy = function (v) { return H - B - (fy(v) - fy(y0)) / (fy(y1) - fy(y0)) * (H - B - Tp); };
+    yt.forEach(function (t) { el("line", { x1: L, x2: W - R, y1: sy(t), y2: sy(t), stroke: "var(--line)", "stroke-width": 1 }, svg); el("text", { x: L - 6, y: sy(t) + 4, "text-anchor": "end" }, svg, String(t)); });
+    xt.forEach(function (t) { el("text", { x: sx(t), y: H - B + 15, "text-anchor": "middle" }, svg, String(t)); });
+    el("line", { x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: "var(--axis)", "stroke-width": 1 }, svg);
+    el("text", { x: (L + W - R) / 2, y: H - 3, "text-anchor": "middle" }, svg, xl);
+    el("text", { x: 4, y: 11, "text-anchor": "start" }, svg, yl);
+    return { sx: sx, sy: sy, L: L, R: W - R, T: Tp, B: H - B };
+  }
+  function nice(max) { var s = Math.pow(10, Math.floor(Math.log10(Math.max(1, max)))), m = max / s; var st = m <= 2 ? s / 2 : m <= 5 ? s : 2 * s; st = Math.max(1, Math.round(st)); var out = []; for (var v = 0; v <= max + 1e-9; v += st) out.push(v); return out; }
+  var id = function (v) { return v; };
+
+  function stepChart(svg, tip, rows, key, label, merged) {
+    var n = rows.length - 1, vals = rows.map(key), mx = Math.max(1, Math.max.apply(null, vals)), mn = Math.min(0, Math.min.apply(null, vals));
+    var yt = nice(mx); if (mn < 0) { nice(-mn).slice(1).forEach(function (v) { yt.unshift(-v); }); }
+    var a = axes(svg, 0, Math.max(1, n), Math.min(mn, yt[0]), Math.max(mx, yt[yt.length - 1]), "step", label, nice(Math.max(1, n)), yt, id, id);
+    var dpath = "";
+    rows.forEach(function (r, i) { var X = a.sx(i), Y = a.sy(vals[i]); dpath += i === 0 ? "M" + X + " " + Y : "H" + X + "V" + Y; });
+    el("path", { d: dpath, fill: "none", stroke: "var(--accent)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    if (merged >= 0) { el("circle", { cx: a.sx(merged), cy: a.sy(vals[merged]), r: 5, fill: "var(--hot)", stroke: "var(--surface)", "stroke-width": 2 }, svg); el("text", { x: Math.min(a.sx(merged) + 8, a.R - 40), y: a.sy(vals[merged]) - 8 }, svg, "merged"); }
+    var cross = el("line", { y1: a.T, y2: a.B, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" }, svg);
+    var hit = el("rect", { x: a.L, y: a.T, width: a.R - a.L, height: a.B - a.T, fill: "transparent" }, svg);
+    function move(ev) { var pt = svg.getBoundingClientRect(), u = (ev.clientX - pt.left) / pt.width * 460, i = Math.round((u - a.L) / (a.R - a.L) * Math.max(1, n)); i = Math.max(0, Math.min(n, i)); cross.setAttribute("x1", a.sx(i)); cross.setAttribute("x2", a.sx(i)); cross.setAttribute("visibility", "visible"); tip.textContent = "step " + i + ":  d = " + rows[i].d + ",  |c| has " + bits(rows[i].c) + " bits"; }
+    hit.addEventListener("mousemove", move); hit.addEventListener("touchstart", function (e) { move(e.touches[0]); }, { passive: true });
+    hit.addEventListener("mouseleave", function () { cross.setAttribute("visibility", "hidden"); });
+  }
+
+  function compare() {
+    var n, delta;
+    try { n = BigInt($("n").value.replace(/[\s,_]/g, "")); delta = BigInt($("delta").value.replace(/[\s,_]/g, "")); } catch (e) { $("v-head").textContent = "Enter whole numbers"; $("v-sub").textContent = "n must be a positive integer and δ a non-zero integer."; return; }
+    if (n < 1n || delta === 0n || n + delta < 1n) { $("v-head").textContent = "Enter whole numbers"; $("v-sub").textContent = "n and n + δ must both be positive, and δ must not be 0."; return; }
+    var res = run(n, delta), rows = res.rows, last = rows[rows.length - 1];
+    var nb = bits(n), v = $("verdict");
+    if (res.merged >= 0 && last.d === 0) {
+      v.className = "verdict";
+      $("v-head").textContent = "Merged at step " + res.merged + ", by structure";
+      $("v-sub").textContent = "Both orbits tripled the same number of times, so the low " + res.merged + " bits decided it: every n that shares them merges with n + δ at this step, whatever its size. A " + nb + "-bit number runs for about " + Math.round(4.8 * nb) + " steps in all.";
+    } else if (res.merged >= 0) {
+      v.className = "verdict late";
+      $("v-head").textContent = "Met at step " + res.merged + ", by arrival";
+      $("v-sub").textContent = "The two orbits tripled a different number of times (d = " + last.d + ") and landed on the same value once both were small. This depends on all of n, not on its low bits.";
+    } else { v.className = "verdict late"; $("v-head").textContent = "Not merged in " + last.j + " steps"; $("v-sub").textContent = "The pair ended at d = " + last.d + "."; }
+    stepChart($("ch-d"), $("tip-d"), rows, function (r) { return r.d; }, "d", res.merged);
+    stepChart($("ch-c"), $("tip-c"), rows, function (r) { return bits(r.c); }, "bits of |c|", res.merged);
+    var tb = $("steps").tBodies[0]; tb.textContent = "";
+    rows.slice(0, 120).forEach(function (r) { var tr = tb.insertRow(); if (r.j === res.merged) tr.className = "merge"; [r.j, short(r.x), short(r.y), r.d, short(r.c)].forEach(function (t) { tr.insertCell().textContent = t; }); });
+  }
+
+  var SURV = [[3, 0.8742], [8, 0.6752], [16, 0.6114], [32, 0.5614], [60, 0.5169], [120, 0.4651], [250, 0.4006], [500, 0.3362], [1000, 0.2709], [2000, 0.2118], [4000, 0.1603], [8000, 0.1178], [12000, 0.098]];
+  var BYD = [0.4209, 0.3058, 0.1979, 0.2295, 0.2111, 0.1618, 0.141, 0.1743, 0.1348, 0.1533, 0.1254, 0.1287, 0.1245, 0.1203, 0.1046, 0.1315, 0.1083];
+  function statics() {
+    var s = $("ch-s"), a = axes(s, 3, 12000, 0.08, 1, "steps", "not yet merged", [3, 10, 100, 1000, 10000], [0.1, 0.2, 0.5, 1], Math.log, Math.log);
+    var g = "M" + a.sx(1000) + " " + a.sy(0.2709) + "L" + a.sx(12000) + " " + a.sy(0.2709 * Math.sqrt(1000 / 12000));
+    el("path", { d: g, stroke: "var(--axis)", "stroke-width": 1, fill: "none" }, s);
+    el("text", { x: a.sx(2600), y: a.sy(0.105) }, s, "slope −½");
+    var p = ""; SURV.forEach(function (q, i) { p += (i ? "L" : "M") + a.sx(q[0]) + " " + a.sy(q[1]); });
+    el("path", { d: p, stroke: "var(--accent)", "stroke-width": 2, fill: "none", "stroke-linejoin": "round" }, s);
+    SURV.forEach(function (q) { var c = el("circle", { cx: a.sx(q[0]), cy: a.sy(q[1]), r: 4, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 2 }, s); var h = el("circle", { cx: a.sx(q[0]), cy: a.sy(q[1]), r: 13, fill: "transparent" }, s); h.addEventListener("mouseenter", function () { $("tip-s").textContent = "after " + q[0].toLocaleString() + " steps: " + (100 * q[1]).toFixed(1) + "% not yet merged"; }); });
+    var b = $("ch-b"), ab = axes(b, 0.3, 17.7, 0, 0.45, "distance δ", "share merged", [1, 2, 4, 8, 16], [0, 0.1, 0.2, 0.3, 0.4], id, id);
+    BYD.forEach(function (v, i) { var d = i + 1, pow = (d & (d - 1)) === 0, x = ab.sx(d) - 7, y = ab.sy(v); var r = el("path", { d: "M" + x + " " + ab.B + "V" + (y + 3) + "q0 -3 3 -3h8q3 0 3 3V" + ab.B + "z", fill: pow ? "var(--hot)" : "var(--accent)" }, b); var h = el("rect", { x: x - 3, y: ab.T, width: 20, height: ab.B - ab.T, fill: "transparent" }, b); h.addEventListener("mouseenter", function () { $("tip-b").textContent = "δ = " + d + ": " + (100 * v).toFixed(1) + "% of all n merge with n + " + d + " within 26 steps"; }); });
+    el("rect", { x: ab.R - 150, y: ab.T + 6, width: 10, height: 10, fill: "var(--hot)", rx: 2 }, b); el("text", { x: ab.R - 135, y: ab.T + 15 }, b, "δ a power of 2");
+    el("rect", { x: ab.R - 150, y: ab.T + 22, width: 10, height: 10, fill: "var(--accent)", rx: 2 }, b); el("text", { x: ab.R - 135, y: ab.T + 31 }, b, "other δ");
+    var tb = $("data").tBodies[0];
+    for (var i = 0; i < Math.max(SURV.length, BYD.length); i++) { var tr = tb.insertRow(); [SURV[i] ? SURV[i][0].toLocaleString() : "", SURV[i] ? SURV[i][1].toFixed(4) : "", BYD[i] !== undefined ? i + 1 : "", BYD[i] !== undefined ? BYD[i].toFixed(4) : ""].forEach(function (t) { tr.insertCell().textContent = t; }); }
+  }
+  $("f").addEventListener("submit", function (e) { e.preventDefault(); compare(); });
+  $("rand").addEventListener("click", function () { var v = 1n; for (var i = 0; i < 119; i++) v = (v << 1n) | BigInt(Math.random() < 0.5 ? 1 : 0); $("n").value = v.toString(); compare(); });
+  statics(); compare();
+})();
+</script>

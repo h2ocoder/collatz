@@ -1,0 +1,305 @@
+<title>Collatz Hilbert Explorer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one instrument. Controls on top, the square on the left, a readout rail on the right, notes below. */
+:root {
+  --bg: #f6f8fa; --surface: #ffffff; --ink: #14181d; --ink2: #5a6572; --line: #e2e6eb;
+  --accent: #257de0; --hot: #f47230; --path: #14181d;
+  --seq0: #cce3fd; --seq1: #84b9f3; --seq2: #338ced; --seq3: #1b64be; --seq4: #0e3d7e;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1013; --surface: #161a1f; --ink: #eceff2; --ink2: #98a2ad; --line: #2a3037;
+  --accent: #4a9af0; --hot: #f0803f; --path: #ffffff;
+  --seq0: #143258; --seq1: #1b5aa8; --seq2: #338ced; --seq3: #84b9f3; --seq4: #d6e8fd; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d1013; --surface: #161a1f; --ink: #eceff2; --ink2: #98a2ad; --line: #2a3037;
+  --accent: #4a9af0; --hot: #f0803f; --path: #ffffff;
+  --seq0: #143258; --seq1: #1b5aa8; --seq2: #338ced; --seq3: #84b9f3; --seq4: #d6e8fd; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-family: var(--display); font-weight: 600; font-size: 1.7rem; letter-spacing: -0.01em; margin: 0 0 6px; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.05rem; margin: 0 0 8px; }
+.lede { color: var(--ink2); max-width: 66ch; margin: 0 0 20px; }
+.controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; margin-bottom: 16px; }
+.ctl { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.ctl > span, .ctl > label > span { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink2); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { font: 500 0.86rem var(--body); color: var(--ink2); background: none; border: 0; padding: 7px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.seg button:focus-visible, select:focus-visible, canvas:focus-visible, .chk input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+select { font: 500 0.86rem var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+.chk { display: flex; align-items: center; gap: 7px; font-size: 0.86rem; color: var(--ink); padding-bottom: 7px; }
+.main { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 760px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.stage { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+canvas { display: block; width: 100%; aspect-ratio: 1; image-rendering: pixelated; border-radius: 4px; cursor: crosshair; touch-action: manipulation; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 10px; font-size: 0.8rem; color: var(--ink2); }
+.ramp { width: 150px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, var(--seq0), var(--seq1), var(--seq2), var(--seq3), var(--seq4)); }
+.chip { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--hot); margin-right: 6px; vertical-align: -1px; }
+.rail { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 12px; font-size: 0.86rem; margin: 0; }
+.kv dt { color: var(--ink2); }
+.kv dd { margin: 0; font-family: var(--mono); font-size: 0.82rem; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.orbit { font-family: var(--mono); font-size: 0.8rem; color: var(--ink); overflow-wrap: anywhere; margin: 0; }
+.hint { color: var(--ink2); font-size: 0.84rem; margin: 0; }
+.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+.notes { margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px 28px; }
+.notes p { margin: 0; color: var(--ink2); font-size: 0.9rem; max-width: 60ch; }
+.notes strong { color: var(--ink); font-weight: 600; }
+.foot { margin-top: 26px; color: var(--ink2); font-size: 0.82rem; max-width: 80ch; }
+</style>
+
+<div class="wrap">
+  <h1>Collatz on a Hilbert curve</h1>
+  <p class="lede">Every residue class mod 2<sup>k</sup> gets one cell of a Hilbert curve, coloured by how soon its 3x+1 orbit falls below its start. The same cells, three orders. Hover to read a cell, click to trace an orbit.</p>
+
+  <div class="controls">
+    <div class="ctl"><span id="lab-layout">Order along the curve</span>
+      <div class="seg" role="group" aria-labelledby="lab-layout">
+        <button type="button" id="lay-natural" data-layout="natural" aria-pressed="false">Natural</button>
+        <button type="button" id="lay-adic" data-layout="adic" aria-pressed="true">2-adic</button>
+        <button type="button" id="lay-parity" data-layout="parity" aria-pressed="false">Parity</button>
+      </div></div>
+    <div class="ctl"><label for="bits"><span>Bits</span></label>
+      <select id="bits"><option>8</option><option>10</option><option>12</option><option>14</option><option selected>16</option><option>18</option><option>20</option></select></div>
+    <div class="ctl"><span id="lab-map">Map</span>
+      <div class="seg" role="group" aria-labelledby="lab-map">
+        <button type="button" id="map-3" data-q="3" aria-pressed="true">3x+1</button>
+        <button type="button" id="map-5" data-q="5" aria-pressed="false">5x+1</button>
+        <button type="button" id="map-7" data-q="7" aria-pressed="false">7x+1</button>
+      </div></div>
+    <label class="chk" for="debruijn"><input type="checkbox" id="debruijn"> Space-filling cycle</label>
+  </div>
+
+  <div class="main">
+    <div class="stage">
+      <canvas id="cv" width="512" height="512" tabindex="0" aria-label="Hilbert layout of residue classes coloured by dropping step"></canvas>
+      <div class="legend">
+        <span>drops at step 1</span><span class="ramp" aria-hidden="true"></span><span id="leg-hi">step 16</span>
+        <span><span class="chip" aria-hidden="true"></span><span id="leg-und">not decided by 16 bits</span></span>
+      </div>
+    </div>
+    <div class="rail">
+      <div>
+        <h2>Cell</h2>
+        <dl class="kv" id="cell">
+          <dt>residue</dt><dd id="c-n">hover a cell</dd>
+          <dt>low bits</dt><dd id="c-bits">&nbsp;</dd>
+          <dt>parities</dt><dd id="c-par">&nbsp;</dd>
+          <dt>drop</dt><dd id="c-drop">&nbsp;</dd>
+        </dl>
+      </div>
+      <hr class="rule">
+      <div>
+        <h2>Orbit</h2>
+        <p class="hint" id="o-hint">Click a cell to draw the orbit of its smallest member. The ringed dot is the start.</p>
+        <p class="orbit" id="o-list"></p>
+      </div>
+      <hr class="rule">
+      <div>
+        <h2>This view</h2>
+        <dl class="kv">
+          <dt>cells</dt><dd id="s-cells"></dd>
+          <dt>undecided</dt><dd id="s-und"></dd>
+          <dt>one step</dt><dd id="s-step"></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <p><strong>Natural order.</strong> The Hilbert index is n itself. Blocks of consecutive integers all hold the same mix of classes, so the picture is an even texture with no large shapes. It is less clustered than a random shuffle.</p>
+    <p><strong>2-adic order.</strong> The index is n with its bits reversed, so integers that share low bits share a square. The classes become nested squares and the undecided cells gather into a fractal of dimension 1.90.</p>
+    <p><strong>Parity order.</strong> The index is the parity vector: odd or even at each step. The dropping step depends on nothing else, so this picture uses no arithmetic beyond the slope log 2 / log 3. One step is the doubling map, so two steps zoom into a quadrant.</p>
+    <p><strong>Other maps.</strong> Under 5x+1 and 7x+1 the orange set stops being thin: 17.6% and 30.1% of all parity sequences never drop. Multiplier 4 is the boundary.</p>
+    <p><strong>Space-filling cycle.</strong> A De Bruijn sequence read as parities is a periodic orbit of rational numbers that visits every cell exactly once. Available up to 12 bits.</p>
+    <p><strong>What this cannot show.</strong> Every picture here is about residues, so it is identical for negative integers, where the orbits of −1, −5 and −17 never drop. It says nothing about whether every positive integer does.</p>
+  </div>
+  <p class="foot">From <code>research/hilbert-trajectories</code>: The Hilbert Layouts, The Escape-Time Fractal, De Bruijn Cycles. "Drop" means the coefficient 3<sup>odd steps</sup>/2<sup>steps</sup> first falls below 1 (Terras's coefficient stopping time), counted in steps of n → n/2 or (3n+1)/2.</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var cv = $("cv"), ctx = cv.getContext("2d");
+  var st = { layout: "adic", K: 16, q: 3, cycle: false };
+  var D = null;          // computed data for the current (K, q)
+  var orbitCells = null; // traced orbit in cell coordinates
+  var off = document.createElement("canvas");
+
+  function bitrev(v, K) { var r = 0; for (var i = 0; i < K; i++) { r = (r << 1) | ((v >>> i) & 1); } return r >>> 0; }
+  function d2xy(m, d) {
+    var x = 0, y = 0, t = d, s = 1;
+    for (var i = 0; i < m; i++) {
+      var rx = (t >>> 1) & 1, ry = (t ^ rx) & 1;
+      if (ry === 0) { if (rx === 1) { x = s - 1 - x; y = s - 1 - y; } var tmp = x; x = y; y = tmp; }
+      x += s * rx; y += s * ry; t >>>= 2; s <<= 1;
+    }
+    return [x, y];
+  }
+  function xy2d(m, x, y) {
+    var d = 0;
+    for (var s = 1 << (m - 1); s > 0; s >>= 1) {
+      var rx = (x & s) ? 1 : 0, ry = (y & s) ? 1 : 0;
+      d += s * s * ((3 * rx) ^ ry);
+      x &= s - 1; y &= s - 1;
+      if (ry === 0) { if (rx === 1) { x = s - 1 - x; y = s - 1 - y; } var tmp = x; x = y; y = tmp; }
+    }
+    return d;
+  }
+  function needTable(q, J) {
+    var need = [0], o = 0, Q = BigInt(q);
+    for (var j = 1; j <= J; j++) { while (Q ** BigInt(o) <= (1n << BigInt(j))) { o++; } need.push(o); }
+    return need;
+  }
+  function compute(K, q) {
+    var N = 1 << K, need = needTable(q, K);
+    var esc = new Uint8Array(N), odd = new Uint8Array(N), pv = new Uint32Array(N), phi = new Uint32Array(N);
+    for (var r = 0; r < N; r++) {
+      var x = r, o = 0, e = 0, p = 0;
+      for (var j = 0; j < K; j++) {
+        if (x & 1) { o++; p |= (1 << j); x = (q * x + 1) >> 1; } else { x >>= 1; }
+        x &= (1 << (K - j - 1)) - 1;
+        if (!e && o < need[j + 1]) { e = j + 1; odd[r] = o; }
+      }
+      esc[r] = e; pv[r] = p >>> 0; phi[p >>> 0] = r;
+    }
+    var und = 0; for (r = 0; r < N; r++) { if (!esc[r]) und++; }
+    return { K: K, q: q, N: N, esc: esc, odd: odd, pv: pv, phi: phi, und: und };
+  }
+  function addr(r) {            // Hilbert index of residue r in the current layout
+    if (st.layout === "natural") return r;
+    if (st.layout === "adic") return bitrev(r, D.K);
+    return bitrev(D.pv[r], D.K);
+  }
+  function residueAt(d) {       // inverse of addr
+    if (st.layout === "natural") return d;
+    if (st.layout === "adic") return bitrev(d, D.K);
+    return D.phi[bitrev(d, D.K)];
+  }
+  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function rgb(hex) { var v = parseInt(hex.slice(1), 16); return [(v >> 16) & 255, (v >> 8) & 255, v & 255]; }
+  function ramp(t) {
+    var stops = [css("--seq0"), css("--seq1"), css("--seq2"), css("--seq3"), css("--seq4")].map(rgb);
+    var u = Math.max(0, Math.min(1, t)) * 4, i = Math.min(3, Math.floor(u)), f = u - i;
+    return [0, 1, 2].map(function (c) { return Math.round(stops[i][c] + f * (stops[i + 1][c] - stops[i][c])); });
+  }
+  function draw() {
+    var K = D.K, m = K >> 1, side = 1 << m;
+    off.width = side; off.height = side;
+    var octx = off.getContext("2d"), img = octx.createImageData(side, side), px = img.data;
+    var cols = [], hot = rgb(css("--hot"));
+    for (var e = 0; e <= K; e++) { cols.push(e === 0 ? hot : ramp(K > 1 ? (e - 1) / (K - 1) : 0)); }
+    for (var r = 0; r < D.N; r++) {
+      var xy = d2xy(m, addr(r)), c = cols[D.esc[r]], k4 = 4 * ((side - 1 - xy[1]) * side + xy[0]);
+      px[k4] = c[0]; px[k4 + 1] = c[1]; px[k4 + 2] = c[2]; px[k4 + 3] = 255;
+    }
+    octx.putImageData(img, 0, 0);
+    var W = cv.width;
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, W, W);
+    ctx.drawImage(off, 0, 0, W, W);
+    var cell = W / side;
+    function center(d) { var p = d2xy(m, d); return [(p[0] + 0.5) * cell, (side - 1 - p[1] + 0.5) * cell]; }
+    if (st.cycle && K <= 12) {
+      var seq = deBruijn(K), L = seq.length;
+      ctx.lineWidth = Math.max(1, cell * 0.16); ctx.strokeStyle = css("--path"); ctx.globalAlpha = 0.55;
+      ctx.beginPath();
+      for (var i = 0; i <= L; i++) {
+        var w = 0; for (var b = 0; b < K; b++) { w |= seq[(i + b) % L] << b; }
+        var rr = D.phi[w >>> 0], pt = center(addr(rr));
+        if (i === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]);
+      }
+      ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    if (orbitCells) {
+      ctx.lineWidth = 1.2; ctx.strokeStyle = css("--path"); ctx.globalAlpha = 0.5; ctx.beginPath();
+      orbitCells.forEach(function (d, i) { var pt = center(d); if (i === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]); });
+      ctx.stroke(); ctx.globalAlpha = 1;
+      orbitCells.forEach(function (d, i) {
+        var pt = center(d);
+        ctx.beginPath(); ctx.arc(pt[0], pt[1], i === 0 ? 6 : 3, 0, 6.2832);
+        ctx.fillStyle = css("--hot"); ctx.strokeStyle = css("--surface"); ctx.lineWidth = 1.5;
+        if (i === 0) { ctx.strokeStyle = css("--path"); ctx.lineWidth = 2; ctx.stroke(); } else { ctx.fill(); ctx.stroke(); }
+      });
+    }
+    $("leg-hi").textContent = "step " + K;
+    $("leg-und").textContent = "not decided by " + K + " bits";
+    $("s-cells").textContent = D.N.toLocaleString() + " (" + side + " × " + side + ")";
+    $("s-und").textContent = D.und.toLocaleString() + " = " + (100 * D.und / D.N).toFixed(2) + "%";
+    $("s-step").textContent = st.layout === "parity" ? "doubling map x → 2x mod 1" : (st.layout === "adic" ? "even half straight, odd half scrambled" : "n → n/2 or (" + D.q + "n+1)/2");
+  }
+  function deBruijn(K) {      // prefer-one construction
+    var L = 1 << K, mask = L - 1, seq = [], seen = new Uint8Array(L), win = 0;
+    for (var i = 0; i < K; i++) seq.push(0);
+    seen[0] = 1;
+    while (seq.length < L) {
+      var w1 = ((win << 1) & mask) | 1, w0 = (win << 1) & mask;
+      if (!seen[w1]) { seen[w1] = 1; seq.push(1); win = w1; } else { seen[w0] = 1; seq.push(0); win = w0; }
+    }
+    return seq;
+  }
+  function parityVecBig(n, K, q) {
+    var p = 0, Q = BigInt(q);
+    for (var j = 0; j < K; j++) { if (n & 1n) { p |= (1 << j); n = (Q * n + 1n) >> 1n; } else { n >>= 1n; } }
+    return p >>> 0;
+  }
+  function trace(r) {
+    var K = D.K, q = D.q, Q = BigInt(q), n = BigInt(r < 2 ? r + D.N : r), mask = BigInt(D.N - 1);
+    var vals = [], cells = [];
+    for (var i = 0; i < 48; i++) {
+      vals.push(n);
+      var res = Number(n & mask);
+      cells.push(st.layout === "natural" ? res : st.layout === "adic" ? bitrev(res, K) : bitrev(parityVecBig(n, K, q), K));
+      if (n === 1n && i > 0) break;
+      n = (n & 1n) ? (Q * n + 1n) >> 1n : n >> 1n;
+      if (n > (1n << 400n)) break;
+    }
+    orbitCells = cells;
+    $("o-hint").textContent = "Orbit of " + vals[0].toString() + " under " + q + "x+1, " + (vals.length - 1) + " steps shown.";
+    $("o-list").textContent = vals.slice(0, 14).map(function (v) { var s = v.toString(); return s.length > 22 ? s.slice(0, 10) + "…(" + s.length + " digits)" : s; }).join(" → ") + (vals.length > 14 ? " → …" : "");
+  }
+  function readCell(ev) {
+    var rect = cv.getBoundingClientRect(), K = D.K, m = K >> 1, side = 1 << m;
+    var cx = Math.floor((ev.clientX - rect.left) / rect.width * side), cy = side - 1 - Math.floor((ev.clientY - rect.top) / rect.height * side);
+    if (cx < 0 || cy < 0 || cx >= side || cy >= side) return null;
+    return residueAt(xy2d(m, cx, cy));
+  }
+  function showCell(r) {
+    var K = D.K, bin = r.toString(2).padStart(K, "0"), par = "";
+    for (var j = 0; j < K; j++) par += (D.pv[r] >>> j) & 1;
+    $("c-n").textContent = "n ≡ " + r.toLocaleString() + "  (mod 2^" + K + ")";
+    $("c-bits").textContent = bin.replace(/(.{4})(?=.)/g, "$1 ");
+    $("c-par").textContent = par.replace(/(.{4})(?=.)/g, "$1 ") + "  (step 0 first)";
+    $("c-drop").textContent = D.esc[r]
+      ? "step " + D.esc[r] + ", after " + D.odd[r] + " odd step" + (D.odd[r] === 1 ? "" : "s")
+      : "not decided by " + K + " bits";
+  }
+  function refresh(recompute) {
+    if (recompute || !D) { D = compute(st.K, st.q); orbitCells = null; $("o-list").textContent = ""; $("o-hint").textContent = "Click a cell to draw the orbit of its smallest member. The ringed dot is the start."; }
+    $("debruijn").disabled = st.K > 12;
+    draw();
+  }
+  function press(group, btn) { group.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); }); }
+  var layBtns = [$("lay-natural"), $("lay-adic"), $("lay-parity")], mapBtns = [$("map-3"), $("map-5"), $("map-7")];
+  layBtns.forEach(function (b) { b.addEventListener("click", function () { st.layout = b.dataset.layout; press(layBtns, b); orbitCells = null; $("o-list").textContent = ""; refresh(false); }); });
+  mapBtns.forEach(function (b) { b.addEventListener("click", function () { st.q = +b.dataset.q; press(mapBtns, b); refresh(true); }); });
+  $("bits").addEventListener("change", function () { st.K = +$("bits").value; if (st.K > 12) { st.cycle = false; $("debruijn").checked = false; } refresh(true); });
+  $("debruijn").addEventListener("change", function () { st.cycle = $("debruijn").checked; refresh(false); });
+  cv.addEventListener("mousemove", function (ev) { var r = readCell(ev); if (r !== null) showCell(r); });
+  cv.addEventListener("click", function (ev) { var r = readCell(ev); if (r !== null) { showCell(r); trace(r); draw(); } });
+  function fit() { var w = Math.round(cv.getBoundingClientRect().width * (window.devicePixelRatio || 1)); w = Math.max(256, Math.min(1024, w)); if (cv.width !== w) { cv.width = w; cv.height = w; } if (D) draw(); }
+  window.addEventListener("resize", fit);
+  if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () { if (D) draw(); });
+  new MutationObserver(function () { if (D) draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  refresh(true); fit();
+  showCell(27); trace(27); draw();
+})();
+</script>

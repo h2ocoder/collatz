@@ -25,9 +25,12 @@ import hstyle  # noqa: E402
 from hstyle import plt  # noqa: E402
 
 hstyle.apply()
-JMAX = 12000
-WALKERS = 16000          # per process
-POW3 = [3 ** i for i in range(4000)]
+# optional: h05b_pair_chain_tail.py JMAX WALKERS_PER_PROCESS SUFFIX
+#   with a SUFFIX the run is written to results/h05b_pair_chain_tail_<SUFFIX>.json and no figure is redrawn
+JMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 12000
+WALKERS = int(sys.argv[2]) if len(sys.argv) > 2 else 16000          # per process
+SUFFIX = sys.argv[3] if len(sys.argv) > 3 else ""
+POW3 = [3 ** i for i in range(max(4000, JMAX // 2 + 10))]
 
 
 def run(seed):
@@ -85,16 +88,18 @@ if __name__ == "__main__":
     dmax = np.concatenate([p[1] for p in parts])
     final_d = np.concatenate([p[2] for p in parts])
     n = times.size
-    grid = [3, 8, 16, 26, 32, 60, 120, 250, 500, 1000, 2000, 4000, 8000, 12000]
+    grid = [j for j in [3, 8, 16, 26, 32, 60, 120, 250, 500, 1000, 2000, 4000, 8000, 12000, 20000, 40000, 70000, 100000] if j <= JMAX]
     surv = {j: float(((times < 0) | (times > j)).mean()) for j in grid}
     se = {j: float(np.sqrt(surv[j] * (1 - surv[j]) / n)) for j in grid}
     # power-law fits of the survival curve
     fits = {}
-    for lo, hi in ((60, 1000), (250, 4000), (1000, 12000)):
+    for lo, hi in ((60, 1000), (250, 4000), (1000, 12000), (12000, 100000)):
+        if lo >= JMAX:
+            continue
         js = np.array([j for j in grid if lo <= j <= hi], dtype=float)
         ss = np.array([surv[int(j)] for j in js])
         slope, icpt = np.polyfit(np.log(js), np.log(ss), 1)
-        fits[f"{lo}-{hi}"] = {"exponent": float(-slope), "prefactor": float(np.exp(icpt))}
+        fits[f"{lo}-{min(hi, JMAX)}"] = {"exponent": float(-slope), "prefactor": float(np.exp(icpt))}
     h5 = json.loads((hlib.RESULTS / "h05_coalescence.json").read_text())
     exact = {int(k): 1 - v for k, v in h5["delta1"]["density_within_j_steps"].items()}
     out = {
@@ -106,12 +111,14 @@ if __name__ == "__main__":
         "survivors_final_d_quantiles": [float(v) for v in np.quantile(final_d[times < 0], [0.1, 0.5, 0.9])],
         "survivors_max_d_median": float(np.median(dmax[times < 0])),
     }
-    hlib.save_json("h05b_pair_chain_tail", out)
+    hlib.save_json("h05b_pair_chain_tail" + ("_" + SUFFIX if SUFFIX else ""), out)
     print("survival:", {j: round(surv[j], 4) for j in grid})
     print("exact   :", {j: round(exact[j], 4) for j in (3, 8, 16, 26, 32)})
     print("fits:", fits)
     print("final d quantiles of survivors:", out["survivors_final_d_quantiles"], "max d median", out["survivors_max_d_median"])
 
+    if SUFFIX:
+        sys.exit(0)
     # ------------------------------------------------ figures
     dens1 = np.array([h5["delta1"]["density_within_j_steps"][str(j)] for j in range(1, 33)])
     by_delta = {int(k): v for k, v in h5["density_by_delta_J26"].items()}

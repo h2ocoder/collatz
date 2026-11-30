@@ -15,7 +15,7 @@ created: 2026-11-30
 
 Between the two sits one exact object. **The relative position of two orbits is an affine map, y = 3^d x + c**, and it moves as a Markov chain driven by fair coins. Merging is the return of that chain to (0, 0).
 
-Scripts: `scripts/h05_coalescence.py` (16 minutes), `scripts/h05b_pair_chain_tail.py`. Numbers: `results/h05_coalescence.json`, `results/h05b_pair_chain_tail.json`.
+Scripts: `scripts/h05_coalescence.py` (16 minutes), `scripts/h05b_pair_chain_tail.py`. Numbers: `results/h05_coalescence.json`, `results/h05b_pair_chain_tail.json`, `results/h05b_pair_chain_tail_long.json`.
 
 ![[results/h05_coalescence.png]]
 
@@ -55,21 +55,24 @@ Exhaustive over all 2³² residues. The number of residues mod 2^i whose pair fi
 
 ## 4. The tail — Verified by simulation; the limit is a Conjecture
 
-The chain was run with exact integer states for 12,000 steps (64,000 walks). It reproduces the exact values at steps 3 to 32 within sampling error.
+The chain was run with exact integer states: 64,000 walks for 12,000 steps, and a second run of 32,000 walks for 100,000 steps. Both reproduce the exact values at steps 3 to 32 within sampling error.
 
-| steps j | 32 | 60 | 120 | 250 | 500 | 1000 | 2000 | 4000 | 8000 | 12000 |
+| steps j | 32 | 120 | 500 | 1000 | 4000 | 12,000 | 20,000 | 40,000 | 70,000 | 100,000 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| not yet merged | 0.561 | 0.517 | 0.465 | 0.401 | 0.336 | 0.271 | 0.212 | 0.160 | 0.118 | 0.098 |
+| not yet merged | 0.561 | 0.465 | 0.336 | 0.271 | 0.160 | 0.098 | 0.079 | 0.057 | 0.043 | 0.036 |
+| × √j | 3.2 | 5.1 | 7.5 | 8.6 | 10.1 | 10.7 | 11.1 | 11.4 | 11.4 | 11.3 |
+
+(Columns to 12,000 are from the first run, the rest from the second, which gives 0.100 at 12,000.)
 
 ![[results/h05_survival.png]]
 
-The local exponent steepens: 0.23 on 60–1000, 0.33 on 250–4000, 0.41 on 1000–12,000, and 0.45 between 4000 and 12,000. Among walks still unmerged at step 12,000 the median d is 79, so the two orbits differ in size by 3⁷⁹.
+The local exponent steepens and then stops: 0.23 on 60–1000, 0.33 on 250–4000, 0.40 on 1000–12,000, **0.485 on 12,000–100,000**, and 0.51 between 40,000 and 100,000. From 20,000 steps on, the unmerged share times √j is flat at about 11.3. Among walks still unmerged at step 100,000 the median d is 260, so the two orbits differ in size by 3²⁶⁰.
 
-**Reading.** d is a fair random walk reflected at 0, and merging needs it back at 0 with c = 0. The first-return law of such a walk has a j^(−1/2) tail, and the measured exponent is heading there.
+**Reading.** d is a fair random walk reflected at 0, and merging needs it back at 0 with c = 0. The first-return law of such a walk has a j^(−1/2) tail, and that is what the simulation shows.
 
-**Conjecture.** In the pair chain, n and n+1 merge with probability 1, and the unmerged share decays like j^(−1/2).
+**Conjecture.** In the pair chain, n and n+1 merge with probability 1, and the unmerged share is asymptotic to C·j^(−1/2) with C ≈ 11.3. The simulation supports it over more than a decade of steps. It is not proved.
 
-**What it would mean for integers.** An integer of B bits lasts about 4.82 B Terras steps, so the share of B-bit n with total stopping time different from that of n+1 should fall like B^(−1/2): slowly to zero. Measured, 2,000,000 samples each:
+**What it would mean for integers.** An integer of B bits lasts about 4.82 B Terras steps, so the share of B-bit n with total stopping time different from that of n+1 should fall like B^(−1/2), about 5.1/√B once B is in the thousands: slowly to zero. That is an extrapolation from the chain to integers and is a conjecture too. Measured, 2,000,000 samples each:
 
 | size of n | merged within 60 steps | equal total stopping time | chain at j = 4.82 B |
 |---|---|---|---|
@@ -112,6 +115,7 @@ Garner (1985) gave sufficient conditions, by parity vectors, for consecutive int
 ```bash
 .venv/bin/python research/hilbert-trajectories/scripts/h05_coalescence.py
 .venv/bin/python research/hilbert-trajectories/scripts/h05b_pair_chain_tail.py
+.venv/bin/python research/hilbert-trajectories/scripts/h05b_pair_chain_tail.py 100000 8000 long
 ```
 
 ## Related

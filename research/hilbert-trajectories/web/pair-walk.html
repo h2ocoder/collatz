@@ -93,7 +93,7 @@ summary { cursor: pointer; }
   <div class="grid2">
     <div class="card">
       <h3>Share of n not yet merged with n+1</h3>
-      <p class="sub">64,000 simulated walks, 12,000 steps. Both axes logarithmic. The slope is still steepening toward −½, the return law of a fair random walk.</p>
+      <p class="sub">Simulated walks of the chain, up to 100,000 steps. Both axes logarithmic. Beyond 20,000 steps the share follows 11.3/√steps, the return law of a fair random walk.</p>
       <svg id="ch-s" viewBox="0 0 460 230" role="img" aria-label="unmerged share against steps"></svg>
       <p class="tip" id="tip-s">hover a point</p>
     </div>
@@ -192,13 +192,13 @@ summary { cursor: pointer; }
     rows.slice(0, 120).forEach(function (r) { var tr = tb.insertRow(); if (r.j === res.merged) tr.className = "merge"; [r.j, short(r.x), short(r.y), r.d, short(r.c)].forEach(function (t) { tr.insertCell().textContent = t; }); });
   }
 
-  var SURV = [[3, 0.8742], [8, 0.6752], [16, 0.6114], [32, 0.5614], [60, 0.5169], [120, 0.4651], [250, 0.4006], [500, 0.3362], [1000, 0.2709], [2000, 0.2118], [4000, 0.1603], [8000, 0.1178], [12000, 0.098]];
+  var SURV = [[3, 0.8742], [8, 0.6752], [16, 0.6114], [32, 0.5614], [60, 0.5169], [120, 0.4651], [250, 0.4006], [500, 0.3362], [1000, 0.2709], [2000, 0.2118], [4000, 0.1603], [8000, 0.1178], [12000, 0.098], [20000, 0.0786], [40000, 0.0568], [70000, 0.0432], [100000, 0.0357]];
   var BYD = [0.4209, 0.3058, 0.1979, 0.2295, 0.2111, 0.1618, 0.141, 0.1743, 0.1348, 0.1533, 0.1254, 0.1287, 0.1245, 0.1203, 0.1046, 0.1315, 0.1083];
   function statics() {
-    var s = $("ch-s"), a = axes(s, 3, 12000, 0.08, 1, "steps", "not yet merged", [3, 10, 100, 1000, 10000], [0.1, 0.2, 0.5, 1], Math.log, Math.log);
-    var g = "M" + a.sx(1000) + " " + a.sy(0.2709) + "L" + a.sx(12000) + " " + a.sy(0.2709 * Math.sqrt(1000 / 12000));
+    var s = $("ch-s"), a = axes(s, 3, 100000, 0.03, 1, "steps", "not yet merged", [3, 10, 100, 1000, 10000, 100000], [0.05, 0.1, 0.2, 0.5, 1], Math.log, Math.log);
+    var g = "M" + a.sx(300) + " " + a.sy(11.3 / Math.sqrt(300)) + "L" + a.sx(100000) + " " + a.sy(11.3 / Math.sqrt(100000));
     el("path", { d: g, stroke: "var(--axis)", "stroke-width": 1, fill: "none" }, s);
-    el("text", { x: a.sx(2600), y: a.sy(0.105) }, s, "slope −½");
+    el("text", { x: a.sx(330), y: a.sy(0.74) }, s, "11.3 / √steps");
     var p = ""; SURV.forEach(function (q, i) { p += (i ? "L" : "M") + a.sx(q[0]) + " " + a.sy(q[1]); });
     el("path", { d: p, stroke: "var(--accent)", "stroke-width": 2, fill: "none", "stroke-linejoin": "round" }, s);
     SURV.forEach(function (q) { var c = el("circle", { cx: a.sx(q[0]), cy: a.sy(q[1]), r: 4, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 2 }, s); var h = el("circle", { cx: a.sx(q[0]), cy: a.sy(q[1]), r: 13, fill: "transparent" }, s); h.addEventListener("mouseenter", function () { $("tip-s").textContent = "after " + q[0].toLocaleString() + " steps: " + (100 * q[1]).toFixed(1) + "% not yet merged"; }); });

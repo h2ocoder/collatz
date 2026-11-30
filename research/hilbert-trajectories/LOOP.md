@@ -49,6 +49,8 @@ Environment: `.venv/bin/python` (Python 3.13, numpy, numba, scipy, matplotlib), 
 
 ## Progress log
 <!-- newest first -->
+- **2026-11-30 (library)** — `collatz/hilbert.py` (Hilbert curve, three layouts, parity-vector map and inverse, coefficient stopping time, pair chain, `classify_range` DataFrame) and `tests/test_hilbert.py` (22 tests; whole suite 337 passing). numba declared as the optional `research` extra.
+- **2026-11-30 (H5b, long)** — Pair chain to 100,000 steps (32,000 walks): unmerged share 0.079, 0.057, 0.043, 0.036 at 20,000, 40,000, 70,000, 100,000; exponent 0.485 on 12,000–100,000 and 0.51 on the last stretch; share × √j flat at 11.3. Label: Verified (simulation); the j^(−1/2) law stays a Conjecture.
 - **2026-11-30 (H10)** — Three interactive pages in `web/` and published as private artifacts: Collatz Hilbert Explorer, Collatz Pair Walk, Collatz Halton Square. Each was run in a headless browser (no console errors, no horizontal overflow at 400 px) and its numbers match the Python results.
 - **2026-11-30 (notes)** — Nine notes, a summary and an index written. Push to GitHub is refused (the Claude GitHub App has no write access to the repository); commits are local.
 - **2026-11-30 (H3c)** — The portrait bias E_k > 0 (all k ≤ 34) traced to the negative cycles: E_k equals the odd excess of T^k(v) over −2^k ≤ v < 0, and negatives already in the cycles through −1, −5, −17 contribute more than all of it (969 of 362 at k = 16; 32,826 of 28,682 at k = 28). About 32·(4/3)^k negatives are absorbed by step k. Label: Verified.

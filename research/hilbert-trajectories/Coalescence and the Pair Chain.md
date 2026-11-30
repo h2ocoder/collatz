@@ -1,0 +1,119 @@
+---
+tags: [locality, coalescence, markov-chain, affine]
+status: verified-with-conjecture
+created: 2026-11-30
+---
+
+# Coalescence and the Pair Chain (H5)
+
+**Question.** What could locality mean for Collatz? Is there a sense in which nearby integers behave alike?
+
+**Answer.** There are two localities and they are different in kind.
+
+- **2-adic closeness gives a shared past.** If n and m agree in their low v bits, their orbits run in parallel for exactly v steps, at a fixed ratio, and then part. This is the causal cone (see [[Light Cones and the Null-Cone Paper]]).
+- **Ordinary closeness gives a shared future.** The orbits of n and n+δ merge, at a step that does not depend on the size of n, for a definite share of all n: 48% within 60 steps for δ = 1. The share falls slowly with δ.
+
+Between the two sits one exact object. **The relative position of two orbits is an affine map, y = 3^d x + c**, and it moves as a Markov chain driven by fair coins. Merging is the return of that chain to (0, 0).
+
+Scripts: `scripts/h05_coalescence.py` (16 minutes), `scripts/h05b_pair_chain_tail.py`. Numbers: `results/h05_coalescence.json`, `results/h05b_pair_chain_tail.json`.
+
+![[results/h05_coalescence.png]]
+
+## 1. Structural coalescence — Proved here
+
+Let n range over a residue class mod 2^i. Then T^i(n) = (3^s n + C)/2^i and T^i(n+δ) = (3^(s′)(n+δ) + C′)/2^i with constants depending only on the class. The two agree for the whole class iff s = s′ and they agree for one representative. Call this *structural* coalescence at step i. Merging at different step counts cannot be structural, because 3^a 2^b = 1 forces a = b = 0.
+
+The classic example is 8k+4 and 8k+5, which both reach 3k+2 after three steps.
+
+## 2. The pair chain — Proved here, Verified
+
+Write x and y for the two iterates. At every step y = 3^d x + c for integers d ≥ 0 and c that are constant on the class (swap the names when d would go negative). The parity of x is a fresh fair bit (Terras), and the parity of y is that bit plus the parity of c. So:
+
+| c | x | new state |
+|---|---|---|
+| even | even | (d, c/2) |
+| even | odd | (d, (3c + 1 − 3^d)/2) |
+| odd | even | (d + 1, (3c + 1)/2) |
+| odd | odd | (d − 1, (c − 3^(d−1))/2), or (1, (1 − 3c)/2) with roles swapped when d = 0 |
+
+The start is (0, δ). The state (0, 0) is absorbing: the orbits have merged.
+
+**Check.** Absorption probabilities from the chain equal the brute-force densities over all residues mod 2²² exactly, digit for digit, for δ = 1, 2, 3, 5, 7, 12.
+
+Read the state as magnitude and direction. **d is the difference in the number of triplings**, so the two orbits differ in size by the factor 3^d. It is a direction mismatch: while c is odd, d takes a fair ±1 step. **c is the offset.** While d = 0 and c is even the two orbits move in parallel and c is halved or multiplied by 3/2 along with them.
+
+## 3. Exact densities for δ = 1 — Verified
+
+Exhaustive over all 2³² residues. The number of residues mod 2^i whose pair first merges at exactly step i, for i = 1 … 32:
+
+    0, 0, 1, 1, 2, 2, 3, 4, 6, 11, 19, 34, 60, 106, 190, 341, 623, 1148, 2124, 3963, 7451, 14072,
+    26699, 50913, 97379, 186769, 359164, 692079, 1336125, 2583668, 5002992, 9701007
+
+| steps j | 3 | 4 | 5 | 8 | 12 | 16 | 20 | 24 | 28 | 32 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| share of n merged with n+1 | 1/8 | 3/16 | 1/4 | 0.3203 | 0.3604 | 0.3851 | 0.4021 | 0.4152 | 0.4262 | 0.4357 |
+
+## 4. The tail — Verified by simulation; the limit is a Conjecture
+
+The chain was run with exact integer states for 12,000 steps (64,000 walks). It reproduces the exact values at steps 3 to 32 within sampling error.
+
+| steps j | 32 | 60 | 120 | 250 | 500 | 1000 | 2000 | 4000 | 8000 | 12000 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| not yet merged | 0.561 | 0.517 | 0.465 | 0.401 | 0.336 | 0.271 | 0.212 | 0.160 | 0.118 | 0.098 |
+
+![[results/h05_survival.png]]
+
+The local exponent steepens: 0.23 on 60–1000, 0.33 on 250–4000, 0.41 on 1000–12,000, and 0.45 between 4000 and 12,000. Among walks still unmerged at step 12,000 the median d is 79, so the two orbits differ in size by 3⁷⁹.
+
+**Reading.** d is a fair random walk reflected at 0, and merging needs it back at 0 with c = 0. The first-return law of such a walk has a j^(−1/2) tail, and the measured exponent is heading there.
+
+**Conjecture.** In the pair chain, n and n+1 merge with probability 1, and the unmerged share decays like j^(−1/2).
+
+**What it would mean for integers.** An integer of B bits lasts about 4.82 B Terras steps, so the share of B-bit n with total stopping time different from that of n+1 should fall like B^(−1/2): slowly to zero. Measured, 2,000,000 samples each:
+
+| size of n | merged within 60 steps | equal total stopping time | chain at j = 4.82 B |
+|---|---|---|---|
+| 24 bits | 0.4805 | 0.5051 | 0.53 |
+| 32 bits | 0.4817 | 0.5376 | 0.55 |
+| 40 bits | 0.4809 | 0.5605 | 0.57 |
+
+The first column does not move with size, as it should not. The second grows with size and follows the chain.
+
+Pairs that do not merge early still meet near the end of their orbits, when the values are small: for 40-bit n the pairs not merged by step 60 first meet at a median step of 208, against a median total stopping time of 184 for all n.
+
+## 5. Locality profile — Verified
+
+Share of n with n and n+δ merged within 26 steps (exact, all residues mod 2²⁶):
+
+| δ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 15 | 16 | 17 | 31 | 32 | 33 | 64 | 256 | 1024 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| share | 0.421 | 0.306 | 0.198 | 0.230 | 0.211 | 0.162 | 0.141 | 0.174 | 0.105 | 0.132 | 0.108 | 0.073 | 0.097 | 0.081 | 0.069 | 0.031 | 0.011 |
+
+Powers of two are local peaks: a difference of 2^v is carried in parallel for v steps and arrives as the odd number 3^o, so the pair then behaves like a pair at an odd distance.
+
+Share of 40-bit n whose total stopping time equals that of n+δ:
+
+| δ | 1 | 2 | 8 | 32 | 128 | 1024 | 2¹⁶ | 2²⁰ | 2³⁰ | unrelated pair |
+|---|---|---|---|---|---|---|---|---|---|---|
+| share | 0.560 | 0.481 | 0.390 | 0.340 | 0.301 | 0.255 | 0.185 | 0.145 | 0.062 | 0.0084 |
+
+**A shared future reaches a long way.** Two 40-bit integers a million apart still have the same total stopping time 14.5% of the time, 17 times the rate for unrelated integers. The pruned chain gives the same slow decay: within 70 steps, 0.306, 0.250, 0.209, 0.172, 0.140, 0.112, 0.089, 0.067 for δ = 3, 9, 27, …, 6561, a factor of about 0.8 per factor of 3 in distance.
+
+## The −1 test
+
+The chain is a statement about residue classes, so it holds for negative n as well, and for 3x−1 with the sign of the +1 terms reversed. It says nothing about whether orbits reach 1. It says that *whatever* two neighbouring integers do, they tend to do it together.
+
+## Prior art
+
+Garner (1985) gave sufficient conditions, by parity vectors, for consecutive integers to have equal heights. Lagarias's survey notes that nearby numbers whose orbits coalesce share a total stopping time and that long runs become common. LaDue (2018, *Clusters of integers with equal total stopping times in the 3x+1 problem*) studies such runs, and a result attributed to Wiltrout and Landquist gives a family of residue classes with equal stopping times for n and n+1 (I saw it only in a search summary). I did not find the affine pair chain, the exact densities, or the j^(−1/2) tail in what I could search tonight. That search was brief, so treat novelty as unverified.
+
+## Reproduce
+
+```bash
+.venv/bin/python research/hilbert-trajectories/scripts/h05_coalescence.py
+.venv/bin/python research/hilbert-trajectories/scripts/h05b_pair_chain_tail.py
+```
+
+## Related
+
+[[Magnitude and Direction]] · [[Light Cones and the Null-Cone Paper]] · [[The Hilbert Layouts]] · [[00 Index]]

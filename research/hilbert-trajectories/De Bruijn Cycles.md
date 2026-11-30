@@ -70,7 +70,7 @@ One random 4000-bit integer takes 20,290 Terras steps to reach 1. Share of class
 | random visits, 1 − e^(−t) | 0.632 | 0.950 | 0.9997 |
 | De Bruijn cycle | 1 | | |
 
-**A real orbit visits residue classes like a sequence of random draws.** That is what Terras's theorem predicts for the first log₂n steps, and it continues to hold here well beyond them.
+**This orbit visits residue classes like a sequence of random draws.** That is what Terras's theorem predicts for the first log₂n steps, and for this one orbit it continues to hold well beyond them.
 
 ## The −1 test
 

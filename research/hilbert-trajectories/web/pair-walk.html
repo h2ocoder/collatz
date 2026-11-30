@@ -93,7 +93,7 @@ summary { cursor: pointer; }
   <div class="grid2">
     <div class="card">
       <h3>Share of n not yet merged with n+1</h3>
-      <p class="sub">Simulated walks of the chain, up to 100,000 steps. Both axes logarithmic. Beyond 20,000 steps the share follows 11.3/√steps, the return law of a fair random walk.</p>
+      <p class="sub">Simulated walks of the chain, up to 100,000 steps. Both axes logarithmic. Beyond 20,000 steps the share follows about 11/√steps, the return law of a fair random walk.</p>
       <svg id="ch-s" viewBox="0 0 460 230" role="img" aria-label="unmerged share against steps"></svg>
       <p class="tip" id="tip-s">hover a point</p>
     </div>
@@ -115,7 +115,7 @@ summary { cursor: pointer; }
     <tr><td>odd</td><td>even</td><td>only y triples</td><td>(d + 1, (3c + 1)/2)</td></tr>
     <tr><td>odd</td><td>odd</td><td>only x triples</td><td>(d − 1, (c − 3^(d−1))/2)</td></tr>
   </tbody></table></div>
-  <p class="foot">When d would go below 0 the two orbits swap names. Steps are n → n/2 or (3n+1)/2. What is proved: the rules, and that merging for a whole residue class happens exactly when the chain reaches (0, 0). What is measured: the curves above. What is conjectured: that the chain always returns, so the share of integers with the same total stopping time as their neighbour creeps toward 1 as the integers grow. It holds for negative integers too and says nothing about whether orbits reach 1. From <code>research/hilbert-trajectories/Coalescence and the Pair Chain.md</code>.</p>
+  <p class="foot">When d would go below 0 the two orbits swap names. Steps are n → n/2 or (3n+1)/2. What is proved: the rules, and that merging for a whole residue class happens exactly when the chain reaches (0, 0). What is measured: the curves above. What is conjectured: that the chain always returns, so the share of integers with the same total stopping time as their neighbour creeps toward 1 as the integers grow. Measured, that share is 61% at 64 bits and 90% at 2048 bits. That neighbours can merge in this way is known (Garner 1985; Elia and Tucker 2015); the walk on (d, c) is what this page adds. It holds for negative integers too and says nothing about whether orbits reach 1. From <code>research/hilbert-trajectories/Coalescence and the Pair Chain.md</code>.</p>
 </div>
 
 <script>
@@ -198,7 +198,7 @@ summary { cursor: pointer; }
     var s = $("ch-s"), a = axes(s, 3, 100000, 0.03, 1, "steps", "not yet merged", [3, 10, 100, 1000, 10000, 100000], [0.05, 0.1, 0.2, 0.5, 1], Math.log, Math.log);
     var g = "M" + a.sx(300) + " " + a.sy(11.3 / Math.sqrt(300)) + "L" + a.sx(100000) + " " + a.sy(11.3 / Math.sqrt(100000));
     el("path", { d: g, stroke: "var(--axis)", "stroke-width": 1, fill: "none" }, s);
-    el("text", { x: a.sx(330), y: a.sy(0.74) }, s, "11.3 / √steps");
+    el("text", { x: a.sx(330), y: a.sy(0.74) }, s, "about 11 / √steps");
     var p = ""; SURV.forEach(function (q, i) { p += (i ? "L" : "M") + a.sx(q[0]) + " " + a.sy(q[1]); });
     el("path", { d: p, stroke: "var(--accent)", "stroke-width": 2, fill: "none", "stroke-linejoin": "round" }, s);
     SURV.forEach(function (q) { var c = el("circle", { cx: a.sx(q[0]), cy: a.sy(q[1]), r: 4, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 2 }, s); var h = el("circle", { cx: a.sx(q[0]), cy: a.sy(q[1]), r: 13, fill: "transparent" }, s); h.addEventListener("mouseenter", function () { $("tip-s").textContent = "after " + q[0].toLocaleString() + " steps: " + (100 * q[1]).toFixed(1) + "% not yet merged"; }); });

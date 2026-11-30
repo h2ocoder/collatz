@@ -8,7 +8,7 @@
   "minus17_cycle_odd_excess": 22,
   "excess_from_cycles": 62,
   "excess_from_integers_not_yet_in_a_cycle": -28,
-  "one_sigma_fair_coin": 8.0,
+  "one_sigma_fair_coin": 16.0,
   "absorbed_over_(4/3)^k": 12.614227294921882
  },
  "12": {
@@ -20,7 +20,7 @@
   "minus17_cycle_odd_excess": 133,
   "excess_from_cycles": 267,
   "excess_from_integers_not_yet_in_a_cycle": -225,
-  "one_sigma_fair_coin": 32.0,
+  "one_sigma_fair_coin": 64.0,
   "absorbed_over_(4/3)^k": 18.910782158374797
  },
  "16": {
@@ -32,8 +32,10 @@
   "minus17_cycle_odd_excess": 546,
   "excess_from_cycles": 969,
   "excess_from_integers_not_yet_in_a_cycle": -607,
-  "one_sigma_fair_coin": 128.0,
-  "absorbed_over_(4/3)^k": 24.42506586131642
+  "one_sigma_fair_coin": 256.0,
+  "absorbed_over_(4/3)^k": 24.42506586131642,
+  "rest_within_6_steps_of_a_cycle": -2477,
+  "rest_further_out": 1870
  },
  "20": {
   "E_k": 1042,
@@ -44,8 +46,24 @@
   "minus17_cycle_odd_excess": 1860,
   "excess_from_cycles": 3173,
   "excess_from_integers_not_yet_in_a_cycle": -2131,
-  "one_sigma_fair_coin": 512.0,
-  "absorbed_over_(4/3)^k": 28.13816353416135
+  "one_sigma_fair_coin": 1024.0,
+  "absorbed_over_(4/3)^k": 28.13816353416135,
+  "rest_within_6_steps_of_a_cycle": -13040,
+  "rest_further_out": 10909
+ },
+ "22": {
+  "E_k": 4206,
+  "at_minus_1": 1309,
+  "in_minus5_cycle": 3637,
+  "minus5_cycle_odd_excess": 1025,
+  "in_minus17_cycle": 11547,
+  "minus17_cycle_odd_excess": 3431,
+  "excess_from_cycles": 5765,
+  "excess_from_integers_not_yet_in_a_cycle": -1559,
+  "one_sigma_fair_coin": 2048.0,
+  "absorbed_over_(4/3)^k": 29.420324161221608,
+  "rest_within_6_steps_of_a_cycle": -28039,
+  "rest_further_out": 26480
  },
  "24": {
   "E_k": 8054,
@@ -56,7 +74,7 @@
   "minus17_cycle_odd_excess": 6179,
   "excess_from_cycles": 10298,
   "excess_from_integers_not_yet_in_a_cycle": -2244,
-  "one_sigma_fair_coin": 2048.0,
+  "one_sigma_fair_coin": 4096.0,
   "absorbed_over_(4/3)^k": 30.356599711098603
  },
  "26": {
@@ -68,7 +86,7 @@
   "minus17_cycle_odd_excess": 11112,
   "excess_from_cycles": 18417,
   "excess_from_integers_not_yet_in_a_cycle": -4679,
-  "one_sigma_fair_coin": 4096.0,
+  "one_sigma_fair_coin": 8192.0,
   "absorbed_over_(4/3)^k": 31.09377874032607
  },
  "28": {
@@ -80,7 +98,7 @@
   "minus17_cycle_odd_excess": 19842,
   "excess_from_cycles": 32826,
   "excess_from_integers_not_yet_in_a_cycle": -4144,
-  "one_sigma_fair_coin": 8192.0,
+  "one_sigma_fair_coin": 16384.0,
   "absorbed_over_(4/3)^k": 31.632999645084364
  }
 }

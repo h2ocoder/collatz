@@ -27,7 +27,7 @@ The classic example is 8k+4 and 8k+5, which both reach 3k+2 after three steps.
 
 ## 2. The pair chain — Proved here, Verified
 
-Write x and y for the two iterates. At every step y = 3^d x + c for integers d ≥ 0 and c that are constant on the class (swap the names when d would go negative). The parity of x is a fresh fair bit (Terras), and the parity of y is that bit plus the parity of c. So:
+Write x and y for the two iterates. At every step y = 3^d x + c for integers d ≥ 0 and c that are constant on the class (swap the names when d would go negative). The parity of x is a fresh fair bit, and the parity of y is that bit plus the parity of c. The bit is fair whichever orbit is playing x: the state after j steps depends only on n mod 2^j, and bit j of n flips the j-th parity of both orbits (Terras). So:
 
 | c | x | new state |
 |---|---|---|
@@ -66,17 +66,17 @@ The chain was run with exact integer states: 64,000 walks for 12,000 steps, and 
 
 ![[results/h05_survival.png]]
 
-The local exponent steepens and then stops: 0.23 on 60–1000, 0.33 on 250–4000, 0.40 on 1000–12,000, **0.485 on 12,000–100,000**, and 0.51 between 40,000 and 100,000. From 20,000 steps on, the unmerged share times √j is flat at about 11.3. Among walks still unmerged at step 100,000 the median d is 260, so the two orbits differ in size by 3²⁶⁰.
+The local exponent steepens and then stops: 0.23 on 60–1000, 0.33 on 250–4000, 0.41 on 1000–12,000 (0.40 in the longer run), **0.485 on 12,000–100,000**, and 0.51 between 40,000 and 100,000. From 20,000 to 100,000 steps, a factor of five, the unmerged share times √j is flat at about 11.3. The review's independent run of 16,000 walks gives 10.6 to 10.8 with an error of 0.45 and an exponent of 0.493 ± 0.023, so the constant is 11 ± 0.5. Among walks still unmerged at step 100,000 the median d is 260, so the two orbits differ in size by 3²⁶⁰.
 
 **Reading.** d is a fair random walk reflected at 0, and merging needs it back at 0 with c = 0. The first-return law of such a walk has a j^(−1/2) tail, and that is what the simulation shows.
 
-**Conjecture.** In the pair chain, n and n+1 merge with probability 1, and the unmerged share is asymptotic to C·j^(−1/2) with C ≈ 11.3. The simulation supports it over more than a decade of steps. It is not proved.
+**Conjecture.** In the pair chain, n and n+1 merge with probability 1, and the unmerged share is asymptotic to C·j^(−1/2) with C ≈ 11. The simulation shows this law over the last factor of five to eight in step count. It is not proved.
 
-**What it would mean for integers.** An integer of B bits lasts about 4.82 B Terras steps, so the share of B-bit n with total stopping time different from that of n+1 should fall like B^(−1/2), about 5.1/√B once B is in the thousands: slowly to zero. That is an extrapolation from the chain to integers and is a conjecture too. Measured, 2,000,000 samples each:
+**What it would mean for integers.** An integer of B bits lasts about 4.82 B Terras steps, so the share of B-bit n with total stopping time different from that of n+1 should fall like B^(−1/2), about 5/√B once B is in the thousands: slowly to zero. That is an extrapolation from the chain to integers and is a conjecture too. It assumes that the parities beyond the first B steps go on behaving like fair coins for the pair, and that both orbits reach 1. Measured, 2,000,000 samples each:
 
 | size of n | merged within 60 steps | equal total stopping time | chain at j = 4.82 B |
 |---|---|---|---|
-| 24 bits | 0.4805 | 0.5051 | 0.53 |
+| 24 bits | 0.4798 | 0.5051 | 0.53 |
 | 32 bits | 0.4817 | 0.5376 | 0.55 |
 | 40 bits | 0.4809 | 0.5605 | 0.57 |
 
@@ -94,7 +94,9 @@ Standard errors are 0.003 to 0.005. So 61% of 64-bit integers and 90% of 2048-bi
 
 ![[results/h05c_integer_check.png]]
 
-Pairs that do not merge early still meet near the end of their orbits, when the values are small: for 40-bit n the pairs not merged by step 60 first meet at a median step of 208, against a median total stopping time of 184 for all n.
+Most merging is early. Of the 40-bit pairs not merged by step 60, 15% still merge before either orbit reaches 1 (11% at 32 bits, 5% at 24 bits); the others never share a value until both have arrived at 1. (An earlier version of this paragraph reported a median "meeting step" of 208. The review showed that figure mostly counted two orbits already parked at 1, and the script now counts a meeting only while both are still running.)
+
+![[results/h05_merge_times.png]]
 
 ## 5. Why a square-root law is what one should expect — algebra Proved here, conclusion Heuristic
 
@@ -103,7 +105,7 @@ Put ρ = c/3^d, so that y/3^d = x + ρ: the second orbit is the first one shifte
     x even:  ρ → ρ/2 + [c odd] / (2·3^(d+1))
     x odd:   ρ → (3ρ − 1)/2 + [c even] / (2·3^d)
 
-(with a change of sign, and a division by 3, when the two orbits swap names at d = 0). Checked exactly on 40,000 random states.
+(with a change of sign when the canonical form flips at d = 0, and a division by 3 as well when the two orbits swap names). Checked exactly on 40,000 random transitions (`scripts/h05d_scaled_offset.py`).
 
 So, up to corrections of size 3^(−d), **the scaled offset ρ follows ρ → ρ/2 or (3ρ − 1)/2 according to a fair coin that does not depend on ρ.** That is the random affine recursion of the 3x−1 map, the mirror of the one in `Information Radius.md` §6 (SCRUM-65), where the same recursion with +1 carries the law of word horizons. It contracts on average, so ρ settles into a stationary law with the same 1/t Kesten–Goldie tail. Meanwhile d takes a fair ±1 step whenever c is odd.
 
@@ -113,7 +115,7 @@ The picture is then a recurrent random walk in d that carries an offset bounded 
 
     ζ(word of n) − ζ(word of n + δ) = δ.
 
-Two neighbours merge when the difference of their word masses equals their distance. Checked on 20,950 merges of (n, n+1) for n < 20,000 with no exception.
+Two neighbours merge when the difference of their word masses equals their distance. Checked for (n, n+1), n < 20,000, at every step up to 12: 239,988 cases, of which 57,127 are merged (7,212 distinct pairs), with no disagreement (`scripts/h05d_scaled_offset.py`).
 
 ## 6. Locality profile — Verified
 
@@ -121,7 +123,7 @@ Share of n with n and n+δ merged within 26 steps (exact, all residues mod 2²�
 
 | δ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 15 | 16 | 17 | 31 | 32 | 33 | 64 | 256 | 1024 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| share | 0.421 | 0.306 | 0.198 | 0.230 | 0.211 | 0.162 | 0.141 | 0.174 | 0.105 | 0.132 | 0.108 | 0.073 | 0.097 | 0.081 | 0.069 | 0.031 | 0.011 |
+| share | 0.421 | 0.306 | 0.198 | 0.229 | 0.211 | 0.162 | 0.141 | 0.174 | 0.105 | 0.131 | 0.108 | 0.073 | 0.097 | 0.081 | 0.069 | 0.031 | 0.011 |
 
 Powers of two are local peaks: a difference of 2^v is carried in parallel for v steps and arrives as the odd number 3^o, so the pair then behaves like a pair at an odd distance.
 
@@ -131,7 +133,7 @@ Share of 40-bit n whose total stopping time equals that of n+δ:
 |---|---|---|---|---|---|---|---|---|---|---|
 | share | 0.560 | 0.481 | 0.390 | 0.340 | 0.301 | 0.255 | 0.185 | 0.145 | 0.062 | 0.0084 |
 
-**A shared future reaches a long way.** Two 40-bit integers a million apart still have the same total stopping time 14.5% of the time, 17 times the rate for unrelated integers. The pruned chain gives the same slow decay: within 70 steps, 0.306, 0.250, 0.209, 0.172, 0.140, 0.112, 0.089, 0.067 for δ = 3, 9, 27, …, 6561, a factor of about 0.8 per factor of 3 in distance.
+**A shared future reaches a long way.** Two 40-bit integers a million apart still have the same total stopping time 14.5% of the time, 17 times the rate for unrelated integers. The chain gives the same slow decay: within 70 steps, 0.306, 0.250, 0.209, 0.172, 0.140, 0.112, 0.089, 0.067 for δ = 3, 9, 27, …, 6561, a factor of about 0.8 per factor of 3 in distance. These come from a run that pruned 11–16% of the probability mass, so they are lower bounds; the review's unbiased sampling gives 0.306, 0.251, 0.208, 0.171, 0.139, 0.113, 0.090, 0.068.
 
 ## The −1 test
 
@@ -139,7 +141,9 @@ The chain is a statement about residue classes, so it holds for negative n as we
 
 ## Prior art
 
-Garner (1985) gave sufficient conditions, by parity vectors, for consecutive integers to have equal heights. Lagarias's survey notes that nearby numbers whose orbits coalesce share a total stopping time and that long runs become common. LaDue (2018, *Clusters of integers with equal total stopping times in the 3x+1 problem*) studies such runs, and a result attributed to Wiltrout and Landquist gives a family of residue classes with equal stopping times for n and n+1 (I saw it only in a search summary). I did not find the affine pair chain, the exact densities, or the j^(−1/2) tail in what I could search tonight. That search was brief, so treat novelty as unverified.
+**The notion of structural coalescence is not new.** Garner (1985) gave sufficient conditions, by parity vectors, for consecutive integers to have equal heights, and conjectured the form of all of them. LaTourette (2007) called the shared initial pieces *corresponding stems*, and Elia and Tucker (*Consecutive Integers and the Collatz Conjecture*, Integers 15, 2015, arXiv:1511.09141) refute Garner's conjecture with the pair 3067, 3068. The independent review found this paper and checked that the chain agrees with it: 3067 and 3068 merge after 18 Terras steps, their 27 Collatz steps. Lagarias's survey notes that nearby numbers whose orbits coalesce share a total stopping time and that long runs become common. LaDue (arXiv 2017, Fibonacci Quarterly 2018, *Clusters of integers with equal total stopping times in the 3x+1 problem*) studies such runs, and a result attributed to Wiltrout and Landquist gives a family of residue classes with equal stopping times for n and n+1 (I saw it only in a search summary).
+
+What I did not find, in a brief search, is the Markov chain on (d, c), the exact densities, or the j^(−1/2) tail. I have read Elia and Tucker only through the review's summary. Treat novelty as unverified.
 
 ## Reproduce
 

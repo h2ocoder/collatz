@@ -329,25 +329,25 @@
  },
  "monte_carlo_delta1": {
   "24": {
-   "share_merged_within_60_steps": 0.480484,
+   "share_merged_within_60_steps": 0.479774,
    "share_with_equal_total_stopping_time": 0.505053,
-   "median_merge_step_of_the_rest": 133.0,
+   "of_pairs_not_merged_by_60_share_merging_before_reaching_1": 0.04859234255881098,
    "median_total_stopping_time": 108.0,
-   "overflow_or_unmerged": 0
+   "overflow": 0
   },
   "32": {
    "share_merged_within_60_steps": 0.4817165,
    "share_with_equal_total_stopping_time": 0.5376375,
-   "median_merge_step_of_the_rest": 170.0,
+   "of_pairs_not_merged_by_60_share_merging_before_reaching_1": 0.10789654696705568,
    "median_total_stopping_time": 146.0,
-   "overflow_or_unmerged": 0
+   "overflow": 0
   },
   "40": {
    "share_merged_within_60_steps": 0.4809225,
    "share_with_equal_total_stopping_time": 0.5605167802583901,
-   "median_merge_step_of_the_rest": 208.0,
+   "of_pairs_not_merged_by_60_share_merging_before_reaching_1": 0.15333755878222305,
    "median_total_stopping_time": 184.0,
-   "overflow_or_unmerged": 1
+   "overflow": 1
   }
  },
  "total_stopping_time_agreement_40bit": {

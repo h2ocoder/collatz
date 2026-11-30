@@ -8,17 +8,19 @@ created: 2026-11-30
 
 **Question.** In natural order the dropping classes look like texture, not like a fractal ([[The Hilbert Layouts]]). What kind of sequence is n → dropping time, and does it draw a fractal curve the way the paperfolding sequence draws the dragon?
 
-**Answer.** It is a Toeplitz sequence: built by filling positions periodically, stage by stage, with periods 2^e. The paperfolding sequence is the simplest sequence of this kind, and there is a canonical Collatz analogue of it. But its turtle curve is **not** a dragon. It looks like a random walk. The integer points of the never-dropping set between −10⁶ and 2²⁴ are exactly −1, −5 and −17.
+**Answer.** Wherever it is finite it is built the way a Toeplitz sequence is: by filling positions periodically, stage by stage, with periods 2^e. Whether every positive position gets filled is the open question itself. The paperfolding sequence is the simplest sequence of this kind, and there is a canonical Collatz analogue of it. But its turtle curve is **not** a dragon. It looks like a random walk. The integer points of the never-dropping set between −10⁶ and 2²⁴ are exactly −1, −5 and −17.
 
 Script: `scripts/h09_toeplitz.py`. Numbers: `results/h09_toeplitz.json`.
 
-## 1. The dropping time is a Toeplitz sequence — Proved here
+## 1. The dropping time has Toeplitz structure — Proved here, conditionally
 
-A sequence is Toeplitz if every position lies on an arithmetic progression along which the sequence is constant (Jacobs and Keane 1969). The coefficient stopping time τ is constant on n + 2^τ(n) ℤ, because it depends only on the first τ(n) parities. So:
+A sequence is Toeplitz if every position lies on an arithmetic progression along which the sequence is constant (Jacobs and Keane 1969). What is proved here is one line: the coefficient stopping time τ, where it is finite, is constant on n + 2^τ(n) ℤ, because it depends only on the first τ(n) parities. So:
 
 - every position with finite τ is filled at stage τ, with period 2^τ;
-- the share still unfilled after stage b is the undecided share, about 10.8 · b^(−3/2) · 2^(−0.05 b), which tends to 0. That is the *regular* case, and regular Toeplitz sequences have zero entropy and the 2-adic odometer as their underlying rotation (Jacobs and Keane). **Known**, applied.
-- **Every position of the positive integers gets filled iff every positive integer has a finite coefficient stopping time**, which the Collatz conjecture implies. Over all of ℤ the sequence is not Toeplitz: the positions −1, −5, −17 are never filled (§3).
+- the share still unfilled after stage b is the undecided share, about 10.8 · b^(−3/2) · 2^(−0.05 b), which tends to 0;
+- **every position of the positive integers gets filled iff every positive integer has a finite coefficient stopping time**, which the Collatz conjecture implies (a true drop forces the coefficient below 1, and τ(1) = 2). So "the sequence is Toeplitz on the positive integers" is a consequence of the conjecture, not something shown here. Over all of ℤ it is not Toeplitz: the positions −1, −5, −17 are never filled (§3).
+
+Jacobs and Keane's theory (zero entropy, the 2-adic odometer as the underlying rotation in the regular case, where the unfilled share tends to 0) is about sequences over a finite alphabet. τ is unbounded, so the theory applies to a capped version min(τ, B), or to the binary sequence g of §2, and to those only once every position is filled. I have stated it from memory and not checked the hypotheses in detail. *Known, applicable with those provisos.*
 
 ![[results/h09_toeplitz_stages.png]]
 

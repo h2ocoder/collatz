@@ -32,7 +32,7 @@ Checked on 20,000 random 44-bit integers for i = 12, 24, 36: no violation of the
 
 The bottom edge is the causal cone of `Information Radius.md` §1 (T^t(n) mod 2^m depends only on n mod 2^(m+t), and sharply). **New here** is the picture of the whole packet: the two edges are the two speeds c and g of the dictionary, and the ledger c = g + m is the statement that the packet widens.
 
-After the packet reaches bit 0 the two parity sequences part. The share of differing bits then rises toward ½ but stays below it (0.40, 0.45, 0.49 in the three panels) because some of the pairs merge again: see [[Coalescence and the Pair Chain]].
+After the packet reaches bit 0 the two parity sequences part. The share of differing bits then rises toward ½ but stays below it (0.40, 0.45, 0.49 in the three panels). My draft blamed pairs that merge again. The review measured it: merged pairs are under 0.3% of these samples. The shortfall comes from pairs that have not merged but have tripled equally often (d = 0 in the language of [[Coalescence and the Pair Chain]], about 15% of pairs), which differ only by a small offset and so agree in most bits.
 
 ## 2. A dropping round is a causal diamond — Proved here (elementary)
 
@@ -44,18 +44,18 @@ In bit-spacetime the low e bits over e steps form a triangle, positions plus tim
 
 ## 3. The paper's structures and their Collatz counterparts
 
-Everything in the left column is the paper's. Everything in the middle column is an exact statement about Collatz. The pairing of the two is **Analogy**.
+Everything in the left column is the paper's. The middle column holds statements about Collatz, exact unless marked as measured. The pairing of the two is **Analogy**.
 
 | in the paper | exact Collatz statement | where |
 |---|---|---|
 | A causal diamond: the region between two null cones, meeting at a corner S | The triangle of §2. Its base is the low e bits of n, its tip the parity read at step e − 1 | §2 |
 | Edge modes at the corner: an embedding and a local Lorentz frame | The affine frame (3^s, T^e(r)) handed to the unread bits | §2, H3 |
 | Diamonds glue along corners with transition functions obeying L_ij L_jk = L_ik | Words compose as matrices, M_(w w′) = M_(w′) M_w | [[Magnitude and Direction]] |
-| "A common boost is pure gauge"; the relative boost is physical and conjugate to the area | For two orbits only the relative exponent d in y = 3^d x + c matters; they merge iff (d, c) returns to (0, 0) | H5 |
+| A boost common to both sides of a corner is pure gauge; the relative boost is physical and conjugate to the area (my paraphrase) | For two orbits only the relative exponent d in y = 3^d x + c matters; they merge iff (d, c) returns to (0, 0) | H5 |
 | A boost stretches one null direction and squeezes the other | A word stretches the 2-adic direction by 2^e and squeezes the 3-adic by 3^(−s) and the real by 2^(−β) | H6, H7 |
 | The clock u* = (area radius) × ∫ e^Ξ, with Ξ ≥ 0 and non-decreasing: shear only ever delays | Halvings to reach 1: E = log₂n + O·log₂3 + ρ with ρ ≥ 0. Odd steps only ever add | Known |
 | A diamond with a bounded clock has a finite-dimensional Hilbert space and a discrete area spectrum | Finitely many words drop within e steps, and the multipliers 3^s/2^e are discrete | trivial |
-| Entropy = area term + a logarithmic correction | log₂S(j) = 0.94996 j − (3/2) log₂j + O(1) for the number of undecided words | [[The Escape-Time Fractal]] |
+| Entropy = area term + a logarithmic correction | Measured, not exact: log₂S(j) ≈ 0.94996 j − p·log₂j + O(1) for the number of undecided words, with p = 1.496 from depths 5000–20,000 and 3/2 expected | [[The Escape-Time Fractal]] |
 | The JT-gravity warm-up (§2 of the paper) | The 2D dilaton black hole was already the best-fitting toy in `Toy Physics Systems.md` | SCRUM-65 |
 
 Two remarks on the table.

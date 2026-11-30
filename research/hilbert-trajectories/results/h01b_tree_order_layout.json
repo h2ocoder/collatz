@@ -1,0 +1,32 @@
+{
+ "bits": 16,
+ "cycle_nodes_of_the_residue_graph": 3,
+ "residue_map_r_to_T(r)": {
+  "natural": {
+   "mean_jump_of_side": 0.5117185698760258,
+   "share_unit_steps": 3.0517578125e-05
+  },
+  "2-adic": {
+   "mean_jump_of_side": 0.4890412672693548,
+   "share_unit_steps": 0.000152587890625
+  },
+  "tree order": {
+   "mean_jump_of_side": 0.005672343032564319,
+   "share_unit_steps": 0.68011474609375
+  }
+ },
+ "orbits_of_30_to_40_bit_integers": {
+  "natural": {
+   "mean_jump_of_side": 0.510744993017274,
+   "share_unit_steps": 3.75e-05
+  },
+  "2-adic": {
+   "mean_jump_of_side": 0.48908674847511313,
+   "share_unit_steps": 0.0001625
+  },
+  "tree order": {
+   "mean_jump_of_side": 0.2618884302461813,
+   "share_unit_steps": 0.3400875
+  }
+ }
+}

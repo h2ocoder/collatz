@@ -219,7 +219,8 @@ out["limit_estimates"] = lim
 # ------------------------------------------------------------ 4. real integers
 @njit(cache=True, parallel=True)
 def merge_times(ns, delta, maxsteps):
-    """For each n: first step with T^i(n) = T^i(n+delta) (any odd counts), and total stopping time of n."""
+    """For each n: first step at which the two orbits hold the same value while both are still running
+    (0 if they never do before reaching 1, -1 on overflow), and the two total stopping times."""
     k = ns.shape[0]
     tm = np.zeros(k, dtype=np.int32)
     tot = np.zeros(k, dtype=np.int32)
@@ -237,7 +238,7 @@ def merge_times(ns, delta, maxsteps):
             if y != 1:
                 y = (3 * y + 1) >> 1 if y & 1 else y >> 1
                 ty = i
-            if m == 0 and x == y:
+            if m == 0 and x == y and tx == i and ty == i:
                 m = i
             if x == 1 and y == 1:
                 break
@@ -255,15 +256,16 @@ mc = {}
 for bits in (24, 32, 40):
     ns = rng.integers(1 << (bits - 1), 1 << bits, size=2_000_000, dtype=np.int64)
     tm, tot, tot2 = merge_times(ns, 1, 2000)
-    okm = tm > 0
+    okm = tm >= 0
     early = float(((tm > 0) & (tm <= 60)).mean())
     same_total = float((tot == tot2)[okm].mean())
+    not_early = okm & ~((tm > 0) & (tm <= 60))
     mc[bits] = {
         "share_merged_within_60_steps": early,
         "share_with_equal_total_stopping_time": same_total,
-        "median_merge_step_of_the_rest": float(np.median(tm[(tm > 60)])),
+        "of_pairs_not_merged_by_60_share_merging_before_reaching_1": float((tm[not_early] > 60).mean()),
         "median_total_stopping_time": float(np.median(tot)),
-        "overflow_or_unmerged": int((tm <= 0).sum()),
+        "overflow": int((tm < 0).sum()),
     }
     if bits == 40:
         tm40, tot40 = tm.copy(), tot.copy()
@@ -274,7 +276,7 @@ ns = rng.integers(1 << 39, 1 << 40, size=400_000, dtype=np.int64)
 same = {}
 for delta in [1, 2, 3, 4, 5, 6, 7, 8, 12, 16, 24, 32, 48, 64, 128, 256, 1024, 4096, 1 << 16, 1 << 20, 1 << 30]:
     tm, tot, tot2 = merge_times(ns, delta, 2000)
-    okm = tm > 0
+    okm = tm >= 0
     same[delta] = {"equal_total_stopping_time": float((tot == tot2)[okm].mean()),
                    "merged_within_60": float(((tm > 0) & (tm <= 60)).mean()),
                    "mean_abs_difference": float(np.abs(tot - tot2)[okm].mean())}
@@ -323,9 +325,9 @@ fig, ax = plt.subplots(figsize=(6.6, 4.0))
 tsel = tm40[tm40 > 0]
 ax.hist(tsel, bins=np.arange(0, 420, 4), color=hstyle.BLUE)
 ax.set_yscale("log")
-ax.set_xlabel("step at which the orbits of n and n+1 first meet (40-bit n)")
+ax.set_xlabel("step at which the orbits of n and n+1 merge, both still running (40-bit n)")
 ax.set_ylabel("count of 2,000,000 samples")
-ax.set_title("Two ways to merge: early by structure, late by arrival")
+ax.set_title("When n and n+1 merge")
 ax.axvline(float(np.median(tot40)), color=hstyle.INK2, lw=0.8)
 ax.text(float(np.median(tot40)) + 4, 2e5, "median total\nstopping time", color=hstyle.INK2, fontsize=8.5)
 fig.tight_layout()

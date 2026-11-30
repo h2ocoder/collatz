@@ -44,11 +44,12 @@ Environment: `.venv/bin/python` (Python 3.13, numpy, numba, scipy, matplotlib), 
 
 ### Tier 5 — deliverables
 - [x] **H10. Interactive pages** in `web/` (and published as private artifacts).
-- [ ] **H11. Skeptic pass**: independent review of every claim, the −1 audit, prior art.
-- [ ] **H12. Summary, index, morning report.**
+- [x] **H11. Skeptic pass**: independent review of every claim, the −1 audit, prior art.
+- [x] **H12. Summary, index, morning report.**
 
 ## Progress log
 <!-- newest first -->
+- **2026-11-30 (H11, review)** — Independent skeptic pass: own code for every major claim. Reproduced exactly: pair chain and densities, section and subtree counts, De Bruijn cycles, escape-time numbers, 3-adic tables. Corrected: −1 is not the only singular point of the 3-adic density (every −2^(−k) is); "no layout makes a step short" is false (tree-order layout: 0.26 of the side, 34% unit steps); σ column of the portrait table was half size; rational-slope subtree counts off by one; "late meeting" statistic counted orbits parked at 1; decoupling shortfall is from d = 0 pairs, not re-merging; three labels downgraded to Conjecture or conditional; surjectivity half of the section count supplied; Elia and Tucker 2015 found as prior art on merging neighbours. New scripts: `h01b`, `h05d`, `h07b`. Scripts `h02`, `h03c`, `h05` fixed and rerun.
 - **2026-11-30 (H5c)** — The chain's prediction on real integers: share of n whose total stopping time differs from that of n+1 is 0.393, 0.329, 0.256, 0.192, 0.156, 0.103 at 64, 128, 256, 512, 1024, 2048 bits; the chain at 4.82 × bits steps gives 0.379, 0.315, 0.252, 0.196, 0.148, 0.109. Label: Verified.
 - **2026-11-30 (library)** — `collatz/hilbert.py` (Hilbert curve, three layouts, parity-vector map and inverse, coefficient stopping time, pair chain, `classify_range` DataFrame) and `tests/test_hilbert.py` (22 tests; whole suite 337 passing). numba declared as the optional `research` extra.
 - **2026-11-30 (H5b, long)** — Pair chain to 100,000 steps (32,000 walks): unmerged share 0.079, 0.057, 0.043, 0.036 at 20,000, 40,000, 70,000, 100,000; exponent 0.485 on 12,000–100,000 and 0.51 on the last stretch; share × √j flat at 11.3. Label: Verified (simulation); the j^(−1/2) law stays a Conjecture.

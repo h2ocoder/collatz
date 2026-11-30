@@ -78,8 +78,9 @@ JBIG = 20000          # about 2 minutes; 3000 takes half a second
 with hlib.Timer(f"survivor DP q=3 to {JBIG}"):
     need3, S3, D3 = survivor_dp(3, JBIG)
 N_s = [d for d in D3 if d > 0]
-A100982 = [1, 1, 1, 2, 3, 7, 12, 30, 85, 173, 476, 961, 2652, 8045]
-assert N_s[: len(A100982)] == A100982, N_s[:14]
+# the even class (s = 0) followed by OEIS A100982 = 1, 1, 2, 3, 7, 12, ... for s >= 1
+EVEN_THEN_A100982 = [1, 1, 1, 2, 3, 7, 12, 30, 85, 173, 476, 961, 2652, 8045]
+assert N_s[: len(EVEN_THEN_A100982)] == EVEN_THEN_A100982, N_s[:14]
 kraft = sum(d / 2.0 ** j for j, d in enumerate(D3) if d and j < 1000)
 out["first_drop_counts_match_A100982"] = True
 out["kraft_sum_to_j1000"] = kraft
@@ -102,6 +103,11 @@ d_corr = (log2S[1:] + 1.5 * np.log2(js[1:])) / js[1:]
 slope = {}
 for j in (125, 250, 500, 1000, 2500, 5000, 10000):
     slope[j] = float((log2S[2 * j] - log2S[j] + 1.5 * (math.log2(2 * j) - math.log2(j))) / j)
+# the exponent p in S(j) ~ G 2^(H j) j^(-p): averaged two-point estimate over 5000 <= j <= 10000
+pj = np.arange(5000, 10001)
+p_est = h * pj - (log2S[2 * pj] - log2S[pj])
+out["ballot_exponent_estimate"] = {"mean": float(p_est.mean()), "sd_over_j": float(p_est.std()),
+                                   "expected": 1.5, "range_j": [5000, 10000]}
 out["dimension_estimates"] = {
     "naive_log2S_over_j": {str(j): float(d_naive[j - 1]) for j in (20, 100, 1000, 5000, 20000)},
     "with_j^-1.5_correction": {str(j): float(d_corr[j - 1]) for j in (20, 100, 1000, 5000, 20000)},
@@ -269,7 +275,9 @@ def threshold_count(d, num, den=None):
                 v = y * den - x * (num - den)
                 if v > 0:
                     vals.add(v)
-    return c if den is None else len(vals)
+    # rational slope: a word of length num has threshold exactly 0, which separates the root
+    # (altitude 0) from every node of positive altitude  (found by the independent review)
+    return c if den is None else len(vals) + (1 if d >= num else 0)
 
 
 JTREE = 700
@@ -298,6 +306,34 @@ with hlib.Timer("subtree types brute force"):
     for d in range(1, 11):
         sub[d] = {"brute_force_types": brute_subtree_types(d), "formula_T(d)+1": threshold_count(d, 0) + 1}
         assert sub[d]["brute_force_types"] == sub[d]["formula_T(d)+1"], (d, sub[d])
+
+
+def brute_rational(d, num, den, J=260):
+    """distinct depth-d subtrees of the survivor tree for barrier slope beta = num/den, root included."""
+    W = np.arange(1 << d, dtype=np.int64)
+    pref = [np.zeros(1 << d, dtype=np.int64)]
+    for i in range(1, d + 1):
+        pref.append(pref[-1] + ((W >> (i - 1)) & 1))
+    seen = set()
+    for j in range(0, J + 1):
+        for o in range(0, j + 1):
+            if j > 0 and o * num - j * den <= 0:
+                continue                      # node not alive (altitude o*beta - j must be > 0)
+            alive = np.ones(1 << d, dtype=bool)
+            for i in range(1, d + 1):
+                alive &= (o + pref[i]) * num - (j + i) * den > 0
+            seen.add(alive.tobytes())
+    return len(seen)
+
+
+rat_check = {}
+for name, (num, den) in {"3/2": (3, 2), "8/5": (8, 5), "19/12": (19, 12)}.items():
+    rat_check[name] = {}
+    for d in (4, 8, 10):
+        bf = brute_rational(d, num, den)
+        fm = threshold_count(d, num, den) + 1
+        assert bf == fm, (name, d, bf, fm)
+        rat_check[name][d] = bf
 form = {d: threshold_count(d, 0) + 1 for d in (1, 2, 4, 8, 16, 32, 64, 128)}
 rat = {
     "3/2": {d: threshold_count(d, 3, 2) + 1 for d in (8, 16, 32, 64, 128)},
@@ -310,6 +346,7 @@ out["subtree_complexity"] = {
     "ratio_to_d^2_at_128": form[128] / 128 ** 2,
     "predicted_limit_1/(2 log2 3)": 1 / (2 * beta),
     "rational_slopes": rat,
+    "rational_brute_force_equals_formula": rat_check,
 }
 
 hlib.save_json("h02_escape_fractal", out)

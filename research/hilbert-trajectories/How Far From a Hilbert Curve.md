@@ -44,7 +44,9 @@ Distinct sections at depth d:
 
 For d ≥ 3 the count is 2^(2d−2): every affine map m → 3^s m + b mod 2^d occurs. **The state of the Collatz machine is an element of an affine group**, the multiplier 3^s and the carry b = T^k(v). Level 48 is too shallow to show all 16,384 at d = 8, which needs s to range over 64 residues.
 
-This agrees with the Myhill–Nerode growth already in `docs/Explorations/Nested Dropping Sets.md` and gives it a closed form.
+**Why every pair occurs.** (My draft only verified this to d = 6; the argument is the independent review's, checked by it for every pair with d ≤ 5 by direct iteration.) Fix a target (3^(s₀) mod 2^d, b₀ mod 2^d). Choose s ≡ s₀ mod 2^(d−2) with 3^s > 3·2^d, and let v = 2^s − 1, whose first s steps are all odd, so T^s(v + 2^s m) = 3^s − 1 + 3^s m. Choose t ≡ b₀ mod 2^d with 1 ≤ t < 3^s and 3 ∤ t (three consecutive candidates differ by 2^d, so at most one is a multiple of 3). Since 2 is a primitive root mod 3^s, there is an e with 2^e t ≡ 3^s − 1 mod 3^s and 2^e t > 3^s. Then m = (2^e t − 3^s + 1)/3^s is an integer in [0, 2^e), and the node v + 2^s m of level s + e takes s odd steps to 2^e t and then e halvings to t. Its pair is the target. ∎
+
+`docs/Explorations/Nested Dropping Sets.md` counts Myhill–Nerode classes of a related machine and finds 10, 28, 88, 295, 1024, 3626. Both counts grow without bound. They measure different things and I have not matched them.
 
 ## The scale, in one table
 
@@ -55,7 +57,7 @@ This agrees with the Myhill–Nerode growth already in `docs/Explorations/Nested
 | Hilbert curve | 4 | Verified |
 | Terras step T as a transducer | 5 | Verified earlier (SCRUM-28, Experiment E) |
 | the dropping (escape-time) tree | ≈ 0.3155 d² | Proved in [[The Escape-Time Fractal]] |
-| the conjugacy Q | 2^(2d−2) | Proved here, Verified to d = 6 |
+| the conjugacy Q | 2^(2d−2) | Proved here (surjectivity by the review), Verified to d = 6 |
 | a generic tree automorphism | 2^(2^d − 1) | Known |
 
 The dropping tree depends only on log₂3 and is sign-blind. The conjugacy is where the +1 lives.
@@ -67,16 +69,19 @@ The portrait of a tree automorphism records which nodes swap their two children.
 ![[results/h03_portraits.png]]
 
 - **No visible structure.** At level 22 the correlations between the swap bits of a parent and each child, and of the two children, are −0.00045, +0.00043 and +0.00032. One standard error is 0.00049.
-- **A bias, and the negative cycles behind it.** Let E_k = #{0 ≤ v < 2^k : T^k(v) even} − #{0 ≤ v < 2^k : T^k(v) odd}. Then **E_k > 0 for every k from 1 to 34** (E₂₄ = 8054, E₂₈ = 28,682, E₃₂ = 77,334, E₃₄ = 99,598), where a fair coin would change sign. Three first guesses failed (orbits absorbed in the 1–2 cycle, a least-residue effect, one dominant value of s). The fourth works. The two lifts v and v − 2^k of a residue have opposite k-th parity, so E_k also equals the *odd* excess of T^k(v) over −2^k ≤ v < 0. Negative integers fall into the cycles through −1, −5 and −17, and those cycles hold more odd values than even ones (1 of 1, 2 of 3, 7 of 11). Splitting the negative-side count (`scripts/h03c_portrait_negative_cycles.py`):
+- **A bias, and the negative cycles behind it.** Let E_k = #{0 ≤ v < 2^k : T^k(v) even} − #{0 ≤ v < 2^k : T^k(v) odd}. Then **E_k > 0 for every k from 1 to 34** (E₂₄ = 8054, E₂₈ = 28,682, E₃₂ = 77,334, E₃₄ = 99,598), where a fair coin would change sign. Three first guesses failed (orbits absorbed in the 1–2 cycle, a least-residue effect, one dominant value of s). A fourth guess gives a decomposition, not yet an explanation. The two lifts v and v − 2^k of a residue have opposite k-th parity, so E_k also equals the *odd* excess of T^k(v) over −2^k ≤ v < 0. Negative integers fall into the cycles through −1, −5 and −17, and those cycles hold more odd values than even ones (1 of 1, 2 of 3, 7 of 11). Splitting the negative-side count (`scripts/h03c_portrait_negative_cycles.py`):
 
-| k | E_k | odd excess of negatives already in a cycle | of which at −1 | negatives not yet in a cycle | one fair-coin σ |
-|---|---|---|---|---|---|
-| 16 | 362 | 969 | 235 | −607 | 128 |
-| 20 | 1042 | 3173 | 733 | −2131 | 512 |
-| 24 | 8054 | 10,298 | 2311 | −2244 | 2048 |
-| 28 | 28,682 | 32,826 | 7338 | −4144 | 8192 |
+| k | E_k | negatives already in a cycle | of which at −1 | within 6 steps of a cycle | further out | one fair-coin σ = 2^(k/2) |
+|---|---|---|---|---|---|---|
+| 16 | 362 | +969 | 235 | −2,477 | +1,870 | 256 |
+| 20 | 1042 | +3,173 | 733 | −13,040 | +10,909 | 1024 |
+| 22 | 4206 | +5,765 | | −28,039 | +26,480 | 2048 |
+| 24 | 8054 | +10,298 | 2311 | rest: −2,244 | | 4096 |
+| 28 | 28,682 | +32,826 | 7338 | rest: −4,144 | | 16,384 |
 
-  The cycle term alone exceeds E_k at every level, and the integers not yet absorbed pull the other way. About 32·(4/3)^k negative integers above −2^k are in a cycle by step k (the ratio runs 24.4, 28.1, 30.4, 31.1, 31.6 for k = 16 … 28). **Verified** to k = 28. So the non-negative integers carry the imprint of the negative cycles in the statistics of their own parity vectors. *Prediction, untested:* the cycle term grows like (4/3)^k and fair-coin noise like 2^(k/2), so the sign of E_k should stop being reliable somewhere past k ≈ 50.
+  **Verified:** the identity E_k = (cycle term) + (rest), and that about 32·(4/3)^k negative integers above −2^k are in a cycle by step k (the ratio runs 24.4, 28.1, 30.4, 31.1, 31.6 for k = 16 … 28). The cycle term is positive and larger than E_k at every level. **Not explained:** the rest is negative at every level tested, and it is itself a near-cancellation between values a few steps short of a cycle, which are heavily even, and values further out, which lean odd. So the parity mix of the cycles does not by itself fix the sign of E_k. That the negative cycles are the cause is a *Conjecture*. (The split of the rest, and the correction of my σ column, which was half the right size, are from the independent review.)
+
+  In units of σ the bias is modest: E_k/σ is 1.4, 1.0, 2.0, 1.75 at k = 16, 20, 24, 28, then 1.80, 1.18, 0.90, 0.76 at k = 31 … 34, and the review computed E₃₅ = 116,298, which is 0.63. The cycle term grows like (4/3)^k and falls below one σ near k ≈ 40, so the sign of E_k is not expected to stay fixed much beyond the range computed.
 
 ## The Collatz-scrambled curve — Verified, negative
 
@@ -91,11 +96,11 @@ Visit the cells of the 2-adic layout in parity order. Because Q preserves prefix
 | Collatz, 2-adic order → parity cell | 1.6514 | 64.54% |
 | random tree automorphism (20 draws) | 1.6550 ± 0.0008 | 64.53% ± 0.03% |
 
-**The Collatz curve is as discontinuous as a random prefix-preserving scramble.** It is shorter by 0.2%, a few standard deviations and of no practical size. There is no hidden geometric continuity. *Dead end* as a space-filling curve in the continuous sense.
+**In mean jump length the Collatz curve is within 0.2% of a random prefix-preserving scramble.** The difference is 3 to 4 standard deviations and of no practical size. That is one statistic. The map is not random in other respects: it has only 4^(d−1) sections, and its portrait is biased. There is no hidden geometric continuity. *Dead end* as a space-filling curve in the continuous sense.
 
 ## The −1 test
 
-Q and its sections are 2-adic objects, defined for every integer of either sign. Nothing here separates positive from negative.
+Q and its sections are 2-adic objects, defined for every integer of either sign, and are sign-blind. The portrait bias is not: it changes sign under v → v − 2^k. It is a statistic of a finite window of integers and says nothing about orbits reaching 1.
 
 ## Reproduce
 

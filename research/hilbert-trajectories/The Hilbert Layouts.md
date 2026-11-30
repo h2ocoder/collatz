@@ -10,7 +10,7 @@ created: 2026-11-30
 
 **Answer.** It depends completely on the order, and there are three natural ones. In natural order the picture is a fine texture with no large-scale structure at all. In 2-adic order (bits reversed) or parity order (position = parity vector) the dropping classes become nested squares and the undecided integers collect in a fractal corner. The fractal structure of the dropping classes is real, and it lives in the low bits.
 
-Script: `scripts/h01_layouts.py`. Numbers: `results/h01_layouts.json`.
+Scripts: `scripts/h01_layouts.py`, `scripts/h01b_tree_order_layout.py`. Numbers: `results/h01_layouts.json`, `results/h01b_tree_order_layout.json`.
 
 ![[results/h01_layouts.png]]
 
@@ -55,7 +55,13 @@ The right-hand panel counts residues still undecided after b low bits. 3870 of 4
 
 In natural order T is two lines of slope ½ and 3/2. In 2-adic order the even branch is the line of slope 2 and the odd branch is a scrambled dust. In parity order T is exactly the doubling map x → 2x mod 1, so on the Hilbert square T² is the zoom that blows a quadrant up to the whole square. That is the classical conjugacy of T with the shift (Lagarias 1985; Bernstein 1994; Bernstein and Lagarias 1996), drawn on a Hilbert curve.
 
-**A single step is not local in any layout.** The mean distance between the cells of n and T(n) is 0.51, 0.49 and 0.50 of the square's side in the three layouts. Two random points are 0.52 apart. The map is expanding, so no layout can make a step short. What the 2-adic layouts make local is the *class*, not the *move*.
+**A single step is not local in any of these three layouts.** The mean distance between the cells of n and T(n) is 0.51, 0.49 and 0.50 of the square's side. Two random points are 0.52 apart.
+
+**A fourth layout makes the step local instead — Verified.** My first draft said no layout could. The independent review showed that is false by building one: lay the residues mod 2¹⁶ along the curve in depth-first order of the map r → T(r) mod 2¹⁶, largest subtree last. Then a step of a 30- to 40-bit integer moves 0.26 of the side and lands on a neighbouring cell 34% of the time (0% in the other layouts). For the residue map itself the figures are 0.006 and 68%. The price is that the dropping classes are scattered again. Script: `scripts/h01b_tree_order_layout.py`, adapted from the review's counterexample.
+
+![[results/h01b_tree_order_layout.png]]
+
+So the 2-adic layouts make the *class* local and the tree order makes the *move* local. I have not found a layout that does both, and I have no argument that none exists.
 
 ## The −1 test
 
@@ -65,6 +71,7 @@ Everything here is a statement about residues mod 2^k. It holds word for word fo
 
 ```bash
 .venv/bin/python research/hilbert-trajectories/scripts/h01_layouts.py
+.venv/bin/python research/hilbert-trajectories/scripts/h01b_tree_order_layout.py
 ```
 
 ## Related

@@ -20,6 +20,7 @@ created: 2026-12-05
 | M4 | [[The Comma Comb]] | Two integers of the same size can differ in total stopping time only by a comma number (0, 3, 5, 8, 11, 13, 14, 16, 19, …). The commonest differences are the best commas: 19 steps (Pythagorean), 38, 27, 46, 57, 8, 65, 11, 84. This is the acoustic-peak structure. | Proved here given the residue bound; verified below 2^28 |
 | M5 | [[Closed Timelike Curves]] | Every parity word has exactly one self-consistent state, a rational number; a dropping class is one lap around a closed curve that exists only as that rational. The class 2031 mod 4096 is the shadow of the −17 cycle. | Known (Lagarias 1990), new reading |
 | M6 | [[Looking for 137]] | No Collatz constant matches 1/137.036 better than chance. The integer 137 does appear: it is the length, in 3x+1 steps, of the tightest almost-closed loop shorter than 791 steps. | Verified null; numerology flagged |
+| M7 | [[The Fifth as a Pair Chain]] | The pair (m, 3m) is the Hilbert thread's pair chain started one tripling apart. With nothing fitted it gives the share of m that agree with 3m from 64 to 16,384 bits (51% to 95%), and the whole chain of fifths. The share that disagree falls like 6.3/√bits beyond about 4,000 bits. | Proved here (reduction); verified; the limit law is a conjecture |
 | — | [[The Sphere of Fifths]] | What the site is, what maps onto Collatz exactly, and what does not. | Analogy |
 
 ## The answers to the three prompts
@@ -36,7 +37,7 @@ created: 2026-12-05
 
 Every claim carries one of: **Known** (in the literature, cited), **Proved here**, **Verified** (computed, with the bound), **Conjecture**, **Analogy**, **Numerology**, **Dead end**.
 
-**The −1 test.** A statement that holds equally for 3x−1, or for negative integers, cannot bear on the Collatz conjecture, because those have other cycles. M1, M3, M4 and the fixed-point part of M5 all pass word for word to 3x−1. Only M2 sees the sign: positive cycles need the fifths sharpened, negative ones flattened.
+**The −1 test.** A statement that holds equally for 3x−1, or for negative integers, cannot bear on the Collatz conjecture, because those have other cycles. M1, M3, M4, M7 and the fixed-point part of M5 all pass word for word to 3x−1. Only M2 sees the sign: positive cycles need the fifths sharpened, negative ones flattened.
 
 ## Reproduce
 
@@ -48,6 +49,7 @@ Every claim carries one of: **Known** (in the literature, cited), **Proved here*
 .venv/bin/python research/orbits-as-scales/scripts/m04b_multiplier_control.py
 .venv/bin/python research/orbits-as-scales/scripts/m05_closed_curves.py
 .venv/bin/python research/orbits-as-scales/scripts/m06_alpha_search.py    # reads the results of m01, m03, m04
+.venv/bin/python research/orbits-as-scales/scripts/m07_fifth_chain.py     # about a minute, four processes
 ```
 
 Numbers are in `results/*.json`, figures in `results/*.png`. The interactive page is `web/orbit-music.html`.
@@ -56,7 +58,7 @@ Numbers are in `results/*.json`, figures in `results/*.png`. The interactive pag
 
 1. The pair law in M4 predicts the heights of the comb's peaks to about 15%. What is missing?
 2. Is the comb in the literature? Three searches found nothing, but it is two lines from Roosendaal's residue bound and may be folklore.
-3. The unmerged share of the pair (m, 3m) falls like (bits)^−0.29 up to 512 bits. The pair chain of [[Coalescence and the Pair Chain]] predicts −1/2 eventually. Where does the slope turn?
+3. The unmerged share of the pair (m, 3m) obeys a square-root law from about 4,000 bits (M7, which answers the question this item used to ask). The law itself is unproved, and so are its constants: 13.9 for the fifth, 11.3 for neighbours.
 4. Which necklaces of a sharp cell have a dropping rotation? For 7 fifths in 12 steps it is 30 of 66.
 
 ## Related

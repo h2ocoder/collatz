@@ -8,7 +8,7 @@ Conventions (same as research/hilbert-trajectories/scripts/hlib.py)
 * sigma(n)  = number of Terras steps from n to 1 ("total stopping time").
   O(n), E(n) = how many of those steps are odd / even.
   D(n) = O(n) - E(n)  ("parity imbalance of the rest of the orbit").
-  Exactly:  sigma(n) - mu*log2(n) = (mu - 1) * D(n) - mu * (detuning),
+  Exactly:  sigma(n) - mu*log2(n) = (mu - 1) * D(n) + mu * (detuning),
   mu = 1/(1 - theta/2), so D is the residual of the total stopping time
   about its trend, up to the (tiny) accumulated +1 detuning.
 * A cell (k, s): parity words with k Terras steps, s of them odd.

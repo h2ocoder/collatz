@@ -55,13 +55,13 @@ The reason is that 53 is a denominator of a convergent of log₂(3/2): the same 
 
 I am not sure which result you had in mind. The recent claim I know of is from the DESI galaxy survey (2024–25): its baryon-acoustic-oscillation measurements favour dark *energy* that weakens over time, at a significance that is still debated. Nothing in Collatz computes a cosmological parameter. What I can offer is the list of things that weaken with scale here, and how.
 
-**The unmerged share of a fifth.** Take m and 3m ([[The Consonance Profile]]). Some pairs merge and share the rest of their orbits: that is visible, shared history. The others never meet before 1 and are still tied by the comb: they differ by a comma number. Call the second kind dark. Its share falls with the size of m:
+**The unmerged share of a fifth.** Take m and 3m ([[The Consonance Profile]]). Some pairs fall into step: from some point on their orbits coincide and they reach 1 together. That is visible, shared history. The others reach 1 at different times and are still tied by the comb: their stopping times differ by a comma number. Call the second kind dark. Its share falls with the size of m:
 
 | bits | 24 | 32 | 48 | 64 | 96 | 128 | 192 | 256 | 384 | 512 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | unmerged share | 0.608 | 0.580 | 0.515 | 0.477 | 0.438 | 0.394 | 0.334 | 0.309 | 0.282 | 0.256 |
 
-That is a power law with exponent −0.29 over this range (**Verified**). The pair chain of [[Coalescence and the Pair Chain]] predicts −1/2 once the numbers have thousands of bits (**Conjecture**, from that note). Meanwhile the correlation of the fifth rises by 0.086 for every doubling of the bit length: it runs with the logarithm of the scale, as a coupling constant does. That last comparison is an **Analogy** and nothing more.
+That is a power law with exponent −0.29 over this range (**Verified**). It is the early slope. [[The Fifth as a Pair Chain]] carries the measurement to 16,384 bits and predicts every value from one Markov chain: the dark share is 0.099 at 4,096 bits and 0.049 at 16,384, and from about 4,000 bits on it follows **6.3/√bits** (**Verified** to 16,384 bits; the law in the limit is a **Conjecture**). So the weakening is a square-root law in the bit length, that is, in the logarithm of the size. Meanwhile the correlation of the fifth rises by 0.086 for every doubling of the bit length up to 512 bits: it runs with the logarithm of the scale, as a coupling constant does. That last comparison is an **Analogy** and nothing more.
 
 **The share not yet dropped.** After k steps the share of integers that have not yet fallen below their start is 2.6% at k = 20, 0.38% at k = 46 and 0.056% at k = 84. It decays like 2^(−0.05004·k) times a power of k (**Known**; the exponent is 1 minus the binary entropy of log₃2), so it halves every 20 steps in the long run. Fitted between k = 60 and 140 the rate is 0.069 per step, the difference being the power of k.
 
@@ -77,4 +77,4 @@ It reads the results of m01, m03 and m04, so run those first.
 
 ## Related
 
-[[The Comma Comb]] · [[Closed Timelike Curves]] · [[The Consonance Profile]] · [[00 Index]]
+[[The Comma Comb]] · [[Closed Timelike Curves]] · [[The Consonance Profile]] · [[The Fifth as a Pair Chain]] · [[00 Index]]

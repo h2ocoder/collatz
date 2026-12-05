@@ -49,10 +49,10 @@ The standard error of each correlation is 0.008. The powers of 3 are 13 to 58 st
 
 ## Why
 
-**The map's own twelfth is 3m + 1.** The orbit of m passes through 3m + 1, so D(3m + 1) and D(m) differ by a constant and their correlation is exactly 1. The pure twelfth 3m is the neighbour of 3m + 1. So the consonance of the fifth is the question of whether two consecutive integers merge, which is the subject of [[Coalescence and the Pair Chain]].
+**The map's own twelfth is 3m + 1.** For odd m the orbit of m passes through (3m + 1)/2, which is also where 3m + 1 goes next. So σ(3m + 1) = σ(m), and the pure twelfth 3m is the neighbour of 3m + 1: **m and 3m have the same total stopping time exactly when the neighbours 3m and 3m + 1 do.** The consonance of the fifth is the question of whether two consecutive integers fall into step, which is the subject of [[Coalescence and the Pair Chain]]. [[The Fifth as a Pair Chain]] makes this quantitative: that note's Markov chain, started one tripling apart, predicts the "same σ" rows of both tables above from 48 bits up to within 0.01, with nothing fitted, and carries on to 16,384 bits. For smaller numbers it overestimates, by 0.02 to 0.03 at 24 to 32 bits and by up to 0.08 below 12 bits: the last steps of an orbit, among small numbers, are not fair coins.
 
-- At 18 bits, 35.9% of the pairs (m, 3m) have merged orbits. For every one of them D(3m) = D(m) − 2 exactly.
-- The 64.1% that never meet before 1 are **anti-correlated**: −0.117. Before they merge, two neighbouring orbits tend to move in contrary motion.
+- At 18 bits, 35.9% of the pairs (m, 3m) have fallen into step: from some step on the two orbits coincide, and they reach 1 together. For every one of them D(3m) = D(m) − 2 exactly.
+- The other 64.1% reach 1 at different times, and they are **anti-correlated**: −0.117. Before they merge, two neighbouring orbits tend to move in contrary motion.
 - Their stopping times still differ only by comma numbers: 19 steps (3.6% and 3.0%), 38, 27, 46, 57, 8. 99.93% of all pairs differ by a comma number below 190; the rest by larger ones.
 
 **Why the third is silent, and never equal. — Proved here, given the residue bound.** For any two integers a, b that reach 1,
@@ -85,4 +85,4 @@ Coalescence of nearby orbits and equal stopping times of neighbours: Garner (198
 
 ## Related
 
-[[The Comma Comb]] · [[Orbits as Melodies, Classes as Scales]] · [[Coalescence and the Pair Chain]] · [[00 Index]]
+[[The Fifth as a Pair Chain]] · [[The Comma Comb]] · [[Orbits as Melodies, Classes as Scales]] · [[Coalescence and the Pair Chain]] · [[00 Index]]

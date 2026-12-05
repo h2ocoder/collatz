@@ -15,8 +15,8 @@ Measured here
      own twelfth, because 3m+1 -> T(m).
   D. Dependence on size: sieve (8..26 bits) and big-integer samples (to 512 bits).
   E. Chords: quartal m*{1,3,9} against the major triad m*{4,5,6} ~ {1,5,3}.
-  F. Controls: random pairs; the map 3x-1 (sign).  The multiplier control is in
-     m04 (the comb of 5x+1 is built on its own comma).
+  F. Controls: random pairs; the map 3x-1 (sign).  The multiplier control is
+     m04b_multiplier_control.py (the comb of 5x+1 is built on its own comma).
   G. What the pairs (m, 3m) do when they do not merge: the difference of their
      total stopping times is a comma number (see m04), and D is anti-correlated.
 """
@@ -67,7 +67,7 @@ print(f"tables to 2^{NB} ready ({time.time()-t0:.1f}s)", flush=True)
 J = {"NB": NB, "window_bits": WIN, "PMAX": PMAX}
 rng = np.random.default_rng(20261205)
 
-# identity check: sigma - mu log2 n = (mu-1) D - mu*detune ; D(2n) = D(n) - 1
+# identity check: sigma - mu log2 n = (mu-1) D + mu*delta, 0 <= delta <= 0.3256 ; D(2n) = D(n) - 1
 chk = np.arange(3, 200001, 2)
 resid = sig[chk] - mlib.MU * np.log2(chk) - (mlib.MU - 1) * D[chk]
 J["identity_resid_max_abs"] = float(np.abs(resid).max())

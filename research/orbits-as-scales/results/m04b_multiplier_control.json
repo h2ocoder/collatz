@@ -1,0 +1,84 @@
+{
+ "NB": 24,
+ "share_reaching_1": 0.0016642810898162233,
+ "share_reaching_1_top_octave": 0.0012170076370239258,
+ "delta5_min": 0.0,
+ "delta5_max": 0.12732511972939697,
+ "delta5_argmax": 61440,
+ "P_equal": 0.5147839720308993,
+ "top_differences": [
+  {
+   "k": 21,
+   "thirds": 9,
+   "P_each_sign": 0.08000467056073861,
+   "is_comma_number": true
+  },
+  {
+   "k": 65,
+   "thirds": 28,
+   "P_each_sign": 0.0553151368803755,
+   "is_comma_number": true
+  },
+  {
+   "k": 44,
+   "thirds": 19,
+   "P_each_sign": 0.038789879030538876,
+   "is_comma_number": true
+  },
+  {
+   "k": 51,
+   "thirds": 22,
+   "P_each_sign": 0.029967654913391137,
+   "is_comma_number": true
+  },
+  {
+   "k": 116,
+   "thirds": 50,
+   "P_each_sign": 0.020175950294380986,
+   "is_comma_number": true
+  },
+  {
+   "k": 86,
+   "thirds": 37,
+   "P_each_sign": 0.007099833720285737,
+   "is_comma_number": true
+  },
+  {
+   "k": 72,
+   "thirds": 31,
+   "P_each_sign": 0.006706905840720313,
+   "is_comma_number": true
+  },
+  {
+   "k": 93,
+   "thirds": 40,
+   "P_each_sign": 0.004252438962941717,
+   "is_comma_number": true
+  },
+  {
+   "k": 7,
+   "thirds": 3,
+   "P_each_sign": 0.0002955437811774464,
+   "is_comma_number": true
+  },
+  {
+   "k": 119,
+   "thirds": null,
+   "P_each_sign": 0.0,
+   "is_comma_number": false
+  }
+ ],
+ "mass_on_comma_numbers": 1.0,
+ "mass_on_other_differences": 0.0,
+ "P_19": 0.0,
+ "comma_numbers_below_60": [
+  0,
+  7,
+  14,
+  21,
+  28,
+  44,
+  51,
+  58
+ ]
+}

@@ -80,7 +80,7 @@ tr:last-child td { border-bottom: 0; }
   <div class="grid2">
     <div class="card">
       <h3>The melody</h3>
-      <p class="sub">Height is pitch, log₂ of the value, in octaves. The dashed line is the starting pitch.</p>
+      <p class="sub">Height is pitch, log₂ of the value, in octaves. The dashed line is the starting pitch. The staircase is the lowest note so far: each step down ends a phrase, labelled with its dropping class where there is room.</p>
       <div class="legend"><span><span class="key" style="background:var(--hot)"></span>next step is a fifth up</span><span><span class="key" style="background:var(--accent)"></span>next step is an octave down</span></div>
       <svg id="mel" viewBox="0 0 520 300" role="img" aria-label="Pitch of the orbit against step number"></svg>
       <p class="tip" id="tip"></p>
@@ -100,6 +100,7 @@ tr:last-child td { border-bottom: 0; }
     <thead><tr><th>fifths s</th><th>steps</th><th>notes</th><th class="name">scale</th><th>ends below start by</th><th>orders</th><th>one integer in</th><th class="name">listen</th></tr></thead>
     <tbody></tbody></table></div>
   <p class="sub" style="margin-top:8px">Shaded rows have only two sizes of step between neighbouring notes: the pentatonic, diatonic and chromatic scales. "Orders" counts the ways to play the scale so that the melody stays above its first note until the last step.</p>
+  <p>An orbit is a chain of these scales. Each time the melody reaches a new lowest note, the stretch it has just played is the dropping word of the note that stretch began on: one of the scales in the table, or a lone octave down, which is class 0. For a large number picked at random the scales arrive like independent draws, with the odds in the "one integer in" column: a lone octave half the time, class 1 a quarter of the time, classes 2 and 3 one time in sixteen each. On average a phrase lasts about 3.5 steps and lands 870 cents below where it began.</p>
 
   <h2>Two numbers of the same size differ only by a comma</h2>
   <p>Take two integers whose sizes agree to within 0.1% and compare how many steps each needs to reach 1. The difference is never 1, 2, 4, 6 or 7. It is 0, or one of the bars below: a number of octaves that some number of fifths almost cancels. The tallest bars are the famous small intervals of tuning theory. Choose a bar to hear its comma: first one tone, then the other, then both.</p>
@@ -203,12 +204,17 @@ tr:last-child td { border-bottom: 0; }
     const k = xs.length - 1, p = xs.map(log2big), odd = xs.map(v => (v & 1n) === 1n);
     let o = 0, drop = -1, sdrop = 0;
     const fifthIndex = [0];
+    // phrases: cut the orbit at each new lowest note. Each stretch is the dropping word of the note it starts on.
+    const phr = [], phraseAt = [];
+    let low = n, from = 0, since = 0;
     for (let i = 0; i < k; i++) {
-      if (odd[i]) o++;
+      phraseAt.push(phr.length);
+      if (odd[i]) { o++; since++; }
       fifthIndex.push(o);
       if (drop < 0 && xs[i + 1] < n) { drop = i + 1; sdrop = o; }
+      if (xs[i + 1] < low) { low = xs[i + 1]; phr.push({ from, to: i + 1, s: since }); from = i + 1; since = 0; }
     }
-    return { n, xs, p, odd, k, o, drop, sdrop, fifthIndex, done: x === 1n, cents: 1200 * (k - o * TH - p[0]) };
+    return { n, xs, p, odd, k, o, drop, sdrop, fifthIndex, phr, phraseAt, done: x === 1n, cents: 1200 * (k - o * TH - p[0]) };
   }
 
   function drawMelody() {
@@ -225,15 +231,23 @@ tr:last-child td { border-bottom: 0; }
     for (let i = 0; i <= O.k; i += stepX) el("text", { x: X(i), y: H - B + 16, "text-anchor": "middle" }, svg, String(i));
     el("text", { x: W - R, y: H - 2, "text-anchor": "end" }, svg, "step");
     el("line", { x1: L, x2: W - R, y1: Y(O.p[0]), y2: Y(O.p[0]), stroke: "var(--ink2)", "stroke-dasharray": "4 4", "stroke-width": 1 }, svg);
+    // the floor: the lowest note so far. Each step down ends a phrase; wide phrases carry their dropping class.
+    O.floor = null;
+    if (O.phr.length) {
+      let f = "M" + X(0).toFixed(1) + " " + Y(O.p[0]).toFixed(1);
+      O.phr.forEach(q => { f += "H" + X(q.to).toFixed(1) + "V" + Y(O.p[q.to]).toFixed(1); });
+      el("path", { d: f, fill: "none", stroke: "var(--ink2)", "stroke-width": 1 }, svg);
+      O.phr.forEach(q => {
+        if (X(q.to) - X(q.from) >= 22)
+          el("text", { x: (X(q.from) + X(q.to)) / 2, y: Y(O.p[q.from]) + 13, "text-anchor": "middle", style: "fill:var(--ink);font-weight:600" }, svg, String(q.s));
+      });
+      O.floor = el("line", { x1: X(0), x2: X(O.phr[0].to), y1: Y(O.p[0]), y2: Y(O.p[0]), stroke: "var(--ink)", "stroke-width": 2.4, "stroke-linecap": "round" }, svg);
+    }
     let d = "";
     for (let i = 0; i <= O.k; i++) d += (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(O.p[i]).toFixed(1);
     el("path", { d, fill: "none", stroke: "var(--axis)", "stroke-width": 1.2 }, svg);
     if (O.k <= 420) for (let i = 0; i <= O.k; i++)
       el("circle", { cx: X(i), cy: Y(O.p[i]), r: O.k > 150 ? 1.8 : 2.6, fill: i === O.k ? "var(--ink)" : O.odd[i] ? "var(--hot)" : "var(--accent)" }, svg);
-    if (O.drop > 0) {
-      el("line", { x1: X(O.drop), x2: X(O.drop), y1: Y(O.p[O.drop]) - 4, y2: T + 10, stroke: "var(--ink2)", "stroke-width": 0.8 }, svg);
-      el("text", { x: X(O.drop) + 4, y: T + 10, "text-anchor": X(O.drop) > W * 0.6 ? "end" : "start", dx: X(O.drop) > W * 0.6 ? -8 : 0 }, svg, "first below the start: step " + O.drop);
-    }
     O.cursor = el("circle", { cx: X(0), cy: Y(O.p[0]), r: 5.5, fill: "none", stroke: "var(--ink)", "stroke-width": 1.6 }, svg);
     O.X = X; O.Y = Y;
   }
@@ -283,6 +297,14 @@ tr:last-child td { border-bottom: 0; }
         ? ", a fifth up, sharp by " + fmt(1200 * (O.p[i + 1] - O.p[i] - FIFTH), 2) + " cents"
         : ", an octave down");
     } else t += ", the end";
+    // the phrase this step belongs to (the last note belongs to the last phrase)
+    const j = Math.min(i < O.k ? O.phraseAt[i] : O.phr.length - 1, O.phr.length - 1);
+    if (O.floor && j >= 0) {
+      const q = O.phr[j];
+      O.floor.setAttribute("x1", O.X(q.from)); O.floor.setAttribute("x2", O.X(q.to));
+      O.floor.setAttribute("y1", O.Y(O.p[q.from])); O.floor.setAttribute("y2", O.Y(O.p[q.from]));
+      if (O.phr.length > 1) t += " · phrase " + (j + 1) + " of " + O.phr.length + ", class " + q.s;
+    }
     $("tip").textContent = t;
   }
 
@@ -295,15 +317,20 @@ tr:last-child td { border-bottom: 0; }
     }
     O = compute(BigInt(raw));
     v.className = "verdict" + (O.done ? "" : " bad");
-    const head = show(O.n) + ": " + O.k + " steps = " + O.o + (O.o === 1 ? " fifth" : " fifths") + " up + " + (O.k - O.o) + (O.k - O.o === 1 ? " octave" : " octaves") + " down";
-    let sub;
+    const head = show(O.n) + ": " + O.k + (O.k === 1 ? " step = " : " steps = ") + O.o + (O.o === 1 ? " fifth" : " fifths") + " up + " + (O.k - O.o) + (O.k - O.o === 1 ? " octave" : " octaves") + " down";
+    let sub, chain = "";
     if (!O.done) sub = "Stopped after " + O.k + " steps without reaching 1. Try a smaller number.";
     else if (O.k === 0) sub = "1 is where every melody ends. Try 27.";
-    else sub = "The +1s sharpen it by " + fmt(O.cents, 1) + " cents in all. " + (O.drop > 0
-      ? "It first falls below its start at step " + O.drop + ", after " + O.sdrop + (O.sdrop === 1 ? " fifth" : " fifths") + ": dropping class " + O.sdrop + ", a scale of " + (O.sdrop + 1) + (O.sdrop ? " notes." : " note.")
-      : "");
-    v.innerHTML = "<strong></strong><span></span>";
-    v.firstChild.textContent = head; v.lastChild.textContent = sub;
+    else {
+      sub = "The +1s sharpen it by " + fmt(O.cents, 1) + " cents in all. " + (O.drop > 0
+        ? "It first falls below its start at step " + O.drop + ", after " + O.sdrop + (O.sdrop === 1 ? " fifth" : " fifths") + ": dropping class " + O.sdrop + ", a scale of " + (O.sdrop + 1) + (O.sdrop ? " notes." : " note.")
+        : "");
+      const cls = O.phr.map(q => q.s), SHOW = 30;
+      if (cls.length > 1) chain = "Then it does the same again from each new lowest note. The whole melody is a chain of " + cls.length + " scales, of classes "
+        + cls.slice(0, SHOW).join(" · ") + (cls.length > SHOW ? " · … and " + (cls.length - SHOW) + " more" : "") + ". Class 0 is a lone octave down.";
+    }
+    v.innerHTML = "<strong></strong><span></span><span></span>";
+    v.children[0].textContent = head; v.children[1].textContent = sub; v.children[2].textContent = chain;
     drawMelody(); drawDial(); cursor(0);
     return true;
   }

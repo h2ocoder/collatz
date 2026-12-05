@@ -8,9 +8,9 @@ created: 2026-12-05
 
 **Question.** The Sphere of Fifths "reminds me of Baryonic Acoustic Oscillations". Is there an acoustic-peak structure in Collatz: a preferred separation, with harmonics?
 
-**Answer.** Yes, in the total stopping times. Take all integers of one size. Their total stopping times do not fill a range; they sit on a comb, with gaps of 3, 5 and 8 steps only. Two such integers differ in stopping time by 0, or by a *comma number*: a number of steps k for which some number of fifths s nearly cancels it. The commonest differences are the best commas of music theory, in order: 19 steps (the Pythagorean comma), 38, 27, 46, 57, 8 (the limma), 65, 11 (the apotome), 84 (Mercator's comma). The Fourier transform of the comb has sharp peaks at the multiples of log₃2.
+**Answer.** Yes, in the total stopping times. Take all integers of one size. Their total stopping times do not fill a range; they sit on a comb, with gaps of 3, 5 and 8 steps only. Two such integers differ in stopping time by 0, or by a *comma number*: a number of steps k for which some number of fifths s nearly cancels it. The commonest differences are the best commas of music theory, in order: 19 steps (the Pythagorean comma), 38, 27, 46, 57, 8 (the limma), 65, 11 (the apotome), 84 (Mercator's comma). The Fourier transform of the comb has sharp peaks at the multiples of log₃2. The height of every tooth and every peak is predicted, to about 2%, from statistics of smaller integers.
 
-Scripts: `scripts/m04_comma_comb.py`, `scripts/m04b_multiplier_control.py`. Numbers: `results/m04_comma_comb.json`, `results/m04b_multiplier_control.json`.
+Scripts: `scripts/m04_comma_comb.py`, `scripts/m04b_multiplier_control.py`, `scripts/m04c_joint_law.py`. Numbers: `results/m04_comma_comb.json`, `results/m04b_multiplier_control.json`, `results/m04c_joint_law.json`.
 
 ![[results/m04_comma_comb.png]]
 
@@ -52,30 +52,61 @@ Let n reach 1 in k Terras steps, o of them odd. Each odd step multiplies by (3/2
 
 **The detuning has a fixed shape.** The density of δ is lumpy, the same at every size (L¹ distance 0.006 between neighbouring octaves), with mean 0.221. 6.2% of integers have δ below 0.02 and none lie between 0.02 and 0.093: those 6.2% never pass through 5, and passing through 5 alone costs log₂(16/15) = 0.0931.
 
-## How tall each peak is — approximate
+## How tall each peak is — Verified, out of sample
 
-Two laws with no free parameter:
+![[results/m04c_joint_law.png]]
 
-- **One number.** P(o odd steps) = (smooth envelope) × f(δ_o), where f is the density of the detuning and δ_o is where the lattice point sits in the strip. Correlation with the data: 0.982.
-- **Two numbers.** P(difference of s fifths) = (envelope of the difference) × A(κ_s), where A is the autocorrelation of f and κ_s = k − s·log₂3 is the size of the comma. One curve explains all the peaks (bottom left of the figure): a comma is common in proportion to how much of the strip survives when it is slid by the comma's size.
+**First attempt: the detuning alone.** Suppose the detuning is independent of how many odd steps the orbit takes. Then the share of integers of one size with a given stopping time is (a smooth envelope) × f(δ), where f is the density of the detuning and δ is where that lattice point sits in the strip; and a comma is common in proportion to A(κ), the overlap of f with itself slid by the comma's size κ. This *product law* has the right shape and the wrong heights. It misses the share of a single stopping time in a single window by 57% on average (correlation 0.88) and the peak heights by 17%. (My first write-up quoted a correlation of 0.98 for it. That was after averaging in bins of the detuning, which hides the problem.)
 
-The second law is only roughly right: R² = 0.87, typical error 15%. It predicts P(0) = 0.084 against 0.096 measured, P(19) = 0.0407 against 0.0412, P(84) = 0.0208 against 0.0175. I tried a Gaussian and an empirical envelope; neither closes the gap. The likely cause is that it treats the detuning as independent of the number of odd steps. **Open.**
+**What was missing: the endgame.** Write D = 2o − k, the number of fifths minus the number of octaves. The detuning is made almost entirely by the last few odd numbers of an orbit, and those same last steps are part of D. So the two are tied together:
+
+- 6.2% of integers never pass through 5; their orbits end through 85 or 341 instead. They have δ below 0.02, and a D that is 7.3 below the average, which makes them about **30 steps quicker** than other integers of the same size.
+- Over all integers the correlation between D and δ is 0.16. Across bands of δ the mean of D runs from 9 below the average to 5 above it (left panel; the spread of D is 11).
+
+**The corrected law.** From the identity above, log₂n = o·(2 − log₂3) − D − δ. So at a fixed size L, an integer D can occur with exactly one detuning,
+
+    δ_D(L) = −(D + L)  mod (2 − log₂3),
+
+and only if that is at most 0.3256. Let ρ(D, δ) be the joint density of D and δ over a range of sizes. Then at size L
+
+    P(D) = (2 − log₂3) · ρ(D, δ_D(L)).
+
+In words: the comb at one size is a fixed two-dimensional density, sliced along a lattice. This is the cut-and-project picture with a weighted window in place of a sharp strip.
+
+**The test.** ρ was measured on the 92 million integers between 2^25.34 and 2^27. It was then used to predict the 64 windows above 2²⁷, which contain none of those integers.
+
+| | product law | joint law |
+|---|---|---|
+| share of one stopping time in one window: mean error; correlation | 57%; 0.88 | 7.9%; 0.998 |
+| heights of the 24 commonest peaks: mean error; worst | 17%; 69% | 2.2%; 5.0% |
+| P(0), measured 0.0961 | 0.0767 | 0.1000 |
+| P(19), measured 0.0412 | 0.0429 | 0.0424 |
+| P(8), measured 0.0245 | 0.0285 | 0.0249 |
+| P(84), measured 0.0175 | 0.0194 | 0.0168 |
+
+Two further checks. With ρ taken from the same octave as the windows the peak heights come out to 0.6% (worst 1.5%). With ρ taken from integers four to ten times smaller still (2^23.7 to 2^25.3) the error is 5%: the density drifts slowly with size, because the spread of D grows like the square root of the size (10.4, 10.8 and 11.1 in the three ranges).
+
+One detail matters when measuring ρ. The sample must be uniform in log n over a whole number of periods of 2 − log₂3. Otherwise some lattice positions are counted more often than others and every peak comes out about 4% too high.
+
+Whether ρ, with D suitably rescaled, settles to a limit as the size grows is not addressed here. **Open.**
 
 ## The acoustic peaks
 
-The Fourier transform of the stopping-time histogram of one window has sharp peaks at the frequencies j·log₃2 (mod 1), with heights |f̂(j·log₃2)|² fixed by the detuning density:
+The Fourier transform of the stopping-time histogram of one window has sharp peaks at the frequencies j·log₃2 (mod 1). Their heights, averaged over the 64 windows:
 
-| j | frequency (cycles per step) | predicted | measured |
-|---|---|---|---|
-| 1 | 0.3691 | 0.914 | 0.920 |
-| 2 | 0.2619 | 0.707 | 0.725 |
-| 3 | 0.1072 | 0.488 | 0.514 |
-| 4 | 0.4763 | 0.335 | 0.362 |
-| 5 | 0.1546 | 0.248 | 0.272 |
-| 6 | 0.2144 | 0.182 | 0.207 |
-| 7 | 0.4165 | 0.109 | 0.141 |
+| j | frequency (cycles per step) | measured | joint law | detuning density alone |
+|---|---|---|---|---|
+| 1 | 0.3691 | 0.920 | 0.920 | 0.914 |
+| 2 | 0.2619 | 0.725 | 0.725 | 0.706 |
+| 3 | 0.1072 | 0.514 | 0.515 | 0.487 |
+| 4 | 0.4763 | 0.362 | 0.363 | 0.334 |
+| 5 | 0.1546 | 0.272 | 0.274 | 0.248 |
+| 6 | 0.2144 | 0.207 | 0.209 | 0.182 |
+| 7 | 0.4165 | 0.141 | 0.144 | 0.109 |
 
-(The weak peaks from j = 7 on are contaminated by their neighbours.) This is a diffraction pattern, with one fundamental and its harmonics.
+The joint law, out of sample as above, gives all seven to within 0.003. The last column is |f̂(j·log₃2)|², the formula of my first write-up. It is the square of the average amplitude, and the measurement is the average of the squared amplitude, which also contains the scatter from window to window; that is why it falls short, more so for the weak peaks. (I first put that shortfall down to contamination from neighbouring peaks. That was wrong.)
+
+This is a diffraction pattern, with one fundamental and its harmonics.
 
 **The comparison with baryon acoustic oscillations — Analogy.** In cosmology a sound wave in the early plasma froze at one radius, so galaxies are slightly more likely to be about 150 megaparsecs apart, and the power spectrum shows a fundamental and its overtones. Here the frozen scale is log₂3: integers of one size are more likely to differ by 19 steps, or 38, or 57, and the spectrum shows the overtones of log₃2. The two share the mathematics of a preferred separation seen as harmonic peaks. They share nothing physical, and the Collatz comb has many preferred separations, one for every comma, where the cosmological one has a single scale.
 
@@ -87,13 +118,14 @@ The Fourier transform of the stopping-time histogram of one window has sharp pea
 
 ## What is new and what is not
 
-The residue and its conjectured bound are Roosendaal's (**Known**); Luo, arXiv:2506.23070, studies the weak form and the resulting relation between O and the stopping time; Ruggiero (2019); OEIS A304174. The comb is a two-line corollary of the bound. Three searches (same-size differences 5, 8, 13; Pythagorean comma and Collatz; cut-and-project or three-gap for stopping times) found no statement of it, of the comma numbers, of the pair law or of the diffraction pattern. It may be folklore. Conditional on the bound it is **Proved here**; unconditionally it is **Verified** for n < 2²⁸.
+The residue and its conjectured bound are Roosendaal's (**Known**); Luo, arXiv:2506.23070, studies the weak form and the resulting relation between O and the stopping time; Ruggiero (2019); OEIS A304174. The comb is a two-line corollary of the bound. Three searches (same-size differences 5, 8, 13; Pythagorean comma and Collatz; cut-and-project or three-gap for stopping times) found no statement of it, of the comma numbers, of the laws for the heights or of the diffraction pattern. It may be folklore. Conditional on the bound it is **Proved here**; unconditionally it is **Verified** for n < 2²⁸.
 
 ## Reproduce
 
 ```bash
 .venv/bin/python research/orbits-as-scales/scripts/m04_comma_comb.py
 .venv/bin/python research/orbits-as-scales/scripts/m04b_multiplier_control.py
+.venv/bin/python research/orbits-as-scales/scripts/m04c_joint_law.py         # 20 seconds once the sieve exists
 ```
 
 ## Related

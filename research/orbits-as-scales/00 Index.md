@@ -77,7 +77,7 @@ A second agent, given the notes and scripts but not my reasoning, recomputed the
 1. The heights of the comb's peaks are now predicted to 2% (M4, "How tall each peak is"; the first law was 17% off because it took the detuning to be independent of the count of fifths). Does the joint density of the two settle to a limit as the size grows?
 2. Is the comb in the literature? Three searches found nothing, but it is two lines from Roosendaal's residue bound and may be folklore.
 3. The unmerged share of the pair (m, 3m) obeys a square-root law from about 4,000 bits (M7, which answers the question this item used to ask). The law itself is unproved, and so are its constants: 13.9 for the fifth, 11.3 for neighbours.
-4. Answered in M2 ("Which tunings are dropping words"): a necklace of a sharp cell has a dropping rotation exactly when its walk sets one new low per lap, and every other necklace is a chain of smaller dropping words in one way only. For 7 fifths in 12 steps: 30 single words and 36 chains. What remains open is small: is the circular recursion this gives for the dropping-word counts already in the literature?
+4. Answered in M2 ("Which tunings are dropping words"): a necklace of a sharp cell has a dropping rotation exactly when its walk sets one new low per lap, and every other necklace is a chain of smaller dropping words in one way only. For 7 fifths in 12 steps: 30 single words and 36 chains. What remains open is small: is the circular recursion this gives for the dropping-word counts already in the literature? One search did not find it.
 
 ## Related
 

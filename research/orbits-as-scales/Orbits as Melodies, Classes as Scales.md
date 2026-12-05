@@ -8,9 +8,9 @@ created: 2026-12-05
 
 **Question.** "Orbits remind me of scales, dropping classes with different shapes being similar to different scales and structure, but sharing something scalar-like." Is there an exact version of this?
 
-**Answer.** Yes. Measure a number by its pitch, log₂x. Then one step of the Collatz map is one of two musical intervals, and a dropping class is a scale built by stacking fifths. The members of a class share the scale, the number of steps and one scalar, the interval 3^s/2^k. They differ only in the order in which the fifths and octaves are played.
+**Answer.** Yes. Measure a number by its pitch, log₂x. Then one step of the Collatz map is one of two musical intervals, and a dropping class is a scale built by stacking fifths. The members of a class share the scale, the number of steps and one scalar, the interval 3^s/2^k. They differ only in the order in which the fifths and octaves are played. A whole orbit is a chain of such scales: a new one begins each time the orbit reaches a new lowest note.
 
-Script: `scripts/m01_dictionary.py`. Numbers: `results/m01_dictionary.json`.
+Scripts: `scripts/m01_dictionary.py`, `scripts/m01b_phrases.py`. Numbers: `results/m01_dictionary.json`, `results/m01b_phrases.json`.
 
 ![[results/m01_dictionary.png]]
 
@@ -97,6 +97,22 @@ and what distinguishes them: the contour, the order of ups and downs. A class is
 
 **The gentle drops are the commas.** The drop is small when s fifths nearly close on octaves: s = 5 (90.2 cents, the limma), 17 (66.8), 29 (43.3), 41 (19.8). The harsh drops, nearly a full octave, come one fifth after the circle has just overshot: s = 7, 12, 53.
 
+## An orbit is a chain of phrases — Known in substance, verified here
+
+A dropping class describes how an orbit begins. For the rest, cut the orbit every time it reaches a note lower than all the notes before it. Call each stretch between two cuts a *phrase*. A phrase starts on the lowest note so far, stays above it, and ends on a lower one. So every phrase is a dropping word: one member of one class, played from wherever the orbit has got to. **An orbit is a chain of scales, a new one each time it reaches a new lowest note.**
+
+Script: `scripts/m01b_phrases.py`. Numbers: `results/m01b_phrases.json`.
+
+![[results/m01b_phrases.png]]
+
+- **27** is one phrase of class 37 (59 steps, 37 fifths), then phrases of classes 3, 0, 0, 1, 0, 0. Class 0 is the bare octave drop of an even number. **837799** begins with phrases of classes 66 and 59.
+- **Verified, every start from 2 to 2²⁶:** the phrase that begins there is a dropping word in the sense of words. Its fifths and octaves alone decide where it ends; the +1s never change it. (This is Terras's coefficient stopping time property. It is **Known** to hold in this range and is a conjecture in general.)
+- **The law of the phrases.** For a random start the phrases are independent of one another, and a phrase has class s with probability d(s)/2^k, the density of that dropping class ("one integer in" above): 1/2 for class 0, 1/4 for class 1, 1/16 each for classes 2 and 3, then 3/128, 7/256, … This is **Known** in substance: the parities of a random start are fair coin flips (Terras 1976, Everett 1977), so the walk starts afresh at every new low. Checked on 400,000 phrases, the first 100 of each of 4,000 random 2000-bit integers: classes 0 to 12 fit (χ² = 16.3 on 13 degrees of freedom), consecutive classes are uncorrelated (+0.0016 ± 0.0016), and a bare octave follows every kind of phrase half the time (0.497 to 0.502).
+- **Length and depth.** A phrase lasts 3.4927 steps on average, the classical mean stopping time. It lands 870 cents below its first note on average (0.7248 octaves, which is 3.4927 steps × 0.2075 octaves of drift per step). So an orbit needs about 1.38 phrases for every bit of its starting number: the predicted slope is 1.3797 and the measured one, between 17 and 41 bits, is 1.3792.
+- **Where each scale lands** (right panel). A phrase of class s ends 3^s/2^k below its first note, slightly sharpened: an octave for class 0, a fourth for class 1, then a minor seventh, a minor third, a minor sixth, a limma. Half of all phrases are a bare octave. A quarter are a fifth up and an octave down, which is a fourth down.
+
+So the hunch has an exact form at both levels. A dropping class is a scale. An orbit is a chain of scales, drawn independently, each ending on a new lowest note. The same cut made on a circle is the factorisation of a tuning in [[Cycles as Temperaments]].
+
 ## The −1 test
 
 All of this holds for 3x−1 with "sharpened" replaced by "flattened by (3x−1)/(3x)". The dictionary does not know the sign. It is a language, not a result about the conjecture.
@@ -109,6 +125,7 @@ The interval names of the cells (k, s), limma, apotome, Pythagorean comma, are a
 
 ```bash
 .venv/bin/python research/orbits-as-scales/scripts/m01_dictionary.py
+.venv/bin/python research/orbits-as-scales/scripts/m01b_phrases.py
 ```
 
 ## Related

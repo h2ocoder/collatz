@@ -8,10 +8,17 @@ and 0 <= delta <= DMAX = delta(993) = 0.32555 (Roosendaal's bound, verified here
 below 2^28).  So the signed difference k = sigma(a) - sigma(b) must satisfy, for
 some integer s,
 
-    -DMAX - log2(b/a)  <=  k - s*log2(3)  <=  DMAX.                      (*)
+    -DMAX - log2(b/a)  <=  k - s*log2(3)  <=  DMAX - log2(b/a).
 
 If the two sizes are equal this is |k - s*log2(3)| <= DMAX: the comma numbers.
-A difference in size widens the tolerance by that difference, on one side.
+A difference in size shifts the window down by that difference.  For all pairs
+with b <= r*a together, the union of the windows is
+
+    -DMAX - log2(r)  <=  k - s*log2(3)  <=  DMAX,                        (*)
+
+and (*) is what this script tests, because the histogram keeps only k.  That no
+pair violates (*) follows from the bound on delta; the scan's own content is
+which allowed differences occur, and how often.
 
 A. Every pair a < b < 2^28 with b <= 1.001*a and with b <= 1.01*a is tabulated
    (3.6e13 and 3.6e14 pairs).  Reported: violations of (*) (there must be none)

@@ -27,11 +27,11 @@ Let n reach 1 in k Terras steps, o of them odd. Each odd step multiplies by (3/2
 **Verified** here for every n < 2²⁸ (maximum at 993, as conjectured). Given the bound, the rest is two lines:
 
 - **At a fixed size L = log₂n**, the pair (k, o) must be an integer point with 0 ≤ k − o·log₂3 − L ≤ 0.3256. That is a strip of irrational slope cutting through the integer lattice: a cut-and-project set, the construction behind quasicrystals. Only 20.5% of all k are allowed, and by the three-gap theorem the gaps between allowed values are 3, 5 and 8 (that is 5, 8 and 13 steps of the original 3x+1 map).
-- **For two integers a < b**, subtracting gives
+- **For two integers a < b**, subtracting gives Δk − Δo·log₂3 = δ(a) − δ(b) − log₂(b/a), where Δ = (value at a) − (value at b). So
 
-      −0.3256 − log₂(b/a) ≤ Δk − Δo·log₂3 ≤ 0.3256,    Δ = (value at a) − (value at b).
+      −0.3256 − log₂(b/a) ≤ Δk − Δo·log₂3 ≤ 0.3256 − log₂(b/a).
 
-  If the sizes are equal this is |Δk − Δo·log₂3| ≤ 0.3256, so Δk must be a comma number: 0, 3, 5, 8, 11, 13, 14, 16, 19, 22, 24, 27, 30, … A difference in size widens the tolerance by exactly that difference, on the lower side only.
+  If the sizes are equal this is |Δk − Δo·log₂3| ≤ 0.3256, so Δk must be a comma number: 0, 3, 5, 8, 11, 13, 14, 16, 19, 22, 24, 27, 30, … A difference in size shifts the whole window down by exactly that difference. For all the pairs with b ≤ r·a taken together, that widens the tolerance by log₂r on the lower side and not at all on the upper side.
 
 ## What the data shows — Verified, n < 2²⁸
 
@@ -60,6 +60,8 @@ Let n reach 1 in k Terras steps, o of them odd. Each odd step multiplies by (3/2
 |---|---|---|---|
 | b ≤ 1.001·a | 3.6 × 10¹³ | none | 155 (17,412 pairs) |
 | b ≤ 1.01·a | 3.6 × 10¹⁴ | none | 6 (221 pairs), 78, 155, 162, 239, 246, 330 |
+
+That no pair breaks the inequality is not a separate finding. It follows from the bound on δ, which is verified for every n below 2²⁸. (The scan keeps only Δk, so what it tests directly is the weaker statement that some whole number of fifths fits.) What the scan adds is which of the allowed differences actually occur, and how often.
 
 The extra differences are the ones for which some number of fifths misses by a hair more than 0.3256: 155 steps against 98 fifths misses by 0.3263, so it needs sizes more than 0.054% apart; 6 steps against 4 fifths misses by 0.3399 and needs 0.996%. So within 1% no two integers below 2²⁸ differ by 1, 2, 4, 7, 9, 10, 12, 15, 17 or 18 steps, and they differ by 6 in exactly 221 pairs. In every one of those the larger number is 993·2^j, the number with the largest detuning, and the smaller is a number with almost none. The smallest case is 32,217,481 (82 steps) and 32,538,624 = 993·2¹⁵ (76 steps), 0.997% apart.
 

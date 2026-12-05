@@ -45,7 +45,9 @@ The standard error of each correlation is 0.008. The powers of 3 are 13 to 58 st
 | P(σ(3m) = σ(m)) | 0.26 | 0.33 | 0.37 | 0.42 | 0.52 | 0.61 | 0.69 | 0.74 |
 | correlation for ratio 5 | | | | 0.00 | −0.01 | −0.02 | −0.02 | −0.02 |
 
-**Chords.** Three numbers in the proportion 4 : 6 : 9 (two stacked fifths) all have the same total stopping time 11.7% of the time at 18 bits. A major triad 4 : 5 : 6, a minor triad and a dominant seventh never do: 0 cases in 131,072.
+**Chords, with the octaves taken out.** An octave adds exactly one step, so a chord is compared through the odd parts of its notes. Two stacked fifths, 4 : 6 : 9, reduce to m, 3m, 9m; all three have the same total stopping time for 11.7% of odd m between 2¹⁸ and 2¹⁹. The major triad 4 : 5 : 6 reduces to m, 5m, 3m, and it, the minor triad and the dominant seventh never agree: 0 cases in 131,072.
+
+Taken literally, with the octaves left in, no chord ever agrees: 4m, 6m and 9m never share a stopping time, because the ratio 3 : 2 is 0.585 octaves, further than 0.326 from every multiple of log₂3 (see "Why the third is silent" below). (An earlier version of this note gave the 11.7% for "numbers in the proportion 4 : 6 : 9" without saying that the octaves had been removed. An independent review caught it.)
 
 ## Why
 

@@ -5,72 +5,104 @@
  "delta5_min": 0.0,
  "delta5_max": 0.12732511972939697,
  "delta5_argmax": 61440,
- "P_equal": 0.5147839720308993,
+ "P_equal": 0.4265618037071385,
  "top_differences": [
   {
    "k": 21,
    "thirds": 9,
-   "P_each_sign": 0.08000467056073861,
+   "P_each_sign": 0.06629370460923292,
    "is_comma_number": true
   },
   {
    "k": 65,
    "thirds": 28,
-   "P_each_sign": 0.0553151368803755,
+   "P_each_sign": 0.04583539084737461,
+   "is_comma_number": true
+  },
+  {
+   "k": 137,
+   "thirds": 59,
+   "P_each_sign": 0.04027066848129369,
    "is_comma_number": true
   },
   {
    "k": 44,
    "thirds": 19,
-   "P_each_sign": 0.038789879030538876,
+   "P_each_sign": 0.032142183253240836,
    "is_comma_number": true
   },
   {
    "k": 51,
    "thirds": 22,
-   "P_each_sign": 0.029967654913391137,
+   "P_each_sign": 0.024831886047846738,
+   "is_comma_number": true
+  },
+  {
+   "k": 202,
+   "thirds": 87,
+   "P_each_sign": 0.01850397652225929,
    "is_comma_number": true
   },
   {
    "k": 116,
    "thirds": 50,
-   "P_each_sign": 0.020175950294380986,
+   "P_each_sign": 0.016718255067506533,
+   "is_comma_number": true
+  },
+  {
+   "k": 158,
+   "thirds": 68,
+   "P_each_sign": 0.007657163962792117,
+   "is_comma_number": true
+  },
+  {
+   "k": 181,
+   "thirds": 78,
+   "P_each_sign": 0.007013212251141167,
    "is_comma_number": true
   },
   {
    "k": 86,
    "thirds": 37,
-   "P_each_sign": 0.007099833720285737,
+   "P_each_sign": 0.00588308502651684,
    "is_comma_number": true
   },
   {
    "k": 72,
    "thirds": 31,
-   "P_each_sign": 0.006706905840720313,
+   "P_each_sign": 0.005557495975301802,
+   "is_comma_number": true
+  },
+  {
+   "k": 274,
+   "thirds": 118,
+   "P_each_sign": 0.0037757891820930038,
    "is_comma_number": true
   },
   {
    "k": 93,
    "thirds": 40,
-   "P_each_sign": 0.004252438962941717,
+   "P_each_sign": 0.0035236684371324077,
    "is_comma_number": true
   },
   {
-   "k": 7,
-   "thirds": 3,
-   "P_each_sign": 0.0002955437811774464,
+   "k": 253,
+   "thirds": 109,
+   "P_each_sign": 0.003178809010506369,
    "is_comma_number": true
-  },
-  {
-   "k": 119,
-   "thirds": null,
-   "P_each_sign": 0.0,
-   "is_comma_number": false
   }
  ],
  "mass_on_comma_numbers": 1.0,
  "mass_on_other_differences": 0.0,
  "P_19": 0.0,
+ "P_137": 0.04027066848129369,
+ "pairs": 2490870,
+ "largest_difference": 390,
+ "mass_on_differences_of_120_or_more": 0.17137706905619327,
+ "comma_137": {
+  "thirds": 59,
+  "137_minus_59_log2_5": 0.006242401645636164
+ },
  "comma_numbers_below_60": [
   0,
   7,

@@ -8,9 +8,9 @@ created: 2026-12-05
 
 **Question.** The Sphere of Fifths "reminds me of Baryonic Acoustic Oscillations". Is there an acoustic-peak structure in Collatz: a preferred separation, with harmonics?
 
-**Answer.** Yes, in the total stopping times. Take all integers of one size. Their total stopping times do not fill a range; they sit on a comb, with gaps of 3, 5 and 8 steps only. Two such integers differ in stopping time by 0, or by a *comma number*: a number of steps k for which some number of fifths s nearly cancels it. The commonest differences are the best commas of music theory, in order: 19 steps (the Pythagorean comma), 38, 27, 46, 57, 8 (the limma), 65, 11 (the apotome), 84 (Mercator's comma). The Fourier transform of the comb has sharp peaks at the multiples of log₃2. The height of every tooth and every peak is predicted, to about 2%, from statistics of smaller integers.
+**Answer.** Yes, in the total stopping times. Take all integers of one size. Their total stopping times do not fill a range; they sit on a comb, with gaps of 3, 5 and 8 steps only. Two such integers differ in stopping time by 0, or by a *comma number*: a number of steps k for which some number of fifths s nearly cancels it. (That is exact for equal sizes. A difference in size loosens it a little, by a known amount: among all 3.6 × 10¹³ pairs below 2²⁸ that agree in size to 0.1%, one further difference occurs, 155 steps.) The commonest differences are the best commas of music theory, in order: 19 steps (the Pythagorean comma), 38, 27, 46, 57, 8 (the limma), 65, 11 (the apotome), 84 (Mercator's comma). The Fourier transform of the comb has sharp peaks at the multiples of log₃2. The height of every tooth and every peak is predicted, to about 2%, from statistics of smaller integers.
 
-Scripts: `scripts/m04_comma_comb.py`, `scripts/m04b_multiplier_control.py`, `scripts/m04c_joint_law.py`. Numbers: `results/m04_comma_comb.json`, `results/m04b_multiplier_control.json`, `results/m04c_joint_law.json`.
+Scripts: `scripts/m04_comma_comb.py`, `scripts/m04b_multiplier_control.py`, `scripts/m04c_joint_law.py`, `scripts/m04d_all_pairs.py`. Numbers: the JSON files of the same names in `results/`.
 
 ![[results/m04_comma_comb.png]]
 
@@ -27,7 +27,11 @@ Let n reach 1 in k Terras steps, o of them odd. Each odd step multiplies by (3/2
 **Verified** here for every n < 2²⁸ (maximum at 993, as conjectured). Given the bound, the rest is two lines:
 
 - **At a fixed size L = log₂n**, the pair (k, o) must be an integer point with 0 ≤ k − o·log₂3 − L ≤ 0.3256. That is a strip of irrational slope cutting through the integer lattice: a cut-and-project set, the construction behind quasicrystals. Only 20.5% of all k are allowed, and by the three-gap theorem the gaps between allowed values are 3, 5 and 8 (that is 5, 8 and 13 steps of the original 3x+1 map).
-- **For two integers of the same size**, subtracting gives |Δk − Δo·log₂3| ≤ 0.3256. So Δk must be a comma number: 0, 3, 5, 8, 11, 13, 14, 16, 19, 22, 24, 27, 30, …
+- **For two integers a < b**, subtracting gives
+
+      −0.3256 − log₂(b/a) ≤ Δk − Δo·log₂3 ≤ 0.3256,    Δ = (value at a) − (value at b).
+
+  If the sizes are equal this is |Δk − Δo·log₂3| ≤ 0.3256, so Δk must be a comma number: 0, 3, 5, 8, 11, 13, 14, 16, 19, 22, 24, 27, 30, … A difference in size widens the tolerance by exactly that difference, on the lower side only.
 
 ## What the data shows — Verified, n < 2²⁸
 
@@ -48,9 +52,20 @@ Let n reach 1 in k Terras steps, o of them odd. Each odd step multiplies by (3/2
 | 11 | 7 | 18 | apotome 2187/2048 | −113.7 | 0.0179 |
 | 84 | 53 | 137 | Mercator's comma | −3.6 | 0.0175 |
 
-99.42% of all pairs differ by a comma number up to 174. The mass on every other difference below 174 is **exactly zero**. Given the bound this is forced for every pair, not only the sampled windows: no two integers below 2²⁸ whose sizes agree to within 1% differ by 1, 2, 4, 6, 7, 9, 10, 12, 15, 17 or 18 steps.
+99.42% of all pairs differ by a comma number up to 174. The mass on every other difference below 174 is **exactly zero** in these windows.
 
-**The detuning has a fixed shape.** The density of δ is lumpy, the same at every size (L¹ distance 0.006 between neighbouring octaves), with mean 0.221. 6.2% of integers have δ below 0.02 and none lie between 0.02 and 0.093: those 6.2% never pass through 5, and passing through 5 alone costs log₂(16/15) = 0.0931.
+**Every pair, not a sample — Verified exhaustively below 2²⁸** (`scripts/m04d_all_pairs.py`).
+
+| pairs a < b below 2²⁸ with | number of pairs | breaking the inequality above | differences that are not equal-size comma numbers |
+|---|---|---|---|
+| b ≤ 1.001·a | 3.6 × 10¹³ | none | 155 (17,412 pairs) |
+| b ≤ 1.01·a | 3.6 × 10¹⁴ | none | 6 (221 pairs), 78, 155, 162, 239, 246, 330 |
+
+The extra differences are the ones for which some number of fifths misses by a hair more than 0.3256: 155 steps against 98 fifths misses by 0.3263, so it needs sizes more than 0.054% apart; 6 steps against 4 fifths misses by 0.3399 and needs 0.996%. So within 1% no two integers below 2²⁸ differ by 1, 2, 4, 7, 9, 10, 12, 15, 17 or 18 steps, and they differ by 6 in exactly 221 pairs. In every one of those the larger number is 993·2^j, the number with the largest detuning, and the smaller is a number with almost none. The smallest case is 32,217,481 (82 steps) and 32,538,624 = 993·2¹⁵ (76 steps), 0.997% apart.
+
+(An earlier version of this note said that integers within 1% never differ by 6. That was wrong, and an independent review found the pair above. The inequality was right; I had dropped the size term from it.)
+
+**The detuning has a fixed shape.** The density of δ is lumpy, the same at every size (L¹ distance 0.006 between neighbouring octaves), with mean 0.221. 6.2% of integers have δ below 0.0146 and the rest have δ above 0.0931: those 6.2% never pass through 5, and passing through 5 alone costs log₂(16/15) = 0.0931. Below 2²⁸ the only integers in between are 21·2^j (δ = 0.0227) and 75·2^j (δ = 0.0163), which also miss 5. (An earlier version said there were none in between.)
 
 ## How tall each peak is — Verified, out of sample
 
@@ -60,7 +75,7 @@ Let n reach 1 in k Terras steps, o of them odd. Each odd step multiplies by (3/2
 
 **What was missing: the endgame.** Write D = 2o − k, the number of fifths minus the number of octaves. The detuning is made almost entirely by the last few odd numbers of an orbit, and those same last steps are part of D. So the two are tied together:
 
-- 6.2% of integers never pass through 5; their orbits end through 85 or 341 instead. They have δ below 0.02, and a D that is 7.3 below the average, which makes them about **30 steps quicker** than other integers of the same size.
+- 6.2% of integers never pass through 5; their orbits end through 85 or 341 instead. They have δ below 0.023, and a D that is 7.3 below the average, which makes them about **30 steps quicker** than other integers of the same size.
 - Over all integers the correlation between D and δ is 0.16. Across bands of δ the mean of D runs from 9 below the average to 5 above it (left panel; the spread of D is 11).
 
 **The corrected law.** From the identity above, log₂n = o·(2 − log₂3) − D − δ. So at a fixed size L, an integer D can occur with exactly one detuning,
@@ -114,11 +129,13 @@ This is a diffraction pattern, with one fundamental and its harmonics.
 
 **The −1 test.** For 3x−1 the argument is the same with flattening instead of sharpening. In the basin of the cycle {1} the commonest differences are 0, 19, 27, 65, 38, 84, 46, 57: the same comma numbers. The detuning ranges are [−0.170, 0], [−0.117, 0] and [−0.062, 0] in the basins of 1, of the 5-cycle and of the 17-cycle. **The comb is sign-blind. It says nothing about whether orbits reach 1; it describes those that do.**
 
-**The multiplier.** For 5x+1 an odd step is a major third instead of a fifth, and the comma is the diesis 128/125, by which three major thirds miss an octave. Among the 0.17% of n < 2²⁴ that reach 1 under 5x+1, same-size integers differ by 0, 21, 65, 44, 51, 116, 86, 72, 93 or 7 steps, all of them comma numbers of log₂5; the mass on every other difference is exactly zero, and on 19 it is zero. The comb belongs to the multiplier.
+**The multiplier.** For 5x+1 an odd step is a major third instead of a fifth, and the comma is the diesis 128/125, by which three major thirds miss an octave. Among the 0.17% of n < 2²⁴ that reach 1 under 5x+1, take pairs within 1.1% of each other in size. 43% have equal stopping times, and the commonest differences are 21, 65, 137, 44, 51, 202 and 116 steps (6.6%, 4.6%, 4.0%, 3.2%, 2.5%, 1.9% and 1.7% each way). Every difference that occurs, up to the largest, 390, is a comma number of log₂5; the mass on every other difference is exactly zero, and on 19 it is zero. The comb belongs to the multiplier.
+
+The 137 there is a coincidence worth knowing about: 5⁵⁹ is within 0.43% of 2¹³⁷. See [[Looking for 137]]. (The first version of the script stopped counting at 120 steps. That hid 17% of the pairs, the difference 137 among them, and overstated every other probability by a fifth. The independent review caught it.)
 
 ## What is new and what is not
 
-The residue and its conjectured bound are Roosendaal's (**Known**); Luo, arXiv:2506.23070, studies the weak form and the resulting relation between O and the stopping time; Ruggiero (2019); OEIS A304174. The comb is a two-line corollary of the bound. Three searches (same-size differences 5, 8, 13; Pythagorean comma and Collatz; cut-and-project or three-gap for stopping times) found no statement of it, of the comma numbers, of the laws for the heights or of the diffraction pattern. It may be folklore. Conditional on the bound it is **Proved here**; unconditionally it is **Verified** for n < 2²⁸.
+The residue and its conjectured bound are Roosendaal's (**Known**); Luo, arXiv:2506.23070, studies the weak form and the resulting relation between O and the stopping time; Ruggiero (2019); OEIS A304174. The comb is a two-line corollary of the bound. Three searches (same-size differences 5, 8, 13; Pythagorean comma and Collatz; cut-and-project or three-gap for stopping times) found no statement of it, of the comma numbers, of the laws for the heights or of the diffraction pattern. It may be folklore. Conditional on the bound it is **Proved here**; unconditionally it is **Verified** for n < 2²⁸, on every pair within 1% (see above).
 
 ## Reproduce
 
@@ -126,6 +143,7 @@ The residue and its conjectured bound are Roosendaal's (**Known**); Luo, arXiv:2
 .venv/bin/python research/orbits-as-scales/scripts/m04_comma_comb.py
 .venv/bin/python research/orbits-as-scales/scripts/m04b_multiplier_control.py
 .venv/bin/python research/orbits-as-scales/scripts/m04c_joint_law.py         # 20 seconds once the sieve exists
+.venv/bin/python research/orbits-as-scales/scripts/m04d_all_pairs.py         # every pair within 1%: four minutes on four cores
 ```
 
 ## Related

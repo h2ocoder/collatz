@@ -48,6 +48,7 @@ There is a history of this. Eddington argued that 1/α was exactly 136, and then
 - **It is the tightest almost-closed loop shorter than 791 steps** (the next record is 485 halvings and 306 triplings). See [[Closed Timelike Curves]].
 - **It is one of the commonest gaps between integers of the same size.** At 27 bits, 1.75% of pairs differ by exactly +137 steps and 1.75% by −137; that is the ninth commonest non-zero difference. See [[The Comma Comb]].
 - It is the only comma with 137 steps.
+- **A second 137, from a different map and for a different reason.** Under 5x+1 the commonest gaps between same-size integers are 21, 65 and then **137** steps (4.0% of pairs each way; [[The Comma Comb]], multiplier control). The cause is that 5⁵⁹ is within 0.43% of 2¹³⁷. This 137 counts steps of the shortcut map, the one above counts steps of the original 3x+1 map, and the two have nothing to do with each other. With two maps and two ways of counting steps there were four chances for a 137 to turn up, and it turned up twice. That is the look-elsewhere effect in miniature, and a reason to give the first one no weight either.
 
 The reason is that 53 is a denominator of a convergent of log₂(3/2): the same reason a 53-note keyboard plays nearly pure fifths. That the sum 84 + 53 lands on the integer part of 1/α is a coincidence of the same kind as 31 = 19 + 12 being a Mersenne prime.
 

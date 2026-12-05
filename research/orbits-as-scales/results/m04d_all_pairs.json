@@ -1,0 +1,213 @@
+{
+ "NB": 28,
+ "delta_max": 0.32555006939463205,
+ "pairs_start_at_b": 2,
+ "ratio_1.001": {
+  "pairs": 35992669997124,
+  "distinct_signed_differences": 393,
+  "violations_of_the_bound": [],
+  "differences_that_are_not_equal_size_commas": [
+   {
+    "k": 155,
+    "fifths": 98,
+    "k_minus_s_log2_3": -0.3263250706733061,
+    "pairs": 17412,
+    "needs_size_ratio_above": 1.000537334263605
+   }
+  ],
+  "allowed_by_the_wider_tolerance_but_absent": [],
+  "pair_counts_for_differences_1_to_18": {
+   "1": 0,
+   "2": 0,
+   "3": 551486204892,
+   "4": 0,
+   "5": 207249530931,
+   "6": 0,
+   "7": 0,
+   "8": 1788722889651,
+   "9": 0,
+   "10": 0,
+   "11": 1301291543881,
+   "12": 0,
+   "13": 17145972137,
+   "14": 297620701488,
+   "15": 0,
+   "16": 1179106948784,
+   "17": 0,
+   "18": 0
+  },
+  "absent_among_1_to_18": [
+   1,
+   2,
+   4,
+   6,
+   7,
+   9,
+   10,
+   12,
+   15,
+   17,
+   18
+  ]
+ },
+ "ratio_1.01": {
+  "pairs": 356720628346280,
+  "distinct_signed_differences": 409,
+  "violations_of_the_bound": [],
+  "differences_that_are_not_equal_size_commas": [
+   {
+    "k": -330,
+    "fifths": -208,
+    "k_minus_s_log2_3": -0.3277998499995647,
+    "pairs": 6417391,
+    "needs_size_ratio_above": 1.0015606456250084
+   },
+   {
+    "k": -246,
+    "fifths": -155,
+    "k_minus_s_log2_3": -0.3308123882208065,
+    "pairs": 123582664,
+    "needs_size_ratio_above": 1.0036542219055327
+   },
+   {
+    "k": -162,
+    "fifths": -102,
+    "k_minus_s_log2_3": -0.33382492644207673,
+    "pairs": 953268095,
+    "needs_size_ratio_above": 1.005752174417972
+   },
+   {
+    "k": -78,
+    "fifths": -49,
+    "k_minus_s_log2_3": -0.33683746466334696,
+    "pairs": 4850131216,
+    "needs_size_ratio_above": 1.0078545123100058
+   },
+   {
+    "k": 6,
+    "fifths": 4,
+    "k_minus_s_log2_3": -0.3398500028846243,
+    "pairs": 221,
+    "needs_size_ratio_above": 1.0099612447484592
+   },
+   {
+    "k": 155,
+    "fifths": 98,
+    "k_minus_s_log2_3": -0.3263250706733061,
+    "pairs": 727489527,
+    "needs_size_ratio_above": 1.000537334263605
+   },
+   {
+    "k": 239,
+    "fifths": 151,
+    "k_minus_s_log2_3": -0.3293376088945763,
+    "pairs": 5185240,
+    "needs_size_ratio_above": 1.002628771502042
+   }
+  ],
+  "allowed_by_the_wider_tolerance_but_absent": [
+   323,
+   407,
+   491
+  ],
+  "pair_counts_for_differences_1_to_18": {
+   "1": 0,
+   "2": 0,
+   "3": 5480862504068,
+   "4": 0,
+   "5": 3474586466097,
+   "6": 221,
+   "7": 0,
+   "8": 18208033878584,
+   "9": 0,
+   "10": 0,
+   "11": 15191658842861,
+   "12": 0,
+   "13": 994549707402,
+   "14": 3219528620882,
+   "15": 0,
+   "16": 10632716282515,
+   "17": 0,
+   "18": 0
+  },
+  "absent_among_1_to_18": [
+   1,
+   2,
+   4,
+   7,
+   9,
+   10,
+   12,
+   15,
+   17,
+   18
+  ]
+ },
+ "difference_6": {
+  "pairs_with_b_993_times_power_of_2": 221,
+  "pairs_in_all": 221,
+  "by_j": [
+   {
+    "j": 15,
+    "b": 32538624,
+    "pairs": 1,
+    "smallest_a": 32217481,
+    "largest_a": 32217481
+   },
+   {
+    "j": 16,
+    "b": 65077248,
+    "pairs": 14,
+    "smallest_a": 64433785,
+    "largest_a": 64435361
+   },
+   {
+    "j": 17,
+    "b": 130154496,
+    "pairs": 51,
+    "smallest_a": 128867353,
+    "largest_a": 128870723
+   },
+   {
+    "j": 18,
+    "b": 260308992,
+    "pairs": 155,
+    "smallest_a": 257734681,
+    "largest_a": 257741451
+   }
+  ],
+  "smallest_example": {
+   "a": 32217481,
+   "sigma_a": 82,
+   "odd_a": 36,
+   "b": 32538624,
+   "sigma_b": 76,
+   "odd_b": 32,
+   "b_over_a": 1.0099679735979359,
+   "delta_a": 9.61189895321013e-06,
+   "delta_b": 0.32555006939463027
+  },
+  "needs_size_ratio_above": 1.0099612447484592
+ },
+ "delta_max_checked": {
+  "max": 0.32555006939463205,
+  "argmax": 993,
+  "min": 0.0
+ },
+ "detuning_gap": {
+  "integers_with_delta_between_0.0146_and_0.0931": 46,
+  "their_odd_parts": {
+   "21": {
+    "count": 24,
+    "delta": 0.02272007650008323
+   },
+   "75": {
+    "count": 22,
+    "delta": 0.016293807340651334
+   }
+  },
+  "top_octave_share_below_0.0146": 0.06200265884399414,
+  "top_octave_smallest_delta_above_0.05": 0.09310940439148396,
+  "top_octave_largest_delta_below_0.05": 0.022720076500085895
+ }
+}

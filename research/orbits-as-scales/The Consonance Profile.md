@@ -51,7 +51,7 @@ Taken literally, with the octaves left in, no chord ever agrees: 4m, 6m and 9m n
 
 ## Why
 
-**The map's own twelfth is 3m + 1.** For odd m the orbit of m passes through (3m + 1)/2, which is also where 3m + 1 goes next. So σ(3m + 1) = σ(m), and the pure twelfth 3m is the neighbour of 3m + 1: **m and 3m have the same total stopping time exactly when the neighbours 3m and 3m + 1 do.** The consonance of the fifth is the question of whether two consecutive integers fall into step, which is the subject of [[Coalescence and the Pair Chain]]. [[The Fifth as a Pair Chain]] makes this quantitative: that note's Markov chain, started one tripling apart, predicts the "same σ" rows of both tables above from 48 bits up to within 0.01, with nothing fitted, and carries on to 16,384 bits. For smaller numbers it overestimates, by 0.02 to 0.03 at 24 to 32 bits and by up to 0.08 below 12 bits: the last steps of an orbit, among small numbers, are not fair coins.
+**The map's own twelfth is 3m + 1.** For odd m the orbit of m passes through (3m + 1)/2, which is also where 3m + 1 goes next. So σ(3m + 1) = σ(m), and the pure twelfth 3m is the neighbour of 3m + 1: **m and 3m have the same total stopping time exactly when the neighbours 3m and 3m + 1 do.** The consonance of the fifth is the question of whether two consecutive integers fall into step, which is the subject of [[Coalescence and the Pair Chain]]. [[The Fifth as a Pair Chain]] makes this quantitative: that note's Markov chain, started one tripling apart, predicts the "same σ" rows of both tables above from 64 bits up to within about 0.01, which is the sampling error of those tables, with nothing fitted. With the larger samples of that note the agreement is 0.010 at 64 bits and within 0.005 from 128 bits to 16,384 bits. For smaller numbers it overestimates, by 0.02 to 0.03 at 24 to 32 bits and by up to 0.08 below 12 bits: the last steps of an orbit, among small numbers, are not fair coins.
 
 - At 18 bits, 35.9% of the pairs (m, 3m) have fallen into step: from some step on the two orbits coincide, and they reach 1 together. For every one of them D(3m) = D(m) − 2 exactly.
 - The other 64.1% reach 1 at different times, and they are **anti-correlated**: −0.117. Before they merge, two neighbouring orbits tend to move in contrary motion.
@@ -62,6 +62,8 @@ Taken literally, with the octaves left in, no chord ever agrees: 4m, 6m and 9m n
     σ(a) − σ(b) − (O(a) − O(b))·log₂3 = log₂(a/b) + δ(a) − δ(b),
 
 and the last two terms lie between −0.326 and 0.326 (Roosendaal's bound, verified below 2²⁸). Equal stopping times therefore require log₂(a/b) to be within 0.326 of a multiple of log₂3. For a/b = 5 the nearest is 0.74 away and for 7 it is 0.36 away, so **m and 5m never have the same total stopping time, nor do m and 7m**; for 25 the distance is 0.11 and equality happens 1.2% of the time. In musical terms: two numbers can share a stopping time only if their interval is within about a major third of a stack of pure fifths.
+
+**What a third does instead.** [[The Comma Comb]] (*Two numbers an interval apart*) follows the same identity through for fifteen intervals and every difference, not only 0. A fifth apart, 2m and 3m never take equally long, and 39.6% of the time they differ by exactly one step. A major third apart, the commonest difference between 4m and 5m is 13 steps: the spelling of the third by eight fifths, which misses by the schisma. Against a control it is no commoner than chance would make it. The map hears stacks of fifths.
 
 ## Controls
 

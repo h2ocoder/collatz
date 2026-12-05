@@ -108,6 +108,7 @@ tr:last-child td { border-bottom: 0; }
     <svg id="comb" viewBox="0 0 1000 330" role="group" aria-label="Probability of each difference in total stopping time between integers of the same size"></svg>
     <p class="tip" id="tip3">Measured on integers between 2²⁷ and 2²⁸, in windows 0.1% wide. Grey ticks are the differences that never occur.</p>
   </div>
+  <p class="sub" style="margin-top:8px">The positions of the bars are exact. Their heights belong to windows 0.1% wide. Bring the two sizes closer and the bar at 0 grows, from 10% here to 19% for sizes within 0.001%, because closer pairs have more often merged into one orbit. The other bars shrink in step and keep their proportions.</p>
 
   <h2>A cycle is a tuning</h2>
   <p>Seven pure fifths overshoot four octaves by 113.7 cents. The cycle through −17 closes that gap: each of its seven odd numbers x shrinks its fifth by the factor 1 + 1/(3x), and the seven shrunken fifths fit four octaves exactly. That is what a tuning system does. The one cycle among positive numbers, 1 → 2 → 1, widens its single fifth by a fourth: a fifth plus a fourth is an octave.</p>
@@ -414,7 +415,7 @@ tr:last-child td { border-bottom: 0; }
         if (chosen) chosen.setAttribute("stroke", "none");
         chosen = bar; bar.setAttribute("stroke", "var(--ink)"); bar.setAttribute("stroke-width", 1.4);
         let t;
-        if (k === 0) t = "Same number of steps: " + (100 * p).toFixed(1) + "% of same-size pairs.";
+        if (k === 0) t = "Same number of steps: " + (100 * p).toFixed(1) + "% of pairs whose sizes agree to 0.1%. The closer the sizes, the taller this bar.";
         else t = k + " steps = " + s + " fifths against " + k + " octaves (" + (k + s) + " steps of 3x+1)" + (name ? ": " + name : "") + ". The fifths "
           + (cents < 0 ? "overshoot" : "fall short") + " by " + Math.abs(cents).toFixed(2) + " cents. " + (100 * p).toFixed(2) + "% of same-size pairs differ by +" + k + ", and as many by −" + k + ".";
         $("tip3").textContent = t;

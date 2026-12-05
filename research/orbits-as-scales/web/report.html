@@ -5,7 +5,7 @@
 /* Layout: one column to read top to bottom: the answer, the six findings with their figures, the hunches scored, then housekeeping. */
 :root {
   --bg: #f6f8fa; --surface: #ffffff; --ink: #14181d; --ink2: #5a6572; --line: #e2e6eb; --axis: #c2c8cf;
-  --accent: #257de0; --hot: #f47230; --wash: #eaf2fd; --paper: #ffffff;
+  --accent: #257de0; --hot: #f47230; --wash: #eaf2fd; --paper: #ffffff; --paperink: #5a6572;
   --good: #1a7f4b; --goodwash: #e6f4ec; --warnwash: #fdeee4;
   --display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -39,9 +39,15 @@ code { font-family: var(--mono); font-size: 0.86em; }
 .chip { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 999px; padding: 2px 9px; margin: 0 6px 8px 0; background: var(--wash); color: var(--accent); }
 .chip.good { background: var(--goodwash); color: var(--good); }
 .chip.warn { background: var(--warnwash); color: var(--hot); }
-.fig { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin: 12px 0 6px; }
+.fig { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin: 12px 0 6px; overflow-x: auto; }
 .fig img { display: block; width: 100%; height: auto; }
+/* The figures are three panels wide. On a phone they keep a readable size and slide sideways inside their own frame. */
+@media (max-width: 700px) {
+  .fig img { width: 860px; max-width: none; }
+  .fig::after { content: "Slide sideways to see the whole figure."; display: block; position: sticky; left: 0; padding-top: 6px; font-size: 0.78rem; color: var(--paperink); }
+}
 .cap { color: var(--ink2); font-size: 0.84rem; margin-bottom: 0; }
+.cap + p { margin-top: 14px; }
 .scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin: 10px 0 14px; }
 table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
 th { text-align: left; font-weight: 600; color: var(--ink2); padding: 8px 12px; border-bottom: 1px solid var(--line); }
@@ -55,10 +61,11 @@ td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numer
 <div class="wrap">
   <h1>Orbits as Scales</h1>
   <p class="lede">Overnight report, 5 December 2026. Your three prompts: the Sphere of Fifths and scales, closed timelike curves, and 1/137.</p>
+  <p class="lede">Updated after a second independent review. It reproduced every exact statement and corrected three summary claims, which are listed under "Things I got wrong on the way".</p>
 
   <div class="answer">
     <p><strong>The Collatz map plays two intervals.</strong> An odd step is a perfect fifth up, slightly sharp. An even step is an octave down. Taken literally, that sentence turns your hunches into exact statements, and it produced one result I had not seen before:</p>
-    <p><strong>Two integers of the same size can differ in total stopping time only by a comma</strong>: 19 steps (the Pythagorean comma), 38, 27, 46, 57, 8, and so on, and never by 1, 2, 4 or 7. That is the acoustic-peak structure you were reaching for with baryon acoustic oscillations. How often each difference occurs is predicted to 2% from smaller integers.</p>
+    <p><strong>Two integers of the same size can differ in total stopping time only by a comma</strong>: 19 steps (the Pythagorean comma), 38, 27, 46, 57, 8, and so on, and never by 1, 2, 4 or 7. That is the acoustic-peak structure you were reaching for with baryon acoustic oscillations. How often each difference occurs follows a scaling law: the pattern at three quarters of the size is the same pattern, two steps earlier.</p>
   </div>
   <div class="listen"><a href="https://claude.ai/artifact/MyqD7rZh1MEeLzvc3Y3M5n">Open Collatz in Fifths</a><span>Type a number and hear its orbit. Hear the commas, and the −17 cycle as a seven-note tuning.</span></div>
 
@@ -73,10 +80,15 @@ td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numer
     <p>The same comb appears for 3x − 1, and for 5x + 1 it moves to the commas of the major third. It is a property of the multiplier, and it says nothing about whether orbits reach 1.</p>
     <div class="fig"><img src="figs/m04_comma_comb.png" alt="Six panels: the lattice of allowed stopping times, the comb at one size, the differences between same-size integers, the detuning density, the collapse of peak heights onto one curve, and the diffraction pattern."></div>
     <p class="cap">Middle left: differences between same-size integers. Bottom right: the diffraction pattern, the counterpart of acoustic peaks.</p>
-    <p><strong>The heights are predictable.</strong> The comb at one size is a fixed two-dimensional density, of detuning against the surplus of fifths over octaves, sliced along a lattice. I measured that density on the 92 million integers between 2<sup>25.3</sup> and 2<sup>27</sup> and used it to predict the windows above 2<sup>27</sup>, which contain none of those integers. The heights of the 24 commonest peaks come out to 2.2% on average (worst 5%), and all seven diffraction peaks to within 0.003.</p>
-    <p>My first formula was 17% off, because it treated the detuning as independent of the number of fifths. They are tied together by the last few steps of an orbit. The clearest case: 6.2% of integers never pass through 5, and those are about 30 steps quicker than other integers of their size.</p>
-    <div class="fig"><img src="figs/m04c_joint_law.png" alt="Left: the joint density of detuning and fifths-minus-octaves, with the mean of the latter shifting from band to band. Middle: predicted against measured share of each stopping time in each window. Right: predicted over measured peak heights for the first formula and the corrected one."></div>
-    <p class="cap">Grey: the first formula. Blue: the corrected one, predicted from smaller integers.</p>
+    <p><strong>How tall each tooth is depends on what "same size" means.</strong> The positions of the teeth are exact. The heights are not fixed numbers. The closer two sizes are, the more often the two integers take exactly as long: near 2<sup>27</sup> it is 6.7% of pairs within 1% of each other, 9.5% within 0.1% and 18.6% within 0.001%. The same happens for 100-bit numbers that are 2<sup>50</sup> apart, so what counts is the ratio of the sizes, not the gap between them.</p>
+    <p>The reason is merging. Two numbers whose sizes differ by a fraction ε can have fallen into one orbit at any value up to about 1/ε, and each factor of ten in that value contributes about the same share of pairs. On 160,000 pairs of 100-bit numbers, every pair with equal stopping times had merged at the same step in both orbits, and no pair with unequal times shares a value above 100,000. The other teeth give up what the unison gains and keep their proportions.</p>
+    <div class="fig"><img src="figs/m04f_unison_and_window.png" alt="Left: the share of pairs with equal stopping time rises as the two sizes are brought closer, for integers near 2 to the 27, near 2 to the 24, and for 100-bit numbers. Middle: the other teeth as a share of the pairs that are not unisons stay level. Right: the first value two orbits share, by power of ten, for pairs with equal and with unequal stopping times."></div>
+    <p class="cap">Left: the closer the sizes, the more unisons. Right: for pairs 10<sup>−15</sup> apart, the value where two orbits first meet is spread over fifteen powers of ten when their stopping times are equal, and is always small when they are not.</p>
+    <p><strong>The heights obey a scaling law.</strong> Scale a window of integers down by 3/4. Its comb is the same comb, two steps earlier, and the heights of the common teeth agree to 0.8%. Each further factor of 3/4 adds another 0.8%, always in the same direction: the comb widens slowly as numbers grow, so a copy taken from smaller integers is a little too narrow. Using all integers between 0.18 and 0.75 of the size, the 24 commonest differences come out to 2.5% on average (worst 8%), and all seven diffraction peaks to within 0.003.</p>
+    <p>This is a law about how the comb changes with size. It does not derive the heights. And the two windows are not independent: a quarter of the integers in a window land in its 3/4 copy after two steps of the map.</p>
+    <p>My first formula was 14% off on the same peaks, because it treated the detuning as independent of the number of fifths. They are tied together by the last few steps of an orbit. The clearest case: 6.2% of integers never pass through 5, and those are about 30 steps quicker than other integers of their size.</p>
+    <div class="fig"><img src="figs/m04c_joint_law.png" alt="Left: the joint density of detuning and fifths-minus-octaves, with the mean of the latter shifting from band to band. Middle: predicted against measured share of each stopping time in each window. Right: predicted over measured height of each peak against the difference in steps, for the first formula, for smaller integers, and for one copy at three quarters of the size."></div>
+    <p class="cap">Right: predicted over measured, for each of the 47 commonest differences. Grey: the first formula. Blue: from integers 0.18 to 0.75 of the size. Green: from one copy at 0.75 of the size. The far peaks come out too low.</p>
   </div>
 
   <div class="finding">
@@ -101,13 +113,19 @@ td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numer
     <h3>3. Chords: the map hears fifths and octaves, and is deaf to thirds</h3>
     <p>Stopping times of p·m and q·m are correlated only when p/q is a power of 3. For 64-bit numbers the correlation is 0.39 for a ratio of 3, falling slowly along the chain of fifths to 0.10 at 3⁷; for ratios 5, 7, 15, 25 it is zero within error. The fifth strengthens with size, from 0.07 at 8 bits to 0.65 at 512 bits. An octave adds exactly one step, so chords are compared with their octaves removed. Two stacked fifths (4 : 6 : 9, reduced to m, 3m, 9m) share a stopping time 11.7% of the time; a major triad (4 : 5 : 6, reduced to m, 5m, 3m) never does. In fact, given the same bound on the detuning, m and 5m can never have the same total stopping time, and neither can m and 7m.</p>
     <div class="fig"><img src="figs/m03_consonance.png" alt="Consonance profile of the total stopping time over musical intervals."></div>
+    <p><strong>What a third does instead.</strong> Two numbers an interval apart sit on the same comb, slid along by the interval. Each tooth is then one way of spelling the interval with fifths and octaves, and the amount by which the spelling misses is a comma. I counted every pair below 2<sup>28</sup> for fifteen intervals.</p>
+    <p>A fifth apart, 2m and 3m never take equally long. 39.6% of the time they differ by exactly one step, which is m and 3m agreeing once the octave is allowed for. A major third apart, the commonest difference between 4m and 5m is 13 steps: eight fifths down, the spelling that misses the third by the schisma (2 cents). Next comes four fifths up, the Pythagorean third, which misses by the syntonic comma (21.5 cents). So the classical commas are the layout of the third's comb.</p>
+    <p>But the third's tallest tooth is no taller than it would be for two unrelated numbers of those sizes: 7.47% against 7.47% in the control. For stacks of fifths the tooth stands far above its control: 39.6% against 12.5% for one fifth, 23.6% against 12.2% for two. The map hears stacks of fifths. A small dependence is left over for the others, 0.3% of pairs for the major third and 1.0% for the harmonic seventh. For the seventh, half of it is that m and 7m share their low binary digits, which ties the first steps of their orbits together. That is an effect of the octave, not of the interval.</p>
+    <div class="fig"><img src="figs/m04e_interval_combs.png" alt="Left: the comb of a major third, differences in steps between 4m and 5m, with the tallest tooth at the schisma and the control as circles. Middle: the comb of a fifth, one tooth far above the control. Right: for fifteen intervals, the share of pairs on the tallest tooth against the control."></div>
+    <p class="cap">Left: a major third apart. Circles are the control, with 5m replaced by 5 times another number the size of m. Middle: a fifth apart. Right: only stacks of fifths stand above their control.</p>
   </div>
 
   <div class="finding">
     <span class="chip good">Verified to 16,384 bits</span><span class="chip">Reduction proved</span><span class="chip warn">Limit law conjectured</span>
     <h3>4. The fifth, predicted with nothing fitted</h3>
     <p>How often do m and 3m reach 1 in exactly the same number of steps? This turned out to be the pair chain from the Hilbert night, started one tripling apart instead of one unit apart. If m leaves remainder 3 on division by 4, then after two steps m and 3m have become neighbours: 9t + 8 and 9t + 7. The earliest they can fall into step is after five steps, as 23 and 69 do at 20.</p>
-    <p>That one Markov chain gives the answer at every size, to within 0.009: <strong>51% of 64-bit integers, 76% of 512-bit integers and 95% of 16,384-bit integers take exactly as many steps as their triple.</strong> Started two, three, … seven triplings apart it gives the ratios 9, 27, … 2187 as well. The share that disagree falls like 6.3/√bits once numbers pass about 4,000 bits. That is the slow weakening with scale in finding 6, followed thirty times further.</p>
+    <p>That one Markov chain gives the answer from 128 bits to 16,384 bits to within 0.007: <strong>51% of 64-bit integers, 75% of 512-bit integers and 95% of 16,384-bit integers take exactly as many steps as their triple.</strong> Started two, three, … seven triplings apart it gives the ratios 9, 27, … 2187 as well. The share that disagree falls like 6.4/√bits once numbers pass 4,000 to 8,000 bits. That is the slow weakening with scale in finding 6, followed thirty times further.</p>
+    <p>For small numbers the chain is slightly optimistic: at 64 bits it says 52.1% agree and 51.1% do (400,000 integers). Most of that is because the race between the two orbits ends when the first of them reaches 1, about 21 steps before the average orbit does. How much belongs to the last few steps, where numbers are small and stop behaving like coin flips, is not settled.</p>
     <div class="fig"><img src="figs/m07_fifth_chain.png" alt="Left: share of m whose total stopping time differs from that of 3m, against size, with the chain's prediction. Middle: the chain of fifths at 64 bits, measured and predicted. Right: the unmerged share times the square root of the number of steps levels off."></div>
     <p class="cap">Left: dots are random integers, the line is the chain. Right: the square-root law takes over only for very large numbers.</p>
   </div>
@@ -129,7 +147,7 @@ td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numer
     <p>A second 137 turned up where I was not looking. Under 5x + 1 the third commonest gap between same-size integers is 137 steps, because 5⁵⁹ is within 0.43% of 2¹³⁷. It is unrelated to the first. Two 137s from four places to look is a fair measure of how little either one means.</p>
     <p>The most striking coincidence I found is 137 + (46 − 29·log₂3) = 137.036087, against 137.035999 measured. I do not think it means anything: it is 4,200 measurement uncertainties away, a formula of that family matches a random target as well about one time in eight, and I chose the family after seeing 137.</p>
     <div class="fig"><img src="figs/m06_alpha_search.png" alt="Controls for the 1/137 search, where 137 appears in the comb, and what weakens with scale."></div>
-    <p class="cap">Right: what does weaken with scale. The share of pairs (m, 3m) that reach 1 at different times falls like (bits)<sup>−0.29</sup> up to 512 bits. Finding 4 follows it to 16,384 bits, where it has become 6.3/√bits.</p>
+    <p class="cap">Right: what does weaken with scale. The share of pairs (m, 3m) that reach 1 at different times falls like (bits)<sup>−0.29</sup> up to 512 bits. Finding 4 follows it to 16,384 bits, where it has become 6.4/√bits.</p>
   </div>
 
   <h2>Your hunches, scored</h2>
@@ -151,25 +169,31 @@ td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numer
   <h2>Things I got wrong on the way</h2>
   <ul>
     <li>I predicted a correlation near 0.5 for the fifth at 18 bits. It is 0.23: pairs that have not merged move in contrary motion and pull it down.</li>
-    <li>My first formula for the heights of the comb's peaks was 17% off. It assumed the detuning was independent of the number of fifths. With the two taken together the error is 2%.</li>
+    <li>My first formula for the heights of the comb's peaks was 14% off on the 24 commonest. It assumed the detuning was independent of the number of fifths. With the two taken together the error is 2.5%.</li>
     <li>I explained a shortfall in the predicted diffraction peaks by contamination from neighbouring peaks. That was wrong: the formula computed the wrong average. The corrected law gets all seven.</li>
     <li>I reported the slope −0.29 for the weakening and called −1/2 a conjecture for "thousands of bits". The slope does reach −0.49, but only beyond 4,000 bits.</li>
     <li>Jackknife error bars in the consonance experiment were far too small, because small orbits merge. The independent 64-bit samples are the ones to trust; the note says so.</li>
     <li>A first control for the multiplier returned only noise and was replaced by the 5x + 1 experiment.</li>
     <li>Four errors were caught by the independent review, and are corrected. I had written that integers within 1% of each other never differ by 6 steps; 32,217,481 and 32,538,624 do, and 220 other pairs. I had dropped the size term from my own inequality. I gave the 11.7% for the chord 4 : 6 : 9 without saying the octaves had been removed. I said no integer has a detuning between 0.02 and 0.093; the numbers 21·2<sup>j</sup> do. And the 5x + 1 control stopped counting at 120 steps, which hid a sixth of the pairs.</li>
+    <li>I gave the heights of the comb's teeth as if they were fixed numbers. They depend on how strictly "same size" is meant: the unison runs from 7% to 19% of pairs. I found this late, while checking a control.</li>
+    <li>Three more errors were caught by the second review, and are corrected. I wrote that the 24 commonest peaks are predicted to 2.2%. Those were the 24 commonest differences of at most 95 steps, because the script stopped there, and the three it left out are among the worst predicted. On the true 24 it is 2.5%, worst 8%. I put the pair chain's bias at 64 bits at 0.008 and explained half of it with a figure that came from nothing; it is 0.010, measured now on 400,000 integers. And I quoted four percentages that the script never produced; they came from a scratch run. A fourth error was in the notes only: a check I had called out of sample used a range that contains the windows themselves.</li>
+    <li>I stated the rule for two integers of different sizes with the wrong upper side. A difference in size shifts the allowed window; it does not only widen it. The second review pointed that out as well.</li>
     <li>The Sphere of Fifths' depth coordinate turned out to be a weak predictor of how even a tuning is (r = −0.18). The word's discrepancy does it (r = +0.92).</li>
   </ul>
 
   <h2>Where everything is</h2>
-  <p>Folder <code>research/orbits-as-scales/</code>: nine notes starting at <code>00 Index.md</code>, twelve scripts in <code>scripts/</code>, numbers and figures in <code>results/</code>, and the interactive page in <code>web/</code>.</p>
-  <p><strong>How far to trust it.</strong> A second agent recomputed findings 1, 2, 3, 5 and 6 with its own code. It ran out of usage allowance after 18 checks, before writing a report; I recovered its outputs and re-ran each discrepancy myself. It reproduced the counts, the tunings, the bounds, the control levels and the tables, and it caught the four errors listed above. Finding 4 and the peak-height prediction in finding 1 were written after the review began and have <strong>not</strong> been independently checked. Their own tests are out of sample, but nobody else has looked.</p>
+  <p>Folder <code>research/orbits-as-scales/</code>: nine notes starting at <code>00 Index.md</code>, fourteen scripts in <code>scripts/</code>, numbers and figures in <code>results/</code>, the interactive page in <code>web/</code>, and the second review with its own code in <code>review/</code>.</p>
+  <p><strong>How far to trust it.</strong> There were two reviews. Each was done by a second agent that recomputed the numbers with its own code and did not see my reasoning. The first covered findings 1, 2, 3, 5 and 6. It ran out of usage allowance after 18 checks, before writing a report; I recovered its outputs and re-ran each discrepancy myself. It reproduced the counts, the tunings, the bounds, the control levels and the tables, and caught four errors.</p>
+  <p>The second covered finding 4 and three parts of finding 1: the count over every pair, the heights, and the diffraction peaks. It reproduced every exact statement, including the count over all 357 trillion pairs from its own table of stopping times, and it caught the errors listed above. I recomputed each of its points before changing anything. Its report and code are in the folder.</p>
+  <p>Four pieces were written after the second review began and have <strong>not</strong> been independently checked: the chain of scales in finding 2, the splitting of tunings into dropping words, the comb of an interval in finding 3, and the growth of the unison in finding 1.</p>
   <p><strong>One thing needs you.</strong> The work is committed on the branch <code>claude/collatz-hilbert-trajectories-j986bg</code> in this session only. Pushing is still refused: Claude has no GitHub access to the repository. Reconnect GitHub in Claude's settings, or have the Claude GitHub App installed on the repository, and ask me to push. Until then I have sent you a git bundle of the branch as a file, so nothing is lost if this session ends.</p>
 
   <h2>Open questions</h2>
   <ul>
-    <li>Does the joint density of detuning and fifths settle to a limit as numbers grow? It drifts slowly between 2<sup>24</sup> and 2<sup>28</sup>.</li>
+    <li>The comb's heights follow a scaling law that drifts by 0.8% for each factor of 3/4 in size. Does the comb settle to a limit shape as numbers grow?</li>
+    <li>The share of pairs with equal stopping times keeps growing as two sizes are brought closer, over thirteen powers of ten. Does it grow without limit?</li>
     <li>Is the comb in the literature? Three searches found nothing, but it is two lines from a known bound.</li>
-    <li>The square-root law of the pair chain is measured, not proved. Its constants are 13.9 for a number and its triple and 11.3 for neighbours. Why those?</li>
+    <li>The square-root law of the pair chain is measured, not proved. Its constants are 14.0 for a number and its triple and 11.3 for neighbours. Why those?</li>
   </ul>
 
   <p class="foot">Labels used in the notes: Known, Proved here, Verified, Conjecture, Analogy, Numerology, Dead end. Sources: Roosendaal's 3x+1 pages; Luo, arXiv:2506.23070; Lagarias 1985 and 1990; Eliahou 1993; Winkler, arXiv:2609.22303; Carey and Clampitt 1989; Aaronson and Watrous, arXiv:0808.2669; sphereoffifths.com.</p>

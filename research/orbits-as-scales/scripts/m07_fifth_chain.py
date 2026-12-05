@@ -19,9 +19,14 @@ probability of this chain.  No parameter is fitted anywhere below.
   A. Exact: first-merge counts over all parity words up to 30 steps, starts (a, 0), a = 1, 2, 3,
      and the neighbour start (0, 1) as a check against the Hilbert thread.
   B. The chain simulated with exact integer states: survival curves S_a(j), a = 1 ... 7.
-  C. Real integers of 64 to 16384 bits: the share with sigma(3m) != sigma(m), against S_1(4.82 B).
+  C. Real integers of 32 to 16384 bits: the share with sigma(3m) != sigma(m), against S_1(4.82 B).
      The chain of fifths at 64 bits (ratios 3, 9, ..., 2187) against S_a(308).
+     Merging within 60 steps: it depends only on the low 60 bits of m, so it is one number
+     for every size from 61 bits up.
   D. The tail: S_1(j) sqrt(j) and the local exponent.
+
+Sample sizes were raised after the second independent review, which showed that several
+sentences of the note rested on noise.  About five minutes on four cores.
 
 Output: results/m07_fifth_chain.json, results/m07_fifth_chain.png
 """
@@ -48,13 +53,18 @@ plt = hstyle.plt
 HIL = mlib.ROOT.parent / "hilbert-trajectories" / "results"
 I_EXACT = 30
 GRID = [2, 3, 4, 6, 8, 12, 16, 20, 26, 32, 45, 60, 85, 116, 154, 231, 308, 463, 617, 925, 1234, 1850, 2467,
-        3700, 4934, 7400, 9869, 14800, 19737, 29600, 39475, 59200, 78950]
+        3700, 4934, 7400, 9869, 14800, 19737, 29600, 39475, 59200, 78950, 118400, 157900]
+SMALL = [32, 48]              # below the range of the main table: where the prediction is biased
 SIZES = [64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384]
-SAMPLES = {64: 24000, 128: 20000, 256: 12000, 512: 8000, 1024: 6000, 2048: 4000, 4096: 3000, 8192: 2000, 16384: 1200}
-JMAX1 = 78950                 # 16384 bits
-WALK1 = 6000                  # per process, start (1, 0)
-JMAXA = 2467                  # 512 bits
-WALKA = 5000                  # per process, starts (a, 0), a = 2 ... 7
+SAMPLES = {32: 400000, 48: 400000, 64: 400000, 128: 200000, 256: 100000, 512: 50000, 1024: 24000, 2048: 12000,
+           4096: 8000, 8192: 4000, 16384: 2400}
+JMAX1 = 157900                # 32768 bits
+WALK_LONG = 160000            # start (1, 0), to JMAX1
+JSHORT = 2467                 # 512 bits
+WALK_SHORT = 400000           # start (1, 0), to JSHORT
+WALK_60 = 2000000             # start (1, 0), to 60 steps
+JMAXA = 617                   # 128 bits
+WALKA = 100000                # starts (a, 0), a = 2 ... 7: to JSHORT for a = 2, 3 and to JMAXA beyond
 
 
 # ------------------------------------------------------------------ A exact enumeration
@@ -177,21 +187,27 @@ def chain_times(args):
     return a, times
 
 
-def survival(times, grid):
-    n = times.size
+def survival(runs, grid):
+    """runs: list of (first-merge times, last step simulated).  For each step j, the share not merged
+    by step j among all walks that were run at least that far: (share, standard error, walks)."""
     out = {}
     for j in grid:
-        s = float(((times < 0) | (times > j)).mean())
-        out[j] = (s, math.sqrt(max(s * (1 - s), 1e-12) / n))
+        tt = np.concatenate([t for t, jm in runs if jm >= j])
+        s = float(((tt < 0) | (tt > j)).mean())
+        out[j] = (s, math.sqrt(max(s * (1 - s), 1e-12) / tt.size), int(tt.size))
     return out
 
 
 # ------------------------------------------------------------------ C real integers
 def integer_pairs(args):
-    bits, mult, count, seed = args
+    """Random B-bit m.  Counts the pairs (m, mult*m) that fall into step, and those that do so within 60
+    steps.  With full=True also sums the number of steps until the first of the two orbits reaches 1,
+    which is how long the pair's race lasts."""
+    bits, mult, count, seed, full = args
     rnd = random.Random(seed)
     same = 0
     early = 0
+    race = 0
     for _ in range(count):
         m = rnd.getrandbits(bits - 1) | (1 << (bits - 1))
         x, y = m, mult * m
@@ -204,8 +220,13 @@ def integer_pairs(args):
                 same += 1
                 if j <= 60:
                     early += 1
+                if full:
+                    while x != 1:
+                        x = (3 * x + 1) >> 1 if x & 1 else x >> 1
+                        j += 1
                 break
-    return bits, mult, count, same, early
+        race += j
+    return bits, mult, count, same, early, race if full else -1
 
 
 if __name__ == "__main__":
@@ -245,46 +266,50 @@ if __name__ == "__main__":
     print(f"   [A done, {time.time() - t0:.0f} s]", flush=True)
 
     # ---- B
-    jobs = [(1, WALK1, JMAX1, 11 + k) for k in range(4)]
+    jobs = [(1, WALK_LONG // 8, JMAX1, 11 + k) for k in range(8)]
+    jobs += [(1, WALK_SHORT // 8, JSHORT, 40 + k) for k in range(8)]
+    jobs += [(1, WALK_60 // 8, 60, 70 + k) for k in range(8)]
     for a in range(2, 8):
-        jobs += [(a, WALKA, JMAXA, 100 * a + k) for k in range(4)]
+        jobs += [(a, WALKA // 4, JSHORT if a <= 3 else JMAXA, 100 * a + k) for k in range(4)]
     with Pool(4) as pool:
         res = pool.map(chain_times, jobs, chunksize=1)
-    surv = {}
-    for a in range(1, 8):
-        tms = np.concatenate([r[1] for r in res if r[0] == a])
-        surv[a] = survival(tms, [j for j in GRID if j <= (JMAX1 if a == 1 else JMAXA)])
-        surv[a]["n"] = int(tms.size)
+    runs = {a: [] for a in range(1, 8)}
+    for (a, _, jm, _), (_, tms) in zip(jobs, res):
+        runs[a].append((tms, jm))
+    surv = {a: survival(runs[a], [j for j in GRID if j <= max(jm for _, jm in runs[a])]) for a in runs}
     for a in (1, 2, 3):                       # the simulation reproduces the exact values
         f = first_merge_counts(a, 0, I_EXACT)
         dens = np.cumsum(f / 2.0 ** np.arange(I_EXACT + 1))
         for i in (8, 16, 26):
-            s, se = surv[a][i]
-            assert abs((1 - dens[i]) - s) < 5 * se + 1e-9, (a, i, 1 - dens[i], s, se)
-    J["chain_survival"] = {str(a): {"walkers": surv[a]["n"],
-                                    "not_merged_by_step": {str(j): surv[a][j][0] for j in surv[a] if j != "n"},
-                                    "standard_error": {str(j): surv[a][j][1] for j in surv[a] if j != "n"}}
+            sv, se, _ = surv[a][i]
+            assert abs((1 - dens[i]) - sv) < 5 * se + 1e-9, (a, i, 1 - dens[i], sv, se)
+    J["chain_survival"] = {str(a): {"walks_by_step": {str(j): surv[a][j][2] for j in surv[a]},
+                                    "not_merged_by_step": {str(j): surv[a][j][0] for j in surv[a]},
+                                    "standard_error": {str(j): surv[a][j][1] for j in surv[a]}}
                            for a in surv}
-    print("chain, start (1,0): not merged by step:",
-          {j: round(surv[1][j][0], 4) for j in (8, 32, 116, 308, 617, 2467, 9869, 19737, 39475, 78950)})
+    print("chain, start (1,0): not merged by step (standard error, walks):",
+          {j: (round(surv[1][j][0], 4), round(surv[1][j][1], 4), surv[1][j][2]) for j in (60, 154, 231, 308, 617, 2467, 9869, 19737, 39475, 78950, 157900)})
     print(f"   [B done, {time.time() - t0:.0f} s]", flush=True)
 
     def chain_at(a, j):
-        js = np.array(sorted(k for k in surv[a] if k != "n"), dtype=float)
+        js = np.array(sorted(surv[a]), dtype=float)
         ss = np.array([surv[a][int(k)][0] for k in js])
         return float(np.exp(np.interp(math.log(j), np.log(js), np.log(ss))))
 
+    def chain_se_at(a, j):
+        js = sorted(surv[a])
+        return surv[a][min(js, key=lambda k: abs(math.log(k / j)))][1]
+
     # ---- C
     jobs = []
-    for b in SIZES:
-        per = SAMPLES[b] // 4
-        jobs += [(b, 3, per, 1000 * b + k) for k in range(4)]
+    for b in SMALL + SIZES:
+        jobs += [(b, 3, SAMPLES[b] // 8, 1000 * b + k, b <= 256) for k in range(8)]
     for a in range(2, 8):
-        jobs += [(64, 3 ** a, 5000, 77 * a + k) for k in range(4)]
+        jobs += [(64, 3 ** a, 25000, 77 * a + k, False) for k in range(4)]
     for b in (256, 512):
         for a in (2, 3):
-            jobs += [(b, 3 ** a, 1500, 13 * b + 5 * a + k) for k in range(4)]
-    jobs.sort(key=lambda t: -t[0])
+            jobs += [(b, 3 ** a, 5000, 13 * b + 5 * a + k, False) for k in range(4)]
+    jobs.sort(key=lambda t: -t[0] * t[0] * t[2])
     with Pool(4) as pool:
         res = pool.map(integer_pairs, jobs, chunksize=1)
     rows = []
@@ -295,31 +320,61 @@ if __name__ == "__main__":
         early = sum(r[4] for r in rr)
         a = round(math.log(mult, 3))
         p = 1 - same / n
-        rows.append({"bits": b, "ratio": mult, "fifths": a, "samples": n, "share_different": p,
-                     "standard_error": math.sqrt(p * (1 - p) / n), "share_merged_within_60_steps": early / n,
-                     "chain_at_4.82_bits": chain_at(a, MU * b), "chain_within_60_steps": 1 - chain_at(a, 60)})
+        row = {"bits": b, "ratio": mult, "fifths": a, "samples": n, "share_different": p,
+               "standard_error": math.sqrt(p * (1 - p) / n), "share_merged_within_60_steps": early / n,
+               "chain_at_4.82_bits": chain_at(a, MU * b), "chain_standard_error": chain_se_at(a, MU * b)}
+        row["gap"] = p - row["chain_at_4.82_bits"]
+        row["gap_standard_error"] = math.hypot(row["standard_error"], row["chain_standard_error"])
+        if rr[0][5] >= 0:                       # how long the race lasts: until the first of the two orbits reaches 1
+            race = sum(r[5] for r in rr) / n
+            row["mean_steps_until_the_first_orbit_reaches_1"] = race
+            row["chain_at_that_step"] = chain_at(a, race)
+        rows.append(row)
     J["integers"] = rows
     print("real integers, share with sigma(3^a m) != sigma(m), against the chain at 4.82 x bits steps:")
     for r in rows:
-        z = (r["share_different"] - r["chain_at_4.82_bits"]) / r["standard_error"]
+        extra = ""
+        if "chain_at_that_step" in r:
+            extra = (f"   race ends after {r['mean_steps_until_the_first_orbit_reaches_1']:.1f} steps on average "
+                     f"({MU * r['bits'] - r['mean_steps_until_the_first_orbit_reaches_1']:.1f} before 4.82 x bits); chain there {r['chain_at_that_step']:.4f}")
         print(f"   {r['bits']:6d} bits  ratio 3^{r['fifths']}  n={r['samples']:6d}  measured {r['share_different']:.4f} "
-              f"+- {r['standard_error']:.4f}   chain {r['chain_at_4.82_bits']:.4f}   ({z:+.1f} se)   "
-              f"merged within 60 steps {r['share_merged_within_60_steps']:.4f} (chain {r['chain_within_60_steps']:.4f})")
+              f"+- {r['standard_error']:.4f}   chain {r['chain_at_4.82_bits']:.4f} +- {r['chain_standard_error']:.4f}   "
+              f"gap {r['gap']:+.4f} +- {r['gap_standard_error']:.4f}" + extra)
     fifth = [r for r in rows if r["fifths"] == 1]
-    J["max_abs_gap_fifth"] = max(abs(r["share_different"] - r["chain_at_4.82_bits"]) for r in fifth)
+    main = [r for r in fifth if r["bits"] >= 64]
+    J["max_abs_gap_fifth_from_64_bits"] = max(abs(r["gap"]) for r in main)
+    # merging within 60 steps is decided by the low 60 bits of m: one number for every size from 61 bits up
+    big = [r for r in rows if r["fifths"] == 1 and r["bits"] >= 64]
+    n60 = sum(r["samples"] for r in big)
+    p60 = sum(r["share_merged_within_60_steps"] * r["samples"] for r in big) / n60
+    c60, c60se, c60n = surv[1][60]
+    J["merged_within_60_steps"] = {
+        "chain": {"share": 1 - c60, "standard_error": c60se, "walks": c60n},
+        "integers_all_sizes_from_64_bits": {"share": p60, "standard_error": math.sqrt(p60 * (1 - p60) / n60), "samples": n60},
+        "integers_by_size": {str(r["bits"]): {"share": r["share_merged_within_60_steps"], "samples": r["samples"],
+                                              "standard_error": math.sqrt(r["share_merged_within_60_steps"] * (1 - r["share_merged_within_60_steps"]) / r["samples"])}
+                             for r in big}}
+    print(f"merged within 60 steps: chain {100 * (1 - c60):.2f}% +- {100 * c60se:.2f} ({c60n} walks); integers of 64 bits and more, pooled "
+          f"{100 * p60:.2f}% +- {100 * math.sqrt(p60 * (1 - p60) / n60):.2f} ({n60} samples); by size: "
+          + ", ".join(f"{r['bits']}: {100 * r['share_merged_within_60_steps']:.2f}" for r in big))
     print(f"   [C done, {time.time() - t0:.0f} s]", flush=True)
 
     # ---- D the tail
     js = np.array([j for j in GRID if j >= 116], dtype=float)
     ss = np.array([surv[1][int(j)][0] for j in js])
-    tail = {"S_sqrt_j": {str(int(j)): float(s * math.sqrt(j)) for j, s in zip(js, ss)}}
+    tail = {"S_sqrt_j": {str(int(j)): float(sv * math.sqrt(j)) for j, sv in zip(js, ss)},
+            "S_sqrt_j_standard_error": {str(int(j)): float(surv[1][int(j)][1] * math.sqrt(j)) for j in js}}
     fits = {}
-    for lo, hi in ((116, 2467), (2467, 19737), (9869, 78950), (19737, 78950)):
+    for lo, hi in ((116, 2467), (2467, 19737), (19737, 78950), (39475, 157900)):
         sel = (js >= lo) & (js <= hi)
         slope = float(np.polyfit(np.log(js[sel]), np.log(ss[sel]), 1)[0])
-        fits[f"{lo}-{hi}"] = {"bits": [round(lo / MU), round(hi / MU)], "exponent": slope}
+        # error of the two-point slope, from the standard errors at the two ends (same walks: an upper bound)
+        e = math.hypot(surv[1][lo][1] / surv[1][lo][0], surv[1][hi][1] / surv[1][hi][0]) / math.log(hi / lo)
+        fits[f"{lo}-{hi}"] = {"bits": [round(lo / MU), round(hi / MU)], "exponent": slope, "standard_error_at_most": e}
     tail["local_exponents"] = fits
-    tail["constant_S_sqrt_j_at_largest_steps"] = float(np.mean([s * math.sqrt(j) for j, s in zip(js, ss) if j >= 29600]))
+    last = [j for j in js if j >= 78950]
+    tail["constant_S_sqrt_j_at_largest_steps"] = float(np.mean([surv[1][int(j)][0] * math.sqrt(j) for j in last]))
+    tail["constant_standard_error"] = float(max(surv[1][int(j)][1] * math.sqrt(j) for j in last))
     try:
         nb = json.loads((HIL / "h05b_pair_chain_tail_long.json").read_text())["survival_not_merged_by_step"]
         tail["neighbour_chain_S_sqrt_j"] = {k: v * math.sqrt(int(k)) for k, v in nb.items() if int(k) >= 1000}
@@ -328,8 +383,9 @@ if __name__ == "__main__":
         nb, nbc = None, None
     J["tail"] = tail
     print("tail of the fifth's chain: S sqrt(j) =", {k: round(v, 2) for k, v in tail["S_sqrt_j"].items()})
-    print("   local exponents:", {k: round(v["exponent"], 3) for k, v in fits.items()},
-          " constant:", round(tail["constant_S_sqrt_j_at_largest_steps"], 2))
+    print("   standard errors:", {k: round(v, 2) for k, v in tail["S_sqrt_j_standard_error"].items() if int(k) >= 2467})
+    print("   local exponents:", {k: (round(v["exponent"], 3), round(v["standard_error_at_most"], 3)) for k, v in fits.items()},
+          " constant:", round(tail["constant_S_sqrt_j_at_largest_steps"], 2), "+-", round(tail["constant_standard_error"], 2))
     J["seconds"] = time.time() - t0
     mlib.save_json("m07_fifth_chain", J)
 
@@ -342,7 +398,7 @@ if __name__ == "__main__":
     ax.plot(jj / MU, [surv[1][int(j)][0] for j in jj], "-", color=hstyle.INK2, lw=1.2,
             label="pair chain started at (1, 0), at 4.82 × bits steps")
     c1 = tail["constant_S_sqrt_j_at_largest_steps"]
-    bb = np.array([1500.0, 30000.0])
+    bb = np.array([3000.0, 36000.0])
     ax.plot(bb, c1 / np.sqrt(MU * bb), "--", color=hstyle.INK2, lw=0.9, label=f"{c1:.1f} / √steps")
     ax.errorbar([r["bits"] for r in fifth], [r["share_different"] for r in fifth],
                 yerr=[2 * r["standard_error"] for r in fifth], fmt="o", color=hstyle.CAT[0], ms=5,
@@ -352,8 +408,8 @@ if __name__ == "__main__":
                 label="n and n+1, from the Hilbert thread")
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_xlim(20, 30000)
-    ax.set_ylim(0.04, 0.8)
+    ax.set_xlim(20, 40000)
+    ax.set_ylim(0.03, 0.8)
     ax.set_yticks([0.05, 0.1, 0.2, 0.4, 0.6])
     ax.set_yticklabels(["0.05", "0.1", "0.2", "0.4", "0.6"])
     ax.minorticks_off()

@@ -1,0 +1,470 @@
+<title>Collatz in Fifths</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an instrument on top (type a number, hear its orbit), then three things the instrument explains: scales, commas, tunings. */
+:root {
+  --bg: #f6f8fa; --surface: #ffffff; --ink: #14181d; --ink2: #5a6572; --line: #e2e6eb; --axis: #c2c8cf;
+  --accent: #257de0; --hot: #f47230; --wash: #eaf2fd;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1013; --surface: #161a1f; --ink: #eceff2; --ink2: #98a2ad; --line: #2a3037; --axis: #47505a;
+  --accent: #4a9af0; --hot: #f0803f; --wash: #16263a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d1013; --surface: #161a1f; --ink: #eceff2; --ink2: #98a2ad; --line: #2a3037; --axis: #47505a;
+  --accent: #4a9af0; --hot: #f0803f; --wash: #16263a; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-family: var(--display); font-weight: 600; font-size: 1.7rem; letter-spacing: -0.01em; margin: 0 0 6px; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.15rem; margin: 36px 0 6px; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 0.95rem; margin: 0 0 2px; }
+p { margin: 0 0 12px; max-width: 68ch; }
+.lede, .sub { color: var(--ink2); }
+.sub { font-size: 0.86rem; margin-bottom: 8px; }
+form { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; margin: 18px 0 14px; }
+.ctl { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.ctl label { font-size: 0.8rem; color: var(--ink2); }
+input[type="text"], select { font: 500 0.9rem var(--mono); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+select { font-family: var(--body); }
+#n { width: min(300px, 78vw); }
+button { font: 500 0.88rem var(--body); border-radius: 8px; padding: 8px 14px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.small { padding: 4px 10px; font-size: 0.8rem; }
+button:disabled { opacity: 0.5; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, rect:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 4px 0 10px; }
+.verdict { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 16px; margin-bottom: 18px; }
+.verdict.bad { border-left-color: var(--hot); }
+.verdict strong { font-family: var(--display); font-size: 1.05rem; }
+.verdict span { display: block; color: var(--ink2); font-size: 0.88rem; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 720px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 14px 8px; min-width: 0; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--body); font-size: 11px; fill: var(--ink2); }
+.wide { overflow-x: auto; }
+.wide svg { min-width: 680px; }
+.tip { font-family: var(--mono); font-size: 0.8rem; color: var(--ink2); min-height: 2.6em; margin: 6px 0 0; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-top: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.84rem; }
+th { text-align: right; font-weight: 600; color: var(--ink2); padding: 8px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 5px 12px; text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td.name, th.name { text-align: left; font-family: var(--body); }
+tr.wf td { background: var(--wash); }
+tr:last-child td { border-bottom: 0; }
+.key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: baseline; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.8rem; color: var(--ink2); margin: 0 0 6px; }
+.foot { margin-top: 30px; color: var(--ink2); font-size: 0.82rem; max-width: 80ch; }
+</style>
+
+<div class="wrap">
+  <h1>Every Collatz orbit is a melody of fifths and octaves</h1>
+  <p class="lede">An odd step multiplies by about 3/2, which is a perfect fifth up. An even step halves, which is an octave down. Type a number and listen to it fall to 1.</p>
+
+  <form id="f">
+    <div class="ctl"><label for="n">Starting number</label><input type="text" id="n" inputmode="numeric" autocomplete="off" value="27"></div>
+    <div class="ctl"><label for="mode">Sound</label>
+      <select id="mode"><option value="one">Fold into one octave: hear the scale build</option><option value="three">Three octaves: hear the leaps</option></select></div>
+    <div class="ctl"><label for="speed">Speed</label>
+      <select id="speed"><option value="4">4 notes a second</option><option value="7" selected>7 notes a second</option><option value="12">12 notes a second</option></select></div>
+    <button type="submit" class="primary" id="play">Play</button>
+    <button type="button" id="stop" disabled>Stop</button>
+  </form>
+
+  <div class="verdict" id="verdict" aria-live="polite"></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>The melody</h3>
+      <p class="sub">Height is pitch, log₂ of the value, in octaves. The dashed line is the starting pitch. The staircase is the lowest note so far: each step down ends a phrase, labelled with its dropping class where there is room.</p>
+      <div class="legend"><span><span class="key" style="background:var(--hot)"></span>next step is a fifth up</span><span><span class="key" style="background:var(--accent)"></span>next step is an octave down</span></div>
+      <svg id="mel" viewBox="0 0 520 300" role="img" aria-label="Pitch of the orbit against step number"></svg>
+      <p class="tip" id="tip"></p>
+    </div>
+    <div class="card">
+      <h3>The notes it sounds</h3>
+      <p class="sub">One turn of the dial is one octave. Each fifth adds a note, further out. Rings mark where pure fifths would land; the gap is the +1.</p>
+      <div class="legend"><span><span class="key" style="background:var(--hot)"></span>note reached by the orbit</span><span><span class="key" style="border:1.5px solid var(--ink2);box-sizing:border-box"></span>pure stack of fifths</span></div>
+      <svg id="dial" viewBox="0 0 520 300" role="img" aria-label="Pitch classes sounded by the orbit, on an octave dial"></svg>
+      <p class="tip" id="tip2"></p>
+    </div>
+  </div>
+
+  <h2>A dropping class is a scale</h2>
+  <p>A number's dropping class is the number of odd steps it takes before it first falls below where it started. Those odd steps are fifths, so the class with s of them sounds the scale of s + 1 notes made by stacking fifths. Every number in the class plays the same scale for the same number of steps and ends the same interval below its start. They differ only in the order of the ups and downs.</p>
+  <div class="scroll"><table id="classes">
+    <thead><tr><th>fifths s</th><th>steps</th><th>notes</th><th class="name">scale</th><th>ends below start by</th><th>orders</th><th>one integer in</th><th class="name">listen</th></tr></thead>
+    <tbody></tbody></table></div>
+  <p class="sub" style="margin-top:8px">Shaded rows have only two sizes of step between neighbouring notes: the pentatonic, diatonic and chromatic scales. "Orders" counts the ways to play the scale so that the melody stays above its first note until the last step.</p>
+  <p>An orbit is a chain of these scales. Each time the melody reaches a new lowest note, the stretch it has just played is the dropping word of the note that stretch began on: one of the scales in the table, or a lone octave down, which is class 0. For a large number picked at random the scales arrive like independent draws, with the odds in the "one integer in" column: a lone octave half the time, class 1 a quarter of the time, classes 2 and 3 one time in sixteen each. On average a phrase lasts about 3.5 steps and lands 870 cents below where it began.</p>
+
+  <h2>Two numbers of the same size differ only by a comma</h2>
+  <p>Take two integers whose sizes agree to within 0.1% and compare how many steps each needs to reach 1. The difference is never 1, 2, 4, 6 or 7. It is 0, or one of the bars below: a number of octaves that some number of fifths almost cancels. The tallest bars are the famous small intervals of tuning theory. Choose a bar to hear its comma: first one tone, then the other, then both.</p>
+  <div class="card wide">
+    <svg id="comb" viewBox="0 0 1000 330" role="group" aria-label="Probability of each difference in total stopping time between integers of the same size"></svg>
+    <p class="tip" id="tip3">Measured on integers between 2²⁷ and 2²⁸, in windows 0.1% wide. Grey ticks are the differences that never occur.</p>
+  </div>
+  <p class="sub" style="margin-top:8px">The positions of the bars are exact. Their heights belong to windows 0.1% wide. Bring the two sizes closer and the bar at 0 grows, from 10% here to 19% for sizes within 0.001%, because closer pairs have more often merged into one orbit. The other bars shrink in step and keep their proportions.</p>
+
+  <h2>A cycle is a tuning</h2>
+  <p>Seven pure fifths overshoot four octaves by 113.7 cents. The cycle through −17 closes that gap: each of its seven odd numbers x shrinks its fifth by the factor 1 + 1/(3x), and the seven shrunken fifths fit four octaves exactly. That is what a tuning system does. The one cycle among positive numbers, 1 → 2 → 1, widens its single fifth by a fourth: a fifth plus a fourth is an octave.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>The seven fifths of the −17 cycle</h3>
+      <p class="sub">Size of each fifth in cents, labelled by the odd number that tempers it.</p>
+      <svg id="temp" viewBox="0 0 520 260" role="img" aria-label="Sizes of the seven tempered fifths of the minus 17 cycle"></svg>
+    </div>
+    <div class="card">
+      <h3>Hear it as a seven-note scale</h3>
+      <p class="sub">Stack the seven fifths, fold the notes into one octave, and play them upward.</p>
+      <div class="row"><button type="button" id="t17">The −17 cycle's tuning</button><button type="button" id="t7">Seven equal steps</button><button type="button" id="tpy">Seven pure fifths</button></div>
+      <p class="tip" id="tip4">The cycle's scale is close to seven equal steps. Pure fifths give the familiar diatonic scale, which does not close.</p>
+    </div>
+  </div>
+
+  <p class="foot">The arithmetic on this page is exact; calling it music is an analogy. Orbits use the shortcut map: (3x + 1)/2 for odd x, x/2 for even x. The probabilities come from the integers between 2²⁷ and 2²⁸. None of this shows that every orbit reaches 1: the same statements hold for 3x − 1, which has other cycles. Notes and scripts: <code>research/orbits-as-scales</code> in the repository.</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const TH = Math.log2(3), FIFTH = TH - 1, NS = "http://www.w3.org/2000/svg";
+  const $ = id => document.getElementById(id);
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const frac = x => x - Math.floor(x);
+  const fmt = (x, d) => x.toFixed(d);
+
+  // ------------------------------------------------------------ audio
+  let ctx = null, master = null, token = 0, timer = null;
+  const live = new Set();
+  function audio() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0.2;
+      master.connect(ctx.destination);
+    }
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
+  }
+  function tone(freq, t, dur, vol) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "triangle";
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol === undefined ? 1 : vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + dur + 0.03);
+    live.add(o);
+    o.onended = () => live.delete(o);
+  }
+  function stopAll() {
+    token++;
+    if (timer) { clearInterval(timer); timer = null; }
+    live.forEach(o => { try { o.stop(); } catch (e) { /* already stopped */ } });
+    live.clear();
+    $("stop").disabled = true;
+  }
+  function playCents(list, base, step) {
+    const a = audio();
+    if (!a) return false;
+    stopAll();
+    const t0 = ctx.currentTime + 0.06;
+    list.forEach((c, i) => tone(base * Math.pow(2, c / 1200), t0 + i * step, step * 1.7));
+    return true;
+  }
+
+  // ------------------------------------------------------------ the orbit
+  let O = null;
+  function log2big(x) {
+    const b = x.toString(2).length;
+    if (b <= 53) return Math.log2(Number(x));
+    return b - 53 + Math.log2(Number(x >> BigInt(b - 53)));
+  }
+  function show(x) {
+    const s = x.toString();
+    return s.length <= 14 ? s : s.slice(0, 6) + "…" + s.slice(-3) + " (" + s.length + " digits)";
+  }
+  function compute(n) {
+    const xs = [n];
+    let x = n;
+    while (x !== 1n && xs.length <= 40000) { x = (x & 1n) ? (3n * x + 1n) / 2n : x / 2n; xs.push(x); }
+    const k = xs.length - 1, p = xs.map(log2big), odd = xs.map(v => (v & 1n) === 1n);
+    let o = 0, drop = -1, sdrop = 0;
+    const fifthIndex = [0];
+    // phrases: cut the orbit at each new lowest note. Each stretch is the dropping word of the note it starts on.
+    const phr = [], phraseAt = [];
+    let low = n, from = 0, since = 0;
+    for (let i = 0; i < k; i++) {
+      phraseAt.push(phr.length);
+      if (odd[i]) { o++; since++; }
+      fifthIndex.push(o);
+      if (drop < 0 && xs[i + 1] < n) { drop = i + 1; sdrop = o; }
+      if (xs[i + 1] < low) { low = xs[i + 1]; phr.push({ from, to: i + 1, s: since }); from = i + 1; since = 0; }
+    }
+    return { n, xs, p, odd, k, o, drop, sdrop, fifthIndex, phr, phraseAt, done: x === 1n, cents: 1200 * (k - o * TH - p[0]) };
+  }
+
+  function drawMelody() {
+    const svg = $("mel"), W = 520, H = 300, L = 38, R = 12, T = 12, B = 30;
+    svg.textContent = "";
+    const pmin = Math.min.apply(null, O.p), pmax = Math.max.apply(null, O.p), span = Math.max(pmax - pmin, 1);
+    const X = i => L + (W - L - R) * (O.k ? i / O.k : 0.5), Y = v => T + (H - T - B) * (1 - (v - pmin) / span);
+    const stepY = Math.max(1, Math.ceil(span / 6));
+    for (let v = Math.ceil(pmin); v <= pmax; v += stepY) {
+      el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: "var(--line)" }, svg);
+      el("text", { x: L - 6, y: Y(v) + 4, "text-anchor": "end" }, svg, String(v));
+    }
+    const stepX = Math.max(1, Math.round(O.k / 6 / 5) * 5 || 1);
+    for (let i = 0; i <= O.k; i += stepX) el("text", { x: X(i), y: H - B + 16, "text-anchor": "middle" }, svg, String(i));
+    el("text", { x: W - R, y: H - 2, "text-anchor": "end" }, svg, "step");
+    el("line", { x1: L, x2: W - R, y1: Y(O.p[0]), y2: Y(O.p[0]), stroke: "var(--ink2)", "stroke-dasharray": "4 4", "stroke-width": 1 }, svg);
+    // the floor: the lowest note so far. Each step down ends a phrase; wide phrases carry their dropping class.
+    O.floor = null;
+    if (O.phr.length) {
+      let f = "M" + X(0).toFixed(1) + " " + Y(O.p[0]).toFixed(1);
+      O.phr.forEach(q => { f += "H" + X(q.to).toFixed(1) + "V" + Y(O.p[q.to]).toFixed(1); });
+      el("path", { d: f, fill: "none", stroke: "var(--ink2)", "stroke-width": 1 }, svg);
+      O.phr.forEach(q => {
+        if (X(q.to) - X(q.from) >= 22)
+          el("text", { x: (X(q.from) + X(q.to)) / 2, y: Y(O.p[q.from]) + 13, "text-anchor": "middle", style: "fill:var(--ink);font-weight:600" }, svg, String(q.s));
+      });
+      O.floor = el("line", { x1: X(0), x2: X(O.phr[0].to), y1: Y(O.p[0]), y2: Y(O.p[0]), stroke: "var(--ink)", "stroke-width": 2.4, "stroke-linecap": "round" }, svg);
+    }
+    let d = "";
+    for (let i = 0; i <= O.k; i++) d += (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(O.p[i]).toFixed(1);
+    el("path", { d, fill: "none", stroke: "var(--axis)", "stroke-width": 1.2 }, svg);
+    if (O.k <= 420) for (let i = 0; i <= O.k; i++)
+      el("circle", { cx: X(i), cy: Y(O.p[i]), r: O.k > 150 ? 1.8 : 2.6, fill: i === O.k ? "var(--ink)" : O.odd[i] ? "var(--hot)" : "var(--accent)" }, svg);
+    O.cursor = el("circle", { cx: X(0), cy: Y(O.p[0]), r: 5.5, fill: "none", stroke: "var(--ink)", "stroke-width": 1.6 }, svg);
+    O.X = X; O.Y = Y;
+  }
+
+  const NAMES = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
+  function drawDial() {
+    const svg = $("dial"), cx = 260, cy = 150, R0 = 22, R1 = 112;
+    svg.textContent = "";
+    const pos = (pc, r) => { const a = 2 * Math.PI * pc - Math.PI / 2; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+    el("circle", { cx, cy, r: R1 + 6, fill: "none", stroke: "var(--line)" }, svg);
+    for (let i = 0; i < 12; i++) {
+      const a = pos(i / 12, R1 + 6), b = pos(i / 12, R1 + 11), t = pos(i / 12, R1 + 24);
+      el("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "var(--axis)" }, svg);
+      el("text", { x: t[0], y: t[1] + 4, "text-anchor": "middle" }, svg, NAMES[i]);
+    }
+    const rad = j => R0 + (R1 - R0) * (O.o ? j / O.o : 0);
+    const dots = [], lim = Math.min(O.o, 1500);
+    // note 0 is the start; note j is the value right after the j-th fifth
+    let j = 0;
+    const first = pos(0, rad(0));
+    dots.push(el("circle", { cx: first[0], cy: first[1], r: 3.4, fill: "var(--ink)" }, svg));
+    for (let i = 0; i < O.k && j < lim; i++) {
+      if (!O.odd[i]) continue;
+      j++;
+      const pure = frac(j * FIFTH), real = frac(O.p[i + 1] - O.p[0]);
+      const a = pos(pure, rad(j)), b = pos(real, rad(j));
+      if (O.o <= 220) {
+        el("circle", { cx: a[0], cy: a[1], r: 3, fill: "none", stroke: "var(--ink2)", "stroke-width": 0.9 }, svg);
+        if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 1.5) el("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "var(--hot)", "stroke-width": 0.9 }, svg);
+      }
+      dots.push(el("circle", { cx: b[0], cy: b[1], r: O.o > 220 ? 1.6 : 2.8, fill: "var(--hot)" }, svg));
+    }
+    O.dots = dots;
+    O.ring = el("circle", { cx: first[0], cy: first[1], r: 6.5, fill: "none", stroke: "var(--ink)", "stroke-width": 1.6 }, svg);
+    el("text", { x: 8, y: 14 }, svg, "names as if the start were C");
+    $("tip2").textContent = O.o + (O.o === 1 ? " fifth" : " fifths") + ", so " + (O.o + 1) + " notes. By the end the +1s have raised the pitch by " + fmt(O.cents, 1) + " cents in total.";
+  }
+
+  function cursor(i) {
+    if (!O || i > O.k) return;
+    O.cursor.setAttribute("cx", O.X(i)); O.cursor.setAttribute("cy", O.Y(O.p[i]));
+    const d = O.dots[Math.min(O.fifthIndex[i], O.dots.length - 1)];
+    O.ring.setAttribute("cx", d.getAttribute("cx")); O.ring.setAttribute("cy", d.getAttribute("cy"));
+    let t = "step " + i + ": " + show(O.xs[i]);
+    if (i < O.k) {
+      t += " → " + show(O.xs[i + 1]) + (O.odd[i]
+        ? ", a fifth up, sharp by " + fmt(1200 * (O.p[i + 1] - O.p[i] - FIFTH), 2) + " cents"
+        : ", an octave down");
+    } else t += ", the end";
+    // the phrase this step belongs to (the last note belongs to the last phrase)
+    const j = Math.min(i < O.k ? O.phraseAt[i] : O.phr.length - 1, O.phr.length - 1);
+    if (O.floor && j >= 0) {
+      const q = O.phr[j];
+      O.floor.setAttribute("x1", O.X(q.from)); O.floor.setAttribute("x2", O.X(q.to));
+      O.floor.setAttribute("y1", O.Y(O.p[q.from])); O.floor.setAttribute("y2", O.Y(O.p[q.from]));
+      if (O.phr.length > 1) t += " · phrase " + (j + 1) + " of " + O.phr.length + ", class " + q.s;
+    }
+    $("tip").textContent = t;
+  }
+
+  function load() {
+    const raw = $("n").value.replace(/[\s,_]/g, ""), v = $("verdict");
+    if (!/^[0-9]{1,300}$/.test(raw) || /^0+$/.test(raw)) {
+      v.className = "verdict bad";
+      v.innerHTML = "<strong>That is not a number I can play.</strong><span>Enter a positive whole number of up to 300 digits.</span>";
+      return false;
+    }
+    O = compute(BigInt(raw));
+    v.className = "verdict" + (O.done ? "" : " bad");
+    const head = show(O.n) + ": " + O.k + (O.k === 1 ? " step = " : " steps = ") + O.o + (O.o === 1 ? " fifth" : " fifths") + " up + " + (O.k - O.o) + (O.k - O.o === 1 ? " octave" : " octaves") + " down";
+    let sub, chain = "";
+    if (!O.done) sub = "Stopped after " + O.k + " steps without reaching 1. Try a smaller number.";
+    else if (O.k === 0) sub = "1 is where every melody ends. Try 27.";
+    else {
+      sub = "The +1s sharpen it by " + fmt(O.cents, 1) + " cents in all. " + (O.drop > 0
+        ? "It first falls below its start at step " + O.drop + ", after " + O.sdrop + (O.sdrop === 1 ? " fifth" : " fifths") + ": dropping class " + O.sdrop + ", a scale of " + (O.sdrop + 1) + (O.sdrop ? " notes." : " note.")
+        : "");
+      const cls = O.phr.map(q => q.s), SHOW = 30;
+      if (cls.length > 1) chain = "Then it does the same again from each new lowest note. The whole melody is a chain of " + cls.length + " scales, of classes "
+        + cls.slice(0, SHOW).join(" · ") + (cls.length > SHOW ? " · … and " + (cls.length - SHOW) + " more" : "") + ". Class 0 is a lone octave down.";
+    }
+    v.innerHTML = "<strong></strong><span></span><span></span>";
+    v.children[0].textContent = head; v.children[1].textContent = sub; v.children[2].textContent = chain;
+    drawMelody(); drawDial(); cursor(0);
+    return true;
+  }
+
+  function playOrbit() {
+    if (!load() || !O.k) return;
+    if (!audio()) { $("tip").textContent = "This browser has no Web Audio, so there is no sound. The pictures still work."; return; }
+    stopAll();
+    const my = ++token, rate = +$("speed").value, dt = 1 / rate, one = $("mode").value === "one", t0 = ctx.currentTime + 0.08;
+    const freq = i => {
+      const rel = O.p[i] - O.p[0];
+      return one ? 220 * Math.pow(2, frac(rel)) : 110 * Math.pow(2, ((rel % 3) + 3) % 3);
+    };
+    let i = 0;
+    $("stop").disabled = false;
+    timer = setInterval(() => {
+      if (my !== token) return;
+      while (i <= O.k && t0 + i * dt < ctx.currentTime + 0.35) {
+        tone(freq(i), t0 + i * dt, Math.max(dt * 1.6, 0.14));
+        const idx = i;
+        setTimeout(() => { if (my === token) cursor(idx); }, Math.max(0, (t0 + i * dt - ctx.currentTime) * 1000));
+        i++;
+      }
+      if (i > O.k) {
+        clearInterval(timer); timer = null;
+        setTimeout(() => { if (my === token) $("stop").disabled = true; }, Math.max(0, (t0 + O.k * dt - ctx.currentTime) * 1000 + 400));
+      }
+    }, 50);
+  }
+  $("f").addEventListener("submit", e => { e.preventDefault(); playOrbit(); });
+  $("stop").addEventListener("click", stopAll);
+  $("n").addEventListener("change", () => { stopAll(); load(); });
+
+  // ------------------------------------------------------------ classes
+  const ORDERS = [1, 1, 1, 2, 3, 7, 12, 30, 85, 173, 476, 961, 2652];
+  const SCALE = { 2: "a fifth", 5: "pentatonic", 7: "diatonic", 12: "chromatic" };
+  const tb = $("classes").tBodies[0];
+  for (let s = 1; s <= 12; s++) {
+    const k = Math.ceil(s * TH), notes = [];
+    for (let j = 0; j <= s; j++) notes.push(1200 * frac(j * FIFTH));
+    notes.sort((a, b) => a - b);
+    const gaps = new Set(notes.map((c, i) => Math.round(((i + 1 < notes.length ? notes[i + 1] : 1200) - c) * 10)));
+    const tr = document.createElement("tr");
+    if (gaps.size <= 2 && s > 1) tr.className = "wf";
+    const oneIn = Math.pow(2, k) / ORDERS[s];
+    const cells = [s, k, s + 1, SCALE[s + 1] || "", fmt(1200 * (k - s * TH), 1) + " cents", ORDERS[s].toLocaleString("en-US"), oneIn >= 100 ? fmt(oneIn, 1) : fmt(oneIn, 2)];
+    cells.forEach((c, i) => { const td = document.createElement("td"); if (i === 3) td.className = "name"; td.textContent = c; tr.appendChild(td); });
+    const td = document.createElement("td"), b = document.createElement("button");
+    td.className = "name"; b.type = "button"; b.className = "small"; b.textContent = "Play scale";
+    b.setAttribute("aria-label", "Play the scale of " + (s + 1) + " notes");
+    b.addEventListener("click", () => playCents(notes.concat([1200]), 261.63, 0.24));
+    td.appendChild(b); tr.appendChild(td); tb.appendChild(tr);
+  }
+
+  // ------------------------------------------------------------ the comb
+  // [k Terras steps, s fifths, comma in cents (2^k / 3^s), probability of +k (same for -k), name]
+  const COMB = [[0,0,0.0,0.09612,"unison"],[3,2,-203.91,0.00734,"whole tone 9/8"],[5,3,294.13,0.00284,"minor third 32/27"],[8,5,90.22,0.02455,"limma 256/243"],[11,7,-113.69,0.01791,"apotome 2187/2048"],[13,8,384.36,0.00022,""],[14,9,-317.6,0.00391,""],[16,10,180.45,0.01597,""],[19,12,-23.46,0.04123,"Pythagorean comma"],[22,14,-227.37,0.00339,""],[24,15,270.67,0.00462,""],[27,17,66.76,0.02953,""],[30,19,-137.15,0.01618,""],[32,20,360.9,0.00461,""],[33,21,-341.06,0.00077,""],[35,22,156.99,0.01121,""],[38,24,-46.92,0.03628,"two Pythagorean commas"],[41,26,-250.83,0.00082,""],[43,27,247.21,0.00349,""],[46,29,43.3,0.02719,""],[49,31,-160.61,0.00691,""],[51,32,337.44,0.00102,""],[52,33,-364.52,0.00116,""],[54,34,133.53,0.01275,""],[57,36,-70.38,0.02493,"three Pythagorean commas"],[60,38,-274.29,0.00066,""],[62,39,223.75,0.00586,""],[65,41,19.84,0.02115,"the comma of 41 fifths"],[68,43,-184.07,0.0039,""],[70,44,313.98,0.00331,""],[71,45,-387.98,0.0,""],[73,46,110.07,0.01454,""],[76,48,-93.84,0.01408,""],[79,50,-297.75,0.00046,""],[81,51,200.29,0.00306,""],[84,53,-3.62,0.01745,"Mercator's comma"],[87,55,-207.53,0.00038,""],[89,56,290.52,0.00448,""],[92,58,86.61,0.0075,""],[95,60,-117.3,0.00457,""],[97,61,380.74,0.00058,""],[98,62,-321.21,0.00027,""],[100,63,176.83,0.00398,""],[103,65,-27.08,0.01111,"Mercator plus Pythagorean"],[106,67,-230.99,0.00022,""],[108,68,267.06,0.00173,""],[111,70,63.15,0.00522,""],[114,72,-140.76,0.00166,""],[116,73,357.28,0.00062,""],[117,74,-344.67,0.00003,""],[119,75,153.37,0.00224,""],[122,77,-50.54,0.00513,""]];
+  (function drawComb() {
+    const svg = $("comb"), W = 1000, H = 330, L = 46, R = 14, T = 26, B = 40, KM = 124, PM = 0.1;
+    const X = k => L + (W - L - R) * k / KM, Y = p => T + (H - T - B) * (1 - p / PM), base = Y(0);
+    for (let p = 0; p <= 0.1001; p += 0.02) {
+      el("line", { x1: L, x2: W - R, y1: Y(p), y2: Y(p), stroke: "var(--line)" }, svg);
+      el("text", { x: L - 6, y: Y(p) + 4, "text-anchor": "end" }, svg, (100 * p).toFixed(0) + "%");
+    }
+    const allowed = new Set(COMB.map(r => r[0]));
+    for (let k = 0; k <= 122; k++) {
+      if (!allowed.has(k)) el("line", { x1: X(k), x2: X(k), y1: base + 2, y2: base + 7, stroke: "var(--axis)" }, svg);
+      if (k % 10 === 0) el("text", { x: X(k), y: base + 22, "text-anchor": "middle" }, svg, String(k));
+    }
+    el("text", { x: W - R, y: H - 4, "text-anchor": "end" }, svg, "difference in steps to reach 1");
+    const LABEL = { 0: "0", 8: "8", 11: "11", 19: "19", 27: "27", 38: "38", 46: "46", 57: "57", 65: "65", 84: "84 = 137 steps of 3x+1" };
+    let chosen = null;
+    COMB.forEach(r => {
+      const k = r[0], s = r[1], cents = r[2], p = r[3], name = r[4];
+      const hot = k === 84;
+      const bar = el("rect", { x: X(k) - 2.6, y: Y(p), width: 5.2, height: Math.max(base - Y(p), 1), fill: hot ? "var(--hot)" : "var(--accent)",
+        tabindex: 0, role: "button", style: "cursor:pointer",
+        "aria-label": "Difference of " + k + " steps: " + (100 * p).toFixed(2) + " percent. Play this comma." }, svg);
+      if (LABEL[k]) el("text", { x: X(k), y: Y(p) - 5, "text-anchor": k === 84 ? "start" : "middle", dx: k === 84 ? -4 : 0 }, svg, LABEL[k]);
+      const act = () => {
+        if (chosen) chosen.setAttribute("stroke", "none");
+        chosen = bar; bar.setAttribute("stroke", "var(--ink)"); bar.setAttribute("stroke-width", 1.4);
+        let t;
+        if (k === 0) t = "Same number of steps: " + (100 * p).toFixed(1) + "% of pairs whose sizes agree to 0.1%. The closer the sizes, the taller this bar.";
+        else t = k + " steps = " + s + " fifths against " + k + " octaves (" + (k + s) + " steps of 3x+1)" + (name ? ": " + name : "") + ". The fifths "
+          + (cents < 0 ? "overshoot" : "fall short") + " by " + Math.abs(cents).toFixed(2) + " cents. " + (100 * p).toFixed(2) + "% of same-size pairs differ by +" + k + ", and as many by −" + k + ".";
+        $("tip3").textContent = t;
+        const a = audio();
+        if (!a || k === 0) return;
+        stopAll();
+        const t0 = ctx.currentTime + 0.06, f1 = 330, f2 = 330 * Math.pow(2, Math.abs(cents) / 1200);
+        tone(f1, t0, 0.7); tone(f2, t0 + 0.75, 0.7); tone(f1, t0 + 1.6, 2.4, 0.6); tone(f2, t0 + 1.6, 2.4, 0.6);
+      };
+      bar.addEventListener("click", act);
+      bar.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); } });
+    });
+  })();
+
+  // ------------------------------------------------------------ the -17 cycle as a tuning
+  const X17 = [-17, -25, -37, -55, -41, -61, -91];
+  const F17 = X17.map(x => 1200 * Math.log2(1.5 * (1 + 1 / (3 * x))));
+  (function drawTemp() {
+    const svg = $("temp"), W = 520, H = 260, L = 44, R = 12, T = 14, B = 44, lo = 660, hi = 706;
+    const Y = c => T + (H - T - B) * (1 - (c - lo) / (hi - lo)), bw = (W - L - R) / 7;
+    for (let c = 660; c <= 700; c += 10) {
+      el("line", { x1: L, x2: W - R, y1: Y(c), y2: Y(c), stroke: "var(--line)" }, svg);
+      el("text", { x: L - 6, y: Y(c) + 4, "text-anchor": "end" }, svg, String(c));
+    }
+    F17.forEach((c, i) => {
+      el("rect", { x: L + i * bw + bw * 0.2, y: Y(c), width: bw * 0.6, height: Y(lo) - Y(c), fill: "var(--accent)" }, svg);
+      el("text", { x: L + i * bw + bw / 2, y: Y(c) - 5, "text-anchor": "middle" }, svg, c.toFixed(1));
+      el("text", { x: L + i * bw + bw / 2, y: H - B + 16, "text-anchor": "middle", style: "font-family:var(--mono)" }, svg, "−" + (-X17[i]));
+    });
+    el("line", { x1: L, x2: W - R, y1: Y(701.955), y2: Y(701.955), stroke: "var(--ink2)", "stroke-dasharray": "4 4" }, svg);
+    el("text", { x: W - R, y: Y(701.955) - 4, "text-anchor": "end" }, svg, "pure fifth 701.96");
+    el("line", { x1: L, x2: W - R, y1: Y(4800 / 7), y2: Y(4800 / 7), stroke: "var(--hot)" }, svg);
+    el("text", { x: L + 4, y: Y(4800 / 7) - 4, style: "fill:var(--hot)" }, svg, "seven equal steps 685.71");
+    el("text", { x: W - R, y: H - 4, "text-anchor": "end" }, svg, "odd number of the cycle");
+  })();
+  function scaleFromFifths(f) {
+    const notes = [0];
+    let acc = 0;
+    for (let i = 0; i < f.length - 1; i++) { acc += f[i]; notes.push(((acc % 1200) + 1200) % 1200); }
+    return notes.sort((a, b) => a - b);
+  }
+  const describe = (label, notes) => label + ": " + notes.map(c => c.toFixed(0)).join(", ") + " cents above the first note.";
+  [["t17", "The −17 cycle", F17], ["t7", "Seven equal steps", Array(7).fill(4800 / 7)], ["tpy", "Seven pure fifths", Array(7).fill(701.955)]]
+    .forEach(([id, label, f]) => $(id).addEventListener("click", () => {
+      const notes = scaleFromFifths(f);
+      $("tip4").textContent = describe(label, notes);
+      playCents(notes.concat([1200]), 261.63, 0.3);
+    }));
+
+  load();
+})();
+</script>

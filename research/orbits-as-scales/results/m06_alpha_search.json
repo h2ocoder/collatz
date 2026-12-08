@@ -1,0 +1,163 @@
+{
+ "A": {
+  "family": "A exact probabilities vs alpha",
+  "size": 150,
+  "members_in_control_range": 28,
+  "best": "share of integers in dropping class s=7 (30/2^12)",
+  "value": 0.00732421875,
+  "relative_miss": 0.003681634597167971,
+  "controls_doing_as_well": 0.0966,
+  "control_median_miss": 0.02123768124699299,
+  "nearest_four": [
+   {
+    "what": "share of integers in dropping class s=7 (30/2^12)",
+    "one_in": 136.53333333333333,
+    "relative_miss": 0.003681634597167971
+   },
+   {
+    "what": "share of integers in dropping class s=10 (476/2^16)",
+    "one_in": 137.68067226890756,
+    "relative_miss": 0.004682379024474992
+   },
+   {
+    "what": "share not yet dropped after 37 steps",
+    "one_in": 142.0735942997523,
+    "relative_miss": 0.035457645367398594
+   },
+   {
+    "what": "share not yet dropped after 35 steps",
+    "one_in": 130.2287713878934,
+    "relative_miss": 0.052271304693729315
+   }
+  ]
+ },
+ "A_measured_comb": [
+  {
+   "what": "P(stopping times differ by 3 steps) [measured at 27 bits]",
+   "value": 0.007342325483198558,
+   "one_in": 136.19663174675378
+  },
+  {
+   "what": "P(stopping times differ by 3 steps) [measured at 27 bits]",
+   "value": 0.007342325483198558,
+   "one_in": 136.19663174675378
+  }
+ ],
+ "B": {
+  "family": "B closed forms vs 1/alpha",
+  "size": 124124,
+  "members_in_control_range": 5365,
+  "best": "(5/7) ln2^2 gamma^-2",
+  "value": 137.0284197191514,
+  "relative_miss": 5.530997616776112e-05,
+  "controls_doing_as_well": 0.16885,
+  "control_median_miss": 0.00019889158891328584
+ },
+ "C": {
+  "family": "137 + m * comma, m = 1..24, comma in the ladder of 12 cells",
+  "size": 288,
+  "best": "137 + 1 * |46 - 29 theta|",
+  "value": 137.03608747908646,
+  "target": 137.035999177,
+  "absolute_miss": 8.830208645349558e-05,
+  "relative_miss": 6.443714570172311e-07,
+  "codata_uncertainty": 2.1e-08,
+  "miss_in_units_of_uncertainty": 4204.861259690266,
+  "chance_for_random_fraction_in_0_1": 0.0305125,
+  "chance_for_random_fraction_in_0_0.1": 0.120785,
+  "chance_any_real_in_50_400_is_within_0.04_above_a_ladder_loop_length": 0.00034285714285714285,
+  "second_best_noticed": {
+   "formula": "137 + 12 * (53 theta - 84)",
+   "value": 137.03615045865524,
+   "relative_miss": 1.1039555747648823e-06,
+   "miss_in_units_of_uncertainty": 7203.888344520237
+  }
+ },
+ "D": {
+  "mercator": {
+   "k": 84,
+   "s": 53,
+   "collatz_steps": 137,
+   "ratio_3^53_over_2^84": 1.0020903140410862,
+   "cents": 3.61504586552428
+  },
+  "best_loop_under_791_collatz_steps": [
+   {
+    "k": 84,
+    "s": 53,
+    "collatz_steps": 137,
+    "cents": 3.61504586552428
+   }
+  ],
+  "difference_of_137_collatz_steps": {
+   "P_each_sign_at_27_bits": [
+    0.01745087065071237,
+    0.01745087065071237
+   ],
+   "rank_among_nonzero_differences": 9
+  },
+  "comma_cells_with_137_collatz_steps": [
+   [
+    84,
+    53
+   ]
+  ],
+  "class_densities": {
+   "s=7": "30/4096 = 1/136.53",
+   "s=10": "476/65536 = 1/137.68"
+  }
+ },
+ "E": {
+  "bits": [
+   24.0,
+   32.0,
+   48.0,
+   64.0,
+   96.0,
+   128.0,
+   192.0,
+   256.0,
+   384.0,
+   512.0
+  ],
+  "unmerged_share_of_the_fifth": [
+   0.608,
+   0.5796666666666667,
+   0.5148333333333333,
+   0.47716666666666663,
+   0.43820000000000003,
+   0.39375000000000004,
+   0.33433333333333337,
+   0.30879999999999996,
+   0.28200000000000003,
+   0.25583333333333336
+  ],
+  "exponent_24_to_512_bits": -0.2912010896174905,
+  "exponent_128_to_512_bits": -0.2983244722814133,
+  "pair_chain_asymptotic_exponent": -0.5,
+  "corr_fifth": [
+   0.2550666960761232,
+   0.30740034346599043,
+   0.3735617726775845,
+   0.4198834239345885,
+   0.4521958488616432,
+   0.5066411795059553,
+   0.5412164594749055,
+   0.5719480123882285,
+   0.6091572399293027,
+   0.6453551909877684
+  ],
+  "corr_gain_per_doubling_of_bits": 0.08562974087969905,
+  "undecided_share_theory_bits_per_step": 0.05004447281166957,
+  "undecided_half_life_steps": 19.98222668391895,
+  "undecided_crosses_alpha_between": [
+   36
+  ],
+  "undecided_values_around": {
+   "35": 130.2287713878934,
+   "36": 130.2287713878934,
+   "37": 142.0735942997523,
+   "38": 142.0735942997523
+  }
+ }
+}

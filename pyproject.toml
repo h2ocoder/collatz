@@ -20,3 +20,4 @@ include = ["collatz*"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
+research = ["numba"]

@@ -1,0 +1,14 @@
+{
+ "scaled_offset_recursion": {
+  "transitions_checked": 40000,
+  "mismatches": 0
+ },
+ "word_mass_criterion": {
+  "pairs": "n, n+1 for 1 <= n < 20000",
+  "steps": "1..12",
+  "cases_checked": 239988,
+  "cases_merged": 57127,
+  "pairs_merging_within_12_steps": 7212,
+  "disagreements": 0
+ }
+}

@@ -51,3 +51,6 @@ research/investigate-pinball-analogy/paper/*.aux
 research/investigate-pinball-analogy/paper/*.log
 research/investigate-pinball-analogy/paper/*.out
 scripts/double_halving_rs/target2/
+
+# Third-party Lean statements (pre-release, not ours to redistribute)
+/statements/

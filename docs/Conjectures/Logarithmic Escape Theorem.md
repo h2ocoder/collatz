@@ -1,6 +1,6 @@
 # Logarithmic Escape Theorem
 
-**Status:** Proved by induction (modular tightening argument)
+**Status:** **False as stated.** Counterexample: $n = 294583$ makes six consecutive Set$_8$ drops ($294583 \to 248555 \to 209719 \to 176951 \to 149303 \to 125975 \to 106292$), which is five self-transitions, where the bound below allows $\log_{32}(294583) - 1 = 2.63$. The induction assumes the chain stays in one residue subgroup of the set; this chain does not. Recorded in `docs/plans/2026-09-19-site-honesty-rewrite.md`; recomputed 2026-12-08 (SCRUM-103). The text below is kept for the record and should not be cited.
 
 ## Statement
 

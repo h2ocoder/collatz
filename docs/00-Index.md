@@ -38,11 +38,13 @@ Findings from notebook investigations:
 - **Affine Orbit Invariants**: Within each residue subgroup of Set_k, orbit sum, max, and destination are exact affine functions of n. The destination slope 3^s/2^(k-s) is universal across all subgroups of a given k.
 - **Dual Constraint (2-adic x 3-adic)**: Membership in Set_k is 2-adic (mod 2^(k-s)), but destinations are locked to a single residue mod 3^s. Combined modulus = 2^(k-2s) · 6^s — the base-6 lattice reappears.
 - **Transition Graph Connectivity**: The dropping set transition graph is fully connected (every Set_k can reach every Set_j), proved via gcd(3^s, 2^m) = 1. No forbidden pairwise transitions exist.
-- **Logarithmic Escape**: Self-chains (consecutive drops within the same Set_k) are bounded by log_P(n) where P = 2^(k-s), via modular tightening. Much stronger than the contraction ratio bound.
+- **Logarithmic Escape**: **False as stated** (294583 makes five consecutive Set_8 self-transitions, six drops in a row; the bound allows 2.63). See the status line of [[Logarithmic Escape Theorem]].
 - **Ascending Convergent Elimination**: All cycle candidates with 3^S > 2^E eliminated (C>0 forces n<0). Half of all convergents killed for free.
-- **First Convergent Eliminated**: No 13-step cycle exists. All 91 parity words checked; none have 13 | C. Gap=13 ruled out.
-- **Divisibility Obstruction Conjecture**: For gap g = 2^E - 3^S > 1, g never divides 2^E * C. Would prove no non-trivial cycles.
+- **First Convergent Eliminated**: No 13-step cycle exists. All 91 parity words checked; none have 13 | C. Gap=13 ruled out. (Machine-checked in Lean in Terras form, where the cell has 56 words: `no_cycle_in_cell_8_5`.)
+- **Divisibility Obstruction Conjecture**: For gap g = 2^E - 3^S > 1, g never divides 2^E * C. Would prove no non-trivial cycles; it is in fact *equivalent* to no-cycles (Lean: `noCycle_iff_divisibilityObstruction`), so it restates the problem rather than reducing it.
 - **Pinball / Stopping Vectors (SCRUM-30)**: stopping_vector(n) = (n, *stopping_orbit(n)); each subgroup of Set_k is a lattice line in Z^(k+1) with integer direction. Integer-only decision model in `collatz/pinball/` returns exact Fraction probabilities. Collatz routing matches the Bayes posterior on Collatz questions but loses to fixed-depth bit reading on other data. Vault: `research/investigate-pinball-analogy/`.
+
+- **[[Lean Attack on Collatz]] (SCRUM-103)**: the conjecture stated in Lean, with machine-checked equivalents (`Drops`, `CommaBeatsCarry`, `NoCycle ∧ Bounded`, `SurvivorFree`), the cycle inequality, "no nontrivial cycle with fewer than 306 odd steps" (kernel verification to 2^16), finite sieve stages, and three barrier theorems. **Not a proof**: each place the attempt stops is a named open statement. Code: `lean/CollatzHopf/Collatz/`.
 
 ## Research Plans
 - [[path-to-proof]] — structured roadmap toward proving the Collatz conjecture

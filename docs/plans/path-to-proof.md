@@ -3,6 +3,16 @@
 **Started:** 2026-04-02
 **Status:** Active research
 
+> **Correction (2026-12-08, SCRUM-103). Read this before anything below.** This roadmap overstates what is proved. The machine-checked status is in [[Lean Attack on Collatz]].
+>
+> - **"Front 1: No Cycles (COMPLETE)" is wrong. No-cycles is open.** What is proved (Lean, `no_small_cycle`): a nontrivial cycle has at least 306 odd steps, at least 485 Terras steps, and no element below $2^{16}$. That settles every cell with $S < 306$, including $(5, 8)$ and $(41, 65)$; the meet-in-the-middle run reported for $(41, 65)$ agrees with it but is not itself machine-checked. For $(306, 485)$ and beyond, the table compares the number of parity words with the size of the gap. That is an expected count, and an expected count below 1 does not prove the count is 0; the second-moment inequality quoted in the last row is not proved anywhere in this repository. A cycle's cell also need not be a convergent of $\log_2 3$, so "all other cells are easier" is a heuristic. The divisibility obstruction is *equivalent* to no-cycles (`noCycle_iff_divisibilityObstruction`), so it restates the problem.
+> - **"Front 2 reduces to the One-Bit Mixing Lemma" is wrong, and "~60% complete" has no meaning.** The lemma is true and elementary: an odd $m_0 = 2^j t - 1$ with $t$ odd leaves the class $3 \bmod 4$ after exactly $j - 1$ Syracuse steps (Lean: `iterate_two_pow_mul_sub_one`). It does not give the conjecture. When $m_n \equiv 1 \pmod 4$ the next Syracuse value is below $m_n$, not below $m_0$, so nothing forces the orbit under its starting point. "The cascade of drops reaches 1" assumes every integer has a finite dropping time, which is the conjecture. No-divergence is open, and nothing in this repository bears on it.
+> - **The Logarithmic Escape Theorem is false as stated** ($294583$ makes five consecutive Set$_8$ self-transitions, six drops in a row; the bound allows 2.63).
+> - **Roth's theorem does not apply to $\log_2 3$**, which is transcendental. $\beta(s) > c/s$ is not known and not expected; Baker–Rhin gives $c/s^{13.3}$, and the expected truth is $c_\varepsilon/s^{1+\varepsilon}$. Pillai's conjecture would not give $\beta(s) > c$ either: $\beta(s)$ comes arbitrarily close to 0.
+> - **"Bit destruction $\beta(s) > 0$" does not show progress toward 1.** It says $2^k \ne 3^s$. A drop is $T^k(n) = (3^s n + \text{carry})/2^k$, and the carry is the whole difficulty.
+> - **The spectral-gap and Cheeger figures** ($\lambda_2 \to 1/6$, $h_M \ge 0.44$) are statistics of residue classes. They are the same for $3x - 1$, which has cycles, so they cannot decide the conjecture.
+> - Still true and now machine-checked: the affine orbit structure, the ascending-cell elimination (for every cell, not only convergents), and the gap-13 enumeration.
+
 The Collatz conjecture reduces to two independent claims:
 1. **No non-trivial cycles** — the only cycle is 4→2→1
 2. **No divergent trajectories** — every orbit eventually drops below its start
@@ -10,6 +20,8 @@ The Collatz conjecture reduces to two independent claims:
 ---
 
 ## Proved Results (This Session, 2026-04-02)
+
+> **Correction (2026-12-08).** Not everything under this heading is proved. The Logarithmic Escape Theorem below is false as stated, and the statuses in the convergent table further down are corrected in the note under that table. See the correction block at the top of this file.
 
 ### Affine Orbit Structure
 - **Statement:** Within each residue subgroup of $\text{Dset}_k$, dest$(n) = (3^s/2^{k-s}) \cdot n + C$.
@@ -54,7 +66,7 @@ The Collatz conjecture reduces to two independent claims:
 
 ## The Two Fronts
 
-### Front 1: No Cycles (COMPLETE)
+### Front 1: No Cycles (NOT complete: see the correction at the top)
 
 **The proof reduces to a single convergent.** Here is the complete elimination:
 
@@ -66,6 +78,8 @@ The Collatz conjecture reduces to two independent claims:
 | $(41, 65)$, $K = 106$ | $\sim 4.2 \times 10^{17}$ | 0 in all $C(64,40) = 2.5 \times 10^{17}$ subsets (MITM, 87 min Rust) | **ELIMINATED** |
 | $(306, 485)$, $K = 791$ | $2^{475}$ | $\text{words}/g \approx 2^{-20}$ | **Counting** (margin $> 10^6$) |
 | All descending $(S \geq 306)$ | $> C(E{-}1, S{-}1)$ | $\log_2(\text{words}/g) \leq -20$ | **PROVED** (second moment / Parseval: $|N - W/g| \leq \sqrt{W/g} < 1 - W/g$) |
+
+> **Correction (2026-12-08).** The last two rows are an expected count, not a proof: the second-moment inequality quoted there is not established. The row for $(41, 65)$ is now a theorem for a stronger reason (`no_small_cycle` in `lean/CollatzHopf/Collatz/`: no nontrivial cycle has fewer than 306 odd steps). See the correction block at the top of this file.
 
 **Verified (2026-04-03):** The full convergent table shows ascending convergents at even indices (auto-eliminated: $C > 0$), descending at odd indices. Beyond $(41, 65)$, the next descending convergent is $(306, 485)$ with words/gap $\approx 2^{-20}$, and subsequent ones have ratios $2^{-1222}$, $2^{-6275}$, etc. The margin grows exponentially.
 
@@ -136,7 +150,9 @@ The Collatz conjecture reduces to two independent claims:
 
 ## The Single Remaining Question (updated 2026-04-04)
 
-**Front 1 is COMPLETE.** No non-trivial Collatz cycles exist.
+**Front 1 is not complete** (see the correction at the top). Whether non-trivial Collatz cycles exist is open.
+
+> **Correction (2026-12-08).** The rest of this section is kept for the record and is wrong. The One-Bit Mixing Lemma below is true and elementary, and it does not imply the conjecture: see the second bullet of the correction at the top.
 
 **Front 2 reduces to the One-Bit Mixing Lemma:**
 

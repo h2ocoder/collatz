@@ -1,7 +1,7 @@
 name = "CollatzHopf"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["CollatzHopf"]
+defaultTargets = ["CollatzHopf", "MirrorMap", "PoSW", "Collatz"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -22,3 +22,6 @@ name = "MirrorMap"
 
 [[lean_lib]]
 name = "PoSW"
+
+[[lean_lib]]
+name = "Collatz"

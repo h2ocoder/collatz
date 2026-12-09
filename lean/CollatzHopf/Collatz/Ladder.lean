@@ -18,8 +18,11 @@ position lower than everything before it.
   ends below it**: the piece is a dropping word.  (First half of the factorisation theorem of M2.
   It needs the heights to be distinct, which for Collatz words is the irrationality of `log₂ 3`.)
 
-Not formalised: that the cut at the records is the *only* way to write the circle as a chain of
-dropping words, and the counting recursion that follows from it.
+The word-level versions are in `Collatz/DroppingWords.lean`, proved directly on lists with no
+real numbers: the chain of dropping words exists and is unique up to rotation
+(`sharp_cyclic_word_chain`), and the counts satisfy the first-crossing recursion
+(`droppingCount_first_crossing`).  No bridge between the real walk of this file and those lists
+is formalised, and the circular (necklace) recursion of the note is not proved.
 
 As the note says, this is the classical ladder decomposition of random-walk theory (Sparre
 Andersen, Spitzer, Feller) and the cycle lemma (Dvoretzky–Motzkin 1947), applied to these words.

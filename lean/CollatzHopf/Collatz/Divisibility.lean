@@ -30,7 +30,7 @@ a quotient of absolute value above `2`: `flat_divisibility_succeeds` exhibits th
 modulo a fixed number, can prove the obstruction.
 
 Nothing here is new, and the small-period result is weaker than `no_small_cycle` in
-`Collatz/Attack.lean` (period at least 485).  It is here because it is the repository's own
+`Collatz/Attack.lean` (period at least 4701).  It is here because it is the repository's own
 method, now machine-checked, with its exact logical status.
 -/
 
@@ -156,7 +156,7 @@ theorem obstructionCheck_le_12 : ∀ k : ℕ, k ≤ 12 → obstructionCheck k = 
 /-- **No nontrivial positive cycle has period at most 12**, by the divisibility criterion alone:
 for every parity word of length at most 12, the gap divides the carry only with quotient `1` or
 `2`.  (Machine-checked version of the enumeration in `docs/plans/path-to-proof.md`; far weaker
-than `no_small_cycle`, which gives period at least 485.) -/
+than `no_small_cycle`, which gives period at least 4701.) -/
 theorem no_nontrivial_cycle_period_le_12 {n : ℤ} {k : ℕ} (hn : 0 < n) (hk : 0 < k)
     (hk12 : k ≤ 12) (h : T^[k] n = n) : n = 1 ∨ n = 2 :=
   cycle_trivial_of_check (obstructionCheck_le_12 k hk12) hn hk h

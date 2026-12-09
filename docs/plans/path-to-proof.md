@@ -5,8 +5,8 @@
 
 > **Correction (2026-12-08, SCRUM-103). Read this before anything below.** This roadmap overstates what is proved. The machine-checked status is in [[Lean Attack on Collatz]].
 >
-> - **"Front 1: No Cycles (COMPLETE)" is wrong. No-cycles is open.** What is proved (Lean, `no_small_cycle`): a nontrivial cycle has at least 306 odd steps, at least 485 Terras steps, and no element below $2^{16}$. That settles every cell with $S < 306$, including $(5, 8)$ and $(41, 65)$; the meet-in-the-middle run reported for $(41, 65)$ agrees with it but is not itself machine-checked. For $(306, 485)$ and beyond, the table compares the number of parity words with the size of the gap. That is an expected count, and an expected count below 1 does not prove the count is 0; the second-moment inequality quoted in the last row is not proved anywhere in this repository. A cycle's cell also need not be a convergent of $\log_2 3$, so "all other cells are easier" is a heuristic. The divisibility obstruction is *equivalent* to no-cycles (`noCycle_iff_divisibilityObstruction`), so it restates the problem.
-> - **"Front 2 reduces to the One-Bit Mixing Lemma" is wrong, and "~60% complete" has no meaning.** The lemma is true and elementary: an odd $m_0 = 2^j t - 1$ with $t$ odd leaves the class $3 \bmod 4$ after exactly $j - 1$ Syracuse steps (Lean: `iterate_two_pow_mul_sub_one`). It does not give the conjecture. When $m_n \equiv 1 \pmod 4$ the next Syracuse value is below $m_n$, not below $m_0$, so nothing forces the orbit under its starting point. "The cascade of drops reaches 1" assumes every integer has a finite dropping time, which is the conjecture. No-divergence is open, and nothing in this repository bears on it.
+> - **"Front 1: No Cycles (COMPLETE)" is wrong. No-cycles is open.** What is proved (Lean, `no_small_cycle`): a nontrivial cycle has at least 2966 odd steps, at least 4701 Terras steps, and no element below $2^{20}$ (306, 485 and $2^{16}$ in the first version). That settles every cell with $S < 2966$, including $(5, 8)$ and $(41, 65)$; the meet-in-the-middle run reported for $(41, 65)$ agrees with it but is not itself machine-checked. The cell $(306, 485)$ is settled by the same theorem. The table's own argument for $(306, 485)$ and beyond compares the number of parity words with the size of the gap. That is an expected count, and an expected count below 1 does not prove the count is 0; the second-moment inequality quoted in the last row is not proved anywhere in this repository. A cycle's cell also need not be a convergent of $\log_2 3$, so "all other cells are easier" is a heuristic. The divisibility obstruction is *equivalent* to no-cycles (`noCycle_iff_divisibilityObstruction`), so it restates the problem.
+> - **"Front 2 reduces to the One-Bit Mixing Lemma" is wrong, and "~60% complete" has no meaning.** The lemma is true and elementary: an odd $m_0 = 2^j t - 1$ with $t$ odd leaves the class $3 \bmod 4$ after exactly $j - 1$ Syracuse steps (Lean: `iterate_two_pow_mul_sub_one`). It does not give the conjecture. When $m_n \equiv 1 \pmod 4$ the next Syracuse value is below $m_n$, not below $m_0$, so nothing forces the orbit under its starting point. "The cascade of drops reaches 1" assumes every integer has a finite dropping time, which is the conjecture. No-divergence is open. It is equivalent to a statement about counts of odd steps (`bounded_iff_energyBounded`); nothing excludes a divergent orbit.
 > - **The Logarithmic Escape Theorem is false as stated** ($294583$ makes five consecutive Set$_8$ self-transitions, six drops in a row; the bound allows 2.63).
 > - **Roth's theorem does not apply to $\log_2 3$**, which is transcendental. $\beta(s) > c/s$ is not known and not expected; Baker–Rhin gives $c/s^{13.3}$, and the expected truth is $c_\varepsilon/s^{1+\varepsilon}$. Pillai's conjecture would not give $\beta(s) > c$ either: $\beta(s)$ comes arbitrarily close to 0.
 > - **"Bit destruction $\beta(s) > 0$" does not show progress toward 1.** It says $2^k \ne 3^s$. A drop is $T^k(n) = (3^s n + \text{carry})/2^k$, and the carry is the whole difficulty.
@@ -79,7 +79,7 @@ The Collatz conjecture reduces to two independent claims:
 | $(306, 485)$, $K = 791$ | $2^{475}$ | $\text{words}/g \approx 2^{-20}$ | **Counting** (margin $> 10^6$) |
 | All descending $(S \geq 306)$ | $> C(E{-}1, S{-}1)$ | $\log_2(\text{words}/g) \leq -20$ | **PROVED** (second moment / Parseval: $|N - W/g| \leq \sqrt{W/g} < 1 - W/g$) |
 
-> **Correction (2026-12-08).** The last two rows are an expected count, not a proof: the second-moment inequality quoted there is not established. The row for $(41, 65)$ is now a theorem for a stronger reason (`no_small_cycle` in `lean/CollatzHopf/Collatz/`: no nontrivial cycle has fewer than 306 odd steps). See the correction block at the top of this file.
+> **Correction (2026-12-08).** The last two rows are an expected count, not a proof: the second-moment inequality quoted there is not established. The rows for $(41, 65)$ and $(306, 485)$ are now theorems for a different reason (`no_small_cycle` in `lean/CollatzHopf/Collatz/`: no nontrivial cycle has fewer than 2966 odd steps). Cycles with 2966 or more odd steps are not excluded. See the correction block at the top of this file.
 
 **Verified (2026-04-03):** The full convergent table shows ascending convergents at even indices (auto-eliminated: $C > 0$), descending at odd indices. Beyond $(41, 65)$, the next descending convergent is $(306, 485)$ with words/gap $\approx 2^{-20}$, and subsequent ones have ratios $2^{-1222}$, $2^{-6275}$, etc. The margin grows exponentially.
 
@@ -101,7 +101,7 @@ The Collatz conjecture reduces to two independent claims:
 3. **Asymptotic argument**: Prove that for ALL convergents $(S, E)$ with $S \geq S_0$, $C(E-1, S-1) < g$. Combined with verified uniformity, this gives expected zeros $< 1$ for all large convergents. A Chernoff-type bound on the actual count (using the DP-verified uniformity as evidence) could close the gap.
 4. **Skip (41, 65) entirely**: If we can prove $C(E-1, S-1) < g$ holds for all convergents with $S \geq 42$ (where the counting argument is even stronger), then only $(41, 65)$ remains — and it could be settled by the meet-in-the-middle computation.
 
-### Front 2: No Divergence (~60% complete)
+### Front 2: No Divergence (open; the earlier "~60% complete" is withdrawn, see the correction at the top)
 
 **What we have:**
 - $\beta(s) > 0$ always (every drop destroys bits)
@@ -174,7 +174,9 @@ Equivalently: a single bit of a quasi-periodic orbit on the base-6 circle cannot
 
 **Full proof document:** [[Proof Attempt - Denjoy Bridge]]
 
-## Prior Open Questions (Resolved)
+## Prior Open Questions (earlier answers, not proofs)
+
+> **Correction (2026-12-08).** "Resolved" was too strong. Item 1 is now covered by a machine-checked theorem (`no_small_cycle`). Items 2 to 4 are reframings, not proofs: neither front is closed, and the base-6 rotation picture has not been shown to imply either one.
 
 1. ~~Close the (41, 65) convergent~~ → **DONE** (MITM, 2026-04-02)
 2. ~~Prove spectral gap for all M~~ → **Subsumed** by One-Bit Mixing Lemma

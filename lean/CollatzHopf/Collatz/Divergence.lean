@@ -25,9 +25,10 @@ conjecture is *equivalent* to the conjunction of the two.
 
 * The repository's cycle results (`Collatz/Temperament.lean`, `Collatz/SmallCycles.lean`) bear
   only on `NoCycle`: they restrict what a positive cycle could look like, they do not exclude it.
-* Nothing in the repository bears on `Bounded`.  The finite sieve stages (`Collatz/Sieve.lean`)
-  and density statements are about "almost all" starting values and say nothing about any
-  single orbit.
+* Nothing in the repository excludes a divergent orbit.  `Bounded` is equivalent to a statement
+  about counts of odd steps (`bounded_iff_energyBounded` in `Collatz/Energy.lean`).  The finite
+  sieve stages (`Collatz/Sieve.lean`) and density statements are about "almost all" starting
+  values and say nothing about any single orbit.
 
 **The decomposition is sign-specific.**  On the negative integers the "no cycle" half is false:
 besides the fixed point `-1` there are the cycles through `-5` and `-17` (`neg_cycles_exist`,

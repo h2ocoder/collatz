@@ -60,8 +60,10 @@ estimates.
 * **Baker-type bounds are already stronger, and they are theorems.**  For powers of 2 against
   powers of 3, unconditional lower bounds for linear forms in logarithms give much more than abc
   does: Rhin (1987) gives `|2 ^ k - 3 ^ s| > 2 ^ k * k ^ (-13.3)` for large `k` (up to a constant
-  factor; quoted here, not formalized).  That loses only a power of `k`, where abc with exponent
-  `1 + ε` loses the factor `2 ^ (ε k / (1 + ε))`.  The published bounds on Collatz cycles use
+  factor; quoted here, not formalized; `Collatz/Rhin.lean` takes a bound of this type as the
+  hypothesis `RhinBound` and derives `comma_gap_of_rhin` from it).  That loses only a power of
+  `k`, where abc with exponent `1 + ε` loses the factor `2 ^ (ε k / (1 + ε))`.  The published
+  bounds on Collatz cycles use
   estimates of that kind, not abc.  Baker's theorem is not in Mathlib, and that is the only
   reason the conditional route is the one written down here.
 * **Nothing numerical follows.**  The constant of the released statement is a tower of

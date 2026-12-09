@@ -9,6 +9,13 @@ import Collatz.SmallCycles
 import Collatz.Barriers
 import Collatz.Abc
 import Collatz.Divisibility
+import Collatz.Energy
+import Collatz.CopyLevels
+import Collatz.Density
+import Collatz.Rhin
+import Collatz.DroppingWords
+import Collatz.Verify
+import Collatz.Staircase
 
 /-!
 # The attack on the Collatz conjecture, assembled
@@ -22,10 +29,11 @@ a named proposition, stated exactly, with no `sorry` and no axiom standing in fo
         ┌──────────────────┬──────────┴───────────┬────────────────────┐
         ⇕                  ⇕                      ⇕                    ⇕
       Drops         CommaBeatsCarry       NoCycle ∧ Bounded       SurvivorFree
-                                              ⇕       ▲
-                           DivisibilityObstruction    └── nothing in the repository
-                                                          bears on this half
+                                              ⇕       ⇕
+                           DivisibilityObstruction   EnergyBounded
+                                                     (counts of odd steps only)
 
+      Also:         Conjecture ⇔ NoCycle ∧ EnergyDrops
       Sufficient:   CST ∧ WordDrops ⇒ Conjecture       CST ∧ Bounded ⇒ Conjecture
                     CST ⇒ NoCycle
 ```
@@ -34,20 +42,37 @@ a named proposition, stated exactly, with no `sorry` and no axiom standing in fo
 
 * `NoCycle` (no positive cycle but `1 → 2 → 1`).  Proved: the cycle equation, the sign theorem,
   the cycle inequality `3^s < 2^k ≤ (3 + 1/m)^s`, and from it `no_small_cycle`: a nontrivial
-  positive cycle has at least 306 odd steps, at least 485 steps in all, and no element below
-  `2 ^ 16` (Eliahou's method in toy size; `Collatz/SmallCycles.lean`).  Conditional on the abc
-  inequality: `Collatz/Abc.lean`.  Not proved: that there is none.
+  positive cycle has at least 2966 odd steps, at least 4701 steps in all, and no element below
+  `2 ^ 20` (Eliahou's method in toy size; `Collatz/SmallCycles.lean` to `2 ^ 16`,
+  `Collatz/Verify.lean` to `2 ^ 20`).  Conditional on the abc
+  inequality: `Collatz/Abc.lean`.  Conditional on Rhin's bound for linear forms in `log 2` and
+  `log 3`: a cycle with `k` steps and `s` odd steps has an element at most `s · k^13.3 / 3`, for
+  every `k` at once (`Collatz/Rhin.lean`).  Not proved: that there is none.
 * `DivisibilityObstruction` (no parity word has its carry equal to `n > 2` times its gap; this
   repository's conjecture).  Proved: it is equivalent to `NoCycle`, so it is the same problem;
   and it holds for every word of length at most 12 (`Collatz/Divisibility.lean`).
-* `Bounded` (no divergent orbit).  Nothing in this repository bears on it: the finite sieve
-  stages are statements about "almost all" integers and say nothing about a single orbit.
+* `Bounded` (no divergent orbit).  Proved: it is equivalent to `EnergyBounded`, a statement
+  about how many of the first `k` steps are odd and nothing else (`bounded_iff_energyBounded`).
+  The reason is the energy cap: along an orbit that has not repeated a value, the `+1`s have
+  multiplied the size by at most the cube root of `2 s + 1` after `s` odd steps
+  (`Collatz/Energy.lean`).  So the `+1` cannot make an orbit diverge by what it adds; it could
+  only do so by which steps it makes odd.  Also proved: the positive integers that never fall
+  below themselves have density zero (Terras 1976, Everett 1977; `Collatz/Density.lean`), which
+  says nothing about any single orbit.  Not proved: `Bounded`, for even one divergence-free
+  class of integers beyond those already known to reach `1`.
 * `CST` (the `+1`s cannot hold an integer up once its word has dropped).  Proved above `3 ^ k`
-  (`cst_above`).  Not proved below.
+  (`cst_above`).  Proved, with a drop at step `k` itself, for every `n` whose first `k` iterates
+  are distinct when the word has dropped with margin, `(2 s + 1) * 27 ^ s < 8 ^ k`
+  (`drop_of_energy`).  Not proved with no margin.
 * `Drops` and `WordDrops` (every integer `> 1`, respectively its parity word, drops).  Proved:
   the finite stages of the sieve (`sieve_stage_16`: all but 2114 of the 65536 classes mod
-  `2 ^ 16` have dropped within 16 steps).  Not proved: that every integer leaves some stage.
-  The survivor sets are never empty.
+  `2 ^ 16` have dropped within 16 steps), and how one stage of the word-level sieve grows into
+  the next: stage `K + 1` is stage `K` drawn twice exactly when no power of three lies between
+  `2 ^ K` and `2 ^ (K + 1)` (`copy_level_iff` in `Collatz/CopyLevels.lean`).  Not proved: that
+  every integer leaves some stage.  The survivor sets are never empty.
+* The conjecture is also the statement that every positive integer has a *staircase* on the grid
+  of numbers `2 ^ a * 3 ^ b` (`conjecture_iff_staircase` in `Collatz/Staircase.lean`).  That is
+  the certificate theorem read as a representation; it is a restatement.
 
 ## Why each line stops (`Collatz/Barriers.lean`)
 
@@ -71,6 +96,18 @@ theorem equivalent_forms :
     conjecture_iff_noCycle_and_bounded, conjecture_iff_survivorFree,
     conjecture_iff_divisibilityObstruction_and_bounded⟩
 
+/-- **The `+1` as energy: three more exact statements** (`Collatz/Energy.lean`).  The conjecture
+is equivalent to "no nontrivial cycle, and every parity word eventually drops with the margin
+`(2 s + 1) * 27 ^ s < 8 ^ k`"; it is equivalent to "no nontrivial cycle, and every orbit's words
+stay within a constant of that margin"; and boundedness of all orbits is equivalent to the
+latter condition on words.  In each, the half that is not `NoCycle` mentions only the number of
+odd steps.  All of these are open. -/
+theorem energy_forms :
+    (Conjecture ↔ NoCycle ∧ EnergyDrops) ∧ (Conjecture ↔ NoCycle ∧ EnergyBounded) ∧
+      (Bounded ↔ EnergyBounded) :=
+  ⟨conjecture_iff_noCycle_and_energyDrops, conjecture_iff_noCycle_and_energyBounded,
+    bounded_iff_energyBounded⟩
+
 /-- Sufficient: the coefficient stopping time conjecture, and every word drops. -/
 theorem conjecture_of_cst_and_wordDrops (h : CST ∧ WordDrops) : Conjecture :=
   conjecture_of_cst_of_wordDrops h.1 h.2
@@ -88,23 +125,27 @@ theorem equivalent_forms_of_cst (h : CST) :
   ⟨⟨wordDrops_of_conjecture, conjecture_of_cst_of_wordDrops h⟩,
     ⟨bounded_of_conjecture, conjecture_of_noCycle_of_bounded (noCycle_of_cst h)⟩⟩
 
-/-- Necessary: each of the open statements except `CST` follows from the conjecture.
-(Whether the conjecture implies `CST` is not known to us.) -/
+/-- Necessary: each of these open statements follows from the conjecture.
+(`DivisibilityObstruction` does too, by `equivalent_forms`.  Whether the conjecture implies `CST`
+is not known to us.) -/
 theorem necessary_conditions (h : Conjecture) :
-    Drops ∧ CommaBeatsCarry ∧ NoCycle ∧ Bounded ∧ WordDrops ∧ SurvivorFree :=
+    Drops ∧ CommaBeatsCarry ∧ NoCycle ∧ Bounded ∧ WordDrops ∧ SurvivorFree ∧
+      EnergyDrops ∧ EnergyBounded :=
   ⟨conjecture_iff_drops.mp h, conjecture_iff_commaBeatsCarry.mp h,
     (conjecture_iff_noCycle_and_bounded.mp h).1, (conjecture_iff_noCycle_and_bounded.mp h).2,
-    wordDrops_of_conjecture h, conjecture_iff_survivorFree.mp h⟩
+    wordDrops_of_conjecture h, conjecture_iff_survivorFree.mp h,
+    energyDrops_of_conjecture h, (conjecture_iff_noCycle_and_energyBounded.mp h).2⟩
 
 /-- **What is proved towards `NoCycle`.**  A positive cycle other than `1 → 2 → 1` has at least
-306 odd steps and at least 485 steps in all, lives in a sharp cell, and has no element below
-`2 ^ 16`.  (Kernel verification to `2 ^ 16` plus the cycle inequality.  With verification to
-`2 ^ 10` alone the bound is 41 odd steps: `nontrivial_cycle_odds_ge_41`.) -/
+2966 odd steps and at least 4701 steps in all, lives in a sharp cell, and has no element below
+`2 ^ 20`.  (Kernel verification to `2 ^ 20` plus the cycle inequality; `Collatz/Verify.lean`.
+With verification to `2 ^ 16` the bounds are 306 and 485, and with `2 ^ 10` alone 41 odd steps:
+`nontrivial_cycle_odds_ge_306`, `nontrivial_cycle_odds_ge_41`.) -/
 theorem no_small_cycle {n : ℤ} {k : ℕ} (hn : 0 < n) (hk : 0 < k) (h : T^[k] n = n)
     (hnt : n ≠ 1 ∧ n ≠ 2) :
-    306 ≤ odds k n ∧ 485 ≤ k ∧ (3 : ℤ) ^ odds k n < 2 ^ k ∧ ∀ i : ℕ, 65536 ≤ T^[i] n :=
-  ⟨nontrivial_cycle_odds_ge_306 hn hk h hnt, nontrivial_cycle_period_ge_485 hn hk h hnt,
-    pos_cycle_sharp hn hk h, cycle_elements_ge reachesOne_below_65536 hn hk h hnt⟩
+    2966 ≤ odds k n ∧ 4701 ≤ k ∧ (3 : ℤ) ^ odds k n < 2 ^ k ∧ ∀ i : ℕ, 1048576 ≤ T^[i] n :=
+  ⟨nontrivial_cycle_odds_ge_2966 hn hk h hnt, nontrivial_cycle_period_ge_4701 hn hk h hnt,
+    pos_cycle_sharp hn hk h, nontrivial_cycle_elements_ge_1048576 hn hk h hnt⟩
 
 /-- **What is proved towards `Drops`.**  Every integer above `1` outside 2114 residue classes
 modulo `2 ^ 16` falls below itself within 16 steps: 96.77 % of all integers.  The survivor set

@@ -360,7 +360,9 @@ theorem nontrivial_cycle_period_ge_485 {n : ℤ} {k : ℕ} (hn : 0 < n) (hk : 0 
 * Turning "no small cycles" into "no cycles" would need two things this file does not have:
   a lower bound on `2 ^ k - 3 ^ s` valid for all `k, s` (Baker's theorem; Rhin 1987), **and** an
   argument that covers cycle elements of every size, which no finite verification can supply.
-  The second is the open problem.
+  The second is the open problem.  (`Collatz/Verify.lean` raises `M` to `2 ^ 20` and the bound
+  to `2966` odd steps.  `Collatz/Rhin.lean` takes Rhin's bound as a hypothesis and reads off a
+  bound on the smallest element of a cycle for every length at once.)
 * **The method passes the `−1` test.**  On the negative integers the first half fails at once:
   a verification run does not find that everything reaches `−1`, it finds the cycles through
   `−5` and `−17` (`cycle_neg_five`, `cycle_neg_seventeen` in `Collatz/Cycle.lean`).  And the

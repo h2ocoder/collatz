@@ -38,6 +38,11 @@ CI (`.github/workflows/lean.yml`) fails if this output contains anything else.
 #print axioms Collatz.reachesOne_below_65536
 #print axioms Collatz.nontrivial_cycle_odds_ge_306
 #print axioms Collatz.nontrivial_cycle_period_ge_485
+#print axioms Collatz.reachesOne_below_1048576
+#print axioms Collatz.nontrivial_cycle_elements_ge_1048576
+#print axioms Collatz.nontrivial_cycle_odds_ge_2966
+#print axioms Collatz.nontrivial_cycle_period_ge_4701
+#print axioms Collatz.arith_1048576_fails_at_2966
 
 -- Reformulations of the conjecture
 #print axioms Collatz.conjecture_iff_drops
@@ -84,8 +89,82 @@ CI (`.github/workflows/lean.yml`) fails if this output contains anything else.
 #print axioms Collatz.comma_gap_flat
 #print axioms Collatz.irrational_logb_two_three
 
+-- The `+1` as energy
+#print axioms Collatz.prod_stretch_mul
+#print axioms Collatz.prod_cube_le
+#print axioms Collatz.totalStretch_cube_le
+#print axioms Collatz.iterate_cube_le
+#print axioms Collatz.iterate_cube_le_fails_neg_one
+#print axioms Collatz.totalStretch_le_one_of_neg
+#print axioms Collatz.totalStretch_neg_one
+#print axioms Collatz.drop_of_energy
+#print axioms Collatz.conjecture_iff_noCycle_and_energyDrops
+#print axioms Collatz.bounded_of_energyBounded
+#print axioms Collatz.energyBounded_of_bounded
+#print axioms Collatz.bounded_iff_energyBounded
+#print axioms Collatz.conjecture_iff_noCycle_and_energyBounded
+#print axioms Collatz.logb_iterate
+#print axioms Collatz.energy_cycle
+#print axioms Collatz.energy_le
+#print axioms Collatz.T_add_one_of_odd
+#print axioms Collatz.prod_stretchEven_mul
+#print axioms Collatz.run_of_fifths
+#print axioms Collatz.odds_of_two_pow_dvd_succ
+
+-- Copy levels of the sieve
+#print axioms Collatz.wordSurvives_add
+#print axioms Collatz.parity_flip
+#print axioms Collatz.copy_level
+#print axioms Collatz.stamp_level
+#print axioms Collatz.card_survivorSet_succ_of_emptyOctave
+#print axioms Collatz.emptyOctave_5
+#print axioms Collatz.survivorSet_six
+#print axioms Collatz.mem_survivors_of_wordSurvives
+#print axioms Collatz.exists_stamped
+#print axioms Collatz.copy_level_iff
+
+-- The staircase on the grid of powers of two and three
+#print axioms Collatz.staircase_iff
+#print axioms Collatz.conjecture_iff_staircase
+#print axioms Collatz.staircase_unique
+#print axioms Collatz.staircase_injective
+#print axioms Collatz.not_staircase_of_neg
+#print axioms Collatz.staircase_seven
+
+-- The Terras–Everett density theorem
+#print axioms Collatz.sum_two_pow_ones_words
+#print axioms Collatz.countP_not_word_drop_eight_mul
+#print axioms Collatz.card_notDropped_eight_mul
+#print axioms Collatz.drop_iff_not_mem_notDropped
+#print axioms Collatz.terras_everett_count
+#print axioms Collatz.almost_all_drop
+#print axioms Collatz.terras_everett_density
+#print axioms Collatz.terras_everett_count_neg
+
+-- Dropping words: the chain, its uniqueness, the counts
+#print axioms Collatz.IsDroppingWord.eq_of_prefix
+#print axioms Collatz.existsUnique_factorization
+#print axioms Collatz.IsDroppingWord.length_eq_kOf
+#print axioms Collatz.dropping_rotation_unique
+#print axioms Collatz.sharp_cyclic_word_chain
+#print axioms Collatz.exists_dropping_rotation_iff
+#print axioms Collatz.isDroppingWord_itin_iff
+#print axioms Collatz.stopping_time_of_droppingWord
+#print axioms Collatz.droppingCount_eq_ncard
+#print axioms Collatz.droppingCount_table
+#print axioms Collatz.choose_eq_sum_droppingCount
+#print axioms Collatz.droppingCount_recursion
+#print axioms Collatz.droppingCount_first_crossing
+
+-- Conditional on Rhin's bound (a hypothesis of each theorem, not an axiom)
+#print axioms Collatz.cycle_log_gap_le
+#print axioms Collatz.comma_gap_of_rhin
+#print axioms Collatz.cycle_min_le_of_rhin
+#print axioms Collatz.nontrivial_cycle_of_rhin_of_verified
+
 -- The assembled map
 #print axioms Collatz.equivalent_forms
+#print axioms Collatz.energy_forms
 #print axioms Collatz.conjecture_of_cst_and_wordDrops
 #print axioms Collatz.conjecture_of_cst_and_bounded
 #print axioms Collatz.equivalent_forms_of_cst

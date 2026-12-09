@@ -1,6 +1,12 @@
 # The +1 Perturbation
 
-**Status:** Open — this is the core remaining obstacle for Front 2
+> **Correction (2026-12-08, SCRUM-103).** Parts of this note claim more than is proved. See [[Lean Attack on Collatz]].
+> - "We proved the +1 destroys all tori (= no cycles, Front 1)" is wrong. No-cycles is **not** proved. What is machine-checked is that a nontrivial cycle has at least 2966 odd steps.
+> - "The spectral gap → 5/6" is a numerical observation about residue classes. It is the same for `3x − 1`, which has cycles, so it decides nothing. "Can't camp in slow sets" is the [[Logarithmic Escape Theorem]], which is false as stated.
+> - "This scaffold is proved" holds for the coefficient stopping time; for the actual stopping time it depends on the open coefficient stopping time conjecture.
+> - What stands: `gcd(n, 3n + 1) = 1`, so the prime factors of `n` do not survive an odd step. Measured exactly, the `+1` adds very little size (at most a factor `(2s + 1)^(1/3)` after `s` odd steps on an orbit that has not repeated; `Collatz/Energy.lean`); its other job, deciding which steps are odd, is where the open problem sits outside the cycles.
+
+**Status:** Open
 
 ## The Observation
 

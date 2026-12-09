@@ -13,5 +13,12 @@ import Collatz.Abc
 import Collatz.Divisibility
 import Collatz.Barriers
 import Collatz.Ladder
+import Collatz.Energy
+import Collatz.CopyLevels
+import Collatz.Density
+import Collatz.Rhin
+import Collatz.DroppingWords
+import Collatz.Verify
+import Collatz.Staircase
 import Collatz.Attack
 import Collatz.Audit

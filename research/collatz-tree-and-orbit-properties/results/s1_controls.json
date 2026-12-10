@@ -2,6 +2,7 @@
   "sample_per_window": 50000,
   "wide_stranger_within": "5%",
   "tight_stranger_within": "0.1%",
+  "same_distance_stranger": "the relative plus or minus 96 or 192",
   "rows": [
     {
       "window": [
@@ -20,6 +21,12 @@
         "distance_z": 0.6347915765283624,
         "merge_depth": -0.39234,
         "merge_depth_z": -2.3992559673917437
+      },
+      "wide_stranger_against_tight_stranger": {
+        "distance": 1.5745,
+        "distance_z": 4.019960650138986,
+        "merge_depth": -1.23702,
+        "merge_depth_z": -7.453823268156939
       }
     },
     {
@@ -39,6 +46,12 @@
         "distance_z": 1.0558872239664832,
         "merge_depth": -0.49312,
         "merge_depth_z": -3.0850941745712634
+      },
+      "wide_stranger_against_tight_stranger": {
+        "distance": 0.22286,
+        "distance_z": 0.5668373084008984,
+        "merge_depth": -0.28338,
+        "merge_depth_z": -1.72562569278385
       }
     },
     {
@@ -58,6 +71,12 @@
         "distance_z": -2.088123234177576,
         "merge_depth": 0.36666,
         "merge_depth_z": 2.377515042957718
+      },
+      "wide_stranger_against_tight_stranger": {
+        "distance": -1.55488,
+        "distance_z": -3.9349281155751363,
+        "merge_depth": 0.70682,
+        "merge_depth_z": 4.393912382786809
       }
     },
     {
@@ -77,6 +96,12 @@
         "distance_z": -1.647170317779695,
         "merge_depth": 0.3,
         "merge_depth_z": 1.8963600022875435
+      },
+      "wide_stranger_against_tight_stranger": {
+        "distance": 0.20424,
+        "distance_z": 0.509977282106137,
+        "merge_depth": -0.11,
+        "merge_depth_z": -0.6790854799091169
       }
     },
     {
@@ -96,7 +121,27 @@
         "distance_z": 0.7705788332679336,
         "merge_depth": -0.13706,
         "merge_depth_z": -0.8804973710090414
-      }
+      },
+      "wide_stranger_against_tight_stranger": {
+        "distance": -1.58682,
+        "distance_z": -4.377078870702649,
+        "merge_depth": 0.59304,
+        "merge_depth_z": 3.68688491773035
+      },
+      "against_stranger_at_the_same_distance": {
+        "distance": 0.27678,
+        "distance_z": 0.7734501885623247,
+        "merge_depth": -0.04288,
+        "merge_depth_z": -0.27435661515093385
+      },
+      "against_stranger_at_the_same_distance_second_sample": {
+        "distance": 0.38594,
+        "distance_z": 1.070269011113312,
+        "merge_depth": -0.35798,
+        "merge_depth_z": -2.2768030262418923
+      },
+      "mean_road_shared_with_that_stranger": 22.38778,
+      "mean_steps_from_a_to_where_they_meet": 99.4441
     },
     {
       "window": [
@@ -115,7 +160,27 @@
         "distance_z": -1.2329977275598245,
         "merge_depth": 0.42484,
         "merge_depth_z": 2.7321452050062303
-      }
+      },
+      "wide_stranger_against_tight_stranger": {
+        "distance": -0.50954,
+        "distance_z": -1.4066960657523315,
+        "merge_depth": 0.66604,
+        "merge_depth_z": 4.151795487984876
+      },
+      "against_stranger_at_the_same_distance": {
+        "distance": -0.20884,
+        "distance_z": -0.5830293710703246,
+        "merge_depth": 0.24142,
+        "merge_depth_z": 1.5448937389481954
+      },
+      "against_stranger_at_the_same_distance_second_sample": {
+        "distance": 0.09256,
+        "distance_z": 0.25809062364882357,
+        "merge_depth": 0.0549,
+        "merge_depth_z": 0.3490224327435626
+      },
+      "mean_road_shared_with_that_stranger": 22.43464,
+      "mean_steps_from_a_to_where_they_meet": 99.39724
     },
     {
       "window": [
@@ -147,6 +212,12 @@
         "distance_z": 3.7209793219152085,
         "merge_depth": -0.46816,
         "merge_depth_z": -2.8385108675923454
+      },
+      "wide_stranger_against_tight_stranger": {
+        "distance": 2.84472,
+        "distance_z": 6.739766498791112,
+        "merge_depth": -1.14596,
+        "merge_depth_z": -6.842215328569954
       }
     },
     {
@@ -166,6 +237,12 @@
         "distance_z": 0.9882088669521851,
         "merge_depth": -0.22216,
         "merge_depth_z": -1.3645966110680354
+      },
+      "wide_stranger_against_tight_stranger": {
+        "distance": 0.42666,
+        "distance_z": 1.0114307676612637,
+        "merge_depth": -0.12768,
+        "merge_depth_z": -0.7701493890938177
       }
     },
     {
@@ -185,6 +262,12 @@
         "distance_z": 0.9892828568653924,
         "merge_depth": 0.2182,
         "merge_depth_z": 1.396103100708826
+      },
+      "wide_stranger_against_tight_stranger": {
+        "distance": -0.60934,
+        "distance_z": -1.434464771986451,
+        "merge_depth": 0.62706,
+        "merge_depth_z": 3.885237056724319
       }
     },
     {
@@ -204,6 +287,12 @@
         "distance_z": -1.6450106250170773,
         "merge_depth": 0.3308,
         "merge_depth_z": 2.0362658384299697
+      },
+      "wide_stranger_against_tight_stranger": {
+        "distance": 0.6885,
+        "distance_z": 1.586359519848992,
+        "merge_depth": -0.3445,
+        "merge_depth_z": -2.0796302943600775
       }
     },
     {
@@ -223,7 +312,27 @@
         "distance_z": 4.034072844676615,
         "merge_depth": -0.54498,
         "merge_depth_z": -3.0425090932081096
-      }
+      },
+      "wide_stranger_against_tight_stranger": {
+        "distance": 6.2629,
+        "distance_z": 15.1528271666951,
+        "merge_depth": -2.77832,
+        "merge_depth_z": -15.87687630086227
+      },
+      "against_stranger_at_the_same_distance": {
+        "distance": 0.7305,
+        "distance_z": 1.7799528126759099,
+        "merge_depth": -0.2302,
+        "merge_depth_z": -1.35484425972017
+      },
+      "against_stranger_at_the_same_distance_second_sample": {
+        "distance": -0.27882,
+        "distance_z": -0.6768050214081307,
+        "merge_depth": 0.08396,
+        "merge_depth_z": 0.49508789660810987
+      },
+      "mean_road_shared_with_that_stranger": 24.96336,
+      "mean_steps_from_a_to_where_they_meet": 120.23898
     },
     {
       "window": [
@@ -242,7 +351,27 @@
         "distance_z": 4.2210317790820255,
         "merge_depth": -0.43476,
         "merge_depth_z": -2.443824591871393
-      }
+      },
+      "wide_stranger_against_tight_stranger": {
+        "distance": 6.26808,
+        "distance_z": 15.134267992095984,
+        "merge_depth": -2.97352,
+        "merge_depth_z": -16.963450058832667
+      },
+      "against_stranger_at_the_same_distance": {
+        "distance": -0.59454,
+        "distance_z": -1.466210529850423,
+        "merge_depth": 0.52942,
+        "merge_depth_z": 3.1631264650830313
+      },
+      "against_stranger_at_the_same_distance_second_sample": {
+        "distance": 0.13676,
+        "distance_z": 0.3381691023784423,
+        "merge_depth": 0.15132,
+        "merge_depth_z": 0.9058103691934645
+      },
+      "mean_road_shared_with_that_stranger": 24.78614,
+      "mean_steps_from_a_to_where_they_meet": 120.4162
     },
     {
       "window": [
@@ -274,6 +403,12 @@
         "distance_z": 1.438895561033941,
         "merge_depth": -0.12912,
         "merge_depth_z": -0.7748582708490082
+      },
+      "wide_stranger_against_tight_stranger": {
+        "distance": 1.68922,
+        "distance_z": 3.8956508792017717,
+        "merge_depth": -0.98568,
+        "merge_depth_z": -5.895357288522434
       }
     },
     {
@@ -293,6 +428,12 @@
         "distance_z": 0.297074788603837,
         "merge_depth": -0.14838,
         "merge_depth_z": -0.9159076374894228
+      },
+      "wide_stranger_against_tight_stranger": {
+        "distance": 0.02142,
+        "distance_z": 0.049528342133622484,
+        "merge_depth": -0.12576,
+        "merge_depth_z": -0.7700280633814781
       }
     },
     {
@@ -312,6 +453,12 @@
         "distance_z": -3.5694589926191997,
         "merge_depth": 0.46128,
         "merge_depth_z": 2.943060430377646
+      },
+      "wide_stranger_against_tight_stranger": {
+        "distance": -1.83212,
+        "distance_z": -4.1854184399776395,
+        "merge_depth": 0.80306,
+        "merge_depth_z": 4.997438671982167
       }
     },
     {
@@ -331,6 +478,12 @@
         "distance_z": 0.43606166433243815,
         "merge_depth": 0.13452,
         "merge_depth_z": 0.8234444893880711
+      },
+      "wide_stranger_against_tight_stranger": {
+        "distance": 0.73052,
+        "distance_z": 1.638686280305951,
+        "merge_depth": -0.6264,
+        "merge_depth_z": -3.79574055441954
       }
     },
     {
@@ -350,7 +503,27 @@
         "distance_z": -5.073160941761135,
         "merge_depth": 1.16494,
         "merge_depth_z": 6.383778476886125
-      }
+      },
+      "wide_stranger_against_tight_stranger": {
+        "distance": 5.24574,
+        "distance_z": 12.36735439455914,
+        "merge_depth": -2.49564,
+        "merge_depth_z": -14.43859584043346
+      },
+      "against_stranger_at_the_same_distance": {
+        "distance": 0.64472,
+        "distance_z": 1.495279201987612,
+        "merge_depth": -0.24092,
+        "merge_depth_z": -1.3569710416679372
+      },
+      "against_stranger_at_the_same_distance_second_sample": {
+        "distance": -0.1105,
+        "distance_z": -0.2560607306304868,
+        "merge_depth": -0.10732,
+        "merge_depth_z": -0.5993091111251898
+      },
+      "mean_road_shared_with_that_stranger": 26.62008,
+      "mean_steps_from_a_to_where_they_meet": 128.14494
     },
     {
       "window": [
@@ -369,7 +542,27 @@
         "distance_z": -2.816523317238295,
         "merge_depth": 0.85256,
         "merge_depth_z": 4.614473180473198
-      }
+      },
+      "wide_stranger_against_tight_stranger": {
+        "distance": 6.28506,
+        "distance_z": 14.855560726762427,
+        "merge_depth": -2.9559,
+        "merge_depth_z": -16.92904040488525
+      },
+      "against_stranger_at_the_same_distance": {
+        "distance": -0.94128,
+        "distance_z": -2.1695828735310148,
+        "merge_depth": 0.53968,
+        "merge_depth_z": 3.0074231713923916
+      },
+      "against_stranger_at_the_same_distance_second_sample": {
+        "distance": -1.14738,
+        "distance_z": -2.672885383085568,
+        "merge_depth": 0.63942,
+        "merge_depth_z": 3.5925760280639167
+      },
+      "mean_road_shared_with_that_stranger": 26.20188,
+      "mean_steps_from_a_to_where_they_meet": 128.56314
     },
     {
       "window": [

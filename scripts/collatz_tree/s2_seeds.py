@@ -11,7 +11,7 @@ Then
 
 L(n) <= 2n always, so the seeds for N all lie in (N/2, N].
 
-Run: python -X utf8 scripts/collatz_tree/s2_seeds.py [M]      (default 2,000,000)
+Run: python -X utf8 scripts/collatz_tree/s2_seeds.py [M]      (default 4,000,000)
 Writes research/collatz-tree-and-orbit-properties/results/s2_seeds.json
        .../figures/lowest_ancestor.png
 """
@@ -48,6 +48,22 @@ def main():
             assert count == direct[N], (N, count, direct[N])
         density.append({"N": N, "seeds": count, "density": count / N, "minus_one_sixth": count / N - 1 / 6})
     print("S2 seed density:", [(d["N"], round(d["density"], 5)) for d in density])
+
+    # the density at every N, not only the round ones: n is a seed for exactly the N with n <= N < L(n),
+    # which is no N at all unless L(n) > n
+    ever = low[1:] > n[1:]
+    change = np.zeros(limit + 2, dtype=np.int64)
+    np.add.at(change, n[1:][ever], 1)
+    np.add.at(change, np.minimum(low[1:][ever], limit + 1), -1)
+    every = np.cumsum(change)[:limit + 1] / np.maximum(n, 1)
+    assert all(abs(every[d["N"]] - d["density"]) < 1e-12 for d in density)
+    density_range = {}
+    for start in (1_000, 10_000, 100_000, 1_000_000):
+        if start < limit:
+            part = every[start:]
+            density_range[f"from_{start}"] = {"lowest": float(part.min()), "lowest_at_N": int(start + part.argmin()),
+                                              "highest": float(part.max()), "highest_at_N": int(start + part.argmax())}
+    print("S2 density over every N:", {k: (round(v["lowest"], 5), round(v["highest"], 5)) for k, v in density_range.items()})
 
     # the proved structure, at every small N (the one exception is N = 2, where the cut loop 1 -> 4 -> 2 leaves 2 uncovered)
     exceptions = []
@@ -134,6 +150,7 @@ def main():
     common.save_json("s2_seeds", {
         "M": limit,
         "seed_density": density,
+        "seed_density_over_every_N": density_range,
         "structure": structure,
         "proved_bounds": {"lower": "1/6", "upper": "5/24", "lower_value": 1 / 6, "upper_value": 5 / 24},
         "pure_density": pure_density,

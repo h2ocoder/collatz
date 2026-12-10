@@ -56,6 +56,32 @@
       "minus_one_sixth": 0.02332833333333334
     }
   ],
+  "seed_density_over_every_N": {
+    "from_1000": {
+      "lowest": 0.18855218855218855,
+      "lowest_at_N": 1188,
+      "highest": 0.19186399514268368,
+      "highest_at_N": 1647
+    },
+    "from_10000": {
+      "lowest": 0.18953670985473106,
+      "lowest_at_N": 10188,
+      "highest": 0.19058916567813364,
+      "highest_at_N": 12645
+    },
+    "from_100000": {
+      "lowest": 0.18989363160347617,
+      "lowest_at_N": 145908,
+      "highest": 0.19010384447248824,
+      "highest_at_N": 121239
+    },
+    "from_1000000": {
+      "lowest": 0.18996998624787947,
+      "lowest_at_N": 1195452,
+      "highest": 0.1900232219467076,
+      "highest_at_N": 1905525
+    }
+  },
   "structure": {
     "N": 4000000,
     "seeds_by_remainder_mod_6": {

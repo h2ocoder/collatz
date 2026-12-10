@@ -9,7 +9,7 @@ jira: SCRUM-106
 
 **Question.** Which numbers up to N lie on the orbit of no other number up to N? Those are the **seeds**: the smallest set of starting points whose orbits cover everything up to N.
 
-**Answer.** 19.00% of the numbers are seeds, at every N tested from a thousand to four million. A sixth of all numbers are seeds for a simple reason (the multiples of 3 in the upper half). The remaining 2.3% are numbers that leave remainder 1 mod 6 and lie in the top quarter. One quantity, the lowest number above n in the tree, explains both this and the pure numbers of OEIS A061641.
+**Answer.** About 19% of the numbers are seeds: between 18.9% and 19.2% at every N from a thousand to four million, and 0.1900 to four figures from a million up. A sixth of all numbers are seeds for a simple reason (the multiples of 3 in the upper half). The remaining 2.3% are numbers that leave remainder 1 mod 6 and lie in the top quarter. One quantity, the lowest number above n in the tree, explains both this and the pure numbers of OEIS A061641.
 
 Script: `scripts/collatz_tree/s2_seeds.py`. Numbers: `results/s2_seeds.json`. Function: `collatz.tree.seeds`.
 
@@ -54,7 +54,7 @@ The proved lines hold for every N from 3 up. (At N = 2 the number 2 is a seed, b
 | No number with remainder 4 mod 6 is a seed | Proved | (n − 1)/3 steps to n |
 | Every other seed has remainder 1 mod 6 and lies above 3N/4 | Proved | (4n − 1)/3 reaches n in three steps, so it must exceed N |
 | So in the long run the density is between 1/6 and 5/24 (0.1667 and 0.2083) | Proved | The seeds number between N/6 − 1 and 5N/24 + 2. At a small N the rounding shows: N = 14 has 2 seeds, 0.143 |
-| The density is 0.1900 = 1/6 + 0.0233 | Verified | Between 0.18999 and 0.19002 from 10^5 to 4 × 10^6. Four figures are supported, not five |
+| The density is 0.1900 = 1/6 + 0.0233 | Verified | At every N from 10^6 to 4 × 10^6 it lies between 0.18997 and 0.19002. From 10^5 it lies between 0.18989 and 0.19010, from 10^4 between 0.1895 and 0.1906, and from 10^3 between 0.1886 and 0.1919. So four figures hold from a million up |
 | 56.0% of the candidates in the top quarter are seeds | Verified | The others have a still lower number above them. Example: remainder 4 mod 9 gives (8n − 5)/9, below n |
 
 All five proved lines were also checked on every seed at N = 4,000,000.

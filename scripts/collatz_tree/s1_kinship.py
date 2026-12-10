@@ -111,7 +111,7 @@ def tripling_by_residue(limit=400_000):
     """
     families = []
     for r, m, p, q, d, i, j in TRIPLING_FAMILIES:
-        first = r + m * ((limit // 2) // m + 1)
+        first = limit // 2 + (r - limit // 2) % m
         holds = all(coalescence(a, 3 * a) == ((p * a + q) // d, i, j) for a in range(first, limit, m))
         families.append({"a_mod": [r, m], "meet_at": f"({p}a + {q}) / {d}", "steps_from_a": i,
                          "steps_from_3a": j, "holds_for_every_member_checked": bool(holds)})

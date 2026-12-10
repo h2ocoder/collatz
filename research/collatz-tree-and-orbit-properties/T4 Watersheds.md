@@ -9,7 +9,7 @@ jira: SCRUM-106
 
 **Question.** How much of the integers drains through each number? Which branches near the root carry the traffic?
 
-**Answer.** 93.8% of all numbers reach 1 through 5. The rest come through 341 (3.8%) and 85 (2.4%); every other entrance is negligible (the next, 21845, carries 0.05%). The shares hold steady from ten thousand to ten million. The order is set by remainders mod 3, and so is the size of the watershed above any number: for an odd number that is not a multiple of 3, its remainder mod 729 explains 78% of the spread of its watershed size, measured on a log scale.
+**Answer.** 93.8% of all numbers reach 1 through 5. The rest come through 341 (3.8%) and 85 (2.4%); every other entrance is negligible (the next, 21845, carries 0.05%). The shares hold steady from a hundred thousand to ten million. The order is set by remainders mod 3, and so is the size of the watershed above any number: for an odd number that is not a multiple of 3, its remainder mod 729 explains 78% of the spread of its watershed size, measured on a log scale.
 
 Script: `scripts/collatz_tree/t4_watersheds.py`. Numbers: `results/t4_watersheds.json`.
 
@@ -30,7 +30,9 @@ Every orbit finishes by landing on a power of 4 and halving down to 1. The odd n
 | 5461 | 0.020% | 0.015% | 0.010% | 0.008% | 1 |
 | 21, 1365 | tiny, shrinking | | | | 0 |
 
-Label: **Verified** (measured). The share through 5 is stable to three figures. The shares through 341 and 85 are stable to two: they move between 3.4% and 3.8%, and between 2.35% and 2.47%.
+**Already in the repo.** Main has the same shares, measured on numbers near 2^27 to 2^28: 93.77%, 3.79%, 2.38%, 0.048% and 0.008% (`research/orbits-as-scales/review/Second Review.md`, checking the section on the endgame in `The Comma Comb.md`). That note also finds that the 6.2% of numbers that never pass through 5 are about 30 halved steps quicker than others of their size. So this table reproduces a known result at smaller N, and the two agree.
+
+Label: **Verified** (measured), and known in the repo. From 10^5 up the share through 5 holds to three figures (93.7% to 93.8%). The shares through 341 and 85 hold to two (3.7% to 3.8%, and 2.4% to 2.5%). At 10^4 all three are a little off: 94.0%, 3.4% and 2.35%.
 
 **Why this order.** Look at what sits above each entrance in the odd tree ([[T1 The Tree and the Odd Tree]]).
 
@@ -57,7 +59,7 @@ For odd numbers a between 1,001 and 40,001 that are not multiples of 3, with N =
 
 **What the 78% is, and is not.**
 
-- It is on a log scale. On the raw scale a few very large watersheds carry most of the spread, and a mod 729 explains only 18% to 24% of it (eight different splits).
+- It is on a log scale. On the raw scale a few very large watersheds carry most of the spread, and a mod 729 explains much less of it: 19% on average over 40 different splits. In 39 of them it lies between 13% and 25%; in one it falls below zero, which means worse than no prediction at all.
 - It leaves out the multiples of 3. They have no odd numbers above them, so their watersheds are tiny. With them left in, a mod 3 alone explains 89% and a mod 729 explains 96%. That is a larger number for a less interesting reason.
 - Remainders that should not matter do not: a mod 512, a mod 625 and a mod 343 score −6%, −13% and −7%, like the shuffled control (below zero means worse than knowing nothing).
 

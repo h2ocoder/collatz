@@ -112,7 +112,7 @@ def residue_law(limit, lo=1001, hi=40001):
     out["variance_ladder"] = ladder
     # the same on the raw scale, where a few very large watersheds carry most of the spread
     out["raw_scale_held_out_mod_729"] = [
-        _explained(a, w, 729, np.random.default_rng(seed).random(len(a)) < 0.5)[1] for seed in range(8)]
+        _explained(a, w, 729, np.random.default_rng(seed).random(len(a)) < 0.5)[1] for seed in range(40)]
     # remainders that should not matter: powers of 2, 5 and 7 of about the same size as 729
     out["other_moduli_held_out"] = {str(m): _explained(a, logw, m, train)[1] for m in (512, 625, 343)}
     for mod in (3, 9):
@@ -191,7 +191,8 @@ def main():
     print("T4 residue law (odd a): share of the spread of log(a*traffic/N) explained by a mod 3^k, held out:",
           [round(r["explained_held_out"], 3) for r in law["variance_ladder"]])
     print("   shuffled control, held out:", [round(r["shuffled_control_held_out"], 3) for r in law["variance_ladder"]])
-    print("   raw scale, a mod 729, eight splits:", [round(x, 3) for x in law["raw_scale_held_out_mod_729"]])
+    raw = law["raw_scale_held_out_mod_729"]
+    print(f"   raw scale, a mod 729, {len(raw)} splits: lowest {min(raw):.3f}, mean {np.mean(raw):.3f}, highest {max(raw):.3f}")
     print("   multiples of 3 left in:", {k: round(v, 3) for k, v in law["with_multiples_of_3_held_out"].items()})
     print("   other moduli (512, 625, 343):", {k: round(v, 3) for k, v in law["other_moduli_held_out"].items()})
     print("   median scaled watershed by a mod 3:", {k: round(v, 2) for k, v in law["median_by_a_mod_3"].items()})

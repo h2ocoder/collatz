@@ -38,7 +38,7 @@ The ticket asks for three things: an inventory of what the project has already e
 - **The Collatz tree had never been built or drawn in this project.** Six partial structures came near it. None was the tree. It is built now.
 - **`alpha_sequence` is already the tree's address system.** It has been in the core library since the start.
 - **Six arithmetic functions of n had never been measured against orbits:** σ(n), τ(n), μ(n), the radical, the bit count and digit sums. They are measured now ([[P3 What n Captures]]); the multiplicative ones carry nothing.
-- **Orbits as sets were nearly untouched.** Only the merge of neighbours n and n + δ had been studied. [[S1 Kinship]] and [[S2 Seeds]] are a start.
+- **Orbits as sets were nearly untouched.** Only merging had been studied, both on main: neighbours n and n + δ, and m against 3m and other multiples. [[S1 Kinship]] and [[S2 Seeds]] are a start.
 - **Some finished research is not committed anywhere.** See [[Inventory]] section 6. That is unchanged and still needs a decision.
 
 ## Files
@@ -50,13 +50,13 @@ The ticket asks for three things: an inventory of what the project has already e
 | `tests/test_tree.py`, `tests/test_properties.py` | 59 tests |
 | `scripts/collatz_tree/common.py` | Paths, chart style, tree layout |
 | `scripts/collatz_tree/t1_tree.py` … `s2_seeds.py` | One script per investigation; each writes `results/<name>.json` and its figures |
-| `scripts/collatz_tree/s1_controls.py` | The kinship test repeated with two controls in three windows (slow: about seven minutes) |
+| `scripts/collatz_tree/s1_controls.py` | The kinship test repeated with three controls in three windows (slow: about eleven minutes) |
 | `scripts/collatz_tree/build_explorer.py`, `explorer_template.html` | Build the explorer |
 | `results/` | The numbers behind every claim in the notes |
 | `figures/` | Twelve figures |
 | `explorer.html` | The interactive tree |
 
-To rerun everything (about fifteen minutes; `s1_controls` is half of it):
+To rerun everything (about nineteen minutes; `s1_controls` is more than half of it):
 
 ```bash
 for s in t1_tree t3_two_trees t4_watersheds p2_ledgers p3_capture n1_orbit_arithmetic s1_kinship s1_controls s2_seeds build_explorer; do

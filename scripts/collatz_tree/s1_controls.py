@@ -7,13 +7,26 @@ ones it does, so this script asks the question three ways, in three windows:
 
   wide stranger    same remainder mod 96 as the relative, within 5% of its size
   tight stranger   same remainder mod 96 as the relative, within 0.1% of its size
+                   (never fewer than two steps of 96 either way, so up to 0.2% for
+                   a + 729 and a + 1024 in the first window)
   null row         one wide stranger against another: the test should find nothing
 
 Each comparison is paired (the same a is in both pairs) and reports two things:
-the difference in tree distance, and the difference in the depth of the merge
-point (how much road the two share). z is the difference over its standard error.
+the difference in the depth of the merge point (how much road the two share with
+a) and the difference in tree distance. Merge depth is the sharper of the two:
+tree distance is minus twice the merge depth plus the other number's own depth,
+and that last part is noise here. z is the difference over its standard error.
+The two strangers are also compared with each other.
 
-Slow: about seven minutes.
+For a + 729 and a + 1024 neither stranger controls for nearness: the tight one
+lies anywhere from a few dozen to a few thousand away from a. So those two get a
+third stranger, at the same distance from a: the relative plus or minus 96 or 192.
+It keeps the remainder mod 96, but only the last 5 or 6 bits of a (not 10) and
+only its remainder mod 3 (not mod 729). In the first window the tight stranger is
+this same stranger, drawn a second time. Because the question it answers is a
+small one, it is also run on a second, separate sample of a.
+
+Slow: about eleven minutes.
 
 Run: python -X utf8 scripts/collatz_tree/s1_controls.py
 Writes research/collatz-tree-and-orbit-properties/results/s1_controls.json
@@ -23,7 +36,7 @@ import numpy as np
 
 import common
 
-from collatz.tree import coalescence
+from collatz.tree import coalescence, depth
 
 SAMPLE = 50_000
 WINDOWS = [(100_000, 200_000), (1_000_000, 2_000_000), (3_000_000, 4_000_000)]
@@ -36,6 +49,8 @@ RELATIONS = {
     "a + 1024": lambda a: a + 1024,
 }
 WIDE, TIGHT = 1920, 96_000        # the stranger is b + 96 r with |r| <= b / this, so within 5% or 0.1% of b
+OFFSETS = ("a + 729", "a + 1024")
+NEAR_STEPS = (-2, -1, 1, 2)       # the same-distance stranger is b + 96 r for one of these r
 
 
 def stranger(b, rng, divisor):
@@ -63,6 +78,7 @@ def main():
     for w, (lo, hi) in enumerate(WINDOWS):
         rng = np.random.default_rng(2000 + w)
         starts = rng.choice(np.arange(lo, hi), size=SAMPLE, replace=False).tolist()
+        kept = {}
         for name, f in RELATIONS.items():
             related, wide, tight = [], [], []
             for a in starts:
@@ -72,8 +88,10 @@ def main():
                 tight.append(coalescence(a, stranger(b, rng, TIGHT))[1:])
             row = {"window": [lo, hi], "relation": name,
                    "against_wide_stranger": compare(related, wide),
-                   "against_tight_stranger": compare(related, tight)}
+                   "against_tight_stranger": compare(related, tight),
+                   "wide_stranger_against_tight_stranger": compare(wide, tight)}
             rows.append(row)
+            kept[name] = (row, related)
             print(f"[{lo:>9,},{hi:>9,}) {name:<9} vs wide: distance {row['against_wide_stranger']['distance']:+6.2f} "
                   f"(z {row['against_wide_stranger']['distance_z']:+5.1f}), merge depth "
                   f"{row['against_wide_stranger']['merge_depth']:+5.2f} (z {row['against_wide_stranger']['merge_depth_z']:+5.1f})"
@@ -91,8 +109,31 @@ def main():
               f"(z {row['against_wide_stranger']['distance_z']:+5.1f}), merge depth "
               f"{row['against_wide_stranger']['merge_depth']:+5.2f} (z {row['against_wide_stranger']['merge_depth_z']:+5.1f})",
               flush=True)
+        near_rng = np.random.default_rng(3000 + w)        # its own stream, so the rows above do not move
+        for name in OFFSETS:
+            row, related = kept[name]
+            near = [coalescence(a, RELATIONS[name](a) + 96 * int(near_rng.choice(NEAR_STEPS)))[1:] for a in starts]
+            row["against_stranger_at_the_same_distance"] = compare(related, near)
+            print(f"[{lo:>9,},{hi:>9,}) {name:<9} vs a stranger at the same distance: merge depth "
+                  f"{row['against_stranger_at_the_same_distance']['merge_depth']:+5.2f} "
+                  f"(z {row['against_stranger_at_the_same_distance']['merge_depth_z']:+5.1f})", flush=True)
+        again_rng = np.random.default_rng(4000 + w)       # the same control on a second, separate sample of a
+        fresh = again_rng.choice(np.arange(lo, hi), size=SAMPLE, replace=False).tolist()
+        for name in OFFSETS:
+            row, f = kept[name][0], RELATIONS[name]
+            related = [coalescence(a, f(a))[1:] for a in fresh]
+            met = [coalescence(a, f(a) + 96 * int(again_rng.choice(NEAR_STEPS))) for a in fresh]
+            row["against_stranger_at_the_same_distance_second_sample"] = compare(related, [m[1:] for m in met])
+            row["mean_road_shared_with_that_stranger"] = float(np.mean([depth(m[0]) for m in met]))
+            row["mean_steps_from_a_to_where_they_meet"] = float(np.mean([m[1] for m in met]))
+            print(f"[{lo:>9,},{hi:>9,}) {name:<9} second sample: merge depth "
+                  f"{row['against_stranger_at_the_same_distance_second_sample']['merge_depth']:+5.2f} "
+                  f"(z {row['against_stranger_at_the_same_distance_second_sample']['merge_depth_z']:+5.1f}); "
+                  f"road shared with the stranger {row['mean_road_shared_with_that_stranger']:.1f} levels, "
+                  f"{row['mean_steps_from_a_to_where_they_meet']:.1f} steps from a", flush=True)
     common.save_json("s1_controls", {"sample_per_window": SAMPLE, "wide_stranger_within": "5%",
-                                     "tight_stranger_within": "0.1%", "rows": rows})
+                                     "tight_stranger_within": "0.1%",
+                                     "same_distance_stranger": "the relative plus or minus 96 or 192", "rows": rows})
 
 
 if __name__ == "__main__":

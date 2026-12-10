@@ -169,8 +169,9 @@ def partial_test(n, nt, ot, slices=64):
     Odd n only. Strata: n mod 96 crossed with `slices` slices of size. Inside
     each stratum the mean is subtracted from the fact and from the property,
     and what is left is correlated. Nothing is binned. If there is no
-    relation, z is a standard normal number: 65 of them should mostly lie
-    within 2 and essentially never pass 4.
+    relation, z is a standard normal number: 52 of them should mostly lie
+    within 2 and essentially never pass 4. (The number of odd steps is left
+    out: inside one size slice it moves in lockstep with the total steps.)
     """
     odd = n % 2 == 1
     m = n[odd].astype(float)
@@ -202,7 +203,6 @@ def partial_test(n, nt, ot, slices=64):
     }
     properties = {
         "total steps": ot["total_steps"],
-        "odd steps": ot["odd_steps"],
         "dropping time": ot["dropping_time"],
         "peak / n (log)": np.log2(ot["peak"].to_numpy(dtype=float) / whole),
         "record highs": ot["records"],
@@ -378,21 +378,26 @@ def main():
     size_ladder = []
     for count in (4, 16, 64, 256, 1024):
         x = (np.minimum((np.log2(n / lo) * count).astype(np.int64), count - 1), count)
-        got = mutual_information(x, exact_y) - np.mean(
-            [mutual_information(x, shuffled(exact_y)) for _ in range(SHUFFLES)])
+        plain = mutual_information(x, exact_y)
+        got = plain - np.mean([mutual_information(x, shuffled(exact_y)) for _ in range(SHUFFLES)])
         size_ladder.append({"slices": count, "bits": float(got),
-                            "share_percent": 100 * float(got) / joint_entropy(exact_y)})
+                            "share_percent": 100 * float(got) / joint_entropy(exact_y),
+                            "share_percent_without_the_control": 100 * float(plain) / joint_entropy(exact_y)})
     size_block["by_number_of_slices"] = size_ladder
 
     # the dropping time itself, not the coarse version the matrix uses
     drop_y = encode(ot["dropping_time"], categorical=True)
-    exact_drop = {"values": drop_y[1], "entropy_bits": joint_entropy(drop_y), "share_percent_by_last_k_bits": {}}
+    # two figures per k: with the shuffled control subtracted (which over-corrects here: the result is not even
+    # increasing in k) and without it (which leans high). The truth is between them, close to the second.
+    exact_drop = {"values": drop_y[1], "entropy_bits": joint_entropy(drop_y), "share_percent_by_last_k_bits": {},
+                  "share_percent_without_the_control": {}}
     for k in (8, 10, 12):
         x = encode(n % (1 << k), categorical=True)
-        got = mutual_information(x, drop_y) - np.mean(
-            [mutual_information(x, shuffled(drop_y)) for _ in range(SHUFFLES)])
+        plain = mutual_information(x, drop_y)
+        got = plain - np.mean([mutual_information(x, shuffled(drop_y)) for _ in range(SHUFFLES)])
         exact_drop["share_percent_by_last_k_bits"][str(k)] = 100 * float(got) / exact_drop["entropy_bits"]
-    levels = {c: int(ys[c][1]) for c in cols}
+        exact_drop["share_percent_without_the_control"][str(k)] = 100 * float(plain) / exact_drop["entropy_bits"]
+    levels = {c: int(len(np.unique(ys[c][0]))) for c in cols}      # groups actually in use
 
     sharper = partial_test(n, nt, ot)
 
@@ -449,7 +454,8 @@ def main():
     print("P3 panel C (given n mod 96 and size), total steps:",
           {r: round(100 * share_c[i, 0], 2) for i, r in enumerate(rows_c)})
     print("P3 panel C, largest entry per row:", {r: round(100 * float(share_c[i].max()), 2) for i, r in enumerate(rows_c)})
-    print("P3 size by number of slices:", [(r["slices"], round(r["share_percent"], 1)) for r in size_ladder])
+    print("P3 size by number of slices (with control, without):",
+          [(r["slices"], round(r["share_percent"], 1), round(r["share_percent_without_the_control"], 1)) for r in size_ladder])
     print("P3 exact dropping time:", exact_drop)
     print("P3 levels each column was binned to:", levels)
     print("P3 lowest cells (percent): A", round(100 * float(np.nanmin(share_a)), 2),

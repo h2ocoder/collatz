@@ -35,6 +35,8 @@ Label: **Proved** (elementary). Verified for every n up to 1,000,000.
 
 Label: **Proved** (elementary; this is the Böhm–Sontacchi orbit formula). Exact in fractions for every n up to 20,000.
 
+**Already in the repo.** The same identity is on main in `research/orbits-as-scales/The Comma Comb.md` (2026-12-05), written with logarithms: halvings − odd steps × log₂3 − log₂n = δ(n), where δ is the log of the stretch. (That note counts an odd step and its halving as one step, so its step count is the number of halvings here.) That note calls δ the detuning, verifies the bound below for every n under 2^28, and draws the consequences for step counts. This note adds the sum ledger and the list of independent totals.
+
 **The stretch is small, and that is prior art.** Over every n up to 1,000,000 the largest stretch is 1.2531, at n = 993. Eric Roosendaal calls the same quantity the *residue* of n and conjectures that 993 holds the record for ever; he has checked it far beyond this range. The Lean work in this repo (SCRUM-103) has the proved cap stretch³ ≤ 2 × (odd steps) + 1, due to Rozier. The cap also holds on all of this data.
 
 Label: **Open** (Roosendaal's strong residue conjecture). Verified here to 10^6.

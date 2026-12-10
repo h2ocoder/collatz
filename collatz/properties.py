@@ -37,6 +37,7 @@ __all__ = [
     "orbit_properties",
     "orbit_table",
     "orbit_arithmetic",
+    "factor_echo",
     "sum_ledger",
     "product_ledger",
 ]
@@ -518,4 +519,37 @@ def orbit_arithmetic(n, primes=(5, 7, 11, 13)):
             n = 3 * n + 1
         else:
             n >>= 1
+    return out
+
+
+def factor_echo(p, lags):
+    """Chance that the prime p >= 5 divides the j-th odd value after n, given that p divides n, for j = 1 .. lags.
+
+    Exact, as a list of Fractions. x and 3x + 1 share no factor, so the first
+    entry is always 0: a prime factor of n never divides the next odd value.
+    After that the remainder mod p follows a walk: multiply by 3, add 1, then
+    divide by 2 exactly k times, where k = 1, 2, 3, ... has chance 1/2, 1/4,
+    1/8, ... independently of the remainder. The entries are the chances that
+    the walk started at 0 is back at 0.
+
+    Example: factor_echo(5, 2) = [Fraction(0), Fraction(8, 15)]
+    """
+    if p < 5 or any(p % q == 0 for q in range(2, int(p ** 0.5) + 1)):
+        raise ValueError("p must be a prime, 5 or larger")
+    order, x = 1, 2 % p
+    while x != 1:
+        x = x * 2 % p
+        order += 1
+    # chance that the number of halvings is r modulo the order of 2
+    weights = {r: Fraction(1, 2 ** r) / (1 - Fraction(1, 2 ** order)) for r in range(1, order + 1)}
+    step = [[Fraction(0)] * p for _ in range(p)]
+    for a in range(p):
+        for r, w in weights.items():
+            step[a][(3 * a + 1) * pow(2, -r, p) % p] += w
+    row = [Fraction(0)] * p
+    row[0] = Fraction(1)
+    out = []
+    for _ in range(lags):
+        row = [sum(row[a] * step[a][b] for a in range(p)) for b in range(p)]
+        out.append(row[0])
     return out

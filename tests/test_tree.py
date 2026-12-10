@@ -25,6 +25,7 @@ from collatz.tree import (
     kinship_table,
     level,
     level_sizes,
+    lowest_ancestor,
     merge_point,
     odd_children,
     odd_parent,
@@ -349,3 +350,42 @@ def test_seeds_match_the_definition():
 
 def test_seeds_live_in_three_residue_classes_mod_6():
     assert {s % 6 for s in seeds(20000)} == {0, 1, 3}
+
+
+# ---- lowest ancestor ----
+
+def test_lowest_ancestor_matches_its_definition():
+    """L(n) is the smallest start, other than n, whose orbit passes through n."""
+    limit = 300
+    low = lowest_ancestor(limit)
+    orbits = {s: set(orbit(s)) for s in range(2, 2 * limit + 1)}
+    for n in range(1, limit + 1):
+        assert low[n] == min(s for s in orbits if s != n and n in orbits[s])
+
+
+def test_lowest_ancestor_bounds_and_multiples_of_three():
+    """L(n) <= 2n, with equality exactly for the multiples of 3: only their doublings lie above them."""
+    low = lowest_ancestor(3000)
+    for n in range(1, 3001):
+        assert low[n] <= 2 * n
+        assert (low[n] == 2 * n) == (n % 3 == 0 or n == 1)
+
+
+def test_seeds_are_the_numbers_whose_lowest_ancestor_exceeds_the_limit():
+    low = lowest_ancestor(2000)
+    for limit in (12, 100, 999, 2000):
+        assert seeds(limit) == [n for n in range(1, limit + 1) if low[n] > limit]
+
+
+def test_pure_numbers_from_lowest_ancestor():
+    """Pure numbers (OEIS A061641): on the orbit of no smaller number. From 3 on: 3, 6, 7, 9, 12, 15, 18, 19, 21."""
+    limit = 400
+    low = lowest_ancestor(limit)
+    seen = set()
+    pure = []
+    for n in range(1, limit + 1):
+        if n not in seen:
+            pure.append(n)
+        seen.update(orbit(n))
+    assert [n for n in range(3, limit + 1) if low[n] > n] == [n for n in pure if n >= 3]
+    assert [n for n in range(3, 22) if low[n] > n] == [3, 6, 7, 9, 12, 15, 18, 19, 21]

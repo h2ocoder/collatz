@@ -1,0 +1,280 @@
+{
+  "window": [
+    100000,
+    200000
+  ],
+  "sample": 10000,
+  "relations": {
+    "a + 1 (neighbour)": {
+      "related": {
+        "pairs": 10000,
+        "median_tree_distance": 119.0,
+        "mean_tree_distance": 121.7827,
+        "standard_error": 1.03757543729167,
+        "share_merged_within_10_steps": 0.3035,
+        "mean_share_of_road_shared": 0.4730528529053189
+      },
+      "matched_stranger": {
+        "pairs": 10000,
+        "median_tree_distance": 194.0,
+        "mean_tree_distance": 199.1657,
+        "standard_error": 0.7159794999516397,
+        "share_merged_within_10_steps": 0.0,
+        "mean_share_of_road_shared": 0.1464313146164823
+      },
+      "z_of_mean_distance": -61.38435944709009
+    },
+    "2a": {
+      "related": {
+        "pairs": 10000,
+        "median_tree_distance": 1.0,
+        "mean_tree_distance": 1.0,
+        "standard_error": 0.0,
+        "share_merged_within_10_steps": 1.0,
+        "mean_share_of_road_shared": 0.989926355855331
+      },
+      "matched_stranger": {
+        "pairs": 10000,
+        "median_tree_distance": 195.0,
+        "mean_tree_distance": 200.044,
+        "standard_error": 0.7447628524570757,
+        "share_merged_within_10_steps": 0.0,
+        "mean_share_of_road_shared": 0.14922073073723977
+      },
+      "z_of_mean_distance": -267.25822769399184
+    },
+    "3a": {
+      "related": {
+        "pairs": 10000,
+        "median_tree_distance": 165.0,
+        "mean_tree_distance": 159.4684,
+        "standard_error": 1.0122904327039746,
+        "share_merged_within_10_steps": 0.0897,
+        "mean_share_of_road_shared": 0.341397667196837
+      },
+      "matched_stranger": {
+        "pairs": 10000,
+        "median_tree_distance": 206.0,
+        "mean_tree_distance": 210.7715,
+        "standard_error": 0.7449878312932366,
+        "share_merged_within_10_steps": 0.0,
+        "mean_share_of_road_shared": 0.13972116129286904
+      },
+      "z_of_mean_distance": -40.81792912608111
+    },
+    "4a + 1 (a odd: its sibling in the odd tree)": {
+      "related": {
+        "pairs": 4971,
+        "median_tree_distance": 4.0,
+        "mean_tree_distance": 4.0,
+        "standard_error": 0.0,
+        "share_merged_within_10_steps": 1.0,
+        "mean_share_of_road_shared": 0.9719193140177462
+      },
+      "matched_stranger": {
+        "pairs": 4971,
+        "median_tree_distance": 208.0,
+        "mean_tree_distance": 213.77388855361093,
+        "standard_error": 1.043959970238185,
+        "share_merged_within_10_steps": 0.0,
+        "mean_share_of_road_shared": 0.1373709301542287
+      },
+      "z_of_mean_distance": -200.94054804203836
+    },
+    "5a": {
+      "related": {
+        "pairs": 10000,
+        "median_tree_distance": 210.0,
+        "mean_tree_distance": 214.2493,
+        "standard_error": 0.7458834459558678,
+        "share_merged_within_10_steps": 0.0,
+        "mean_share_of_road_shared": 0.1420943753330017
+      },
+      "matched_stranger": {
+        "pairs": 10000,
+        "median_tree_distance": 208.0,
+        "mean_tree_distance": 214.6795,
+        "standard_error": 0.7537606370559555,
+        "share_merged_within_10_steps": 0.0,
+        "mean_share_of_road_shared": 0.14119572153080773
+      },
+      "z_of_mean_distance": -0.4056871150364822
+    },
+    "7a": {
+      "related": {
+        "pairs": 10000,
+        "median_tree_distance": 215.0,
+        "mean_tree_distance": 218.627,
+        "standard_error": 0.7785700399450264,
+        "share_merged_within_10_steps": 0.0,
+        "mean_share_of_road_shared": 0.13933619595705996
+      },
+      "matched_stranger": {
+        "pairs": 10000,
+        "median_tree_distance": 214.0,
+        "mean_tree_distance": 218.8616,
+        "standard_error": 0.7775334362868261,
+        "share_merged_within_10_steps": 0.0,
+        "mean_share_of_road_shared": 0.13852001372378625
+      },
+      "z_of_mean_distance": -0.21320846151051853
+    },
+    "a + 1024 (same last 10 bits)": {
+      "related": {
+        "pairs": 10000,
+        "median_tree_distance": 192.0,
+        "mean_tree_distance": 199.5337,
+        "standard_error": 0.7625987584772217,
+        "share_merged_within_10_steps": 0.0,
+        "mean_share_of_road_shared": 0.14675453279955833
+      },
+      "matched_stranger": {
+        "pairs": 10000,
+        "median_tree_distance": 194.0,
+        "mean_tree_distance": 198.7305,
+        "standard_error": 0.7467737588955573,
+        "share_merged_within_10_steps": 0.0,
+        "mean_share_of_road_shared": 0.14886853154945281
+      },
+      "z_of_mean_distance": 0.7525205964381806
+    },
+    "a + 729 (same remainder mod 729)": {
+      "related": {
+        "pairs": 10000,
+        "median_tree_distance": 197.0,
+        "mean_tree_distance": 200.8764,
+        "standard_error": 0.7169948063298647,
+        "share_merged_within_10_steps": 0.0,
+        "mean_share_of_road_shared": 0.14497860909875995
+      },
+      "matched_stranger": {
+        "pairs": 10000,
+        "median_tree_distance": 195.0,
+        "mean_tree_distance": 199.2646,
+        "standard_error": 0.715712595029597,
+        "share_merged_within_10_steps": 0.0,
+        "mean_share_of_road_shared": 0.1455546976470141
+      },
+      "z_of_mean_distance": 1.5909937401165426
+    }
+  },
+  "neighbours": {
+    "range": [
+      1000000,
+      2000000
+    ],
+    "share_of_n_with_same_steps_as_n_plus_1": 0.489286,
+    "share_with_same_steps_as_a_random_number": 0.012241,
+    "by_n_mod_8": {
+      "0": 0.23056,
+      "1": 0.358248,
+      "2": 0.617632,
+      "3": 0.320336,
+      "4": 1.0,
+      "5": 0.615768,
+      "6": 0.621456,
+      "7": 0.150288
+    },
+    "share_of_neighbours_merged_within_j_steps": {
+      "3": 0.122,
+      "5": 0.184,
+      "8": 0.26185,
+      "12": 0.32165,
+      "20": 0.37215,
+      "40": 0.42205,
+      "80": 0.4832
+    },
+    "longest_run_of_equal_step_counts": 36,
+    "mean_run_length": 1.9580430534506592
+  },
+  "table": {
+    "size": 256,
+    "largest_kinship": 119,
+    "closest_pairs_by_shared_road": [
+      [
+        171,
+        193,
+        119
+      ],
+      [
+        194,
+        129,
+        119
+      ],
+      [
+        199,
+        235,
+        119
+      ],
+      [
+        97,
+        194,
+        118
+      ],
+      [
+        97,
+        129,
+        118
+      ],
+      [
+        146,
+        129,
+        116
+      ],
+      [
+        145,
+        171,
+        116
+      ],
+      [
+        129,
+        146,
+        116
+      ],
+      [
+        171,
+        145,
+        116
+      ],
+      [
+        97,
+        146,
+        116
+      ]
+    ],
+    "tree_order_first_32": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      5,
+      10,
+      3,
+      6,
+      12,
+      24,
+      48,
+      96,
+      192,
+      20,
+      40,
+      13,
+      26,
+      52,
+      17,
+      34,
+      11,
+      22,
+      7,
+      14,
+      28,
+      9,
+      18,
+      36,
+      72,
+      144,
+      56
+    ]
+  }
+}

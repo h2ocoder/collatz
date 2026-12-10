@@ -10,6 +10,7 @@ from collatz.dropping import orbital_oddity
 from collatz.properties import (
     N_COLUMNS,
     ORBIT_COLUMNS,
+    factor_echo,
     n_properties,
     n_table,
     orbit_arithmetic,
@@ -18,6 +19,7 @@ from collatz.properties import (
     product_ledger,
     sum_ledger,
 )
+from collatz.tree import odd_parent
 
 
 # ---- properties of n ----
@@ -187,3 +189,34 @@ def test_orbit_arithmetic_never_meets_a_multiple_of_3_after_the_first_odd_step()
         while odd_part % 2 == 0:
             odd_part //= 2
         assert a["multiples_of_3"] == (1 if odd_part % 3 == 0 and odd_part > 1 else 0)
+
+
+# ---- the echo of a prime factor ----
+
+def test_factor_echo_first_step_is_zero_and_second_is_a_geometric_sum():
+    """p never divides the next odd value. Two steps on it does exactly when p divides 2^k + 3, k = the first halvings."""
+    for p in (5, 7, 11, 13, 17, 19, 23):
+        echo = factor_echo(p, 2)
+        assert echo[0] == 0
+        expected = sum(Fraction(1, 2 ** k) for k in range(1, 400) if (2 ** k + 3) % p == 0)
+        assert abs(echo[1] - expected) < Fraction(1, 2 ** 390)
+    assert factor_echo(5, 2)[1] == Fraction(8, 15)
+    assert factor_echo(7, 2)[1] == Fraction(2, 7)
+
+
+def test_factor_echo_matches_real_orbits():
+    """Count it on real numbers: odd multiples of p below 400,000, four odd steps."""
+    for p in (5, 7):
+        exact = factor_echo(p, 4)
+        starts = [n for n in range(p, 400_000, 2 * p)]
+        values = starts
+        for lag in range(4):
+            values = [odd_parent(v) for v in values]
+            measured = sum(v % p == 0 for v in values) / len(values)
+            assert abs(measured - float(exact[lag])) < 0.006
+
+
+def test_factor_echo_rejects_bad_primes():
+    for bad in (2, 3, 9, 15):
+        with pytest.raises(ValueError):
+            factor_echo(bad, 3)

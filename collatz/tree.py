@@ -71,6 +71,7 @@ __all__ = [
     "shape_above",
     "shape_leaves",
     "seeds",
+    "lowest_ancestor",
 ]
 
 
@@ -557,3 +558,31 @@ def seeds(limit):
                     break
                 covered[m] = 1
     return [n for n in range(1, limit + 1) if not covered[n]]
+
+
+def lowest_ancestor(limit):
+    """L(n) for n = 0 .. limit, as an array: the smallest number other than n whose orbit passes through n.
+
+    It is the lowest point of the tree above n. L(n) <= 2n, because 2n steps
+    to n. Two notions fall out of it:
+
+      n is pure (on the orbit of no smaller number, OEIS A061641)  <=>  L(n) > n
+      n is a seed for N                                            <=>  L(n) > N
+
+    so `seeds(N)` is the set of n <= N with L(n) > N. (At n = 2 this differs
+    from OEIS, which lets the orbit of 1 run round the loop 1, 4, 2.)
+    Index 0 is unused and holds 0.
+
+    Example: lowest_ancestor(7)[1:] = [2, 3, 6, 3, 3, 12, 9]
+    """
+    _check_positive(limit)
+    low = np.zeros(limit + 1, dtype=np.int64)
+    for s in range(2, 2 * limit + 1):          # L(n) <= 2n, so starts up to 2 * limit are enough
+        m = s
+        while m != 1:
+            m = m >> 1 if m % 2 == 0 else 3 * m + 1
+            if m <= limit:
+                if low[m]:
+                    break                      # the rest of this orbit was claimed by a smaller start
+                low[m] = s
+    return low

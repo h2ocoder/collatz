@@ -1,0 +1,2788 @@
+{
+  "window": [
+    1048576,
+    2097151
+  ],
+  "measure": "100 * (I(X;Y) - mean shuffled I) / H(Y); panel B conditions on n mod 96 and uses odd n only",
+  "shuffles": 3,
+  "panel_A_all_n": {
+    "last bit (odd or even)": {
+      "total steps": {
+        "percent": 0.237,
+        "control_spread_percent": 0.0
+      },
+      "dropping time": {
+        "percent": 50.0,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": 16.932,
+        "control_spread_percent": 0.0
+      },
+      "orbit sum / n": {
+        "percent": 5.024,
+        "control_spread_percent": 0.0
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.0,
+        "control_spread_percent": 0.0
+      },
+      "record highs": {
+        "percent": 5.659,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": 0.131,
+        "control_spread_percent": 0.0
+      }
+    },
+    "last 2 bits": {
+      "total steps": {
+        "percent": 0.477,
+        "control_spread_percent": 0.0
+      },
+      "dropping time": {
+        "percent": 74.999,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": 33.69,
+        "control_spread_percent": 0.001
+      },
+      "orbit sum / n": {
+        "percent": 10.014,
+        "control_spread_percent": 0.0
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.0,
+        "control_spread_percent": 0.001
+      },
+      "record highs": {
+        "percent": 18.744,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": 0.223,
+        "control_spread_percent": 0.0
+      }
+    },
+    "last 3 bits": {
+      "total steps": {
+        "percent": 0.723,
+        "control_spread_percent": 0.001
+      },
+      "dropping time": {
+        "percent": 79.356,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": 43.031,
+        "control_spread_percent": 0.001
+      },
+      "orbit sum / n": {
+        "percent": 14.784,
+        "control_spread_percent": 0.001
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.001,
+        "control_spread_percent": 0.003
+      },
+      "record highs": {
+        "percent": 28.001,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": 0.281,
+        "control_spread_percent": 0.0
+      }
+    },
+    "last 4 bits": {
+      "total steps": {
+        "percent": 0.979,
+        "control_spread_percent": 0.001
+      },
+      "dropping time": {
+        "percent": 87.657,
+        "control_spread_percent": 0.001
+      },
+      "peak / n": {
+        "percent": 49.34,
+        "control_spread_percent": 0.001
+      },
+      "orbit sum / n": {
+        "percent": 19.456,
+        "control_spread_percent": 0.001
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.001,
+        "control_spread_percent": 0.003
+      },
+      "record highs": {
+        "percent": 37.368,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": 0.331,
+        "control_spread_percent": 0.0
+      }
+    },
+    "last 6 bits": {
+      "total steps": {
+        "percent": 1.503,
+        "control_spread_percent": 0.002
+      },
+      "dropping time": {
+        "percent": 95.111,
+        "control_spread_percent": 0.003
+      },
+      "peak / n": {
+        "percent": 59.899,
+        "control_spread_percent": 0.001
+      },
+      "orbit sum / n": {
+        "percent": 28.166,
+        "control_spread_percent": 0.001
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.003,
+        "control_spread_percent": 0.005
+      },
+      "record highs": {
+        "percent": 50.01,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": 0.767,
+        "control_spread_percent": 0.002
+      }
+    },
+    "last 8 bits": {
+      "total steps": {
+        "percent": 2.053,
+        "control_spread_percent": 0.004
+      },
+      "dropping time": {
+        "percent": 98.054,
+        "control_spread_percent": 0.005
+      },
+      "peak / n": {
+        "percent": 67.19,
+        "control_spread_percent": 0.002
+      },
+      "orbit sum / n": {
+        "percent": 36.148,
+        "control_spread_percent": 0.003
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.001,
+        "control_spread_percent": 0.004
+      },
+      "record highs": {
+        "percent": 59.516,
+        "control_spread_percent": 0.002
+      },
+      "longest halving run": {
+        "percent": 2.171,
+        "control_spread_percent": 0.002
+      }
+    },
+    "last 10 bits": {
+      "total steps": {
+        "percent": 2.603,
+        "control_spread_percent": 0.002
+      },
+      "dropping time": {
+        "percent": 99.823,
+        "control_spread_percent": 0.008
+      },
+      "peak / n": {
+        "percent": 72.813,
+        "control_spread_percent": 0.004
+      },
+      "orbit sum / n": {
+        "percent": 43.328,
+        "control_spread_percent": 0.003
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.044,
+        "control_spread_percent": 0.009
+      },
+      "record highs": {
+        "percent": 66.22,
+        "control_spread_percent": 0.004
+      },
+      "longest halving run": {
+        "percent": 4.13,
+        "control_spread_percent": 0.001
+      }
+    },
+    "last 12 bits": {
+      "total steps": {
+        "percent": 3.12,
+        "control_spread_percent": 0.012
+      },
+      "dropping time": {
+        "percent": 99.288,
+        "control_spread_percent": 0.009
+      },
+      "peak / n": {
+        "percent": 76.608,
+        "control_spread_percent": 0.012
+      },
+      "orbit sum / n": {
+        "percent": 49.415,
+        "control_spread_percent": 0.019
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.258,
+        "control_spread_percent": 0.013
+      },
+      "record highs": {
+        "percent": 71.572,
+        "control_spread_percent": 0.002
+      },
+      "longest halving run": {
+        "percent": 6.156,
+        "control_spread_percent": 0.002
+      }
+    },
+    "number of 1 bits": {
+      "total steps": {
+        "percent": 0.418,
+        "control_spread_percent": 0.001
+      },
+      "dropping time": {
+        "percent": 3.74,
+        "control_spread_percent": 0.001
+      },
+      "peak / n": {
+        "percent": 3.36,
+        "control_spread_percent": 0.0
+      },
+      "orbit sum / n": {
+        "percent": 2.638,
+        "control_spread_percent": 0.001
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.059,
+        "control_spread_percent": 0.001
+      },
+      "record highs": {
+        "percent": 3.542,
+        "control_spread_percent": 0.001
+      },
+      "longest halving run": {
+        "percent": 0.148,
+        "control_spread_percent": 0.001
+      }
+    },
+    "trailing 1 bits": {
+      "total steps": {
+        "percent": 0.458,
+        "control_spread_percent": 0.001
+      },
+      "dropping time": {
+        "percent": 81.971,
+        "control_spread_percent": 0.001
+      },
+      "peak / n": {
+        "percent": 32.675,
+        "control_spread_percent": 0.001
+      },
+      "orbit sum / n": {
+        "percent": 9.875,
+        "control_spread_percent": 0.0
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.001,
+        "control_spread_percent": 0.003
+      },
+      "record highs": {
+        "percent": 18.47,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": 0.161,
+        "control_spread_percent": 0.0
+      }
+    },
+    "factors of 2 in n": {
+      "total steps": {
+        "percent": 0.517,
+        "control_spread_percent": 0.0
+      },
+      "dropping time": {
+        "percent": 49.996,
+        "control_spread_percent": 0.001
+      },
+      "peak / n": {
+        "percent": 25.682,
+        "control_spread_percent": 0.001
+      },
+      "orbit sum / n": {
+        "percent": 9.04,
+        "control_spread_percent": 0.0
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.002,
+        "control_spread_percent": 0.002
+      },
+      "record highs": {
+        "percent": 13.857,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": 0.313,
+        "control_spread_percent": 0.001
+      }
+    },
+    "remainder mod 3": {
+      "total steps": {
+        "percent": -0.0,
+        "control_spread_percent": 0.0
+      },
+      "dropping time": {
+        "percent": -0.0,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": -0.0,
+        "control_spread_percent": 0.0
+      },
+      "orbit sum / n": {
+        "percent": -0.001,
+        "control_spread_percent": 0.0
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.001,
+        "control_spread_percent": 0.002
+      },
+      "record highs": {
+        "percent": -0.0,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": -0.0,
+        "control_spread_percent": 0.0
+      }
+    },
+    "remainder mod 9": {
+      "total steps": {
+        "percent": -0.001,
+        "control_spread_percent": 0.0
+      },
+      "dropping time": {
+        "percent": -0.001,
+        "control_spread_percent": 0.001
+      },
+      "peak / n": {
+        "percent": -0.001,
+        "control_spread_percent": 0.0
+      },
+      "orbit sum / n": {
+        "percent": -0.002,
+        "control_spread_percent": 0.001
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.003,
+        "control_spread_percent": 0.002
+      },
+      "record highs": {
+        "percent": -0.001,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": -0.001,
+        "control_spread_percent": 0.0
+      }
+    },
+    "remainder mod 27": {
+      "total steps": {
+        "percent": -0.002,
+        "control_spread_percent": 0.001
+      },
+      "dropping time": {
+        "percent": -0.005,
+        "control_spread_percent": 0.001
+      },
+      "peak / n": {
+        "percent": -0.004,
+        "control_spread_percent": 0.002
+      },
+      "orbit sum / n": {
+        "percent": -0.004,
+        "control_spread_percent": 0.002
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.003,
+        "control_spread_percent": 0.001
+      },
+      "record highs": {
+        "percent": -0.003,
+        "control_spread_percent": 0.001
+      },
+      "longest halving run": {
+        "percent": -0.001,
+        "control_spread_percent": 0.001
+      }
+    },
+    "remainder mod 81": {
+      "total steps": {
+        "percent": -0.004,
+        "control_spread_percent": 0.002
+      },
+      "dropping time": {
+        "percent": -0.014,
+        "control_spread_percent": 0.001
+      },
+      "peak / n": {
+        "percent": -0.014,
+        "control_spread_percent": 0.002
+      },
+      "orbit sum / n": {
+        "percent": -0.011,
+        "control_spread_percent": 0.003
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.011,
+        "control_spread_percent": 0.01
+      },
+      "record highs": {
+        "percent": -0.01,
+        "control_spread_percent": 0.001
+      },
+      "longest halving run": {
+        "percent": -0.002,
+        "control_spread_percent": 0.001
+      }
+    },
+    "remainder mod 243": {
+      "total steps": {
+        "percent": -0.007,
+        "control_spread_percent": 0.004
+      },
+      "dropping time": {
+        "percent": -0.042,
+        "control_spread_percent": 0.004
+      },
+      "peak / n": {
+        "percent": -0.039,
+        "control_spread_percent": 0.002
+      },
+      "orbit sum / n": {
+        "percent": -0.025,
+        "control_spread_percent": 0.001
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.019,
+        "control_spread_percent": 0.01
+      },
+      "record highs": {
+        "percent": -0.028,
+        "control_spread_percent": 0.002
+      },
+      "longest halving run": {
+        "percent": -0.004,
+        "control_spread_percent": 0.002
+      }
+    },
+    "base-3 digit sum": {
+      "total steps": {
+        "percent": 0.433,
+        "control_spread_percent": 0.001
+      },
+      "dropping time": {
+        "percent": 50.001,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": 16.941,
+        "control_spread_percent": 0.001
+      },
+      "orbit sum / n": {
+        "percent": 5.029,
+        "control_spread_percent": 0.0
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.197,
+        "control_spread_percent": 0.0
+      },
+      "record highs": {
+        "percent": 5.67,
+        "control_spread_percent": 0.001
+      },
+      "longest halving run": {
+        "percent": 0.142,
+        "control_spread_percent": 0.0
+      }
+    },
+    "factors of 3 in n": {
+      "total steps": {
+        "percent": -0.001,
+        "control_spread_percent": 0.0
+      },
+      "dropping time": {
+        "percent": -0.001,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": -0.001,
+        "control_spread_percent": 0.0
+      },
+      "orbit sum / n": {
+        "percent": -0.002,
+        "control_spread_percent": 0.001
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.001,
+        "control_spread_percent": 0.001
+      },
+      "record highs": {
+        "percent": -0.001,
+        "control_spread_percent": 0.001
+      },
+      "longest halving run": {
+        "percent": -0.001,
+        "control_spread_percent": 0.0
+      }
+    },
+    "decimal digit sum": {
+      "total steps": {
+        "percent": 0.173,
+        "control_spread_percent": 0.002
+      },
+      "dropping time": {
+        "percent": 0.187,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": 0.074,
+        "control_spread_percent": 0.001
+      },
+      "orbit sum / n": {
+        "percent": 0.027,
+        "control_spread_percent": 0.0
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.159,
+        "control_spread_percent": 0.004
+      },
+      "record highs": {
+        "percent": 0.03,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": 0.016,
+        "control_spread_percent": 0.001
+      }
+    },
+    "base-7 digit sum (a base the map never uses)": {
+      "total steps": {
+        "percent": 0.346,
+        "control_spread_percent": 0.002
+      },
+      "dropping time": {
+        "percent": 50.106,
+        "control_spread_percent": 0.002
+      },
+      "peak / n": {
+        "percent": 16.969,
+        "control_spread_percent": 0.0
+      },
+      "orbit sum / n": {
+        "percent": 5.048,
+        "control_spread_percent": 0.001
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.053,
+        "control_spread_percent": 0.007
+      },
+      "record highs": {
+        "percent": 5.719,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": 0.134,
+        "control_spread_percent": 0.002
+      }
+    },
+    "size (16 slices of the window)": {
+      "total steps": {
+        "percent": 6.687,
+        "control_spread_percent": 0.0
+      },
+      "dropping time": {
+        "percent": -0.002,
+        "control_spread_percent": 0.001
+      },
+      "peak / n": {
+        "percent": -0.002,
+        "control_spread_percent": 0.001
+      },
+      "orbit sum / n": {
+        "percent": -0.001,
+        "control_spread_percent": 0.001
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.414,
+        "control_spread_percent": 0.005
+      },
+      "record highs": {
+        "percent": -0.002,
+        "control_spread_percent": 0.001
+      },
+      "longest halving run": {
+        "percent": 0.032,
+        "control_spread_percent": 0.001
+      }
+    },
+    "prime or not": {
+      "total steps": {
+        "percent": 0.017,
+        "control_spread_percent": 0.0
+      },
+      "dropping time": {
+        "percent": 3.7,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": 1.494,
+        "control_spread_percent": 0.0
+      },
+      "orbit sum / n": {
+        "percent": 0.463,
+        "control_spread_percent": 0.0
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.0,
+        "control_spread_percent": 0.0
+      },
+      "record highs": {
+        "percent": 0.573,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": 0.011,
+        "control_spread_percent": 0.0
+      }
+    },
+    "distinct prime factors \u03c9": {
+      "total steps": {
+        "percent": 0.037,
+        "control_spread_percent": 0.0
+      },
+      "dropping time": {
+        "percent": 8.422,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": 3.07,
+        "control_spread_percent": 0.001
+      },
+      "orbit sum / n": {
+        "percent": 0.869,
+        "control_spread_percent": 0.0
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.0,
+        "control_spread_percent": 0.001
+      },
+      "record highs": {
+        "percent": 0.908,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": 0.021,
+        "control_spread_percent": 0.001
+      }
+    },
+    "prime factors with repeats \u03a9": {
+      "total steps": {
+        "percent": 0.307,
+        "control_spread_percent": 0.001
+      },
+      "dropping time": {
+        "percent": 12.823,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": 8.996,
+        "control_spread_percent": 0.0
+      },
+      "orbit sum / n": {
+        "percent": 4.635,
+        "control_spread_percent": 0.001
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.002,
+        "control_spread_percent": 0.002
+      },
+      "record highs": {
+        "percent": 7.198,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": 0.197,
+        "control_spread_percent": 0.001
+      }
+    },
+    "number of divisors \u03c4": {
+      "total steps": {
+        "percent": 0.155,
+        "control_spread_percent": 0.0
+      },
+      "dropping time": {
+        "percent": 12.175,
+        "control_spread_percent": 0.001
+      },
+      "peak / n": {
+        "percent": 7.386,
+        "control_spread_percent": 0.001
+      },
+      "orbit sum / n": {
+        "percent": 2.885,
+        "control_spread_percent": 0.001
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.001,
+        "control_spread_percent": 0.001
+      },
+      "record highs": {
+        "percent": 4.619,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": 0.094,
+        "control_spread_percent": 0.0
+      }
+    },
+    "divisor sum \u03c3(n) / n": {
+      "total steps": {
+        "percent": 0.288,
+        "control_spread_percent": 0.001
+      },
+      "dropping time": {
+        "percent": 39.512,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": 18.175,
+        "control_spread_percent": 0.0
+      },
+      "orbit sum / n": {
+        "percent": 5.973,
+        "control_spread_percent": 0.0
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.001,
+        "control_spread_percent": 0.003
+      },
+      "record highs": {
+        "percent": 8.782,
+        "control_spread_percent": 0.001
+      },
+      "longest halving run": {
+        "percent": 0.162,
+        "control_spread_percent": 0.001
+      }
+    },
+    "totient \u03c6(n) / n": {
+      "total steps": {
+        "percent": 0.215,
+        "control_spread_percent": 0.001
+      },
+      "dropping time": {
+        "percent": 44.147,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": 15.54,
+        "control_spread_percent": 0.001
+      },
+      "orbit sum / n": {
+        "percent": 4.664,
+        "control_spread_percent": 0.001
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.004,
+        "control_spread_percent": 0.002
+      },
+      "record highs": {
+        "percent": 5.313,
+        "control_spread_percent": 0.002
+      },
+      "longest halving run": {
+        "percent": 0.121,
+        "control_spread_percent": 0.001
+      }
+    },
+    "M\u00f6bius \u03bc": {
+      "total steps": {
+        "percent": 0.172,
+        "control_spread_percent": 0.0
+      },
+      "dropping time": {
+        "percent": 6.45,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": 9.183,
+        "control_spread_percent": 0.0
+      },
+      "orbit sum / n": {
+        "percent": 3.672,
+        "control_spread_percent": 0.0
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.0,
+        "control_spread_percent": 0.0
+      },
+      "record highs": {
+        "percent": 7.801,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": 0.102,
+        "control_spread_percent": 0.0
+      }
+    },
+    "squarefree or not": {
+      "total steps": {
+        "percent": 0.172,
+        "control_spread_percent": 0.0
+      },
+      "dropping time": {
+        "percent": 6.45,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": 9.183,
+        "control_spread_percent": 0.0
+      },
+      "orbit sum / n": {
+        "percent": 3.673,
+        "control_spread_percent": 0.0
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.0,
+        "control_spread_percent": 0.0
+      },
+      "record highs": {
+        "percent": 7.801,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": 0.102,
+        "control_spread_percent": 0.0
+      }
+    },
+    "radical / n": {
+      "total steps": {
+        "percent": 0.406,
+        "control_spread_percent": 0.0
+      },
+      "dropping time": {
+        "percent": 14.718,
+        "control_spread_percent": 0.002
+      },
+      "peak / n": {
+        "percent": 15.295,
+        "control_spread_percent": 0.002
+      },
+      "orbit sum / n": {
+        "percent": 7.127,
+        "control_spread_percent": 0.002
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.002,
+        "control_spread_percent": 0.003
+      },
+      "record highs": {
+        "percent": 13.051,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": 0.236,
+        "control_spread_percent": 0.001
+      }
+    },
+    "largest prime factor (as a power of n)": {
+      "total steps": {
+        "percent": 0.042,
+        "control_spread_percent": 0.001
+      },
+      "dropping time": {
+        "percent": 7.067,
+        "control_spread_percent": 0.001
+      },
+      "peak / n": {
+        "percent": 3.313,
+        "control_spread_percent": 0.001
+      },
+      "orbit sum / n": {
+        "percent": 0.967,
+        "control_spread_percent": 0.0
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.002,
+        "control_spread_percent": 0.005
+      },
+      "record highs": {
+        "percent": 1.395,
+        "control_spread_percent": 0.001
+      },
+      "longest halving run": {
+        "percent": 0.027,
+        "control_spread_percent": 0.002
+      }
+    },
+    "dropping time (its dropping class)": {
+      "total steps": {
+        "percent": 0.578,
+        "control_spread_percent": 0.001
+      },
+      "dropping time": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": 31.465,
+        "control_spread_percent": 0.0
+      },
+      "orbit sum / n": {
+        "percent": 11.426,
+        "control_spread_percent": 0.001
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.001,
+        "control_spread_percent": 0.001
+      },
+      "record highs": {
+        "percent": 18.856,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": 0.162,
+        "control_spread_percent": 0.0
+      }
+    }
+  },
+  "panel_B_odd_n_beyond_mod_96": {
+    "last bit (odd or even)": {
+      "total steps": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "dropping time": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "orbit sum / n": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "record highs": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      }
+    },
+    "last 2 bits": {
+      "total steps": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "dropping time": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "orbit sum / n": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "record highs": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      }
+    },
+    "last 3 bits": {
+      "total steps": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "dropping time": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "orbit sum / n": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "record highs": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      }
+    },
+    "last 4 bits": {
+      "total steps": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "dropping time": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "orbit sum / n": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "record highs": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      }
+    },
+    "last 6 bits": {
+      "total steps": {
+        "percent": 0.252,
+        "control_spread_percent": 0.001
+      },
+      "dropping time": {
+        "percent": 15.192,
+        "control_spread_percent": 0.007
+      },
+      "peak / n": {
+        "percent": 9.996,
+        "control_spread_percent": 0.003
+      },
+      "orbit sum / n": {
+        "percent": 6.114,
+        "control_spread_percent": 0.0
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.002,
+        "control_spread_percent": 0.011
+      },
+      "record highs": {
+        "percent": 10.305,
+        "control_spread_percent": 0.005
+      },
+      "longest halving run": {
+        "percent": 0.53,
+        "control_spread_percent": 0.003
+      }
+    },
+    "last 8 bits": {
+      "total steps": {
+        "percent": 0.764,
+        "control_spread_percent": 0.004
+      },
+      "dropping time": {
+        "percent": 66.895,
+        "control_spread_percent": 0.014
+      },
+      "peak / n": {
+        "percent": 28.32,
+        "control_spread_percent": 0.007
+      },
+      "orbit sum / n": {
+        "percent": 17.376,
+        "control_spread_percent": 0.001
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.056,
+        "control_spread_percent": 0.032
+      },
+      "record highs": {
+        "percent": 27.746,
+        "control_spread_percent": 0.008
+      },
+      "longest halving run": {
+        "percent": 2.302,
+        "control_spread_percent": 0.01
+      }
+    },
+    "last 10 bits": {
+      "total steps": {
+        "percent": 1.273,
+        "control_spread_percent": 0.006
+      },
+      "dropping time": {
+        "percent": 99.793,
+        "control_spread_percent": 0.03
+      },
+      "peak / n": {
+        "percent": 42.506,
+        "control_spread_percent": 0.029
+      },
+      "orbit sum / n": {
+        "percent": 27.305,
+        "control_spread_percent": 0.002
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.117,
+        "control_spread_percent": 0.058
+      },
+      "record highs": {
+        "percent": 39.833,
+        "control_spread_percent": 0.033
+      },
+      "longest halving run": {
+        "percent": 4.31,
+        "control_spread_percent": 0.023
+      }
+    },
+    "last 12 bits": {
+      "total steps": {
+        "percent": 1.73,
+        "control_spread_percent": 0.019
+      },
+      "dropping time": {
+        "percent": 99.118,
+        "control_spread_percent": 0.058
+      },
+      "peak / n": {
+        "percent": 50.382,
+        "control_spread_percent": 0.047
+      },
+      "orbit sum / n": {
+        "percent": 35.463,
+        "control_spread_percent": 0.01
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.375,
+        "control_spread_percent": 0.101
+      },
+      "record highs": {
+        "percent": 49.076,
+        "control_spread_percent": 0.088
+      },
+      "longest halving run": {
+        "percent": 6.083,
+        "control_spread_percent": 0.042
+      }
+    },
+    "number of 1 bits": {
+      "total steps": {
+        "percent": 0.319,
+        "control_spread_percent": 0.009
+      },
+      "dropping time": {
+        "percent": 3.078,
+        "control_spread_percent": 0.012
+      },
+      "peak / n": {
+        "percent": 1.864,
+        "control_spread_percent": 0.005
+      },
+      "orbit sum / n": {
+        "percent": 1.192,
+        "control_spread_percent": 0.01
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.108,
+        "control_spread_percent": 0.037
+      },
+      "record highs": {
+        "percent": 1.549,
+        "control_spread_percent": 0.017
+      },
+      "longest halving run": {
+        "percent": 0.142,
+        "control_spread_percent": 0.005
+      }
+    },
+    "trailing 1 bits": {
+      "total steps": {
+        "percent": 0.021,
+        "control_spread_percent": 0.003
+      },
+      "dropping time": {
+        "percent": 3.906,
+        "control_spread_percent": 0.009
+      },
+      "peak / n": {
+        "percent": 1.509,
+        "control_spread_percent": 0.002
+      },
+      "orbit sum / n": {
+        "percent": 0.603,
+        "control_spread_percent": 0.001
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.005,
+        "control_spread_percent": 0.011
+      },
+      "record highs": {
+        "percent": 2.134,
+        "control_spread_percent": 0.002
+      },
+      "longest halving run": {
+        "percent": 0.002,
+        "control_spread_percent": 0.003
+      }
+    },
+    "factors of 2 in n": {
+      "total steps": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "dropping time": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "orbit sum / n": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "record highs": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      }
+    },
+    "remainder mod 3": {
+      "total steps": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "dropping time": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "peak / n": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "orbit sum / n": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "record highs": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      },
+      "longest halving run": {
+        "percent": null,
+        "control_spread_percent": 0.0
+      }
+    },
+    "remainder mod 9": {
+      "total steps": {
+        "percent": -0.004,
+        "control_spread_percent": 0.003
+      },
+      "dropping time": {
+        "percent": -0.013,
+        "control_spread_percent": 0.004
+      },
+      "peak / n": {
+        "percent": -0.026,
+        "control_spread_percent": 0.006
+      },
+      "orbit sum / n": {
+        "percent": -0.015,
+        "control_spread_percent": 0.004
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.018,
+        "control_spread_percent": 0.025
+      },
+      "record highs": {
+        "percent": -0.022,
+        "control_spread_percent": 0.003
+      },
+      "longest halving run": {
+        "percent": -0.004,
+        "control_spread_percent": 0.002
+      }
+    },
+    "remainder mod 27": {
+      "total steps": {
+        "percent": -0.017,
+        "control_spread_percent": 0.002
+      },
+      "dropping time": {
+        "percent": -0.055,
+        "control_spread_percent": 0.021
+      },
+      "peak / n": {
+        "percent": -0.082,
+        "control_spread_percent": 0.014
+      },
+      "orbit sum / n": {
+        "percent": -0.05,
+        "control_spread_percent": 0.006
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.012,
+        "control_spread_percent": 0.025
+      },
+      "record highs": {
+        "percent": -0.073,
+        "control_spread_percent": 0.014
+      },
+      "longest halving run": {
+        "percent": -0.011,
+        "control_spread_percent": 0.015
+      }
+    },
+    "remainder mod 81": {
+      "total steps": {
+        "percent": -0.034,
+        "control_spread_percent": 0.011
+      },
+      "dropping time": {
+        "percent": -0.184,
+        "control_spread_percent": 0.029
+      },
+      "peak / n": {
+        "percent": -0.224,
+        "control_spread_percent": 0.023
+      },
+      "orbit sum / n": {
+        "percent": -0.142,
+        "control_spread_percent": 0.008
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.041,
+        "control_spread_percent": 0.014
+      },
+      "record highs": {
+        "percent": -0.192,
+        "control_spread_percent": 0.022
+      },
+      "longest halving run": {
+        "percent": -0.032,
+        "control_spread_percent": 0.01
+      }
+    },
+    "remainder mod 243": {
+      "total steps": {
+        "percent": -0.079,
+        "control_spread_percent": 0.032
+      },
+      "dropping time": {
+        "percent": -0.55,
+        "control_spread_percent": 0.034
+      },
+      "peak / n": {
+        "percent": -0.562,
+        "control_spread_percent": 0.051
+      },
+      "orbit sum / n": {
+        "percent": -0.326,
+        "control_spread_percent": 0.034
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.074,
+        "control_spread_percent": 0.019
+      },
+      "record highs": {
+        "percent": -0.471,
+        "control_spread_percent": 0.046
+      },
+      "longest halving run": {
+        "percent": -0.082,
+        "control_spread_percent": 0.001
+      }
+    },
+    "base-3 digit sum": {
+      "total steps": {
+        "percent": 0.228,
+        "control_spread_percent": 0.007
+      },
+      "dropping time": {
+        "percent": -0.023,
+        "control_spread_percent": 0.025
+      },
+      "peak / n": {
+        "percent": -0.025,
+        "control_spread_percent": 0.007
+      },
+      "orbit sum / n": {
+        "percent": -0.015,
+        "control_spread_percent": 0.013
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.214,
+        "control_spread_percent": 0.026
+      },
+      "record highs": {
+        "percent": -0.018,
+        "control_spread_percent": 0.011
+      },
+      "longest halving run": {
+        "percent": 0.008,
+        "control_spread_percent": 0.002
+      }
+    },
+    "factors of 3 in n": {
+      "total steps": {
+        "percent": -0.001,
+        "control_spread_percent": 0.003
+      },
+      "dropping time": {
+        "percent": -0.009,
+        "control_spread_percent": 0.007
+      },
+      "peak / n": {
+        "percent": -0.016,
+        "control_spread_percent": 0.007
+      },
+      "orbit sum / n": {
+        "percent": -0.009,
+        "control_spread_percent": 0.002
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.016,
+        "control_spread_percent": 0.013
+      },
+      "record highs": {
+        "percent": -0.017,
+        "control_spread_percent": 0.004
+      },
+      "longest halving run": {
+        "percent": -0.006,
+        "control_spread_percent": 0.006
+      }
+    },
+    "decimal digit sum": {
+      "total steps": {
+        "percent": 0.135,
+        "control_spread_percent": 0.005
+      },
+      "dropping time": {
+        "percent": -0.076,
+        "control_spread_percent": 0.035
+      },
+      "peak / n": {
+        "percent": -0.066,
+        "control_spread_percent": 0.01
+      },
+      "orbit sum / n": {
+        "percent": -0.039,
+        "control_spread_percent": 0.009
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.125,
+        "control_spread_percent": 0.042
+      },
+      "record highs": {
+        "percent": -0.063,
+        "control_spread_percent": 0.009
+      },
+      "longest halving run": {
+        "percent": 0.008,
+        "control_spread_percent": 0.004
+      }
+    },
+    "base-7 digit sum (a base the map never uses)": {
+      "total steps": {
+        "percent": 0.13,
+        "control_spread_percent": 0.004
+      },
+      "dropping time": {
+        "percent": -0.023,
+        "control_spread_percent": 0.009
+      },
+      "peak / n": {
+        "percent": -0.013,
+        "control_spread_percent": 0.013
+      },
+      "orbit sum / n": {
+        "percent": -0.016,
+        "control_spread_percent": 0.008
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.011,
+        "control_spread_percent": 0.027
+      },
+      "record highs": {
+        "percent": -0.014,
+        "control_spread_percent": 0.014
+      },
+      "longest halving run": {
+        "percent": -0.004,
+        "control_spread_percent": 0.006
+      }
+    },
+    "size (16 slices of the window)": {
+      "total steps": {
+        "percent": 6.597,
+        "control_spread_percent": 0.006
+      },
+      "dropping time": {
+        "percent": -0.1,
+        "control_spread_percent": 0.012
+      },
+      "peak / n": {
+        "percent": -0.127,
+        "control_spread_percent": 0.021
+      },
+      "orbit sum / n": {
+        "percent": -0.079,
+        "control_spread_percent": 0.005
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.347,
+        "control_spread_percent": 0.023
+      },
+      "record highs": {
+        "percent": -0.116,
+        "control_spread_percent": 0.002
+      },
+      "longest halving run": {
+        "percent": -0.01,
+        "control_spread_percent": 0.013
+      }
+    },
+    "prime or not": {
+      "total steps": {
+        "percent": -0.002,
+        "control_spread_percent": 0.001
+      },
+      "dropping time": {
+        "percent": -0.005,
+        "control_spread_percent": 0.007
+      },
+      "peak / n": {
+        "percent": -0.003,
+        "control_spread_percent": 0.002
+      },
+      "orbit sum / n": {
+        "percent": -0.002,
+        "control_spread_percent": 0.002
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.0,
+        "control_spread_percent": 0.012
+      },
+      "record highs": {
+        "percent": -0.004,
+        "control_spread_percent": 0.004
+      },
+      "longest halving run": {
+        "percent": 0.002,
+        "control_spread_percent": 0.002
+      }
+    },
+    "distinct prime factors \u03c9": {
+      "total steps": {
+        "percent": -0.004,
+        "control_spread_percent": 0.004
+      },
+      "dropping time": {
+        "percent": -0.01,
+        "control_spread_percent": 0.005
+      },
+      "peak / n": {
+        "percent": -0.009,
+        "control_spread_percent": 0.013
+      },
+      "orbit sum / n": {
+        "percent": -0.002,
+        "control_spread_percent": 0.008
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.009,
+        "control_spread_percent": 0.014
+      },
+      "record highs": {
+        "percent": -0.013,
+        "control_spread_percent": 0.004
+      },
+      "longest halving run": {
+        "percent": 0.006,
+        "control_spread_percent": 0.006
+      }
+    },
+    "prime factors with repeats \u03a9": {
+      "total steps": {
+        "percent": -0.004,
+        "control_spread_percent": 0.001
+      },
+      "dropping time": {
+        "percent": -0.019,
+        "control_spread_percent": 0.018
+      },
+      "peak / n": {
+        "percent": -0.016,
+        "control_spread_percent": 0.013
+      },
+      "orbit sum / n": {
+        "percent": -0.012,
+        "control_spread_percent": 0.015
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.025,
+        "control_spread_percent": 0.019
+      },
+      "record highs": {
+        "percent": -0.012,
+        "control_spread_percent": 0.011
+      },
+      "longest halving run": {
+        "percent": -0.006,
+        "control_spread_percent": 0.005
+      }
+    },
+    "number of divisors \u03c4": {
+      "total steps": {
+        "percent": -0.005,
+        "control_spread_percent": 0.007
+      },
+      "dropping time": {
+        "percent": -0.016,
+        "control_spread_percent": 0.014
+      },
+      "peak / n": {
+        "percent": -0.026,
+        "control_spread_percent": 0.004
+      },
+      "orbit sum / n": {
+        "percent": -0.014,
+        "control_spread_percent": 0.004
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.029,
+        "control_spread_percent": 0.011
+      },
+      "record highs": {
+        "percent": -0.028,
+        "control_spread_percent": 0.011
+      },
+      "longest halving run": {
+        "percent": -0.003,
+        "control_spread_percent": 0.006
+      }
+    },
+    "divisor sum \u03c3(n) / n": {
+      "total steps": {
+        "percent": -0.011,
+        "control_spread_percent": 0.007
+      },
+      "dropping time": {
+        "percent": -0.046,
+        "control_spread_percent": 0.003
+      },
+      "peak / n": {
+        "percent": -0.034,
+        "control_spread_percent": 0.01
+      },
+      "orbit sum / n": {
+        "percent": -0.031,
+        "control_spread_percent": 0.007
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.033,
+        "control_spread_percent": 0.051
+      },
+      "record highs": {
+        "percent": -0.048,
+        "control_spread_percent": 0.023
+      },
+      "longest halving run": {
+        "percent": -0.003,
+        "control_spread_percent": 0.008
+      }
+    },
+    "totient \u03c6(n) / n": {
+      "total steps": {
+        "percent": -0.008,
+        "control_spread_percent": 0.005
+      },
+      "dropping time": {
+        "percent": -0.055,
+        "control_spread_percent": 0.007
+      },
+      "peak / n": {
+        "percent": -0.044,
+        "control_spread_percent": 0.021
+      },
+      "orbit sum / n": {
+        "percent": -0.028,
+        "control_spread_percent": 0.005
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.031,
+        "control_spread_percent": 0.013
+      },
+      "record highs": {
+        "percent": -0.036,
+        "control_spread_percent": 0.001
+      },
+      "longest halving run": {
+        "percent": -0.0,
+        "control_spread_percent": 0.01
+      }
+    },
+    "M\u00f6bius \u03bc": {
+      "total steps": {
+        "percent": -0.0,
+        "control_spread_percent": 0.001
+      },
+      "dropping time": {
+        "percent": -0.005,
+        "control_spread_percent": 0.005
+      },
+      "peak / n": {
+        "percent": -0.007,
+        "control_spread_percent": 0.003
+      },
+      "orbit sum / n": {
+        "percent": -0.005,
+        "control_spread_percent": 0.001
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.01,
+        "control_spread_percent": 0.028
+      },
+      "record highs": {
+        "percent": -0.008,
+        "control_spread_percent": 0.005
+      },
+      "longest halving run": {
+        "percent": 0.002,
+        "control_spread_percent": 0.0
+      }
+    },
+    "squarefree or not": {
+      "total steps": {
+        "percent": -0.002,
+        "control_spread_percent": 0.001
+      },
+      "dropping time": {
+        "percent": -0.005,
+        "control_spread_percent": 0.007
+      },
+      "peak / n": {
+        "percent": -0.007,
+        "control_spread_percent": 0.002
+      },
+      "orbit sum / n": {
+        "percent": -0.006,
+        "control_spread_percent": 0.001
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.01,
+        "control_spread_percent": 0.02
+      },
+      "record highs": {
+        "percent": -0.006,
+        "control_spread_percent": 0.003
+      },
+      "longest halving run": {
+        "percent": 0.001,
+        "control_spread_percent": 0.001
+      }
+    },
+    "radical / n": {
+      "total steps": {
+        "percent": -0.004,
+        "control_spread_percent": 0.006
+      },
+      "dropping time": {
+        "percent": -0.092,
+        "control_spread_percent": 0.045
+      },
+      "peak / n": {
+        "percent": -0.074,
+        "control_spread_percent": 0.01
+      },
+      "orbit sum / n": {
+        "percent": -0.045,
+        "control_spread_percent": 0.01
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.023,
+        "control_spread_percent": 0.048
+      },
+      "record highs": {
+        "percent": -0.073,
+        "control_spread_percent": 0.014
+      },
+      "longest halving run": {
+        "percent": -0.018,
+        "control_spread_percent": 0.013
+      }
+    },
+    "largest prime factor (as a power of n)": {
+      "total steps": {
+        "percent": -0.011,
+        "control_spread_percent": 0.024
+      },
+      "dropping time": {
+        "percent": -0.072,
+        "control_spread_percent": 0.015
+      },
+      "peak / n": {
+        "percent": -0.052,
+        "control_spread_percent": 0.008
+      },
+      "orbit sum / n": {
+        "percent": -0.029,
+        "control_spread_percent": 0.014
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.026,
+        "control_spread_percent": 0.034
+      },
+      "record highs": {
+        "percent": -0.062,
+        "control_spread_percent": 0.013
+      },
+      "longest halving run": {
+        "percent": -0.003,
+        "control_spread_percent": 0.028
+      }
+    },
+    "dropping time (its dropping class)": {
+      "total steps": {
+        "percent": 0.155,
+        "control_spread_percent": 0.001
+      },
+      "dropping time": {
+        "percent": null,
+        "control_spread_percent": 0.002
+      },
+      "peak / n": {
+        "percent": 5.756,
+        "control_spread_percent": 0.001
+      },
+      "orbit sum / n": {
+        "percent": 2.984,
+        "control_spread_percent": 0.001
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.001,
+        "control_spread_percent": 0.007
+      },
+      "record highs": {
+        "percent": 5.621,
+        "control_spread_percent": 0.001
+      },
+      "longest halving run": {
+        "percent": 0.007,
+        "control_spread_percent": 0.001
+      }
+    }
+  },
+  "panel_C_odd_n_beyond_mod_96_and_size": {
+    "last 6 bits": {
+      "total steps": {
+        "percent": 0.29,
+        "control_spread_percent": 0.006
+      },
+      "dropping time": {
+        "percent": 15.087,
+        "control_spread_percent": 0.012
+      },
+      "peak / n": {
+        "percent": 9.935,
+        "control_spread_percent": 0.005
+      },
+      "orbit sum / n": {
+        "percent": 6.045,
+        "control_spread_percent": 0.013
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.05,
+        "control_spread_percent": 0.043
+      },
+      "record highs": {
+        "percent": 10.262,
+        "control_spread_percent": 0.019
+      },
+      "longest halving run": {
+        "percent": 0.491,
+        "control_spread_percent": 0.01
+      }
+    },
+    "last 8 bits": {
+      "total steps": {
+        "percent": 0.755,
+        "control_spread_percent": 0.021
+      },
+      "dropping time": {
+        "percent": 66.144,
+        "control_spread_percent": 0.043
+      },
+      "peak / n": {
+        "percent": 27.893,
+        "control_spread_percent": 0.004
+      },
+      "orbit sum / n": {
+        "percent": 16.857,
+        "control_spread_percent": 0.034
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.442,
+        "control_spread_percent": 0.085
+      },
+      "record highs": {
+        "percent": 27.358,
+        "control_spread_percent": 0.047
+      },
+      "longest halving run": {
+        "percent": 2.087,
+        "control_spread_percent": 0.029
+      }
+    },
+    "number of 1 bits": {
+      "total steps": {
+        "percent": 1.191,
+        "control_spread_percent": 0.034
+      },
+      "dropping time": {
+        "percent": 4.526,
+        "control_spread_percent": 0.033
+      },
+      "peak / n": {
+        "percent": 2.409,
+        "control_spread_percent": 0.019
+      },
+      "orbit sum / n": {
+        "percent": 1.643,
+        "control_spread_percent": 0.021
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.825,
+        "control_spread_percent": 0.107
+      },
+      "record highs": {
+        "percent": 2.015,
+        "control_spread_percent": 0.045
+      },
+      "longest halving run": {
+        "percent": 0.261,
+        "control_spread_percent": 0.02
+      }
+    },
+    "trailing 1 bits": {
+      "total steps": {
+        "percent": 0.007,
+        "control_spread_percent": 0.006
+      },
+      "dropping time": {
+        "percent": 3.651,
+        "control_spread_percent": 0.027
+      },
+      "peak / n": {
+        "percent": 1.468,
+        "control_spread_percent": 0.012
+      },
+      "orbit sum / n": {
+        "percent": 0.549,
+        "control_spread_percent": 0.006
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.015,
+        "control_spread_percent": 0.033
+      },
+      "record highs": {
+        "percent": 2.063,
+        "control_spread_percent": 0.007
+      },
+      "longest halving run": {
+        "percent": -0.001,
+        "control_spread_percent": 0.002
+      }
+    },
+    "remainder mod 9": {
+      "total steps": {
+        "percent": -0.095,
+        "control_spread_percent": 0.022
+      },
+      "dropping time": {
+        "percent": -0.236,
+        "control_spread_percent": 0.046
+      },
+      "peak / n": {
+        "percent": -0.198,
+        "control_spread_percent": 0.03
+      },
+      "orbit sum / n": {
+        "percent": -0.137,
+        "control_spread_percent": 0.016
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.149,
+        "control_spread_percent": 0.039
+      },
+      "record highs": {
+        "percent": -0.171,
+        "control_spread_percent": 0.021
+      },
+      "longest halving run": {
+        "percent": -0.056,
+        "control_spread_percent": 0.033
+      }
+    },
+    "remainder mod 27": {
+      "total steps": {
+        "percent": -0.288,
+        "control_spread_percent": 0.053
+      },
+      "dropping time": {
+        "percent": -0.876,
+        "control_spread_percent": 0.034
+      },
+      "peak / n": {
+        "percent": -0.487,
+        "control_spread_percent": 0.058
+      },
+      "orbit sum / n": {
+        "percent": -0.316,
+        "control_spread_percent": 0.049
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.588,
+        "control_spread_percent": 0.159
+      },
+      "record highs": {
+        "percent": -0.473,
+        "control_spread_percent": 0.049
+      },
+      "longest halving run": {
+        "percent": -0.136,
+        "control_spread_percent": 0.011
+      }
+    },
+    "remainder mod 81": {
+      "total steps": {
+        "percent": -0.61,
+        "control_spread_percent": 0.057
+      },
+      "dropping time": {
+        "percent": -2.782,
+        "control_spread_percent": 0.062
+      },
+      "peak / n": {
+        "percent": -1.095,
+        "control_spread_percent": 0.148
+      },
+      "orbit sum / n": {
+        "percent": -0.58,
+        "control_spread_percent": 0.084
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -1.013,
+        "control_spread_percent": 0.183
+      },
+      "record highs": {
+        "percent": -1.071,
+        "control_spread_percent": 0.054
+      },
+      "longest halving run": {
+        "percent": -0.232,
+        "control_spread_percent": 0.053
+      }
+    },
+    "remainder mod 243": {
+      "total steps": {
+        "percent": -0.707,
+        "control_spread_percent": 0.04
+      },
+      "dropping time": {
+        "percent": -6.096,
+        "control_spread_percent": 0.132
+      },
+      "peak / n": {
+        "percent": -1.891,
+        "control_spread_percent": 0.135
+      },
+      "orbit sum / n": {
+        "percent": -0.835,
+        "control_spread_percent": 0.056
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.776,
+        "control_spread_percent": 0.176
+      },
+      "record highs": {
+        "percent": -2.377,
+        "control_spread_percent": 0.038
+      },
+      "longest halving run": {
+        "percent": -0.279,
+        "control_spread_percent": 0.082
+      }
+    },
+    "base-3 digit sum": {
+      "total steps": {
+        "percent": 0.541,
+        "control_spread_percent": 0.022
+      },
+      "dropping time": {
+        "percent": -0.338,
+        "control_spread_percent": 0.036
+      },
+      "peak / n": {
+        "percent": -0.172,
+        "control_spread_percent": 0.048
+      },
+      "orbit sum / n": {
+        "percent": -0.11,
+        "control_spread_percent": 0.029
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.4,
+        "control_spread_percent": 0.132
+      },
+      "record highs": {
+        "percent": -0.172,
+        "control_spread_percent": 0.088
+      },
+      "longest halving run": {
+        "percent": 0.015,
+        "control_spread_percent": 0.036
+      }
+    },
+    "factors of 3 in n": {
+      "total steps": {
+        "percent": -0.028,
+        "control_spread_percent": 0.007
+      },
+      "dropping time": {
+        "percent": -0.117,
+        "control_spread_percent": 0.038
+      },
+      "peak / n": {
+        "percent": -0.082,
+        "control_spread_percent": 0.023
+      },
+      "orbit sum / n": {
+        "percent": -0.05,
+        "control_spread_percent": 0.013
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.066,
+        "control_spread_percent": 0.029
+      },
+      "record highs": {
+        "percent": -0.063,
+        "control_spread_percent": 0.006
+      },
+      "longest halving run": {
+        "percent": -0.014,
+        "control_spread_percent": 0.006
+      }
+    },
+    "decimal digit sum": {
+      "total steps": {
+        "percent": 0.334,
+        "control_spread_percent": 0.034
+      },
+      "dropping time": {
+        "percent": -0.563,
+        "control_spread_percent": 0.107
+      },
+      "peak / n": {
+        "percent": -0.479,
+        "control_spread_percent": 0.1
+      },
+      "orbit sum / n": {
+        "percent": -0.296,
+        "control_spread_percent": 0.039
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.384,
+        "control_spread_percent": 0.202
+      },
+      "record highs": {
+        "percent": -0.449,
+        "control_spread_percent": 0.022
+      },
+      "longest halving run": {
+        "percent": -0.042,
+        "control_spread_percent": 0.032
+      }
+    },
+    "base-7 digit sum (a base the map never uses)": {
+      "total steps": {
+        "percent": 0.527,
+        "control_spread_percent": 0.016
+      },
+      "dropping time": {
+        "percent": -0.184,
+        "control_spread_percent": 0.036
+      },
+      "peak / n": {
+        "percent": -0.176,
+        "control_spread_percent": 0.015
+      },
+      "orbit sum / n": {
+        "percent": -0.094,
+        "control_spread_percent": 0.018
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.363,
+        "control_spread_percent": 0.041
+      },
+      "record highs": {
+        "percent": -0.147,
+        "control_spread_percent": 0.043
+      },
+      "longest halving run": {
+        "percent": 0.015,
+        "control_spread_percent": 0.016
+      }
+    },
+    "prime or not": {
+      "total steps": {
+        "percent": -0.01,
+        "control_spread_percent": 0.004
+      },
+      "dropping time": {
+        "percent": -0.023,
+        "control_spread_percent": 0.011
+      },
+      "peak / n": {
+        "percent": -0.021,
+        "control_spread_percent": 0.019
+      },
+      "orbit sum / n": {
+        "percent": -0.012,
+        "control_spread_percent": 0.011
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.015,
+        "control_spread_percent": 0.031
+      },
+      "record highs": {
+        "percent": -0.015,
+        "control_spread_percent": 0.022
+      },
+      "longest halving run": {
+        "percent": 0.002,
+        "control_spread_percent": 0.012
+      }
+    },
+    "distinct prime factors \u03c9": {
+      "total steps": {
+        "percent": -0.028,
+        "control_spread_percent": 0.027
+      },
+      "dropping time": {
+        "percent": -0.079,
+        "control_spread_percent": 0.041
+      },
+      "peak / n": {
+        "percent": -0.074,
+        "control_spread_percent": 0.073
+      },
+      "orbit sum / n": {
+        "percent": -0.046,
+        "control_spread_percent": 0.014
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": 0.019,
+        "control_spread_percent": 0.048
+      },
+      "record highs": {
+        "percent": -0.052,
+        "control_spread_percent": 0.006
+      },
+      "longest halving run": {
+        "percent": -0.007,
+        "control_spread_percent": 0.015
+      }
+    },
+    "prime factors with repeats \u03a9": {
+      "total steps": {
+        "percent": -0.034,
+        "control_spread_percent": 0.014
+      },
+      "dropping time": {
+        "percent": -0.079,
+        "control_spread_percent": 0.02
+      },
+      "peak / n": {
+        "percent": -0.094,
+        "control_spread_percent": 0.035
+      },
+      "orbit sum / n": {
+        "percent": -0.044,
+        "control_spread_percent": 0.014
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.024,
+        "control_spread_percent": 0.131
+      },
+      "record highs": {
+        "percent": -0.068,
+        "control_spread_percent": 0.03
+      },
+      "longest halving run": {
+        "percent": -0.015,
+        "control_spread_percent": 0.033
+      }
+    },
+    "number of divisors \u03c4": {
+      "total steps": {
+        "percent": -0.031,
+        "control_spread_percent": 0.008
+      },
+      "dropping time": {
+        "percent": -0.118,
+        "control_spread_percent": 0.032
+      },
+      "peak / n": {
+        "percent": -0.134,
+        "control_spread_percent": 0.075
+      },
+      "orbit sum / n": {
+        "percent": -0.089,
+        "control_spread_percent": 0.048
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.011,
+        "control_spread_percent": 0.108
+      },
+      "record highs": {
+        "percent": -0.095,
+        "control_spread_percent": 0.047
+      },
+      "longest halving run": {
+        "percent": -0.017,
+        "control_spread_percent": 0.012
+      }
+    },
+    "divisor sum \u03c3(n) / n": {
+      "total steps": {
+        "percent": -0.089,
+        "control_spread_percent": 0.028
+      },
+      "dropping time": {
+        "percent": -0.422,
+        "control_spread_percent": 0.043
+      },
+      "peak / n": {
+        "percent": -0.236,
+        "control_spread_percent": 0.019
+      },
+      "orbit sum / n": {
+        "percent": -0.151,
+        "control_spread_percent": 0.052
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.107,
+        "control_spread_percent": 0.128
+      },
+      "record highs": {
+        "percent": -0.207,
+        "control_spread_percent": 0.067
+      },
+      "longest halving run": {
+        "percent": -0.039,
+        "control_spread_percent": 0.022
+      }
+    },
+    "totient \u03c6(n) / n": {
+      "total steps": {
+        "percent": -0.062,
+        "control_spread_percent": 0.06
+      },
+      "dropping time": {
+        "percent": -0.298,
+        "control_spread_percent": 0.03
+      },
+      "peak / n": {
+        "percent": -0.23,
+        "control_spread_percent": 0.052
+      },
+      "orbit sum / n": {
+        "percent": -0.122,
+        "control_spread_percent": 0.013
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.122,
+        "control_spread_percent": 0.151
+      },
+      "record highs": {
+        "percent": -0.176,
+        "control_spread_percent": 0.07
+      },
+      "longest halving run": {
+        "percent": -0.041,
+        "control_spread_percent": 0.024
+      }
+    },
+    "M\u00f6bius \u03bc": {
+      "total steps": {
+        "percent": -0.031,
+        "control_spread_percent": 0.004
+      },
+      "dropping time": {
+        "percent": -0.058,
+        "control_spread_percent": 0.027
+      },
+      "peak / n": {
+        "percent": -0.077,
+        "control_spread_percent": 0.029
+      },
+      "orbit sum / n": {
+        "percent": -0.04,
+        "control_spread_percent": 0.022
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.012,
+        "control_spread_percent": 0.053
+      },
+      "record highs": {
+        "percent": -0.042,
+        "control_spread_percent": 0.025
+      },
+      "longest halving run": {
+        "percent": -0.008,
+        "control_spread_percent": 0.003
+      }
+    },
+    "squarefree or not": {
+      "total steps": {
+        "percent": -0.027,
+        "control_spread_percent": 0.011
+      },
+      "dropping time": {
+        "percent": -0.08,
+        "control_spread_percent": 0.014
+      },
+      "peak / n": {
+        "percent": -0.066,
+        "control_spread_percent": 0.027
+      },
+      "orbit sum / n": {
+        "percent": -0.043,
+        "control_spread_percent": 0.016
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.05,
+        "control_spread_percent": 0.03
+      },
+      "record highs": {
+        "percent": -0.059,
+        "control_spread_percent": 0.004
+      },
+      "longest halving run": {
+        "percent": -0.005,
+        "control_spread_percent": 0.006
+      }
+    },
+    "radical / n": {
+      "total steps": {
+        "percent": -0.065,
+        "control_spread_percent": 0.013
+      },
+      "dropping time": {
+        "percent": -0.449,
+        "control_spread_percent": 0.06
+      },
+      "peak / n": {
+        "percent": -0.267,
+        "control_spread_percent": 0.071
+      },
+      "orbit sum / n": {
+        "percent": -0.11,
+        "control_spread_percent": 0.015
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.185,
+        "control_spread_percent": 0.029
+      },
+      "record highs": {
+        "percent": -0.225,
+        "control_spread_percent": 0.073
+      },
+      "longest halving run": {
+        "percent": -0.037,
+        "control_spread_percent": 0.043
+      }
+    },
+    "largest prime factor (as a power of n)": {
+      "total steps": {
+        "percent": -0.088,
+        "control_spread_percent": 0.017
+      },
+      "dropping time": {
+        "percent": -0.448,
+        "control_spread_percent": 0.181
+      },
+      "peak / n": {
+        "percent": -0.255,
+        "control_spread_percent": 0.012
+      },
+      "orbit sum / n": {
+        "percent": -0.212,
+        "control_spread_percent": 0.108
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.074,
+        "control_spread_percent": 0.15
+      },
+      "record highs": {
+        "percent": -0.253,
+        "control_spread_percent": 0.076
+      },
+      "longest halving run": {
+        "percent": -0.003,
+        "control_spread_percent": 0.038
+      }
+    },
+    "dropping time (its dropping class)": {
+      "total steps": {
+        "percent": 0.2,
+        "control_spread_percent": 0.006
+      },
+      "dropping time": {
+        "percent": 99.877,
+        "control_spread_percent": 0.01
+      },
+      "peak / n": {
+        "percent": 5.76,
+        "control_spread_percent": 0.003
+      },
+      "orbit sum / n": {
+        "percent": 2.971,
+        "control_spread_percent": 0.003
+      },
+      "entry odd (5, 85, 341, other)": {
+        "percent": -0.006,
+        "control_spread_percent": 0.02
+      },
+      "record highs": {
+        "percent": 5.615,
+        "control_spread_percent": 0.004
+      },
+      "longest halving run": {
+        "percent": 0.001,
+        "control_spread_percent": 0.004
+      }
+    }
+  },
+  "size_against_exact_total_steps": {
+    "slices": 64,
+    "information_from_last_8_bits_bits": 0.0828118972426406,
+    "entropy_of_exact_total_steps_bits": 6.612135276552508,
+    "information_from_size_bits": 2.641239758072009,
+    "share_percent": 39.94533758917772,
+    "step_counts_that_occur_in_a_slice_share_of_its_central_range": 0.10851070383405964,
+    "step_counts_that_occur_in_the_whole_window_share_of_its_central_range": 0.5133689839572193,
+    "largest_log2_stretch_in_window": 0.32555006939463027,
+    "ledger_prediction_for_one_exact_size": 0.12593995824071255
+  },
+  "last_bits_curve_held_out": [
+    {
+      "bits": 0,
+      "dropping time": 0.0,
+      "total steps": 0.0,
+      "peak / n": 0.0
+    },
+    {
+      "bits": 1,
+      "dropping time": 0.16127056875895518,
+      "total steps": 0.010988576599206823,
+      "peak / n": 0.23785432128135098
+    },
+    {
+      "bits": 2,
+      "dropping time": 0.3487429331857461,
+      "total steps": 0.021741766799503348,
+      "peak / n": 0.3674199201399556
+    },
+    {
+      "bits": 3,
+      "dropping time": 0.4158583546360708,
+      "total steps": 0.03242993048434595,
+      "peak / n": 0.4484497754651595
+    },
+    {
+      "bits": 4,
+      "dropping time": 0.4851732324815704,
+      "total steps": 0.04366938531652009,
+      "peak / n": 0.5108881264285934
+    },
+    {
+      "bits": 5,
+      "dropping time": 0.5598639167155763,
+      "total steps": 0.054607994664543136,
+      "peak / n": 0.5639594952050064
+    },
+    {
+      "bits": 6,
+      "dropping time": 0.6012324103417473,
+      "total steps": 0.0655700157892507,
+      "peak / n": 0.6066009963056102
+    },
+    {
+      "bits": 7,
+      "dropping time": 0.6439856764721401,
+      "total steps": 0.07662277033672016,
+      "peak / n": 0.6439967568170264
+    },
+    {
+      "bits": 8,
+      "dropping time": 0.6880485216197374,
+      "total steps": 0.08762768465857051,
+      "peak / n": 0.6762191717634951
+    },
+    {
+      "bits": 9,
+      "dropping time": 0.7136094614351589,
+      "total steps": 0.09795879222011328,
+      "peak / n": 0.703827057262564
+    },
+    {
+      "bits": 10,
+      "dropping time": 0.7374397493229926,
+      "total steps": 0.10743178611930349,
+      "peak / n": 0.7286608411216224
+    },
+    {
+      "bits": 11,
+      "dropping time": 0.7559185049174918,
+      "total steps": 0.1160186267236466,
+      "peak / n": 0.7499252325208972
+    },
+    {
+      "bits": 12,
+      "dropping time": 0.7741226456016185,
+      "total steps": 0.12331845384476126,
+      "peak / n": 0.7685616791452728
+    }
+  ],
+  "share_with_dropping_time_fixed_exactly_by_last_k_bits": [
+    0.0,
+    0.5,
+    0.75,
+    0.75,
+    0.8125,
+    0.875,
+    0.875,
+    0.8984375,
+    0.92578125,
+    0.92578125,
+    0.9375,
+    0.9375,
+    0.94482421875
+  ],
+  "powers_of_3_held_out": [
+    {
+      "power_of_3": 0,
+      "dropping time": -3.7656371310035297e-07,
+      "total steps": -3.0389934890795445e-06,
+      "peak / n": -9.218683567624453e-07
+    },
+    {
+      "power_of_3": 1,
+      "dropping time": -1.212441349363047e-05,
+      "total steps": -2.2018195726003498e-05,
+      "peak / n": -2.6568741468446788e-05
+    },
+    {
+      "power_of_3": 2,
+      "dropping time": -2.176143341103831e-05,
+      "total steps": -3.0432093157228834e-05,
+      "peak / n": -3.573430900338792e-05
+    },
+    {
+      "power_of_3": 3,
+      "dropping time": -6.695816908108831e-05,
+      "total steps": -5.35140902220288e-05,
+      "peak / n": -8.255842974747019e-05
+    },
+    {
+      "power_of_3": 4,
+      "dropping time": -0.00022534645313565527,
+      "total steps": -0.0001463834621737714,
+      "peak / n": -0.0001946769253218239
+    },
+    {
+      "power_of_3": 5,
+      "dropping time": -0.0006503331719673877,
+      "total steps": -0.0005588822216944234,
+      "peak / n": -0.0006216076173688467
+    },
+    {
+      "power_of_3": 6,
+      "dropping time": -0.0017960057189723155,
+      "total steps": -0.0016385878861622238,
+      "peak / n": -0.0018739313979598826
+    },
+    {
+      "power_of_3": 7,
+      "dropping time": -0.005895361105598518,
+      "total steps": -0.0045847207747400365,
+      "peak / n": -0.0056802108760594106
+    }
+  ],
+  "magnitude_across_scales": {
+    "range": [
+      1,
+      2097151
+    ],
+    "steps_per_doubling_of_n": 7.180765043521169,
+    "share_of_spread_explained_by_log_n": 0.03154900775629743
+  }
+}

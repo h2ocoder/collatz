@@ -16,12 +16,11 @@ Writes research/collatz-tree-and-orbit-properties/results/t4_watersheds.json
 """
 
 import sys
-from collections import defaultdict
 
 import numpy as np
 
 import common
-from common import AXIS, BLUE, INK, INK_2, ORANGE, SEQUENTIAL, plt
+from common import BLUE, INK, ORANGE, SEQUENTIAL, plt
 
 from collatz.tree import children, odd_children, traffic
 
@@ -41,7 +40,7 @@ def trunk(limits):
             total += get(e)
         row["covered"] = total / limit
         rows.append(row)
-        print(f"   N={limit:>10,}: " + "  ".join(f"{e}: {row[str(e)]:.5f}" for e in ENTRANCES[:6]))
+        print(f"   N={limit:>10,}: " + "  ".join(f"{e}: {row[str(e)]:.5f}" for e in ENTRANCES[:7]))
     return rows
 
 
@@ -91,6 +90,9 @@ def residue_law(limit, lo=1001, hi=40001):
     a = np.arange(lo, hi, 2)
     w = a * small[a] / limit            # scaled watershed
     out = {"N": limit, "odd_a_range": [lo, hi], "multiples_of_3_mean": float(w[a % 3 == 0].mean())}
+    # with the multiples of 3 left in, a mod 3 does most of the work on its own: they have no odd numbers above them
+    split_all = np.random.default_rng(107).random(len(a)) < 0.5
+    out["with_multiples_of_3_held_out"] = {str(m): _explained(a, np.log(w), m, split_all)[1] for m in (3, 729)}
     keep = a % 3 != 0
     a, w = a[keep], w[keep]
     logw = np.log(w)
@@ -108,6 +110,11 @@ def residue_law(limit, lo=1001, hi=40001):
         ladder.append({"k": k, "modulus": mod, "explained_in_sample": ins, "explained_held_out": held,
                        "shuffled_control_held_out": held_shuffled})
     out["variance_ladder"] = ladder
+    # the same on the raw scale, where a few very large watersheds carry most of the spread
+    out["raw_scale_held_out_mod_729"] = [
+        _explained(a, w, 729, np.random.default_rng(seed).random(len(a)) < 0.5)[1] for seed in range(8)]
+    # remainders that should not matter: powers of 2, 5 and 7 of about the same size as 729
+    out["other_moduli_held_out"] = {str(m): _explained(a, logw, m, train)[1] for m in (512, 625, 343)}
     for mod in (3, 9):
         out[f"median_by_a_mod_{mod}"] = {
             str(r): float(np.median(w[a % mod == r])) for r in range(mod) if r % 3
@@ -184,6 +191,9 @@ def main():
     print("T4 residue law (odd a): share of the spread of log(a*traffic/N) explained by a mod 3^k, held out:",
           [round(r["explained_held_out"], 3) for r in law["variance_ladder"]])
     print("   shuffled control, held out:", [round(r["shuffled_control_held_out"], 3) for r in law["variance_ladder"]])
+    print("   raw scale, a mod 729, eight splits:", [round(x, 3) for x in law["raw_scale_held_out_mod_729"]])
+    print("   multiples of 3 left in:", {k: round(v, 3) for k, v in law["with_multiples_of_3_held_out"].items()})
+    print("   other moduli (512, 625, 343):", {k: round(v, 3) for k, v in law["other_moduli_held_out"].items()})
     print("   median scaled watershed by a mod 3:", {k: round(v, 2) for k, v in law["median_by_a_mod_3"].items()})
     print("   median scaled watershed by a mod 9:", {k: round(v, 2) for k, v in law["median_by_a_mod_9"].items()})
     fig_watersheds(min(limit, 1_000_000))

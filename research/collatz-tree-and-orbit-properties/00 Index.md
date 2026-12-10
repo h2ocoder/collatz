@@ -29,7 +29,7 @@ The ticket asks for three things: an inventory of what the project has already e
 | [[P2 Orbit Ledgers]] | Two identities; an orbit has about three numbers of its own |
 | [[P3 What n Captures]] | Bits fix the start, size fixes the possible lengths, factorisation fixes nothing |
 | [[N1 Arithmetic Along Orbits]] | Orbit values are ordinary, but a prime factor echoes and primes follow primes 0.88 times as often |
-| [[S1 Kinship]] | Where orbits join; 2a, 4a + 1, a + 1 and 3a are kin, 5a and 7a are strangers |
+| [[S1 Kinship]] | Where orbits join; 2a, 4a + 1, a + 1 and 3a are kin, 5a, 7a, 11a and 13a are not |
 | [[S2 Seeds]] | 19.0% of numbers generate all the orbits |
 | [[V1 Explorer]] | How to use the interactive tree |
 
@@ -47,18 +47,19 @@ The ticket asks for three things: an inventory of what the project has already e
 |---|---|
 | `collatz/tree.py` | The tree: parent, children, levels, odd tree, address, signature, merge point, kinship, tree distance, traffic, shape above, seeds |
 | `collatz/properties.py` | The registry: properties of n, properties of the orbit, both as single calls and as tables; the two ledgers |
-| `tests/test_tree.py`, `tests/test_properties.py` | 57 tests |
+| `tests/test_tree.py`, `tests/test_properties.py` | 59 tests |
 | `scripts/collatz_tree/common.py` | Paths, chart style, tree layout |
 | `scripts/collatz_tree/t1_tree.py` … `s2_seeds.py` | One script per investigation; each writes `results/<name>.json` and its figures |
+| `scripts/collatz_tree/s1_controls.py` | The kinship test repeated with two controls in three windows (slow: about seven minutes) |
 | `scripts/collatz_tree/build_explorer.py`, `explorer_template.html` | Build the explorer |
 | `results/` | The numbers behind every claim in the notes |
 | `figures/` | Twelve figures |
 | `explorer.html` | The interactive tree |
 
-To rerun everything (about four minutes):
+To rerun everything (about fifteen minutes; `s1_controls` is half of it):
 
 ```bash
-for s in t1_tree t3_two_trees t4_watersheds p2_ledgers p3_capture n1_orbit_arithmetic s1_kinship s2_seeds build_explorer; do
+for s in t1_tree t3_two_trees t4_watersheds p2_ledgers p3_capture n1_orbit_arithmetic s1_kinship s1_controls s2_seeds build_explorer; do
   python -X utf8 scripts/collatz_tree/$s.py
 done
 ```

@@ -7,9 +7,10 @@ Two orbits that meet stay together. For a pair (a, b):
 
 Questions:
 1. What does the kinship table of 1..256 look like in counting order and in tree order?
-2. For b made from a by arithmetic (a + 1, 2a, 3a, 4a + 1, 5a, 7a, a + 1024, a + 729)
-   is b closer to a in the tree than a matched stranger b'? The stranger has the same
-   remainder mod 96 as b and lies within 5% of it.
+2. For b made from a by arithmetic (a + 1, 2a, 3a, 4a + 1, 6a, 9a, 27a, 5a, 7a, 11a, 13a,
+   a + 1024, a + 729) is b closer to a in the tree than a matched stranger b'? The stranger
+   has the same remainder mod 96 as b and lies within 5% of it. The test is paired: the same
+   a sits in both pairs. For the weak rows the answer depends on the control: see s1_controls.py.
 3. Neighbours: how often do n and n + 1 have the same number of steps, and how quickly do they merge?
 
 Run: python -X utf8 scripts/collatz_tree/s1_kinship.py
@@ -27,15 +28,20 @@ from collatz.tree import coalescence, depth_table, kinship_table
 
 RNG = np.random.default_rng(106)
 LO, HI = 100_000, 200_000
-SAMPLE = 10_000
+SAMPLE = 50_000
 
 RELATIONS = {
     "a + 1 (neighbour)": lambda a: a + 1,
     "2a": lambda a: 2 * a,
     "3a": lambda a: 3 * a,
     "4a + 1 (a odd: its sibling in the odd tree)": lambda a: 4 * a + 1,
+    "6a": lambda a: 6 * a,
+    "9a": lambda a: 9 * a,
+    "27a": lambda a: 27 * a,
     "5a": lambda a: 5 * a,
     "7a": lambda a: 7 * a,
+    "11a": lambda a: 11 * a,
+    "13a": lambda a: 13 * a,
     "a + 1024 (same last 10 bits)": lambda a: a + 1024,
     "a + 729 (same remainder mod 729)": lambda a: a + 729,
 }
@@ -59,7 +65,7 @@ def pair_stats(pairs):
         shared.append((da - i) / max(da, db))
         quick.append(i <= 10 and j <= 10)
     dist = np.array(dist)
-    return {
+    return dist, {
         "pairs": len(pairs),
         "median_tree_distance": float(np.median(dist)),
         "mean_tree_distance": float(dist.mean()),
@@ -74,15 +80,50 @@ def relations():
     starts = RNG.choice(np.arange(LO, HI), size=SAMPLE, replace=False).tolist()
     for name, f in RELATIONS.items():
         pool = [a for a in starts if a % 2 == 1] if name.startswith("4a + 1") else starts
-        related = pair_stats([(a, f(a)) for a in pool])
-        control = pair_stats([(a, stranger(f(a))) for a in pool])
-        z = (related["mean_tree_distance"] - control["mean_tree_distance"]) / np.hypot(
-            related["standard_error"], control["standard_error"])
-        out[name] = {"related": related, "matched_stranger": control, "z_of_mean_distance": float(z)}
+        d_related, related = pair_stats([(a, f(a)) for a in pool])
+        d_control, control = pair_stats([(a, stranger(f(a))) for a in pool])
+        # paired: the same a sits in both pairs, so its own depth cancels in the difference
+        diff = d_related - d_control
+        z = diff.mean() / (diff.std() / np.sqrt(len(diff)))
+        out[name] = {"related": related, "matched_stranger": control,
+                     "mean_difference_in_distance": float(diff.mean()),
+                     "standard_error_of_difference": float(diff.std() / np.sqrt(len(diff))),
+                     "z_of_mean_distance": float(z)}
         print(f"   {name:<46} median distance {related['median_tree_distance']:>6.1f} vs stranger "
-              f"{control['median_tree_distance']:>6.1f}  (z = {z:+.1f}), merged within 10 steps: "
+              f"{control['median_tree_distance']:>6.1f}  (difference {diff.mean():+.2f}, z = {z:+.1f}), "
+              f"merged within 10 steps: "
               f"{related['share_merged_within_10_steps']:.3f} vs {control['share_merged_within_10_steps']:.3f}")
     return out
+
+
+# a = r (mod m): a and 3a first meet at (p * a + q) / d, after i steps from a and j steps from 3a
+TRIPLING_FAMILIES = [
+    (23, 32, 27, 19, 16, 7, 6),
+    (15, 64, 81, 65, 32, 9, 8),
+    (59, 128, 81, 85, 64, 10, 9),
+]
+
+
+def tripling_by_residue(limit=400_000):
+    """For odd a, the share of each class a mod 32 in which a and 3a meet within ten steps of each.
+
+    Also checks the three exact families on every member between limit / 2 and limit.
+    """
+    families = []
+    for r, m, p, q, d, i, j in TRIPLING_FAMILIES:
+        first = r + m * ((limit // 2) // m + 1)
+        holds = all(coalescence(a, 3 * a) == ((p * a + q) // d, i, j) for a in range(first, limit, m))
+        families.append({"a_mod": [r, m], "meet_at": f"({p}a + {q}) / {d}", "steps_from_a": i,
+                         "steps_from_3a": j, "holds_for_every_member_checked": bool(holds)})
+    hits = np.zeros(32)
+    counts = np.zeros(32)
+    for a in range(limit // 2 + 1, limit, 2):
+        _, i, j = coalescence(a, 3 * a)
+        counts[a % 32] += 1
+        hits[a % 32] += i <= 10 and j <= 10
+    share = {str(r): float(hits[r] / counts[r]) for r in range(1, 32, 2)}
+    return {"range": [limit // 2, limit], "share_by_a_mod_32": share,
+            "share_of_all_odd_a": float(hits.sum() / counts.sum()), "exact_families": families}
 
 
 def neighbours(limit=2_000_000):
@@ -159,13 +200,18 @@ def main():
     common.style()
     print("S1 relations (tree distance against a matched stranger):")
     rel = relations()
+    trip = tripling_by_residue()
+    print("S1 a and 3a meeting within ten steps, by a mod 32 (odd a):",
+          {k: round(v, 3) for k, v in trip["share_by_a_mod_32"].items() if v > 0},
+          "all odd a:", round(trip["share_of_all_odd_a"], 4))
+    print("   exact families:", [(f["a_mod"], f["meet_at"], f["holds_for_every_member_checked"]) for f in trip["exact_families"]])
     nb = neighbours()
     print("S1 neighbours:", {k: v for k, v in nb.items() if not isinstance(v, dict)})
     print("   merged within j steps:", nb["share_of_neighbours_merged_within_j_steps"])
     print("   same steps by n mod 8:", {k: round(v, 3) for k, v in nb["by_n_mod_8"].items()})
     table = fig_table()
     print("S1 table: closest pairs", table["closest_pairs_by_shared_road"][:5])
-    common.save_json("s1_kinship", {"window": [LO, HI], "sample": SAMPLE, "relations": rel, "neighbours": nb,
+    common.save_json("s1_kinship", {"window": [LO, HI], "sample": SAMPLE, "relations": rel, "tripling": trip, "neighbours": nb,
                                     "table": table})
 
 

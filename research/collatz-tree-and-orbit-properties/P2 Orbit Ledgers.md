@@ -9,7 +9,7 @@ jira: SCRUM-106
 
 **Question.** An orbit has a length, a count of odd steps, a sum, a sum of its odd values, a peak. Which of these are fixed by the others?
 
-**Answer.** Two exact identities tie them together. Once you know n, the number of odd steps and the sum of the odd values, you know the length and the whole sum. So an orbit has fewer independent totals than it seems, and later investigations need only test the free ones.
+**Answer.** Two exact identities tie them together. Once you know n, the number of odd steps and the sum of the odd values, you know the length and the whole sum. (The length part needs the stretch to stay below 2. It has, for every number checked, and by a wide margin: the largest is 1.2531.) So an orbit has fewer independent totals than it seems, and later investigations need only test the free ones.
 
 Script: `scripts/collatz_tree/p2_ledgers.py`. Numbers: `results/p2_ledgers.json`. Functions: `collatz.properties.sum_ledger`, `product_ledger`.
 

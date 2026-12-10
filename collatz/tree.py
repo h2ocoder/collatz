@@ -276,6 +276,10 @@ def siblings(n, count):
 
     Each is 4 times the one before, plus 1.
 
+    The root is the one exception. The odd step sends 1 to itself, and the
+    tree cuts that loop, so `siblings(1, count)` lists the other numbers that
+    step to 1 (5, 21, 85, ...) without 1.
+
     Example: siblings(13, count=4) = [3, 13, 53, 213]
     """
     return odd_children(odd_parent(n), count=count)

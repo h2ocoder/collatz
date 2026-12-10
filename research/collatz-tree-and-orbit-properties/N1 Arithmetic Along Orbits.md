@@ -51,7 +51,7 @@ If p divides n, then p divides S_j(n) exactly when p divides c. For j = 2, c = 3
 | 11 | 0, 0.1251, 0.0288, 0.0800, 0.0939 | 0, 0.1251, 0.0288, 0.0801, 0.0940 |
 | 13 | 0, 0.0010, 0.0583, 0.1810, 0.0435 | 0, 0.0010, 0.0583, 0.1810, 0.0434 |
 
-Label: **Proved** (the halving counts of a random n are independent of n mod p; this is an exact statement about densities) and verified to four decimals. The echo dies away geometrically; the rate is the second eigenvalue of the walk on remainders mod p (0.70 for p = 5, 0.53 for 7, 0.55 for 11, 0.62 for 13).
+Label: **Proved** (the halving counts of a random n are independent of n mod p; this is an exact statement about densities) and verified to three decimals or better (0.1358 measured against 0.1356 exact is the widest gap). The echo dies away geometrically; the rate is the second eigenvalue of the walk on remainders mod p (0.70 for p = 5, 0.53 for 7, 0.55 for 11, 0.62 for 13).
 
 Prior art inside the repo: the SCRUM-30 work studied an operator of the same kind (3x + 1 acting on remainders mod p). The concrete echo numbers are not there. I have not checked that the two operators are normalised the same way, so treat the link as a pointer, not as agreement.
 

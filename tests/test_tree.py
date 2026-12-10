@@ -389,3 +389,19 @@ def test_pure_numbers_from_lowest_ancestor():
         seen.update(orbit(n))
     assert [n for n in range(3, limit + 1) if low[n] > n] == [n for n in pure if n >= 3]
     assert [n for n in range(3, 22) if low[n] > n] == [3, 6, 7, 9, 12, 15, 18, 19, 21]
+
+
+def test_siblings_at_the_root_leave_out_one():
+    """1 steps to itself; the tree cuts that loop, so 1 is not listed among the numbers that step to 1."""
+    assert odd_parent(1) == 1
+    assert siblings(1, 3) == [5, 21, 85]
+    assert 13 in siblings(13, 4)
+
+
+def test_tripling_families_meet_where_the_algebra_says():
+    """Three classes of a for which a and 3a always meet early, at a value linear in a."""
+    families = [(23, 32, 27, 19, 16, 7, 6), (15, 64, 81, 65, 32, 9, 8), (59, 128, 81, 85, 64, 10, 9)]
+    for r, m, p, q, d, i, j in families:
+        for a in range(r, r + 300 * m, m):
+            assert (p * a + q) % d == 0
+            assert coalescence(a, 3 * a) == ((p * a + q) // d, i, j)

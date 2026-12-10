@@ -24,7 +24,7 @@ The **level** of a number is its number of steps to reach 1 (its total stopping 
 | Claim | Label | Evidence |
 |---|---|---|
 | Level sizes are 1, 1, 1, 1, 1, 2, 2, 4, 4, 6, 6, 8, 10, 14, 18, 24, 29, … | Known (OEIS A005186) | Reproduced exactly through level 40 |
-| Each level is about 1.2638 times the last | Known, heuristic (Merlini–Sala 1999: (3 + √21)/6 = 1.26376) | Ten-level ratio at level 60 is 1.26372. Level 60 holds 823,238 numbers |
+| Each level is about 1.2638 times the last | Known as a conjecture (OEIS A005186 and A176014: (3 + √21)/6 = 1.26376, from a heuristic argument by D. W. Wilson, written out by M. Sigg) | Ten-level ratio at level 60 is 1.26372. Level 60 holds 823,238 numbers |
 | Level d of the tree = the set of numbers with d steps to 1 | Proved (it is the definition, turned around) | Tested against brute force in `tests/test_tree.py` |
 
 ![[figures/level_sizes.png]]

@@ -27,9 +27,9 @@ All eleven boxes are ticked. The one-page summary is [[Findings]].
 - [x] **T1. The Collatz tree, built and drawn.** → [[T1 The Tree and the Odd Tree]]
   - *Question.* What does the tree of all orbits look like, level by level?
   - *Measure.* Build the inverse graph from 1: every node n has the child 2n, and a second child (n − 1)/3 when n ≡ 4 mod 6. Draw it layered by depth. Count the nodes on each level.
-  - *Known.* Level sizes are OEIS A005186 (1, 1, 1, 1, 1, 2, 2, 4, 4, 6, …). Their ratio tends to (3 + √21)/6 = 1.26376 (Merlini–Sala 1999, heuristic).
+  - *Known.* Level sizes are OEIS A005186 (1, 1, 1, 1, 1, 2, 2, 4, 4, 6, …). Their ratio is conjectured to tend to (3 + √21)/6 = 1.26376 (OEIS A176014; heuristic argument by D. W. Wilson and M. Sigg in A005186).
   - *News would be.* Nothing new in the counts. The news is that the project finally has the object, as a library and as pictures.
-  - *Result (Known, reproduced).* Levels 0–40 match A005186 exactly. Built to level 60 (823,238 numbers on it); ten-level ratio there 1.26372 against 1.26376. `collatz/tree.py`, 35 tests.
+  - *Result (Known, reproduced).* Levels 0–40 match A005186 exactly. Built to level 60 (823,238 numbers on it); ten-level ratio there 1.26372 against 1.26376. `collatz/tree.py`, 41 tests.
 
 - [x] **T2. The odd tree and the address of a number.** → [[T1 The Tree and the Odd Tree]]
   - *Question.* If only odd numbers are kept, what is the tree, and how do you write down where a number sits in it?
@@ -48,15 +48,15 @@ All eleven boxes are ticked. The one-page summary is [[Findings]].
 - [x] **T4. Watersheds and the trunk.** → [[T4 Watersheds]]
   - *Question.* How much of the integers drains through each node? Which branches near the root carry the traffic?
   - *Measure.* For every node, the share of starting numbers up to N whose orbit passes through it. In particular the last odd number before the final halvings: 5, 85, 341, 5461, …
-  - *Known.* Lower bounds on the count: at least x^0.84 (Krasikov–Lagarias 2003). The repo's log-6 note found that the small "gateway" an orbit enters through explains 99% of one statistic.
+  - *Known.* Lower bounds on the count: for a not a multiple of 3, at least x^0.84 numbers below x pass through a, once x is large enough (Krasikov–Lagarias 2003). The repo's log-6 note found that the small "gateway" an orbit enters through explains 99% of one statistic.
   - *News would be.* Stable shares, and an explanation of their order from the residue of each node mod 3.
-  - *Result (Verified).* At N = 10^7: through 5, 93.79%; through 341, 3.77%; through 85, 2.38%; stable from 10^4. The order follows from the entrance's remainder mod 3. For any odd a, a mod 729 explains 78% of the spread of its watershed (held out; shuffled control 0).
+  - *Result (Verified).* At N = 10^7: through 5, 93.79%; through 341, 3.77%; through 85, 2.38%; steady from 10^4 (5 to three figures, the other two to two). The order follows from the entrance's remainder mod 3. For odd a that is not a multiple of 3, a mod 729 explains 78% of the spread of the log of its watershed (held out; the shuffled control and the moduli 512, 625, 343 score at or below 0). On the raw scale the figure is about 20%.
 
 ### Track P: properties of n against properties of the orbit
 
 - [x] **P1. The property registry.**
   - *Deliverable.* `collatz/properties.py`: every row of [[Property Catalogue]] as a function on one integer and as a batch table. Tests for each.
-  - *Result.* Shipped: `n_properties` / `n_table` (18 columns), `orbit_properties` / `orbit_table` (15 columns), both ledgers, `orbit_arithmetic`. 15 tests. One million orbits in about ten seconds.
+  - *Result.* Shipped: `n_properties` / `n_table` (18 columns), `orbit_properties` / `orbit_table` (15 columns), both ledgers, `orbit_arithmetic`, `factor_echo`. 18 tests. One million orbits in about ten seconds.
 
 - [x] **P2. Orbit ledgers: which totals are independent.** → [[P2 Orbit Ledgers]]
   - *Question.* The orbit has a length, a count of odd steps, a sum, a sum of odd values, a peak. Which of these are fixed by the others?
@@ -70,7 +70,7 @@ All eleven boxes are ticked. The one-page summary is [[Findings]].
   - *Measure.* Shared information between every pair (description of n, orbit property), in bits, against a shuffled control. Then again after holding n mod 96 fixed, to separate real effects from the small primes 2 and 3.
   - *Known.* The last bits predict the first steps exactly. Factorization predicts nothing beyond residues. Six descriptions have never been tried: σ, τ, μ, radical, bit count, digit sums.
   - *News would be.* Any multiplicative description that keeps information after n mod 96 is held fixed. The expected answer is none.
-  - *Result (Negative, with control).* None does: σ, τ, μ, φ, radical, ω, Ω, largest prime factor, primality all read 0. Remainders mod 3^k read 0. The surprise was size: the leading digits of n carry 40% of the information in the exact step count, through the product ledger.
+  - *Result (Negative, with control).* None does: σ, τ, μ, φ, radical, ω, Ω, largest prime factor, primality all read 0, and a sharper test without bins agrees (65 comparisons, largest z-score 1.85; it would have seen primes taking one step more). Remainders mod 3^k read 0. The surprise was size: the leading digits of n carry 40% of the information in the exact step count (size cut into 64 slices), through the product ledger.
 
 ### Track N: number theory along the orbit
 
@@ -88,14 +88,14 @@ All eleven boxes are ticked. The one-page summary is [[Findings]].
   - *Measure.* `merge_point`, `kinship` (depth of the merge point) and `tree_distance` for arbitrary pairs. The kinship table for 1…256. Kinship of n with n + 1, with 2n, 3n and 4n + 1, with its own divisors, each against a size-matched control.
   - *Known.* Neighbours: Garner 1985, and the pair chain on main. Multipliers: the consonance profile on main.
   - *News would be.* For this project, the merge point as an object and the tree distance as a metric. A composite closer to its own factors than to a control would be news. The expected answer is no.
-  - *Result.* Close in the tree: 2a (distance 1), 4a + 1 (distance 4), a + 1 (30% merge within ten steps) and, new to the repo, 3a (9%; for a ≡ 23 mod 32 both reach (27a + 19)/16). Not close: 5a, 7a, same last ten bits, same remainder mod 729 (Negative against a matched stranger). 48.9% of n in 1M–2M share their step count with n + 1.
+  - *Result.* Close in the tree: 2a (distance 1), 4a + 1 (distance 4), a + 1 (30% merge within ten steps) and, new to the repo, 3a (9%, in three exact families: a ≡ 23 mod 32, 15 mod 64, 59 mod 128; 6a, 9a and 27a inherit it). Not close, to within one step in a hundred: 5a, 7a, 11a, 13a. Same last ten bits and same remainder mod 729 add nothing beyond being near a. Below one step in a hundred the answer depends on how the control is matched in size (`s1_controls.py`); 13a is the one row not settled. 48.9% of n in 1M–2M share their step count with n + 1.
 
 - [x] **S2. Seeds: the smallest set of starting points that covers 1…N.** → [[S2 Seeds]]
   - *Question.* Which numbers up to N are not on the orbit of any other number up to N?
   - *Measure.* The seed set, its density, its residues mod 6, and how the density is built up.
   - *Known.* Pure numbers (not on the orbit of any smaller number): OEIS A061641, density about 1/3 + 0.099 (Noe, numerical), Shaw 2006. Seeds are the stricter two-sided version.
   - *News would be.* A stable density and a derivation of it.
-  - *Result.* Density 0.19001 at every N from 10^5 to 2 × 10^6 (Verified). Bounds 1/6 ≤ density ≤ 5/24 and the full structure of the seed set (Proved). Pure-number density 0.43235 against OEIS's 0.4327. An exact expression for 0.19001 is open.
+  - *Result.* Density 0.1900 at every N from 10^5 to 4 × 10^6 (Verified, to four figures). Bounds 1/6 ≤ density ≤ 5/24 and the full structure of the seed set (Proved). Pure-number density 0.4323 against OEIS's 0.4327. An exact expression for 0.1900 is open.
 
 ### Track V: seeing it
 
@@ -116,7 +116,8 @@ All eleven boxes are ticked. The one-page summary is [[Findings]].
 - [ ] **S5. Kinship as an embedding.** Use the kinship table as a similarity matrix and compare with the lenses in `collatz/embeddings`.
 - [ ] **V2. A tree page on the site.** Needs a branch cut from main.
 - [ ] **N3. The echo, further.** N1 found exact chances for a prime factor to return. Does the same walk mod p explain the kinship of a and 3a (S1), and does it match the mod-p operator from SCRUM-30?
-- [ ] **S6. The seed constant.** An exact expression for 0.19001 as a sum over conditions on n mod 3^k (S2).
+- [ ] **S6. The seed constant.** An exact expression for 0.1900 as a sum over conditions on n mod 3^k (S2).
+- [ ] **S7. Size ratio and tree distance.** S1 found that a stranger within 5% of a number's size and one within 0.1% give different answers at the level of one step in 200, and that 13a comes out slightly closer in most tests. Map the tree distance between a and b against the ratio b/a at fine resolution; test whether the product ledger explains it; settle 13a with a larger sample.
 - [ ] **P5. The lattice of step counts.** Which step counts are possible at each size, exactly, and how the stretch is distributed inside its range 1 to 1.2532 (P2, P3).
 
 ## Wave 3: controls and neighbours

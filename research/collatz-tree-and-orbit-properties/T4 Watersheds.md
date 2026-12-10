@@ -9,7 +9,7 @@ jira: SCRUM-106
 
 **Question.** How much of the integers drains through each number? Which branches near the root carry the traffic?
 
-**Answer.** 93.8% of all numbers reach 1 through 5. The rest come through 341 (3.8%) and 85 (2.4%); every other entrance is negligible. The shares are stable from ten thousand to ten million. The order is set by remainders mod 3, and so is the size of the watershed above any number: its remainder mod 729 explains 78% of the spread.
+**Answer.** 93.8% of all numbers reach 1 through 5. The rest come through 341 (3.8%) and 85 (2.4%); every other entrance is negligible (the next, 21845, carries 0.05%). The shares hold steady from ten thousand to ten million. The order is set by remainders mod 3, and so is the size of the watershed above any number: for an odd number that is not a multiple of 3, its remainder mod 729 explains 78% of the spread of its watershed size, measured on a log scale.
 
 Script: `scripts/collatz_tree/t4_watersheds.py`. Numbers: `results/t4_watersheds.json`.
 
@@ -26,22 +26,23 @@ Every orbit finishes by landing on a power of 4 and halving down to 1. The odd n
 | 5 | 94.000% | 93.743% | 93.771% | 93.791% | 2 |
 | 341 | 3.370% | 3.691% | 3.791% | 3.773% | 2 |
 | 85 | 2.350% | 2.472% | 2.374% | 2.376% | 1 |
+| 21845 | 0 | 0.041% | 0.046% | 0.047% | 2 |
 | 5461 | 0.020% | 0.015% | 0.010% | 0.008% | 1 |
 | 21, 1365 | tiny, shrinking | | | | 0 |
 
-Label: **Verified** (measured; stable to three figures).
+Label: **Verified** (measured). The share through 5 is stable to three figures. The shares through 341 and 85 are stable to two: they move between 3.4% and 3.8%, and between 2.35% and 2.47%.
 
 **Why this order.** Look at what sits above each entrance in the odd tree ([[T1 The Tree and the Odd Tree]]).
 
 - 21 and 1365 are multiples of 3. Nothing odd leads to them. Only their own doublings pass through.
-- 341 leaves remainder 2. Its first odd number above is 227, two thirds of its size.
+- 341 and 21845 leave remainder 2. The first odd number above 341 is 227, two thirds of its size.
 - 85 leaves remainder 1. Its first odd number above is 113, four thirds of its size.
 
 A smaller first number above means the whole watershed starts lower and catches more. That is why 341 beats 85 although it is four times larger.
 
 ## The same rule for every number
 
-For odd numbers a between 1,001 and 40,001, with N = 10^7, take the scaled watershed a × traffic(a) / N. Half the numbers fit the class averages and the other half score them.
+For odd numbers a between 1,001 and 40,001 that are not multiples of 3, with N = 10^7, take the scaled watershed a × traffic(a) / N and its logarithm. Half the numbers fit the class averages and the other half score them. The table is about the logarithm.
 
 | Known about a | Share of the spread explained (held out) | Shuffled control |
 |---|---|---|
@@ -54,6 +55,12 @@ For odd numbers a between 1,001 and 40,001, with N = 10^7, take the scaled water
 
 (The control goes slightly negative at the end because few numbers are left in each class.)
 
+**What the 78% is, and is not.**
+
+- It is on a log scale. On the raw scale a few very large watersheds carry most of the spread, and a mod 729 explains only 18% to 24% of it (eight different splits).
+- It leaves out the multiples of 3. They have no odd numbers above them, so their watersheds are tiny. With them left in, a mod 3 alone explains 89% and a mod 729 explains 96%. That is a larger number for a less interesting reason.
+- Remainders that should not matter do not: a mod 512, a mod 625 and a mod 343 score −6%, −13% and −7%, like the shuffled control (below zero means worse than knowing nothing).
+
 ![[figures/watershed_by_residue.png]]
 
 The median scaled watershed is 6.99 for remainder 2 mod 3 and 3.53 for remainder 1: a factor of two, the same factor as between "first number above is 2a/3" and "first number above is 4a/3".
@@ -62,7 +69,7 @@ Label: **Verified**. The mechanism is **Known** ([[T3 Two Trees]], Applegate–L
 
 ## Against the literature
 
-Krasikov and Lagarias (2003) proved that at least (N/a)^0.84 numbers below N pass through a. Here a × traffic / N stays of order 1 across the range, which is what the conjectured rate N/a would give. This is a measurement, not a bound.
+Krasikov and Lagarias (2003) proved that when a is not a multiple of 3, at least N^0.84 numbers below N pass through a, once N is large enough (how large depends on a). Here a × traffic / N stays of order 1 across the range, which is what the conjectured rate N/a would give. This is a measurement, not a bound.
 
 ## Limits
 

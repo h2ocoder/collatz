@@ -2630,7 +2630,159 @@
     "step_counts_that_occur_in_a_slice_share_of_its_central_range": 0.10851070383405964,
     "step_counts_that_occur_in_the_whole_window_share_of_its_central_range": 0.5133689839572193,
     "largest_log2_stretch_in_window": 0.32555006939463027,
-    "ledger_prediction_for_one_exact_size": 0.12593995824071255
+    "ledger_prediction_for_one_exact_size": 0.12593995824071255,
+    "by_number_of_slices": [
+      {
+        "slices": 4,
+        "bits": 1.4601843021402046,
+        "share_percent": 22.083400309703404
+      },
+      {
+        "slices": 16,
+        "bits": 2.2445825542302558,
+        "share_percent": 33.94641005288923
+      },
+      {
+        "slices": 64,
+        "bits": 2.641201981095849,
+        "share_percent": 39.944766261239316
+      },
+      {
+        "slices": 256,
+        "bits": 2.954263752783652,
+        "share_percent": 44.679420931689876
+      },
+      {
+        "slices": 1024,
+        "bits": 3.255601296712529,
+        "share_percent": 49.23676181062591
+      }
+    ]
+  },
+  "exact_dropping_time": {
+    "values": 116,
+    "entropy_bits": 2.361723455808573,
+    "share_percent_by_last_k_bits": {
+      "8": 86.81415780529169,
+      "10": 88.09040185825067,
+      "12": 87.49442674225934
+    }
+  },
+  "levels_each_orbit_column_was_binned_to": {
+    "total steps": 16,
+    "dropping time": 8,
+    "peak / n": 12,
+    "orbit sum / n": 16,
+    "entry odd (5, 85, 341, other)": 4,
+    "record highs": 9,
+    "longest halving run": 7
+  },
+  "lowest_cell_percent": {
+    "A": -0.2575721526555077,
+    "B": -0.5616293114012639,
+    "C": -6.095669326450535
+  },
+  "sharper_test_no_bins_given_mod_96_and_size": {
+    "odd_numbers": 524288,
+    "strata": 3072,
+    "z": {
+      "prime or not": {
+        "total steps": -0.13283439105444153,
+        "odd steps": -0.1315444655237409,
+        "dropping time": 1.6165862639194268,
+        "peak / n (log)": 0.875947586457878,
+        "record highs": 0.8194840889164272
+      },
+      "distinct prime factors \u03c9": {
+        "total steps": 0.2003234379785373,
+        "odd steps": 0.19978214811291675,
+        "dropping time": -0.44222780327454053,
+        "peak / n (log)": -0.5311124415918098,
+        "record highs": -0.406167187792167
+      },
+      "prime factors with repeats \u03a9": {
+        "total steps": 0.10130444314801908,
+        "odd steps": 0.10055156041554413,
+        "dropping time": -0.4853773456217411,
+        "peak / n (log)": -0.5932968476553252,
+        "record highs": -0.4991309374523161
+      },
+      "number of divisors \u03c4 (log)": {
+        "total steps": 0.18704097879383294,
+        "odd steps": 0.18641471214576238,
+        "dropping time": -0.42575295831199317,
+        "peak / n (log)": -0.5442130563121438,
+        "record highs": -0.4366118337935318
+      },
+      "divisor sum \u03c3(n) / n": {
+        "total steps": -0.17978667660223965,
+        "odd steps": -0.17929978573345137,
+        "dropping time": 0.48311450007554857,
+        "peak / n (log)": -0.18188052578129743,
+        "record highs": -0.08918364779839559
+      },
+      "totient \u03c6(n) / n": {
+        "total steps": 0.20012893530296524,
+        "odd steps": 0.19976843228214694,
+        "dropping time": -0.12918423096909942,
+        "peak / n (log)": 0.09497889958857152,
+        "record highs": 0.01910582416654905
+      },
+      "M\u00f6bius \u03bc": {
+        "total steps": -0.19177230482826735,
+        "odd steps": -0.19198483951559805,
+        "dropping time": -1.8500513610886147,
+        "peak / n (log)": -1.2005327191995816,
+        "record highs": -1.1421273714645837
+      },
+      "squarefree or not": {
+        "total steps": 0.059560586431906225,
+        "odd steps": 0.06021983491774397,
+        "dropping time": -0.1665482308740352,
+        "peak / n (log)": 0.0706438178011716,
+        "record highs": 0.17018547127610756
+      },
+      "radical / n (log)": {
+        "total steps": 0.1921925782368142,
+        "odd steps": 0.19349112093798296,
+        "dropping time": 0.28463886349402645,
+        "peak / n (log)": 0.45874218712591347,
+        "record highs": 0.5247236044612633
+      },
+      "largest prime factor (as a power of n)": {
+        "total steps": -0.45488433253996474,
+        "odd steps": -0.4538498019662648,
+        "dropping time": 1.1008402307474672,
+        "peak / n (log)": 0.7486203986528502,
+        "record highs": 0.6372379264470406
+      },
+      "5 divides n": {
+        "total steps": -0.39131004383806683,
+        "odd steps": -0.38997637925897355,
+        "dropping time": 0.3666451308538827,
+        "peak / n (log)": -0.5404259397627339,
+        "record highs": -0.345402108773175
+      },
+      "7 divides n": {
+        "total steps": -0.2486774289885685,
+        "odd steps": -0.25029337264114276,
+        "dropping time": -0.4543271420485027,
+        "peak / n (log)": 0.8042416653240425,
+        "record highs": 0.5229794123243349
+      },
+      "11 divides n": {
+        "total steps": 0.22275598826178222,
+        "odd steps": 0.22414439646722015,
+        "dropping time": 0.9349948491749319,
+        "peak / n (log)": 0.4225889718625739,
+        "record highs": 0.4859410720066913
+      }
+    },
+    "largest_absolute_z": 1.8500513610886147,
+    "cells": 65,
+    "prime_minus_composite_total_steps": -0.032302930557318484,
+    "standard_error": 0.2431819824737954,
+    "z_if_primes_took_one_step_more": 3.9792519850248165
   },
   "last_bits_curve_held_out": [
     {
@@ -2641,75 +2793,75 @@
     },
     {
       "bits": 1,
-      "dropping time": 0.16127056875895518,
-      "total steps": 0.010988576599206823,
-      "peak / n": 0.23785432128135098
+      "dropping time": 0.16123317277554838,
+      "total steps": 0.010799575631578406,
+      "peak / n": 0.23836357207679404
     },
     {
       "bits": 2,
-      "dropping time": 0.3487429331857461,
-      "total steps": 0.021741766799503348,
-      "peak / n": 0.3674199201399556
+      "dropping time": 0.34909905766054117,
+      "total steps": 0.021674139745036958,
+      "peak / n": 0.36733872121261535
     },
     {
       "bits": 3,
-      "dropping time": 0.4158583546360708,
-      "total steps": 0.03242993048434595,
-      "peak / n": 0.4484497754651595
+      "dropping time": 0.4161450248582136,
+      "total steps": 0.03240206175876004,
+      "peak / n": 0.4489272160743657
     },
     {
       "bits": 4,
-      "dropping time": 0.4851732324815704,
-      "total steps": 0.04366938531652009,
-      "peak / n": 0.5108881264285934
+      "dropping time": 0.4859023152675722,
+      "total steps": 0.04363209815046998,
+      "peak / n": 0.5113797688988854
     },
     {
       "bits": 5,
-      "dropping time": 0.5598639167155763,
-      "total steps": 0.054607994664543136,
-      "peak / n": 0.5639594952050064
+      "dropping time": 0.5599722952222492,
+      "total steps": 0.05464780124786517,
+      "peak / n": 0.563298093867088
     },
     {
       "bits": 6,
-      "dropping time": 0.6012324103417473,
-      "total steps": 0.0655700157892507,
-      "peak / n": 0.6066009963056102
+      "dropping time": 0.6004885721967608,
+      "total steps": 0.06563924174976621,
+      "peak / n": 0.6057610203519564
     },
     {
       "bits": 7,
-      "dropping time": 0.6439856764721401,
-      "total steps": 0.07662277033672016,
-      "peak / n": 0.6439967568170264
+      "dropping time": 0.6419316480834194,
+      "total steps": 0.07670421645380365,
+      "peak / n": 0.6437571492704557
     },
     {
       "bits": 8,
-      "dropping time": 0.6880485216197374,
-      "total steps": 0.08762768465857051,
-      "peak / n": 0.6762191717634951
+      "dropping time": 0.686590511030128,
+      "total steps": 0.0871038694366939,
+      "peak / n": 0.6760999879625846
     },
     {
       "bits": 9,
-      "dropping time": 0.7136094614351589,
-      "total steps": 0.09795879222011328,
-      "peak / n": 0.703827057262564
+      "dropping time": 0.7120077465955431,
+      "total steps": 0.09697879199742077,
+      "peak / n": 0.7038875338026106
     },
     {
       "bits": 10,
-      "dropping time": 0.7374397493229926,
-      "total steps": 0.10743178611930349,
-      "peak / n": 0.7286608411216224
+      "dropping time": 0.7374327542509008,
+      "total steps": 0.10681926920650475,
+      "peak / n": 0.7290974744832552
     },
     {
       "bits": 11,
-      "dropping time": 0.7559185049174918,
-      "total steps": 0.1160186267236466,
-      "peak / n": 0.7499252325208972
+      "dropping time": 0.7562144525057621,
+      "total steps": 0.11527841475560496,
+      "peak / n": 0.751024225587965
     },
     {
       "bits": 12,
-      "dropping time": 0.7741226456016185,
-      "total steps": 0.12331845384476126,
-      "peak / n": 0.7685616791452728
+      "dropping time": 0.7748595374552523,
+      "total steps": 0.12217694828749803,
+      "peak / n": 0.769765720383291
     }
   ],
   "share_with_dropping_time_fixed_exactly_by_last_k_bits": [
@@ -2730,51 +2882,51 @@
   "powers_of_3_held_out": [
     {
       "power_of_3": 0,
-      "dropping time": -3.7656371310035297e-07,
-      "total steps": -3.0389934890795445e-06,
-      "peak / n": -9.218683567624453e-07
+      "dropping time": -1.2305228008768765e-05,
+      "total steps": -2.8904995583722837e-06,
+      "peak / n": -3.0560202377571954e-06
     },
     {
       "power_of_3": 1,
-      "dropping time": -1.212441349363047e-05,
-      "total steps": -2.2018195726003498e-05,
-      "peak / n": -2.6568741468446788e-05
+      "dropping time": -1.2120393514614136e-05,
+      "total steps": -2.618944605625728e-06,
+      "peak / n": -5.012103027723924e-06
     },
     {
       "power_of_3": 2,
-      "dropping time": -2.176143341103831e-05,
-      "total steps": -3.0432093157228834e-05,
-      "peak / n": -3.573430900338792e-05
+      "dropping time": -2.233523461159237e-05,
+      "total steps": -1.8084190665623723e-05,
+      "peak / n": -1.272427833720613e-05
     },
     {
       "power_of_3": 3,
-      "dropping time": -6.695816908108831e-05,
-      "total steps": -5.35140902220288e-05,
-      "peak / n": -8.255842974747019e-05
+      "dropping time": -9.905559874701098e-05,
+      "total steps": -7.560618041879685e-05,
+      "peak / n": -9.187826369672081e-05
     },
     {
       "power_of_3": 4,
-      "dropping time": -0.00022534645313565527,
-      "total steps": -0.0001463834621737714,
-      "peak / n": -0.0001946769253218239
+      "dropping time": -0.0003204761949950896,
+      "total steps": -0.00020486868717872753,
+      "peak / n": -0.00023682898208865488
     },
     {
       "power_of_3": 5,
-      "dropping time": -0.0006503331719673877,
-      "total steps": -0.0005588822216944234,
-      "peak / n": -0.0006216076173688467
+      "dropping time": -0.0007928590818739867,
+      "total steps": -0.0005529680651092939,
+      "peak / n": -0.0006876865195879489
     },
     {
       "power_of_3": 6,
-      "dropping time": -0.0017960057189723155,
-      "total steps": -0.0016385878861622238,
-      "peak / n": -0.0018739313979598826
+      "dropping time": -0.0020462098937215067,
+      "total steps": -0.0013860879019431671,
+      "peak / n": -0.001977144078578519
     },
     {
       "power_of_3": 7,
-      "dropping time": -0.005895361105598518,
-      "total steps": -0.0045847207747400365,
-      "peak / n": -0.0056802108760594106
+      "dropping time": -0.005845534923386131,
+      "total steps": -0.004252704386790818,
+      "peak / n": -0.0058099087901895
     }
   ],
   "magnitude_across_scales": {

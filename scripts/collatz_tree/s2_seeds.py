@@ -24,13 +24,13 @@ import numpy as np
 from matplotlib.patches import Patch
 
 import common
-from common import BLUE, INK, INK_2, MUTED, plt
+from common import BLUE, INK, MUTED, plt
 
 from collatz.tree import lowest_ancestor, seeds
 
 
 def main():
-    limit = int(float(sys.argv[1])) if len(sys.argv) > 1 else 2_000_000
+    limit = int(float(sys.argv[1])) if len(sys.argv) > 1 else 4_000_000
     common.style()
     low = lowest_ancestor(limit)
     n = np.arange(limit + 1)
@@ -40,7 +40,7 @@ def main():
     # seeds at many N from the one table, checked against the direct definition
     direct = {N: len(seeds(N)) for N in (1_000, 10_000, 100_000)}
     density = []
-    for N in (1_000, 10_000, 100_000, 250_000, 500_000, 1_000_000, 2_000_000):
+    for N in (1_000, 10_000, 100_000, 250_000, 500_000, 1_000_000, 2_000_000, 3_000_000, 4_000_000):
         if N > limit:
             continue
         count = int((low[1:N + 1] > N).sum())
@@ -48,6 +48,18 @@ def main():
             assert count == direct[N], (N, count, direct[N])
         density.append({"N": N, "seeds": count, "density": count / N, "minus_one_sixth": count / N - 1 / 6})
     print("S2 seed density:", [(d["N"], round(d["density"], 5)) for d in density])
+
+    # the proved structure, at every small N (the one exception is N = 2, where the cut loop 1 -> 4 -> 2 leaves 2 uncovered)
+    exceptions = []
+    for N in range(1, 3001):
+        s = n[1:N + 1][low[1:N + 1] > N]
+        threes = s % 3 == 0
+        ok = (bool((2 * s > N).all())
+              and int(threes.sum()) == N // 3 - (N // 2) // 3
+              and bool((s[~threes] % 6 == 1).all()) and bool((4 * s[~threes] > 3 * N).all()))
+        if not ok:
+            exceptions.append(N)
+    print("S2 proved structure fails at N =", exceptions)
 
     # structure of the seeds at the largest N
     N = limit
@@ -91,8 +103,12 @@ def main():
     atoms_out = [{"ratio": str(f), "value": float(f), "share": sh}
                  for f, sh in sorted(snapped.items(), key=lambda kv: -kv[1])[:14]]
     seed_density_from_ratio = float(np.clip(1 - 1 / ratio, 0, None).mean())
+    # the step "density = average of max(0, 1 - n/L)" needs L(n)/n to be spread the same way at every size
+    quarter = low[limit // 4: limit // 2] / n[limit // 4: limit // 2]
+    seed_density_from_ratio_lower_band = float(np.clip(1 - 1 / quarter, 0, None).mean())
     print(f"S2 pure density {pure_density:.5f} (OEIS A061641: 1/2.311 = {1 / 2.311:.5f}); "
-          f"seed density from the ratio {seed_density_from_ratio:.5f}")
+          f"seed density from the ratio {seed_density_from_ratio:.5f} "
+          f"(band below: {seed_density_from_ratio_lower_band:.5f})")
     print("S2 atoms of L(n)/n:", [(a["ratio"], round(a["share"], 4)) for a in atoms_out[:10]])
 
     # figure: where the lowest ancestor sits
@@ -123,6 +139,8 @@ def main():
         "pure_density": pure_density,
         "oeis_A061641_constant": {"a(n)/n": 2.311, "density": 1 / 2.311},
         "seed_density_from_ratio_formula": seed_density_from_ratio,
+        "seed_density_from_ratio_formula_on_the_band_below": seed_density_from_ratio_lower_band,
+        "small_N_where_the_proved_structure_fails": exceptions,
         "atoms_of_L_over_n": atoms_out,
     })
 

@@ -24,21 +24,38 @@ The orbit is a function of n, so n always "contains" it. The useful question is 
 
 ## Reading the matrix
 
-**1. The last bits fix the start of the orbit.** Twelve bits remove 99% of the uncertainty about the dropping time, 77% for the peak, 72% for the number of record highs, 49% for the orbit sum. This is Terras's theorem. Label: **Known**, verified.
+**1. The last bits fix the start of the orbit.** Twelve bits fix the dropping time exactly for 94.5% of numbers, and remove about 88% of the uncertainty about it. (The matrix shows 99 in that cell because its dropping-time column is a coarse version with six groups: 1, 3, 6, 8, 11 to 16, and 19 or more.) Twelve bits remove 77% for the peak, 72% for the number of record highs, 49% for the orbit sum. This is Terras's theorem. Label: **Known**, verified.
 
 **2. They say almost nothing about the whole length.** Twelve bits remove 3% of the uncertainty about the total number of steps. Label: **Verified**.
 
-**3. Factorisation looks informative and is not.** In panel A, σ(n)/n removes 40% of the uncertainty about the dropping time, φ(n)/n 44%, the number of divisors 12%. In panel B every one of those cells is 0. All of it was the power of 2 in n: an even number drops at once, and an even number has more divisors. Label: **Negative**, with control. This settles, for these descriptors, the question the roadmap raised: σ, τ, μ, the radical, ω, Ω and the largest prime factor had never been tested, and they carry nothing.
+**3. Factorisation looks informative and is not.** In panel A, σ(n)/n removes 40% of the uncertainty about the dropping time, φ(n)/n 44%, the number of divisors 12%. In panel B every one of those cells is 0. All of it was the power of 2 in n: an even number drops at once, and an even number has more divisors. Label: **Negative**, with control. The matrix is a coarse screen, so these rows were tested again without bins (next section). Together the two settle, for these descriptors, the question the roadmap raised: σ, τ, μ, the radical, ω, Ω and the largest prime factor had never been tested, and they carry nothing that either test can see.
 
 **4. Remainders mod 3, 9, 27, 81, 243 carry nothing forward.** Every cell is 0 in both panels. They describe the tree *above* n instead ([[T3 Two Trees]], [[T4 Watersheds]]). Label: **Negative**, with control; expected from the Chinese remainder theorem.
 
 **5. Digit sums are a trap.** The base-3 digit sum removes 50% for the dropping time in panel A. So does the base-7 digit sum, a base the map never uses. The reason: in any odd base the digit sum is odd exactly when n is. In panel B both drop to 0.
 
-**6. Which entrance the orbit uses (5, 85 or 341) is predicted by nothing.** That column is 0 throughout, even for twelve bits. It is decided at the far end of the orbit.
+**6. Which entrance the orbit uses (5, 85 or 341) is predicted by almost nothing.** The size of n removes 0.4% of the uncertainty: the share of numbers that enter through 341 or 85 shifts a little from one size slice to the next. The digit sums show 0.1% to 0.2%, which is the same size effect at second hand. Every other cell is 0, even for twelve bits. The entrance is decided at the far end of the orbit.
+
+## A sharper test for the factorisation rows
+
+The matrix bins its values and subtracts a shuffled control, so a 0 there cannot rule out a very small effect (see Limits). This test has no bins.
+
+Take the odd numbers in the window. Group them by n mod 96 and by size (64 slices), 3,072 groups in all. Inside each group subtract the group average from the fact about n and from the orbit property, and correlate what is left. If there is no relation, each result is a z-score: mostly within 2, almost never beyond 4.
+
+| | |
+|---|---|
+| Facts tested | prime or not, ω, Ω, τ, σ(n)/n, φ(n)/n, μ, squarefree, radical, largest prime factor, 5 divides n, 7 divides n, 11 divides n |
+| Orbit properties | total steps, odd steps, dropping time, peak, record highs |
+| Comparisons | 65 |
+| Largest z-score, either sign | 1.85 |
+| Extra steps a prime takes over a composite of the same group | −0.03 ± 0.24 |
+| z-score the test would show if primes took one step more | 4.0 |
+
+So an effect as small as one step in about 150 would have been seen, and none was. Label: **Negative**, with a test that could have detected it.
 
 ## The size of n and the step count
 
-One row behaves differently: the size of n (its place in the window, in 16 slices) removes 6.7% for the total steps, more than any other fact, and nothing for anything else.
+One row behaves differently: the size of n (its place in the window, in 16 slices) removes 6.7% for the total steps, more than any other fact, 0.4% for the entrance, and nothing for the rest.
 
 The cause is the product ledger in [[P2 Orbit Ledgers]]: halvings = ⌈odd steps × 1.585 + log₂n⌉, with the stretch below 1.2532. At a given size only some step counts can occur.
 
@@ -46,9 +63,12 @@ The cause is the product ledger in [[P2 Orbit Ledgers]]: halvings = ⌈odd steps
 |---|---|
 | Entropy of the exact step count in the window | 6.61 bits |
 | Information from the size of n (64 slices of the window) | 2.64 bits, 40% |
+| The same with 4, 16, 64, 256, 1,024 slices | 22%, 34%, 40%, 45%, 49% |
 | Information from the last 8 bits of n | 0.08 bits, 1.3% |
 | Step counts that occur in one slice, as a share of its central range | 10.9% |
 | Predicted share for one exact size (0.3256 / 2.585) | 12.6% |
+
+The share depends on how finely size is cut: a fifth with four slices, nearly a half with a thousand. (The finest figures lean a little high, because the control cannot fully correct for nearly empty cells.) "40%" elsewhere in this vault means the 64-slice figure.
 
 So the leading digits of n say thirty times more about the exact step count than its last eight bits do. This is the banding visible in any plot of total stopping time. Label: **Known** in substance (it is the ledger plus Roosendaal's residue bound, which is conjectural); the measurement is new to the repo.
 
@@ -68,5 +88,8 @@ Over 1 to 2,097,151 the step count grows by 7.18 per doubling of n (the random-w
 
 - One window. The percentages will drift slowly with the size of n.
 - "One fact at a time": pairs of facts were not tested, apart from the two conditioning sets.
-- Mutual information on binned values. The bins are 16 for orbit properties and at most 32 for facts with many values.
+- Mutual information on binned values. Orbit properties are cut into at most 16 groups and facts with many values into at most 32. Ties leave fewer: the dropping time has six groups, the record highs nine, the longest halving run seven.
+- Subtracting the shuffled value corrects slightly too much. Consecutive whole numbers spread their remainders more evenly than a shuffle does, so a true cell can sit below the control. The lowest cells are −0.3% in panel A, −0.6% in panel B and −6.1% in the third control (remainder mod 243 against dropping time). All are drawn as 0. The matrix cannot invent an effect, but a 0 in it cannot rule out one smaller than the control's own level. The sharper test is what settles the factorisation rows.
+- In panel B the dropping-time column has little left to explain, because n mod 96 already fixes most of it. Its zeros are weak evidence on their own.
+- The largest-prime-factor row still carries a faint trace of size (for n = 3p it equals 1 − ln 3 / ln n). It is below what the matrix displays.
 - Two leaks were found and removed during the work: for a prime, σ(n)/n = 1 + 1/n encodes the size of n, and for many odd n the peak is 3n + 1, which does the same. Both are now rounded before binning. The script comments mark them.

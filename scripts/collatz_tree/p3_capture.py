@@ -17,6 +17,12 @@ same quantity after shuffling the property (the control). Two panels:
 Also: how much of the spread of three properties the last k bits explain
 (held out: half the numbers fit the class averages, the other half score them).
 
+The matrix works on binned values, and subtracting the shuffled value
+over-corrects a little (consecutive integers spread their remainders more
+evenly than a shuffle does), so a "0" cell cannot rule out a very small
+effect. `partial_test` is the sharper check for the factorisation rows: no
+bins, odd n, n mod 96 and the size of n held fixed.
+
 Run: python -X utf8 scripts/collatz_tree/p3_capture.py [exponent]   (default 20: n in [2^20, 2^21))
 Writes research/collatz-tree-and-orbit-properties/results/p3_capture.json
        .../figures/capture_matrix.png, capture_bits.png
@@ -157,7 +163,73 @@ def orbit_columns(n, ot):
     }
 
 
-def fig_matrix(rows, cols, share_a, share_b, noise_a, noise_b, rows_b, window):
+def partial_test(n, nt, ot, slices=64):
+    """Does a fact about the factors of n go with an orbit property, once n mod 96 and the size of n are fixed?
+
+    Odd n only. Strata: n mod 96 crossed with `slices` slices of size. Inside
+    each stratum the mean is subtracted from the fact and from the property,
+    and what is left is correlated. Nothing is binned. If there is no
+    relation, z is a standard normal number: 65 of them should mostly lie
+    within 2 and essentially never pass 4.
+    """
+    odd = n % 2 == 1
+    m = n[odd].astype(float)
+    key = (n[odd] % 96) * slices + np.minimum((np.log2(m / m[0]) * slices).astype(np.int64), slices - 1)
+    _, stratum = np.unique(key, return_inverse=True)
+    k = int(stratum.max()) + 1
+    counts = np.bincount(stratum, minlength=k)
+    dof = len(m) - k
+
+    def left_over(values):
+        v = np.asarray(values, dtype=float)[odd]
+        return v - (np.bincount(stratum, weights=v, minlength=k) / counts)[stratum]
+
+    whole = n.astype(float)
+    facts = {
+        "prime or not": nt["is_prime"],
+        "distinct prime factors ω": nt["omega"],
+        "prime factors with repeats Ω": nt["big_omega"],
+        "number of divisors τ (log)": np.log(nt["tau"].to_numpy(dtype=float)),
+        "divisor sum σ(n) / n": nt["sigma"].to_numpy(dtype=float) / whole,
+        "totient φ(n) / n": nt["phi"].to_numpy(dtype=float) / whole,
+        "Möbius μ": nt["mobius"],
+        "squarefree or not": nt["squarefree"],
+        "radical / n (log)": np.log(nt["radical"].to_numpy(dtype=float) / whole),
+        "largest prime factor (as a power of n)": np.log(nt["largest_prime_factor"].to_numpy(dtype=float)) / np.log(whole),
+        "5 divides n": n % 5 == 0,
+        "7 divides n": n % 7 == 0,
+        "11 divides n": n % 11 == 0,
+    }
+    properties = {
+        "total steps": ot["total_steps"],
+        "odd steps": ot["odd_steps"],
+        "dropping time": ot["dropping_time"],
+        "peak / n (log)": np.log2(ot["peak"].to_numpy(dtype=float) / whole),
+        "record highs": ot["records"],
+    }
+    ys = {name: left_over(v) for name, v in properties.items()}
+    z = {}
+    for fact, v in facts.items():
+        x = left_over(v)
+        z[fact] = {name: float((x * y).sum() / np.sqrt((x * x).sum() * (y * y).sum()) * np.sqrt(dof))
+                   for name, y in ys.items()}
+    # the plainest version: how many more steps does a prime take than a composite of the same stratum?
+    x, y = left_over(nt["is_prime"]), ys["total steps"]
+    gap = float((x * y).sum() / (x * x).sum())
+    gap_error = float(np.sqrt((y * y).sum() / dof / (x * x).sum()))
+    # can the test see anything? plant a small effect and look for it
+    planted = ys["total steps"] + 1.0 * x
+    seen = float((x * planted).sum() / np.sqrt((x * x).sum() * (planted * planted).sum()) * np.sqrt(dof))
+    return {
+        "odd_numbers": int(len(m)), "strata": k, "z": z,
+        "largest_absolute_z": max(abs(v) for row in z.values() for v in row.values()),
+        "cells": len(facts) * len(properties),
+        "prime_minus_composite_total_steps": gap, "standard_error": gap_error,
+        "z_if_primes_took_one_step_more": seen,
+    }
+
+
+def fig_matrix(rows, cols, share_a, share_b, noise_a, noise_b, window):
     fig, axes = plt.subplots(1, 2, figsize=(13.2, 10.2), gridspec_kw={"wspace": 0.04})
     vmax = 100.0
     for ax, share, noise, title in (
@@ -193,7 +265,8 @@ def fig_matrix(rows, cols, share_a, share_b, noise_a, noise_b, rows_b, window):
     axes[1].set_yticks([])
     fig.suptitle(f"Share of the uncertainty about an orbit property removed by one fact about n (percent), n from {window[0]:,} to {window[1]:,}",
                  x=0.01, ha="left", fontsize=12, fontweight="semibold", y=0.955)
-    fig.text(0.01, 0.925, "0 = no more than the shuffled control. – = the fact is already contained in n mod 96. Darker = more.",
+    fig.text(0.01, 0.912, "0 = no more than the shuffled control (cells below it are drawn as 0 too). – = the fact is already contained in n mod 96. Darker = more.\n"
+             "Orbit properties are grouped before measuring; the dropping time into six groups (1, 3, 6, 8, 11 to 16, 19 or more).",
              fontsize=9, color=INK_2)
     common.save_fig(fig, "capture_matrix")
 
@@ -261,7 +334,7 @@ def main():
         noise_b[rows.index(r)] = noise_b_small[i]
     share_b[rows.index("dropping time (its dropping class)"), cols.index("dropping time")] = np.nan
 
-    fig_matrix(rows, cols, share_a, share_b, noise_a, noise_b, rows_b, (lo, hi))
+    fig_matrix(rows, cols, share_a, share_b, noise_a, noise_b, (lo, hi))
 
     # C (numbers only): the same, once n mod 96 AND the size slice are known
     size_odd = take(xs["size (16 slices of the window)"])
@@ -300,6 +373,28 @@ def main():
         "largest_log2_stretch_in_window": max_log2_stretch,
         "ledger_prediction_for_one_exact_size": max_log2_stretch / (1 + np.log2(3)),
     }
+
+    # the size figure depends on how finely size is cut: show the whole ladder
+    size_ladder = []
+    for count in (4, 16, 64, 256, 1024):
+        x = (np.minimum((np.log2(n / lo) * count).astype(np.int64), count - 1), count)
+        got = mutual_information(x, exact_y) - np.mean(
+            [mutual_information(x, shuffled(exact_y)) for _ in range(SHUFFLES)])
+        size_ladder.append({"slices": count, "bits": float(got),
+                            "share_percent": 100 * float(got) / joint_entropy(exact_y)})
+    size_block["by_number_of_slices"] = size_ladder
+
+    # the dropping time itself, not the coarse version the matrix uses
+    drop_y = encode(ot["dropping_time"], categorical=True)
+    exact_drop = {"values": drop_y[1], "entropy_bits": joint_entropy(drop_y), "share_percent_by_last_k_bits": {}}
+    for k in (8, 10, 12):
+        x = encode(n % (1 << k), categorical=True)
+        got = mutual_information(x, drop_y) - np.mean(
+            [mutual_information(x, shuffled(drop_y)) for _ in range(SHUFFLES)])
+        exact_drop["share_percent_by_last_k_bits"][str(k)] = 100 * float(got) / exact_drop["entropy_bits"]
+    levels = {c: int(ys[c][1]) for c in cols}
+
+    sharper = partial_test(n, nt, ot)
 
     # the bits curve, held out
     train = RNG.random(len(n)) < 0.5
@@ -350,10 +445,20 @@ def main():
     print("P3 dropping time fixed exactly by last k bits:", [round(e, 3) for e in exact])
     print("P3 powers of 3 (held out):", [(r["power_of_3"], round(r["total steps"], 4)) for r in ternary])
     print("P3 magnitude:", magnitude)
-    print("P3 size against the exact step count:", {k: round(v, 4) for k, v in size_block.items()})
+    print("P3 size against the exact step count:", {k: round(v, 4) for k, v in size_block.items() if not isinstance(v, list)})
     print("P3 panel C (given n mod 96 and size), total steps:",
           {r: round(100 * share_c[i, 0], 2) for i, r in enumerate(rows_c)})
     print("P3 panel C, largest entry per row:", {r: round(100 * float(share_c[i].max()), 2) for i, r in enumerate(rows_c)})
+    print("P3 size by number of slices:", [(r["slices"], round(r["share_percent"], 1)) for r in size_ladder])
+    print("P3 exact dropping time:", exact_drop)
+    print("P3 levels each column was binned to:", levels)
+    print("P3 lowest cells (percent): A", round(100 * float(np.nanmin(share_a)), 2),
+          "B", round(100 * float(np.nanmin(share_b)), 2), "C", round(100 * float(share_c.min()), 2))
+    print(f"P3 sharper test: {sharper['cells']} cells, largest |z| {sharper['largest_absolute_z']:.2f}; "
+          f"prime minus composite total steps {sharper['prime_minus_composite_total_steps']:+.3f} "
+          f"± {sharper['standard_error']:.3f}; z if primes took one step more {sharper['z_if_primes_took_one_step_more']:.1f}")
+    for fact, row in sharper["z"].items():
+        print(f"   {fact:<42}", "  ".join(f"{v:+.2f}" for v in row.values()))
     common.save_json("p3_capture", {
         "window": [lo, hi],
         "measure": "100 * (I(X;Y) - mean shuffled I) / H(Y); panel B conditions on n mod 96 and uses odd n only",
@@ -365,6 +470,11 @@ def main():
                     "control_spread_percent": round(100 * float(noise_c[i, j]), 3)}
                 for j, c in enumerate(cols)} for i, r in enumerate(rows_c)},
         "size_against_exact_total_steps": size_block,
+        "exact_dropping_time": exact_drop,
+        "levels_each_orbit_column_was_binned_to": levels,
+        "lowest_cell_percent": {"A": 100 * float(np.nanmin(share_a)), "B": 100 * float(np.nanmin(share_b)),
+                                "C": 100 * float(share_c.min())},
+        "sharper_test_no_bins_given_mod_96_and_size": sharper,
         "last_bits_curve_held_out": curve,
         "share_with_dropping_time_fixed_exactly_by_last_k_bits": exact,
         "powers_of_3_held_out": ternary,

@@ -9,7 +9,7 @@ jira: SCRUM-106
 
 **Question.** Which numbers up to N lie on the orbit of no other number up to N? Those are the **seeds**: the smallest set of starting points whose orbits cover everything up to N.
 
-**Answer.** 19.0% of the numbers are seeds, at every N tested. A sixth of all numbers are seeds for a simple reason (the multiples of 3 in the upper half). The remaining 2.3% are numbers that leave remainder 1 mod 6 and lie in the top quarter. One quantity, the lowest number above n in the tree, explains both this and the pure numbers of OEIS A061641.
+**Answer.** 19.00% of the numbers are seeds, at every N tested from a thousand to four million. A sixth of all numbers are seeds for a simple reason (the multiples of 3 in the upper half). The remaining 2.3% are numbers that leave remainder 1 mod 6 and lie in the top quarter. One quantity, the lowest number above n in the tree, explains both this and the pure numbers of OEIS A061641.
 
 Script: `scripts/collatz_tree/s2_seeds.py`. Numbers: `results/s2_seeds.json`. Function: `collatz.tree.seeds`.
 
@@ -26,7 +26,9 @@ It is the lowest point of the tree above n. L(n) ≤ 2n, because 2n always works
 - n is **pure** (on no orbit of a smaller number) exactly when L(n) > n.
 - n is a **seed for N** exactly when L(n) > N.
 
-So the seed density is the average of max(0, 1 − n/L(n)), and one table of L gives the seeds at every N at once.
+One table of L gives the seeds at every N at once.
+
+If L(n)/n is spread the same way among large numbers as among small ones, the seed density is the average of max(0, 1 − n/L(n)). That "if" is not proved. It holds in the numbers: the average is 0.18999 over the top half of the range and 0.19000 over the quarter below it. Label: **Heuristic**, checked.
 
 ## Results
 
@@ -37,8 +39,12 @@ So the seed density is the average of max(0, 1 − n/L(n)), and one table of L g
 | 100,000 | 19,001 | 0.19001 |
 | 1,000,000 | 190,011 | 0.19001 |
 | 2,000,000 | 380,019 | 0.19001 |
+| 3,000,000 | 569,971 | 0.18999 |
+| 4,000,000 | 759,980 | 0.18999 |
 
 The counts from the L table agree with the direct definition at 1,000, 10,000 and 100,000.
+
+The proved lines hold for every N from 3 up. (At N = 2 the number 2 is a seed, because the tree cuts the loop 1 → 4 → 2 and so 1 does not cover it. The script checks every N up to 3,000 and finds no other exception.)
 
 | Claim | Label | Why |
 |---|---|---|
@@ -47,11 +53,11 @@ The counts from the L table agree with the direct definition at 1,000, 10,000 an
 | No number with remainder 2 mod 3 is a seed | Proved | (2n − 1)/3 is smaller and steps to 2n, then n |
 | No number with remainder 4 mod 6 is a seed | Proved | (n − 1)/3 steps to n |
 | Every other seed has remainder 1 mod 6 and lies above 3N/4 | Proved | (4n − 1)/3 reaches n in three steps, so it must exceed N |
-| So the density is between 1/6 and 5/24 (0.1667 and 0.2083) | Proved | |
-| The density is 0.19001 = 1/6 + 0.02334 | Verified | Stable from 10^5 to 2 × 10^6 |
+| So in the long run the density is between 1/6 and 5/24 (0.1667 and 0.2083) | Proved | The seeds number between N/6 − 1 and 5N/24 + 2. At a small N the rounding shows: N = 14 has 2 seeds, 0.143 |
+| The density is 0.1900 = 1/6 + 0.0233 | Verified | Between 0.18999 and 0.19002 from 10^5 to 4 × 10^6. Four figures are supported, not five |
 | 56.0% of the candidates in the top quarter are seeds | Verified | The others have a still lower number above them. Example: remainder 4 mod 9 gives (8n − 5)/9, below n |
 
-All five proved lines were also checked on every seed at N = 2,000,000.
+All five proved lines were also checked on every seed at N = 4,000,000.
 
 ## How far down the tree above n reaches
 
@@ -61,12 +67,12 @@ L(n)/n takes values 2^a/3^b. A third of all numbers have ratio 2 (the multiples 
 
 | Measure | Value |
 |---|---|
-| Density of pure numbers, n ≤ 2,000,000 | 0.43235 |
+| Density of pure numbers, n ≤ 4,000,000 | 0.43234 |
 | OEIS A061641 (a(n)/n → about 2.311) | 1 / 2.311 = 0.4327 |
-| Seed density recomputed from the ratios | 0.19000 |
+| Seed density recomputed from the ratios | 0.18999 |
 
 Label: **Known** for the pure numbers (Shaw 2006; OEIS A061641). The two-sided version, the seed, and its density are **verified** here; I found no source for them and did not search hard, so no novelty is claimed.
 
 ## Open
 
-An exact expression for 0.19001…. It is 1/6 plus a sum over an infinite family of conditions on n mod 3^k, each with a threshold on n/N. The first term is 1/24 × (share of remainder-1-mod-6 numbers with nothing lower than 4n/3 above them); the rest refine it.
+An exact expression for 0.1900…. It is 1/6 plus a sum over an infinite family of conditions on n mod 3^k, each with a threshold on n/N. The first term is 1/24 × (share of remainder-1-mod-6 numbers with nothing lower than 4n/3 above them); the rest refine it.

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbits on Spec Z</title>
+<meta name="claude:search" content="Research report on whether the picture of the integers as a shape whose points are the primes (Spec Z, shtukas) is of use for Collatz orbits and dropping classes. A single reading column with a short answer, five findings with figures and tables, a scored list of the original hunches, corrections, and open questions. Also covers the function-field 3x+1 map, Chebyshev's bias across dropping classes, and the abc conjecture on one Collatz step.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column to read top to bottom: the answer, the five findings with their figures, the prompt scored, then housekeeping. Same system as the earlier thread reports. */
+:root {
+  --bg: #f6f8fa; --surface: #ffffff; --ink: #14181d; --ink2: #5a6572; --line: #e2e6eb; --axis: #c2c8cf;
+  --accent: #257de0; --hot: #f47230; --wash: #eaf2fd; --paper: #ffffff; --paperink: #5a6572;
+  --good: #1a7f4b; --goodwash: #e6f4ec; --warnwash: #fdeee4;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1013; --surface: #161a1f; --ink: #eceff2; --ink2: #98a2ad; --line: #2a3037; --axis: #47505a;
+  --accent: #4a9af0; --hot: #f0803f; --wash: #16263a; --paper: #ffffff;
+  --good: #58c48a; --goodwash: #13291d; --warnwash: #33200f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d1013; --surface: #161a1f; --ink: #eceff2; --ink2: #98a2ad; --line: #2a3037; --axis: #47505a;
+  --accent: #4a9af0; --hot: #f0803f; --wash: #16263a; --paper: #ffffff;
+  --good: #58c48a; --goodwash: #13291d; --warnwash: #33200f; color-scheme: dark }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 880px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-family: var(--display); font-weight: 600; font-size: 1.8rem; letter-spacing: -0.01em; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.2rem; margin: 40px 0 8px; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 1.02rem; margin: 0 0 6px; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 70ch; }
+ul, ol { margin: 0 0 12px; padding-left: 20px; max-width: 70ch; }
+li { margin-bottom: 6px; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+code { font-family: var(--mono); font-size: 0.86em; }
+.lede { color: var(--ink2); margin-bottom: 18px; }
+.answer { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; margin: 0 0 14px; }
+.answer p:last-child { margin-bottom: 0; }
+.finding { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+.chip { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 999px; padding: 2px 9px; margin: 0 6px 8px 0; background: var(--wash); color: var(--accent); }
+.chip.good { background: var(--goodwash); color: var(--good); }
+.chip.warn { background: var(--warnwash); color: var(--hot); }
+.fig { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin: 12px 0 6px; overflow-x: auto; }
+.fig img { display: block; width: 100%; height: auto; }
+/* The figures are two or three panels wide. On a phone they keep a readable size and slide sideways inside their own frame. */
+@media (max-width: 700px) {
+  .fig img { width: 860px; max-width: none; }
+  .fig::after { content: "Slide sideways to see the whole figure."; display: block; position: sticky; left: 0; padding-top: 6px; font-size: 0.78rem; color: var(--paperink); }
+}
+.cap { color: var(--ink2); font-size: 0.84rem; margin-bottom: 0; }
+.cap + p { margin-top: 14px; }
+.scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin: 10px 0 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+th { text-align: left; font-weight: 600; color: var(--ink2); padding: 8px 12px; border-bottom: 1px solid var(--line); }
+td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.q { color: var(--ink2); font-style: italic; min-width: 180px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.num { font-family: var(--mono); white-space: nowrap; }
+sup { line-height: 0; }
+td.k { font-weight: 600; white-space: nowrap; }
+.foot { margin-top: 30px; color: var(--ink2); font-size: 0.84rem; }
+.foot a { color: var(--ink2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Orbits on Spec Z</h1>
+  <p class="lede">Report, 10 December 2026. Your prompt: Spec Z and absolute shtukas, orbits as a traversal of that shape, the neural nets and their "higher dimension", and Alpöge's announcement.</p>
+  <p class="lede">No second agent has reviewed this thread. The account of the announcement comes from press coverage and two arXiv audits; I could not open the post or alpo.ge.</p>
+
+  <div class="answer">
+    <p><strong>There is a shape under the orbits, and it is small.</strong> Of all the points of Spec Z, the Collatz map touches three: 2, 3 and the point at infinity, which is ordinary size. A dropping word is one motion seen in three places at once. In a tree at 2 it reads bits, in a tree at 3 it fixes the landing residue, and in a half-plane at infinity it shrinks the number. Every other prime is a spectator.</p>
+    <p><strong>A shtuka-like object helps only if it handles the point at infinity.</strong> Shtukas exist over polynomials. There the 3x+1 problem is a two-line lemma, because polynomials add without carries. The integer problem is hard because of carries and size, and both live at infinity. Alpöge's definition is not published, so it cannot be tested yet.</p>
+    <p>One small result is new as far as I know. Within a dropping class, no two words land on the same residue mod 3<sup>s</sup>. It is proved for up to 15 odd steps and open beyond.</p>
+  </div>
+
+  <h2>What was found</h2>
+
+  <div class="finding">
+    <span class="chip good">Verified on 1.44 million terms</span><span class="chip">Known mechanism</span>
+    <h3>1. An orbit visits the primes other than 2 and 3 the way a random number would</h3>
+    <p>Read an integer n as a function on the primes. Its value at p is n mod p, and it vanishes at p when p divides n. An orbit is then a sequence of functions, and you can mark the points where each term vanishes.</p>
+    <ul>
+      <li><strong>At 2:</strong> a mark at every even term.</li>
+      <li><strong>At 3:</strong> never again after the first odd step. The term after an odd step is 2 mod 3, and halving cannot produce a multiple of 3.</li>
+      <li><strong>Everywhere else:</strong> one term in p is divisible by p. Each odd step wipes the odd prime factors and draws new ones, because n and 3n+1 share no prime.</li>
+    </ul>
+    <p>Over 240 orbits of random 4096-bit numbers, 6000 steps each, the share of terms divisible by p, times p, stays within 2.2 standard errors of 1 for all 24 primes from 2 to 97 other than 3. The prime 3 received no visit. For p = 5, 7, 11 and 13, every residue class is visited equally often, to within 2.8 standard errors.</p>
+    <div class="fig"><img src="figs/s01_walk_over_the_points.png" alt="Two panels. Left: for each of the 70 steps of the orbit of 27, dots mark the primes below 100 that divide the term; the row for 3 is empty after the start. Right: the visit rate times p for each prime up to 97 sits at 1, except 3, which sits at 0."></div>
+    <p class="cap">Left: the orbit of 27 against the primes below 100. Orange is the prime 2. Right: visit rate times p over long random orbits.</p>
+    <p>So the reading of primes as stations the orbit travels between carries no information. The structure sits at 2, at 3 and at infinity.</p>
+  </div>
+
+  <div class="finding">
+    <span class="chip">Known geometry, new reading</span><span class="chip good">One lemma proved here</span><span class="chip warn">Open beyond 15 odd steps</span>
+    <h3>2. A dropping class is one object seen from three points</h3>
+    <p>A parity word with e steps, s of them odd, is the map T(x) = (3<sup>s</sup>·x + c) / 2<sup>e</sup>. Its coefficients involve only the primes 2 and 3, so it acts on three spaces at once. The three structural facts the repo already had about a dropping class are its three shadows.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Point</th><th>Space</th><th>What a dropping word does there</th><th>The repo's name for it</th></tr></thead>
+      <tbody>
+        <tr><td class="k">2</td><td>tree of 2-adic balls</td><td>walks e levels down, to the residue class mod 2<sup>e</sup> of the numbers that follow the word</td><td>membership is 2-adic</td></tr>
+        <tr><td class="k">3</td><td>tree of 3-adic balls</td><td>walks s levels down, to the residue mod 3<sup>s</sup> where those numbers land</td><td>the 3-adic lock</td></tr>
+        <tr><td class="k">∞</td><td>upper half-plane</td><td>shrinks by 3<sup>s</sup>/2<sup>e</sup>, which is e − s·log₂3 bits</td><td>bit destruction, class slope</td></tr>
+      </tbody></table></div>
+    <p>The group behind this is standard: the maps x → ax + b with a = ±2<sup>i</sup>3<sup>j</sup> and b in Z[1/6]. I checked the three coordinates in exact integers on three members of each of the 81,119 dropping words with at most 15 odd steps. That is 243,357 cases with no failure.</p>
+    <p><strong>The new part.</strong> At 2, the words of a class are different residue classes by construction. At 3, nothing forces their landing residues to differ. If landing residues were random, about 136 pairs of words would coincide at 15 odd steps and about 230 in all. None do.</p>
+    <p>The proof is short. If two words of the same class land together, a quantity built from the positions of their odd steps must differ by a nonzero multiple of 4. Staying above the start keeps that difference below 3.89 for up to 15 odd steps. At 16 odd steps the bound is 4.22 and the argument stops. The measured spread is smaller (2.79 at 15 odd steps) and grows by about a quarter per odd step. If that rate continues, collisions stay impossible until about 20 odd steps. I do not know what happens after that.</p>
+    <div class="fig"><img src="figs/s02_three_points.png" alt="Three panels. Left: the residue classes of dropping words in the 2-adic integers, one row per number of odd steps from 1 to 9, forming a nested Cantor-like pattern. Middle: the landing balls of the same words in the 3-adic integers. Right: the image of the point i under each word, clustered on a few heights between 0.5 and 1."></div>
+    <p class="cap">One row per number of odd steps. Left: which bits a class reads. Middle: where it lands 3-adically. Right: where each word sends the point i; the height is the change of size.</p>
+    <p><strong>Where a shtuka would attach.</strong> A parity word changes the lattice Z² at the primes 2 and 3 and nowhere else. A shtuka with two legs is a bundle changed at two points, plus a Frobenius that closes the loop. Collatz words have the two legs and no Frobenius. This is an analogy, and it is as far as it can honestly be pushed today.</p>
+  </div>
+
+  <div class="finding">
+    <span class="chip">Known theorem, 2008</span><span class="chip good">Verified to degree 22</span><span class="chip">The reading is new here</span>
+    <h3>3. Delete the carries and the problem becomes a two-line lemma</h3>
+    <p>Polynomials over F₂ are strings of bits that add by XOR. Write x for 2 and x + 1 for 3. The polynomial 3x+1 map is then the integer map with the carry wire cut. This is the setting where the integers really are a curve and shtukas exist.</p>
+    <p>There, an odd step leaves the degree unchanged and an even step lowers it. Size can never grow, so every orbit reaches 1 (Hicks, Mullen, Yucas and Zavislak, 2008). All 8,388,606 polynomials of degree at most 22 reach 1. The stopping time of an odd f is 1 plus the number of times x divides f + 1, and each dropping class has exactly one dropping word.</p>
+    <p><strong>What a carry is worth.</strong> At an odd step a number gains 1 bit, or 2 when a carry comes out of the top. The share of odd steps with that extra bit is the fractional part of log₂ of the multiplier.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Map</th><th class="num">Bits gained without carries</th><th class="num">Share of odd steps gaining one more</th><th class="num">Fractional part of log₂q</th></tr></thead>
+      <tbody>
+        <tr><td class="k">3x + 1</td><td class="num">1</td><td class="num">0.58500</td><td class="num">0.58496</td></tr>
+        <tr><td class="k">5x + 1</td><td class="num">2</td><td class="num">0.32202</td><td class="num">0.32193</td></tr>
+        <tr><td class="k">7x + 1</td><td class="num">2</td><td class="num">0.80741</td><td class="num">0.80735</td></tr>
+      </tbody></table></div>
+    <p>Deleting the carries replaces 1.585 bits by 1 bit. Everything the repo has built on the irrationality of log₂3 goes with them: the stopping-time spectrum, the lattice paths, the comma comb. On a curve every size is a whole number of units, so there is no comma.</p>
+    <div class="fig"><img src="figs/s03_delete_the_carries.png" alt="Four panels. Top left: the bits of the orbit of 27 over the integers, a long ragged triangle, beside the same start without carries, which ends after seven steps. Top right: size along both orbits; the integer orbit climbs to 12 bits before falling, the carry-free one only falls. Bottom left: number of dropping words by length for the integers, for the carry-free twins of 5 and 7 (the Catalan numbers), and for the twin of 3 (always 1). Bottom right: longest and average number of steps to reach 1 by degree for the twin of 3."></div>
+    <p class="cap">Top: 27 with and without carries. Bottom left: the number of ways to drop. Bottom right: every polynomial reaches 1, in about twice its degree on average.</p>
+    <p><strong>Almost all is not all, even on a curve.</strong> The carry-free twins of 5x+1 and 7x+1 sit at the critical slope, and their dropping words are counted by the Catalan numbers. Individual orbits behave differently from the average. Among the 2047 starts of degree at most 10, the twin of 5 has 96 cycles, and 25% of starts are in no cycle after 4000 steps and are still climbing. The twin of 7 has 85 cycles and 6% unresolved. The twin of 3 is true because size cannot grow, and mixing plays no part in it.</p>
+  </div>
+
+  <div class="finding">
+    <span class="chip">Known theory, applied here</span><span class="chip good">Verified to 10⁹</span><span class="chip warn">Prediction assumes GRH and independent zeros</span>
+    <h3>4. A prime's dropping class is how it winds around 2</h3>
+    <p>The dropping class of a prime p depends on p mod 2<sup>e</sup>. In the shape picture that residue is the Frobenius element of p in the tower of 2-power roots of unity, the largest abelian cover of Spec Z branched only at 2 and at infinity. The first case is classical: class 3 is p ≡ 1 mod 4, so p splits in the Gaussian integers, p = a² + b², and p is the hypotenuse of a primitive Pythagorean triple.</p>
+    <p>This puts the question where the Riemann hypothesis speaks. For the characters mod 2<sup>m</sup>, and assuming their zeros are linearly independent, the theory of Rubinstein and Sarnak predicts three things:</p>
+    <ul>
+      <li>Class 3 runs behind by ½·√x / log x. This is Chebyshev's bias of 1853. At 10⁷ it is short by 109 primes, the −109.5 in the repo's June table.</li>
+      <li>Every other class runs ahead by its own density, in the same units.</li>
+      <li>Every class is filled more evenly than chance, by a factor of 12 for class 3 and still 1.7 for class 26.</li>
+    </ul>
+    <div class="scroll"><table>
+      <thead><tr><th>Class k</th><th class="num">Density among odd</th><th class="num">Predicted mean ± spread</th><th class="num">Observed mean</th><th class="num">Observed range</th><th class="num">Chance spread at 10⁹</th></tr></thead>
+      <tbody>
+        <tr><td class="k">3</td><td class="num">0.5000</td><td class="num">−0.500 ± 0.197</td><td class="num">−0.571</td><td class="num">−1.04 to −0.18</td><td class="num">2.34</td></tr>
+        <tr><td class="k">6</td><td class="num">0.1250</td><td class="num">+0.125 ± 0.215</td><td class="num">+0.125</td><td class="num">−0.24 to +0.61</td><td class="num">1.55</td></tr>
+        <tr><td class="k">8</td><td class="num">0.1250</td><td class="num">+0.125 ± 0.287</td><td class="num">+0.253</td><td class="num">−0.40 to +0.73</td><td class="num">1.55</td></tr>
+        <tr><td class="k">11</td><td class="num">0.0469</td><td class="num">+0.047 ± 0.294</td><td class="num">−0.207</td><td class="num">−0.71 to +0.40</td><td class="num">0.99</td></tr>
+        <tr><td class="k">13</td><td class="num">0.0547</td><td class="num">+0.055 ± 0.353</td><td class="num">+0.219</td><td class="num">−0.29 to +0.58</td><td class="num">1.06</td></tr>
+        <tr><td class="k">16</td><td class="num">0.0234</td><td class="num">+0.023 ± 0.295</td><td class="num">+0.026</td><td class="num">−0.44 to +0.60</td><td class="num">0.71</td></tr>
+        <tr><td class="k">19</td><td class="num">0.0146</td><td class="num">+0.015 ± 0.272</td><td class="num">−0.085</td><td class="num">−0.53 to +0.43</td><td class="num">0.56</td></tr>
+        <tr><td class="k">21</td><td class="num">0.0208</td><td class="num">+0.021 ± 0.338</td><td class="num">−0.324</td><td class="num">−0.89 to +0.07</td><td class="num">0.67</td></tr>
+        <tr><td class="k">24</td><td class="num">0.0106</td><td class="num">+0.011 ± 0.272</td><td class="num">−0.151</td><td class="num">−0.54 to +0.08</td><td class="num">0.48</td></tr>
+        <tr><td class="k">26</td><td class="num">0.0145</td><td class="num">+0.015 ± 0.328</td><td class="num">−0.194</td><td class="num">−0.73 to +0.19</td><td class="num">0.56</td></tr>
+      </tbody></table></div>
+    <p class="cap">Excess of primes in each class, in units of √x / log x, over 61 values of x from 10⁶ to 10⁹. 50,847,534 primes.</p>
+    <p>Every observed mean is within about one predicted spread of the predicted mean. Three decades of x give only a handful of independent samples, so this is agreement in size and sign and falls short of a precise test.</p>
+    <div class="fig"><img src="figs/s04_primes_as_loops_around_2.png" alt="Three panels. Left: the excess of primes in class 3 from one million to one billion, oscillating around the predicted mean of minus one half and always negative. Middle: for each of ten dropping classes, the observed range of the excess beside the predicted mean and spread. Right: chi-square per degree of freedom for primes across residue classes mod 2 to the m, rising from about 0.05 to about 0.5 and always well below the chance level of 1, with predicted curves just under the observed points."></div>
+    <p class="cap">Left: class 3 runs behind. Middle: all ten classes against the prediction. Right: how much more evenly than chance the primes fill the residue classes mod 2<sup>m</sup>; lines are the prediction.</p>
+    <p>The right panel is the hyper-uniformity noticed in June, with its size explained. The observed values follow the prediction to within about 15% and sit above it throughout. The formula is a leading term and I did not track the correction.</p>
+  </div>
+
+  <div class="finding">
+    <span class="chip warn">Secondary sources only</span><span class="chip good">Computations verified below 10⁸</span>
+    <h3>5. The December announcement, item by item</h3>
+    <p>Two things are in circulation. The first is a Lean proof of the Riemann hypothesis, released on 20 November as 17.4 million lines of code. One audit rebuilt it and reports that it depends only on Lean's standard axioms, without certifying the mathematics. A second traced 58 of its steps to earlier techniques, says it also covers Dirichlet L-functions, and says its own reconstruction remains conditional on one estimate. One critique is open.</p>
+    <p>The second is a post of 7 December. As reported, it claims a list of results from one new definition, and includes the sentence you quoted about meeting the integers for the first time. No proofs and no definition had been published by 10 December. Neither item contains Collatz work.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Claimed result</th><th>What it would give for Collatz, if it stands</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Riemann hypothesis for Dirichlet characters</td><td>The error terms of finding 4 become theorems. Nothing about orbits.</td></tr>
+        <tr><td class="k">abc</td><td>A statement about one odd step: an odd number and its successor cannot both be built from few, repeated primes. For cycles it is weaker than what Baker's method already gives.</td></tr>
+        <tr><td class="k">Effective Roth</td><td>Nothing. Roth's theorem is about algebraic numbers and log₂3 is transcendental.</td></tr>
+        <tr><td class="k">Effective Mordell, Vojta, Zilber–Pink</td><td>No link that I can see.</td></tr>
+        <tr><td class="k">A candidate absolute shtuka</td><td>Unknown until the definition is public.</td></tr>
+      </tbody></table></div>
+    <p><strong>abc on one step.</strong> An odd step is the equation 3n + 1 = 2<sup>v</sup>·m. Its quality is log(3n+1) divided by the log of the product of the distinct primes in n, 3 and 3n+1. abc says that for any margin above 1, only finitely many steps exceed it. Among odd n below 10⁸ there are 124 steps with quality above 1.</p>
+    <div class="scroll"><table>
+      <thead><tr><th class="num">n</th><th class="num">3n + 1</th><th class="num">Lands on</th><th class="num">Quality</th></tr></thead>
+      <tbody>
+        <tr><td class="num">6,903,125 = 5<sup>5</sup>·47<sup>2</sup></td><td class="num">2<sup>18</sup>·79</td><td class="num">79</td><td class="num">1.450</td></tr>
+        <tr><td class="num">63,333,333 = 3<sup>8</sup>·7<sup>2</sup>·197</td><td class="num">2<sup>7</sup>·5<sup>7</sup>·19</td><td class="num">1,484,375</td><td class="num">1.404</td></tr>
+        <tr><td class="num">5,013,333 = 3<sup>6</sup>·13·23<sup>2</sup></td><td class="num">2<sup>9</sup>·5<sup>4</sup>·47</td><td class="num">29,375</td><td class="num">1.276</td></tr>
+        <tr><td class="num">2,722,815 = 3<sup>8</sup>·5·83</td><td class="num">2·11·13<sup>5</sup></td><td class="num">4,084,223</td><td class="num">1.245</td></tr>
+        <tr><td class="num">52,083 = 3<sup>4</sup>·643</td><td class="num">2·5<sup>7</sup></td><td class="num">78,125</td><td class="num">1.212</td></tr>
+        <tr><td class="num">87,381 = 3<sup>2</sup>·7·19·73</td><td class="num">2<sup>18</sup></td><td class="num">1</td><td class="num">1.137</td></tr>
+        <tr><td class="num">21 = 3·7</td><td class="num">2<sup>6</sup></td><td class="num">1</td><td class="num">1.113</td></tr>
+      </tbody></table></div>
+    <p class="cap">The first row is one odd step and eighteen halvings, from seven digits to 79.</p>
+    <p><strong>A correction to an older note.</strong> <code>The +1 Perturbation</code> says the Collatz case is "the hardest case of abc" because only 2 and 3 appear. I believe it is the other way round. Equations in 2 and 3 alone are where effective bounds have existed since Baker. I said so in the new note and left the old one untouched.</p>
+    <p><strong>What to look for when the definition appears.</strong></p>
+    <ol>
+      <li>Is the point at infinity part of the object, on the same footing as the primes?</li>
+      <li>Can it have two legs at two different primes? Collatz needs them at 2 and 3.</li>
+      <li>What replaces the Frobenius, and what does it act on?</li>
+      <li>Does it say anything about addition? The +1 is the whole problem.</li>
+      <li>Does it tell +1 from −1? Anything that cannot do this has no bearing on the conjecture.</li>
+    </ol>
+    <p>One inference of mine: abc and Vojta are statements about heights, which measure size at every point including infinity. A definition that yields them has to treat the infinite point together with the primes. That is the property an object would need to say anything about orbits.</p>
+  </div>
+
+  <h2>Your prompt, scored</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>You said</th><th>What holds up</th></tr></thead>
+    <tbody>
+      <tr><td class="q">"the integers are shapes and primes are points on this shape"</td><td>Exact, and standard. The value of n at p is n mod p, the order of vanishing is how often p divides n, and the base-p digits are the Taylor expansion. The dictionary stops at two entries, Frobenius and Spec Z × Spec Z, and those are what a shtuka needs.</td></tr>
+      <tr><td class="q">"investigate our orbits as a kind of traversal of this shape"</td><td>Done literally in finding 1. Away from 2 and 3 the traversal is featureless. The traversal that carries information is the walk in the two trees of finding 2.</td></tr>
+      <tr><td class="q">"neural nets that might capture some of this in a so called higher dimension"</td><td>The higher dimension has a name. An integer has one coordinate at each point: its 2-adic digits, its 3-adic digits, and so on, and its size. A model trained in base b sees the coordinates at the primes dividing b. That matches the earlier finding that base 2 and base 3 each see one side and bases 6 and 24 see both. A probe experiment that feeds the three coordinates separately is proposed and not run.</td></tr>
+      <tr><td class="q">"With the latest work from Alpöge, this gets really interesting"</td><td>Not testable yet. The definition is unpublished. Of the claimed results, the Riemann hypothesis for Dirichlet characters bears on the primes in each dropping class and abc on single steps. None bears on orbits.</td></tr>
+      <tr><td class="q">"Could there be any use for this type of object underlying the orbits and dropping classes?"</td><td>As a frame, yes: the three-point picture organises what the repo already knew and produced one new lemma. As a tool against the conjecture, only if the object handles the point at infinity, and nothing public shows that.</td></tr>
+    </tbody></table></div>
+
+  <h2>What this does not show</h2>
+  <p>Nothing here bears on whether every orbit reaches 1. Findings 1, 2, 4 and 5 hold word for word for 3x − 1, which has extra cycles. Finding 3 cannot see the sign at all: over F₂, +1 and −1 are the same, so the carry-free twin of 3x+1 is also the twin of 3x − 1. The sign, like the growth, is carried by the carries.</p>
+
+  <h2>Things I got wrong on the way</h2>
+  <ul>
+    <li>My first explanation for the missing 3-adic collisions was that the constant c of a word is usually smaller than 3<sup>s</sup>. The data showed that nearly all are larger. The real reason is the multiple-of-4 lemma in finding 2.</li>
+    <li>A plain chi-square test flagged the residues mod 7 of orbit terms as uneven (31.4 on 6 degrees of freedom). Successive terms of one orbit are correlated, so the test was invalid. With errors taken from the scatter between the 240 orbits, nothing stands out.</li>
+    <li>My first formula for the evenness of primes across classes was wrong. The corrected one is the prediction shown in finding 4.</li>
+    <li>A figure title said class 3 is always behind. It is known to take the lead briefly, and under the same hypotheses it trails for 99.59% of all x in logarithmic measure. The title now says it runs behind.</li>
+  </ul>
+
+  <h2>Where everything is</h2>
+  <p>Folder <code>research/orbits-on-spec-z/</code>: six notes starting at <code>00 Index.md</code>, five scripts and a shared library in <code>scripts/</code>, numbers and figures in <code>results/</code>, and this page in <code>web/</code>.</p>
+  <p><strong>How far to trust it.</strong> Every number on this page is written by one of the five scripts, and each note says how to rerun it. Unlike the two earlier threads, this one has had no independent review. Citations marked "from memory" in the notes were not checked against the source. The account of the announcement rests on press coverage, the abstracts of two arXiv audits and the first pages of one.</p>
+  <p><strong>On GitHub.</strong> The branch <code>claude/festive-turing-p5ur9r</code> is pushed. No pull request is open.</p>
+
+  <h2>Open questions</h2>
+  <ul>
+    <li>Does a dropping class stay one-to-one in the 3-adic tree beyond 15 odd steps? Either a collision exists further out or a sharper argument is needed.</li>
+    <li>If a model is given n mod 2<sup>a</sup>, n mod 3<sup>b</sup> and log n as separate inputs, which does it read where? Finding 2 predicts that the class is read from the first alone and the landing residue is written to the second.</li>
+    <li>Are the climbing orbits of the carry-free twins of 5 and 7 truly divergent, and is that in the literature? Divergence is proved for one other multiplier (Matthews and Leigh, 1987).</li>
+    <li>When Alpöge's definition is published, the five questions in finding 5.</li>
+  </ul>
+
+  <p class="foot">Labels used in the notes: Known, Proved here, Verified, Conjecture, Analogy, Dead end. Mathematical sources: Terras 1976; Lagarias 1985; Tao 2022; Hicks, Mullen, Yucas and Zavislak 2008; Matthews and Leigh 1987; Rubinstein and Sarnak 1994; Serre, <em>Trees</em>; Scholze and Weinstein, <em>Berkeley Lectures on p-adic Geometry</em>; OEIS A100982. On the announcement: <a href="https://arxiv.org/abs/2611.37492">Schiller's audit</a>, <a href="https://arxiv.org/abs/2612.00887">Askianakis</a>, <a href="https://www.scientificamerican.com/article/anthropic-employee-claims-to-have-toppled-several-of-maths-most-famous-problems/">Scientific American</a>, <a href="https://officechai.com/ai/these-are-the-8-new-mathematical-results-anthropics-levent-alpoge-says-he-has-proved-with-claude-explained/">OfficeChai on the results</a>, <a href="https://officechai.com/ai/after-riemann-hypothesis-proof-anthropics-levent-alpoge-says-he-has-used-claude-to-prove-the-abc-conjecture-vojta-and-effective-mordell/">OfficeChai on the post</a>, <a href="https://the-decoder.com/anthropic-bans-cryptanalysis-with-claude-as-its-own-mathematician-claims-breakthroughs-in-number-theory/">The Decoder</a>, <a href="https://vibemathlab.com/news/levent-alpoge-abc-conjecture-vojta-zilber-pink-claude-claim-2026-12">Vibe Math Lab</a>, <a href="https://i10x.ai/news/abc-conjecture-proof-claim-claude-levent-alpoge-what-is-out">i10x</a>.</p>
+</div>
+</body>
+</html>

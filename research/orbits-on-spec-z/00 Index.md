@@ -40,6 +40,10 @@ Every claim carries one of: **Known** (in the literature, cited), **Proved here*
 
 It proves nothing about the conjecture. It does not use Alpöge's definition, which has not been published. I could not open alpo.ge or the post itself from this session; S5 says exactly what its account rests on.
 
+## Report page
+
+`web/report.html` is the one-page report: the answer, the five findings with their figures, the prompt scored, corrections and open questions. It is published at https://claude.ai/artifact/Mf8dbGAAHsPfthocJsG9Ec (private to the owner). The page loads its figures from `figs/`, which on publishing are the PNGs in `results/`.
+
 ## Reproduce
 
 ```bash

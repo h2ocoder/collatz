@@ -1,0 +1,372 @@
+{
+ "words": {
+  "s_max": 15,
+  "total": 81119,
+  "count_by_s": {
+   "0": 1,
+   "1": 1,
+   "2": 1,
+   "3": 2,
+   "4": 3,
+   "5": 7,
+   "6": 12,
+   "7": 30,
+   "8": 85,
+   "9": 173,
+   "10": 476,
+   "11": 961,
+   "12": 2652,
+   "13": 8045,
+   "14": 17637,
+   "15": 51033
+  }
+ },
+ "A_member_check": {
+  "cases": 243357,
+  "failures": {}
+ },
+ "B_ledger": [
+  {
+   "s": 1,
+   "bits_read_at_2": 2,
+   "trits_written_at_3_in_bits": 1.584962500721156,
+   "bits_lost_at_infinity": 0.4150374992788439,
+   "class_k": 3,
+   "words": 1
+  },
+  {
+   "s": 2,
+   "bits_read_at_2": 4,
+   "trits_written_at_3_in_bits": 3.169925001442312,
+   "bits_lost_at_infinity": 0.8300749985576878,
+   "class_k": 6,
+   "words": 1
+  },
+  {
+   "s": 3,
+   "bits_read_at_2": 5,
+   "trits_written_at_3_in_bits": 4.754887502163468,
+   "bits_lost_at_infinity": 0.24511249783653177,
+   "class_k": 8,
+   "words": 2
+  },
+  {
+   "s": 4,
+   "bits_read_at_2": 7,
+   "trits_written_at_3_in_bits": 6.339850002884624,
+   "bits_lost_at_infinity": 0.6601499971153757,
+   "class_k": 11,
+   "words": 3
+  },
+  {
+   "s": 5,
+   "bits_read_at_2": 8,
+   "trits_written_at_3_in_bits": 7.92481250360578,
+   "bits_lost_at_infinity": 0.07518749639421962,
+   "class_k": 13,
+   "words": 7
+  },
+  {
+   "s": 6,
+   "bits_read_at_2": 10,
+   "trits_written_at_3_in_bits": 9.509775004326936,
+   "bits_lost_at_infinity": 0.49022499567306355,
+   "class_k": 16,
+   "words": 12
+  },
+  {
+   "s": 7,
+   "bits_read_at_2": 12,
+   "trits_written_at_3_in_bits": 11.094737505048093,
+   "bits_lost_at_infinity": 0.9052624949519075,
+   "class_k": 19,
+   "words": 30
+  },
+  {
+   "s": 8,
+   "bits_read_at_2": 13,
+   "trits_written_at_3_in_bits": 12.679700005769249,
+   "bits_lost_at_infinity": 0.3202999942307514,
+   "class_k": 21,
+   "words": 85
+  },
+  {
+   "s": 9,
+   "bits_read_at_2": 15,
+   "trits_written_at_3_in_bits": 14.264662506490405,
+   "bits_lost_at_infinity": 0.7353374935095953,
+   "class_k": 24,
+   "words": 173
+  },
+  {
+   "s": 10,
+   "bits_read_at_2": 16,
+   "trits_written_at_3_in_bits": 15.84962500721156,
+   "bits_lost_at_infinity": 0.15037499278843924,
+   "class_k": 26,
+   "words": 476
+  },
+  {
+   "s": 11,
+   "bits_read_at_2": 18,
+   "trits_written_at_3_in_bits": 17.43458750793272,
+   "bits_lost_at_infinity": 0.5654124920672814,
+   "class_k": 29,
+   "words": 961
+  },
+  {
+   "s": 12,
+   "bits_read_at_2": 20,
+   "trits_written_at_3_in_bits": 19.019550008653873,
+   "bits_lost_at_infinity": 0.9804499913461271,
+   "class_k": 32,
+   "words": 2652
+  },
+  {
+   "s": 13,
+   "bits_read_at_2": 21,
+   "trits_written_at_3_in_bits": 20.604512509375027,
+   "bits_lost_at_infinity": 0.3954874906249728,
+   "class_k": 34,
+   "words": 8045
+  },
+  {
+   "s": 14,
+   "bits_read_at_2": 23,
+   "trits_written_at_3_in_bits": 22.189475010096185,
+   "bits_lost_at_infinity": 0.8105249899038149,
+   "class_k": 37,
+   "words": 17637
+  },
+  {
+   "s": 15,
+   "bits_read_at_2": 24,
+   "trits_written_at_3_in_bits": 23.774437510817343,
+   "bits_lost_at_infinity": 0.2255624891826571,
+   "class_k": 39,
+   "words": 51033
+  }
+ ],
+ "C_point_2": {
+  "words_that_extend_another_word": 0,
+  "measure_of_Z2_covered": 0.9829184412956238,
+  "measure_of_Z2_not_yet_dropped": 0.01708155870437622
+ },
+ "D_point_3_collisions": {
+  "1": {
+   "words": 1,
+   "smallest_c_over_3^s": 0.3333333333333333,
+   "largest_c_over_3^s": 0.3333333333333333,
+   "spread_of_c_over_3^s": 0.0,
+   "bound_on_spread_from_the_lemma": 0.0,
+   "distinct_landing_balls": 1,
+   "words_sharing_a_ball": 0,
+   "largest_group": 1,
+   "colliding_pairs_if_residues_were_random": 0.0,
+   "colliding_pairs": 0
+  },
+  "2": {
+   "words": 1,
+   "smallest_c_over_3^s": 0.5555555555555556,
+   "largest_c_over_3^s": 0.5555555555555556,
+   "spread_of_c_over_3^s": 0.0,
+   "bound_on_spread_from_the_lemma": 0.0,
+   "distinct_landing_balls": 1,
+   "words_sharing_a_ball": 0,
+   "largest_group": 1,
+   "colliding_pairs_if_residues_were_random": 0.0,
+   "colliding_pairs": 0
+  },
+  "3": {
+   "words": 2,
+   "smallest_c_over_3^s": 0.7037037037037037,
+   "largest_c_over_3^s": 0.8518518518518519,
+   "spread_of_c_over_3^s": 0.14814814814814814,
+   "bound_on_spread_from_the_lemma": 0.18518518518518512,
+   "distinct_landing_balls": 2,
+   "words_sharing_a_ball": 0,
+   "largest_group": 1,
+   "colliding_pairs_if_residues_were_random": 0.05555555555555555,
+   "colliding_pairs": 0
+  },
+  "4": {
+   "words": 3,
+   "smallest_c_over_3^s": 0.8024691358024691,
+   "largest_c_over_3^s": 1.0493827160493827,
+   "spread_of_c_over_3^s": 0.24691358024691357,
+   "bound_on_spread_from_the_lemma": 0.41975308641975306,
+   "distinct_landing_balls": 3,
+   "words_sharing_a_ball": 0,
+   "largest_group": 1,
+   "colliding_pairs_if_residues_were_random": 0.05555555555555555,
+   "colliding_pairs": 0
+  },
+  "5": {
+   "words": 7,
+   "smallest_c_over_3^s": 0.8683127572016461,
+   "largest_c_over_3^s": 1.3127572016460904,
+   "spread_of_c_over_3^s": 0.4444444444444444,
+   "bound_on_spread_from_the_lemma": 0.6872427983539094,
+   "distinct_landing_balls": 7,
+   "words_sharing_a_ball": 0,
+   "largest_group": 1,
+   "colliding_pairs_if_residues_were_random": 0.12962962962962962,
+   "colliding_pairs": 0
+  },
+  "6": {
+   "words": 12,
+   "smallest_c_over_3^s": 0.9122085048010974,
+   "largest_c_over_3^s": 1.4883401920438957,
+   "spread_of_c_over_3^s": 0.5761316872427984,
+   "bound_on_spread_from_the_lemma": 0.9766803840877913,
+   "distinct_landing_balls": 12,
+   "words_sharing_a_ball": 0,
+   "largest_group": 1,
+   "colliding_pairs_if_residues_were_random": 0.13580246913580246,
+   "colliding_pairs": 0
+  },
+  "7": {
+   "words": 30,
+   "smallest_c_over_3^s": 0.9414723365340649,
+   "largest_c_over_3^s": 1.722450845907636,
+   "spread_of_c_over_3^s": 0.780978509373571,
+   "bound_on_spread_from_the_lemma": 1.2807498856881574,
+   "distinct_landing_balls": 30,
+   "words_sharing_a_ball": 0,
+   "largest_group": 1,
+   "colliding_pairs_if_residues_were_random": 0.29835390946502055,
+   "colliding_pairs": 0
+  },
+  "8": {
+   "words": 85,
+   "smallest_c_over_3^s": 0.9609815576893767,
+   "largest_c_over_3^s": 2.034598384392623,
+   "spread_of_c_over_3^s": 1.0736168267032464,
+   "bound_on_spread_from_the_lemma": 1.594573997866179,
+   "distinct_landing_balls": 85,
+   "words_sharing_a_ball": 0,
+   "largest_group": 1,
+   "colliding_pairs_if_residues_were_random": 0.8161865569272977,
+   "colliding_pairs": 0
+  },
+  "9": {
+   "words": 173,
+   "smallest_c_over_3^s": 0.9739877051262511,
+   "largest_c_over_3^s": 2.2426967433826146,
+   "spread_of_c_over_3^s": 1.2687090382563633,
+   "bound_on_spread_from_the_lemma": 1.914901183762638,
+   "distinct_landing_balls": 173,
+   "words_sharing_a_ball": 0,
+   "largest_group": 1,
+   "colliding_pairs_if_residues_were_random": 1.1338210638622161,
+   "colliding_pairs": 0
+  },
+  "10": {
+   "words": 476,
+   "smallest_c_over_3^s": 0.9826584700841674,
+   "largest_c_over_3^s": 2.520161222035936,
+   "spread_of_c_over_3^s": 1.5375027519517688,
+   "bound_on_spread_from_the_lemma": 2.2395637521380545,
+   "distinct_landing_balls": 476,
+   "words_sharing_a_ball": 0,
+   "largest_group": 1,
+   "colliding_pairs_if_residues_were_random": 2.871767515114566,
+   "colliding_pairs": 0
+  },
+  "11": {
+   "words": 961,
+   "smallest_c_over_3^s": 0.9884389800561116,
+   "largest_c_over_3^s": 2.705137541138151,
+   "spread_of_c_over_3^s": 1.716698561082039,
+   "bound_on_spread_from_the_lemma": 2.567116575499444,
+   "distinct_landing_balls": 961,
+   "words_sharing_a_ball": 0,
+   "largest_group": 1,
+   "colliding_pairs_if_residues_were_random": 3.9059086521363615,
+   "colliding_pairs": 0
+  },
+  "12": {
+   "words": 2652,
+   "smallest_c_over_3^s": 0.992292653370741,
+   "largest_c_over_3^s": 2.951772633274437,
+   "spread_of_c_over_3^s": 1.9594799799036957,
+   "bound_on_spread_from_the_lemma": 2.896596235518148,
+   "distinct_landing_balls": 2652,
+   "words_sharing_a_ball": 0,
+   "largest_group": 1,
+   "colliding_pairs_if_residues_were_random": 9.92177682941286,
+   "colliding_pairs": 0
+  },
+  "13": {
+   "words": 8045,
+   "smallest_c_over_3^s": 0.9948617689138274,
+   "largest_c_over_3^s": 3.280619422789485,
+   "spread_of_c_over_3^s": 2.2857576538756574,
+   "bound_on_spread_from_the_lemma": 3.227360453308395,
+   "distinct_landing_balls": 8045,
+   "words_sharing_a_ball": 0,
+   "largest_group": 1,
+   "colliding_pairs_if_residues_were_random": 30.442692603694482,
+   "colliding_pairs": 0
+  },
+  "14": {
+   "words": 17637,
+   "smallest_c_over_3^s": 0.9965745126092183,
+   "largest_c_over_3^s": 3.499850615799517,
+   "spread_of_c_over_3^s": 2.5032761031902986,
+   "bound_on_spread_from_the_lemma": 3.5589810429463373,
+   "distinct_landing_balls": 17637,
+   "words_sharing_a_ball": 0,
+   "largest_group": 1,
+   "colliding_pairs_if_residues_were_random": 48.77401442493146,
+   "colliding_pairs": 0
+  },
+  "15": {
+   "words": 51033,
+   "smallest_c_over_3^s": 0.9977163417394789,
+   "largest_c_over_3^s": 3.7921588731462266,
+   "spread_of_c_over_3^s": 2.7944425314067476,
+   "bound_on_spread_from_the_lemma": 3.89117254714941,
+   "distinct_landing_balls": 51033,
+   "words_sharing_a_ball": 0,
+   "largest_group": 1,
+   "colliding_pairs_if_residues_were_random": 136.12444780637298,
+   "colliding_pairs": 0
+  }
+ },
+ "D_stay_above_words": {
+  "max_length": 20,
+  "words": 59058,
+  "pairs_landing_in_the_same_ball": 0
+ },
+ "D_point_3_landing": {
+  "sum_of_ball_measures_s_le_S_MAX": 0.6670513649576236,
+  "level": 11,
+  "mass_on_multiples_of_3": 0.0,
+  "mass_total_(odd_numbers_that_drop_with_s_le_S_MAX)": 0.4829184412956238,
+  "units_mod_3^L_not_reached": 33179,
+  "relative_density_on_units_min_median_max": [
+   0.0,
+   1.0353715187569728,
+   8.28009632651187
+  ],
+  "mass_by_residue_mod_3": [
+   0.0,
+   0.3308504819869994,
+   0.15206795930862424
+  ],
+  "mass_by_residue_mod_9": [
+   0.0,
+   0.15050431092580158,
+   0.12283670902252194,
+   0.0,
+   0.09093310435612995,
+   0.027866661548614502,
+   0.0,
+   0.08941306670506793,
+   0.001364588737487793
+  ],
+  "mean_number_of_words_over_a_unit": 1.6467001981405274
+ },
+ "seconds": 2.5196759700775146
+}

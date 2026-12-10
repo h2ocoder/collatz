@@ -1,0 +1,193 @@
+{
+  "M": 4000000,
+  "seed_density": [
+    {
+      "N": 1000,
+      "seeds": 190,
+      "density": 0.19,
+      "minus_one_sixth": 0.023333333333333345
+    },
+    {
+      "N": 10000,
+      "seeds": 1898,
+      "density": 0.1898,
+      "minus_one_sixth": 0.02313333333333334
+    },
+    {
+      "N": 100000,
+      "seeds": 19001,
+      "density": 0.19001,
+      "minus_one_sixth": 0.023343333333333355
+    },
+    {
+      "N": 250000,
+      "seeds": 47504,
+      "density": 0.190016,
+      "minus_one_sixth": 0.023349333333333333
+    },
+    {
+      "N": 500000,
+      "seeds": 95012,
+      "density": 0.190024,
+      "minus_one_sixth": 0.02335733333333334
+    },
+    {
+      "N": 1000000,
+      "seeds": 190011,
+      "density": 0.190011,
+      "minus_one_sixth": 0.023344333333333356
+    },
+    {
+      "N": 2000000,
+      "seeds": 380019,
+      "density": 0.1900095,
+      "minus_one_sixth": 0.02334283333333334
+    },
+    {
+      "N": 3000000,
+      "seeds": 569971,
+      "density": 0.18999033333333334,
+      "minus_one_sixth": 0.023323666666666687
+    },
+    {
+      "N": 4000000,
+      "seeds": 759980,
+      "density": 0.189995,
+      "minus_one_sixth": 0.02332833333333334
+    }
+  ],
+  "seed_density_over_every_N": {
+    "from_1000": {
+      "lowest": 0.18855218855218855,
+      "lowest_at_N": 1188,
+      "highest": 0.19186399514268368,
+      "highest_at_N": 1647
+    },
+    "from_10000": {
+      "lowest": 0.18953670985473106,
+      "lowest_at_N": 10188,
+      "highest": 0.19058916567813364,
+      "highest_at_N": 12645
+    },
+    "from_100000": {
+      "lowest": 0.18989363160347617,
+      "lowest_at_N": 145908,
+      "highest": 0.19010384447248824,
+      "highest_at_N": 121239
+    },
+    "from_1000000": {
+      "lowest": 0.18996998624787947,
+      "lowest_at_N": 1195452,
+      "highest": 0.1900232219467076,
+      "highest_at_N": 1905525
+    }
+  },
+  "structure": {
+    "N": 4000000,
+    "seeds_by_remainder_mod_6": {
+      "0": 333333,
+      "1": 93313,
+      "3": 333334
+    },
+    "all_seeds_above_N_over_2": true,
+    "multiples_of_3_in_upper_half": 666667,
+    "seeds_that_are_multiples_of_3": 666667,
+    "every_multiple_of_3_in_upper_half_is_a_seed": true,
+    "other_seeds": 93313,
+    "other_seeds_all_1_mod_6": true,
+    "other_seeds_all_above_3N_over_4": true,
+    "share_of_1_mod_6_above_3N_over_4_that_are_seeds": 0.5598768802462395,
+    "other_seeds_by_remainder_mod_18": {
+      "1": 38773,
+      "7": 54540
+    }
+  },
+  "proved_bounds": {
+    "lower": "1/6",
+    "upper": "5/24",
+    "lower_value": 0.16666666666666666,
+    "upper_value": 0.20833333333333334
+  },
+  "pure_density": 0.432337,
+  "oeis_A061641_constant": {
+    "a(n)/n": 2.311,
+    "density": 0.4327131112072696
+  },
+  "seed_density_from_ratio_formula": 0.1899917044309118,
+  "seed_density_from_ratio_formula_on_the_band_below": 0.19000375946718848,
+  "small_N_where_the_proved_structure_fails": [
+    2
+  ],
+  "atoms_of_L_over_n": [
+    {
+      "ratio": "2",
+      "value": 2.0,
+      "share": 0.3333333333333333
+    },
+    {
+      "ratio": "2/3",
+      "value": 0.6666666666666666,
+      "share": 0.17229591385204307
+    },
+    {
+      "ratio": "1/3",
+      "value": 0.3333333333333333,
+      "share": 0.08617245691377154
+    },
+    {
+      "ratio": "4/3",
+      "value": 1.3333333333333333,
+      "share": 0.08610545694727152
+    },
+    {
+      "ratio": "4/9",
+      "value": 0.4444444444444444,
+      "share": 0.05738447130776435
+    },
+    {
+      "ratio": "8/9",
+      "value": 0.8888888888888888,
+      "share": 0.028703485648257174
+    },
+    {
+      "ratio": "2/9",
+      "value": 0.2222222222222222,
+      "share": 0.02868598565700717
+    },
+    {
+      "ratio": "8/27",
+      "value": 0.2962962962962963,
+      "share": 0.02811498594250703
+    },
+    {
+      "ratio": "16/27",
+      "value": 0.5925925925925926,
+      "share": 0.027501986249006877
+    },
+    {
+      "ratio": "32/81",
+      "value": 0.3950617283950617,
+      "share": 0.01515949242025379
+    },
+    {
+      "ratio": "16/81",
+      "value": 0.19753086419753085,
+      "share": 0.012352493823753087
+    },
+    {
+      "ratio": "4/27",
+      "value": 0.14814814814814814,
+      "share": 0.009562995218502391
+    },
+    {
+      "ratio": "64/243",
+      "value": 0.26337448559670784,
+      "share": 0.009052495473752264
+    },
+    {
+      "ratio": "32/27",
+      "value": 1.1851851851851851,
+      "share": 0.008980995509502245
+    }
+  ]
+}

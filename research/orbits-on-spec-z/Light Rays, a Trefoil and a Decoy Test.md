@@ -89,7 +89,7 @@ Up to 1,000 odd steps there are twelve such classes: (s, e) = (1, 2), (3, 5), (5
 
 Words of this extreme kind are standard in the study of cycles (Eliahou 1993; Halbeisen and Hungerbühler 1997; from memory). The statement for first drops is short and I have not seen it written down. It does not settle the open question of S14, whether every loop is below the first number on its road: it bounds the loops of a class from above and says nothing about the first numbers.
 
-**Where the repo has this shape already.** [[Sector Monotonicity]] §4 gives each orbit a torus-knot type (p, q), with p the windings round twelve sectors and q the number of drops, and counts 77 trefoils below 5,000. That is a different count from this one: there p and q belong to a whole orbit, here they are the triplings and halvings of one loop. In [[Cycles as Temperaments]] (M2) the straight word of a cell is its most equal temperament, and the (2, 3) loop is the whole tone 9/8.
+**Where the repo has this shape already.** [[Sector Monotonicity]] §4 gives each orbit a torus-knot type (p, q), with p the windings round twelve sectors and q the number of drops, and counts 77 trefoils below 5,000. That is a different count from this one: there p and q belong to a whole orbit, here they are the triplings and halvings of one loop. (The conjecture of that note was retired in the assessment of 10 September as true by definition. Only its table of knot types is referred to here.) In [[Cycles as Temperaments]] (M2) the straight word of a cell is its most equal temperament, and the (2, 3) loop is the whole tone 9/8.
 
 ## 3. Two frequencies and their resonances — Known, reworded
 

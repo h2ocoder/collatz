@@ -20,6 +20,7 @@ created: 2026-12-10
 | S4 | [[Primes as Loops Around 2]] | The dropping class of a prime is its Frobenius element in the tower of fields branched only at 2. Class 3 is "p splits in Z[i]". The Riemann hypothesis for the 2-power characters predicts how the primes fill each class: class 3 runs behind by ½·√x/log x (Chebyshev's bias), the others share the surplus, and all classes are filled more evenly than chance. That explains the hyper-uniformity seen in [[Prime Dropping Residues]]. | Known theory (Rubinstein and Sarnak 1994), applied here; verified to 10⁹ |
 | S5 | [[The December Announcement]] | What Alpöge announced, what is and is not public, and what each item would give for Collatz. abc says an odd number and its successor cannot both be built from repeated primes; on the cycle equation it is weaker than Baker. Effective Roth does not apply to log₂3. The absolute shtuka is unpublished. | Sourced summary; verified computations; no bearing on the conjecture |
 | S6 | [[The Two Papers Seen From Three Points]] | The 2023 paper's stopping lines are the affine maps of the dropping words: 3^s·x + (2^e − 3^s)·y = c_w, with the word's fixed point as y-intercept and the Θ of S2 as x-intercept. The 2024 paper's Pythagorean triple is that plot followed by squaring in Z[i]; it keeps the ratio d/n, the coordinate at infinity. The even leg 2mn is the carry, so the triangle collapses over F₂[x]. | The papers' Conjecture 1 proved; identities sorted from Collatz content; verified for 81,119 words |
+| S7 | [[The Powers of a Prime]] | The class of p^k is the k-th power of the Frobenius of p. Even powers are in class 3. The odd powers of p fill the ball of numbers that start with exactly a = v₂(p + 1) odd steps, so the class shares among the powers are exact fractions that depend on p only through a (powers of 3: half in class 6, a quarter in class 8). Counted with Riemann's weights 1/k, prime powers show no lag in class 3. Along orbits p^j divides one term in p^j for p ≥ 5. | Known lemmas, assembled; verified for 11 primes and exponents below 2048, and to 10⁹ |
 
 ## The answers to the prompt
 
@@ -33,11 +34,13 @@ created: 2026-12-10
 
 **The Pythagorean triples of the two papers (added 11 December).** They are a shadow of the three-point object, and the 2023 plot is a sharper one than the triangle. Each dropping word is a line in the plot of stopping points; its intercepts are the word's fixed point and the Θ of the lemma in S2; its step is (2^e, 3^s). The triangle keeps only d/n. Its link to the function-field picture is the carry: the even leg 2mn is what squaring misses by when it is not a Frobenius. See S6.
 
+**Have the powers of the primes been investigated? (added 11 December.)** Yes, in September and again in the ternary-LLM thread; both found the class of p^k periodic in k and nothing else. S7 gives the period its reason and its exact shares, and extends S1 and S4 to prime powers. No new pattern was found.
+
 ## Labels
 
 Every claim carries one of: **Known** (in the literature, cited), **Proved here**, **Verified** (computed, with the bound), **Conjecture**, **Analogy**, **Dead end**. Citations marked "from memory" were not re-checked against the source in this session.
 
-**The −1 test.** A statement that holds equally for 3x−1 cannot bear on the conjecture. Everything in S1, S2, S4, S5 and S6 passes to 3x−1 unchanged. S3 fails the test in the strongest way possible: in characteristic 2, +1 and −1 are the same, so the carry-free twin of 3x+1 *is* the carry-free twin of 3x−1. The sign, like the growth, is carried by the carries.
+**The −1 test.** A statement that holds equally for 3x−1 cannot bear on the conjecture. Everything in S1, S2, S4, S5 and S6 passes to 3x−1 unchanged, and S7 passes with p + 1 and p − 1 exchanged. S3 fails the test in the strongest way possible: in characteristic 2, +1 and −1 are the same, so the carry-free twin of 3x+1 *is* the carry-free twin of 3x−1. The sign, like the growth, is carried by the carries.
 
 ## What this thread does not do
 
@@ -45,7 +48,7 @@ It proves nothing about the conjecture. It does not use Alpöge's definition, wh
 
 ## Report page
 
-`web/report.html` is the one-page report: the answer, the six findings with their figures, the prompt scored, corrections and open questions. It is published at https://claude.ai/artifact/Mf8dbGAAHsPfthocJsG9Ec (private to the owner). The page loads its figures from `figs/`, which on publishing are the PNGs in `results/`.
+`web/report.html` is the one-page report: the answer, the seven findings with their figures, the prompt scored, corrections and open questions. It is published at https://claude.ai/artifact/Mf8dbGAAHsPfthocJsG9Ec (private to the owner). The page loads its figures from `figs/`, which on publishing are the PNGs in `results/`.
 
 ## Reproduce
 
@@ -56,6 +59,7 @@ It proves nothing about the conjecture. It does not use Alpöge's definition, wh
 .venv/bin/python research/orbits-on-spec-z/scripts/s04_primes_as_loops_around_2.py   # sieve to 10^9, a few seconds
 .venv/bin/python research/orbits-on-spec-z/scripts/s05_abc_on_one_step.py          # 300 MB sieve, a quarter of a minute
 .venv/bin/python research/orbits-on-spec-z/scripts/s06_the_two_papers.py           # a few seconds
+.venv/bin/python research/orbits-on-spec-z/scripts/s07_prime_powers.py             # a quarter of a minute
 ```
 
 The scripts need `numba` (`pip install -e ".[research]"`) and reuse the plot style of `research/hilbert-trajectories/scripts/hstyle.py`.

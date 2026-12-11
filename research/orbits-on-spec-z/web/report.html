@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orbits on Spec Z</title>
-<meta name="claude:search" content="Research report on whether the picture of the integers as a shape whose points are the primes (Spec Z, shtukas) is of use for Collatz orbits and dropping classes. A single reading column with a short answer, six findings with figures and tables, a scored list of the original hunches, corrections, and open questions. Also covers the function-field 3x+1 map, Chebyshev's bias across dropping classes, the abc conjecture on one Collatz step, and Pythagorean triples built from stopping points.">
+<meta name="claude:search" content="Research report on whether the picture of the integers as a shape whose points are the primes (Spec Z, shtukas) is of use for Collatz orbits and dropping classes. A single reading column with a short answer, seven findings with figures and tables, a scored list of the original hunches, corrections, and open questions. Also covers the function-field 3x+1 map, Chebyshev's bias across dropping classes, the abc conjecture on one Collatz step, Pythagorean triples built from stopping points, and the dropping classes of prime powers.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one column to read top to bottom: the answer, the six findings with their figures, the prompt scored, then housekeeping. Same system as the earlier thread reports. */
+/* Layout: one column to read top to bottom: the answer, the seven findings with their figures, the prompt scored, then housekeeping. Same system as the earlier thread reports. */
 :root {
   --bg: #f6f8fa; --surface: #ffffff; --ink: #14181d; --ink2: #5a6572; --line: #e2e6eb; --axis: #c2c8cf;
   --accent: #257de0; --hot: #f47230; --wash: #eaf2fd; --paper: #ffffff; --paperink: #5a6572;
@@ -72,7 +72,7 @@ td.k { font-weight: 600; white-space: nowrap; }
   <h1>Orbits on Spec Z</h1>
   <p class="lede">Report, 10 December 2026. Your prompt: Spec Z and absolute shtukas, orbits as a traversal of that shape, the neural nets and their "higher dimension", and Alpöge's announcement.</p>
   <p class="lede">No second agent has reviewed this thread. The account of the announcement comes from press coverage and two arXiv audits; I could not open the post or alpo.ge.</p>
-  <p class="lede">Finding 6 was added on 11 December, after reading your 2023 and 2024 papers.</p>
+  <p class="lede">Finding 6 was added on 11 December, after reading your 2023 and 2024 papers. Finding 7, on prime powers, was added the same day.</p>
 
   <div class="answer">
     <p><strong>There is a shape under the orbits, and it is small.</strong> Of all the points of Spec Z, the Collatz map touches three: 2, 3 and the point at infinity, which is ordinary size. A dropping word is one motion seen in three places at once. In a tree at 2 it reads bits, in a tree at 3 it fixes the landing residue, and in a half-plane at infinity it shrinks the number. Every other prime is a spectator.</p>
@@ -235,6 +235,28 @@ td.k { font-weight: 600; white-space: nowrap; }
     <p><strong>Polynomials, Frobenius and the carry.</strong> Euclid's formula is squaring. Compare m + n = (m XOR n) + 2·(m AND n) in binary with (m + n)² = (m² + n²) + 2mn. Without carries, squaring is the Frobenius and (f + g)² = f² + g² exactly. So the hypotenuse is the carry-free square of the sum, the even leg is the carry, and over F₂[x] the triangle has no width. That is the one link to the function-field picture of finding 3, and it holds for every pair of integers. The triple has no legs at 2 and 3. Those are in the 2023 plot.</p>
   </div>
 
+  <div class="finding">
+    <span class="chip">Added 11 December</span><span class="chip good">Verified for 11 primes and exponents below 2048</span><span class="chip">No new pattern</span>
+    <h3>7. Prime powers: the powers of a prime are the powers of its loop around 2</h3>
+    <p>You asked whether the powers of the primes had been investigated. They had, twice: in September (<code>Prime Factorization and Dropping Rate</code>) and in the ternary-LLM thread (<code>Primes and the Circuit</code>). Both found that the class of p<sup>k</sup> repeats in k with a period that is a power of 2, and nothing else. Three things were left to do.</p>
+    <p><strong>The pattern has a one-line description.</strong> Even powers of an odd prime are in class 3, and so is every power of a prime that is 1 mod 4. For a prime p that is 3 mod 4, let a be the number of times 2 divides p + 1. Every odd power of p starts with exactly a odd steps, and the odd powers fill that set of numbers evenly. So the share of the odd powers in each class is an exact fraction, and it depends on p only through a.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>a</th><th>Primes</th><th class="num">Class 6</th><th class="num">8</th><th class="num">11</th><th class="num">13</th><th class="num">16</th><th class="num">19</th></tr></thead>
+      <tbody>
+        <tr><td class="k">2</td><td>3, 11, 19, …</td><td class="num">1/2</td><td class="num">1/4</td><td class="num">1/16</td><td class="num">1/16</td><td class="num">3/128</td><td class="num">7/512</td></tr>
+        <tr><td class="k">3</td><td>7, 23, …</td><td class="num">none</td><td class="num">1/2</td><td class="num">1/8</td><td class="num">1/8</td><td class="num">3/64</td><td class="num">7/256</td></tr>
+        <tr><td class="k">4</td><td>47, 79, …</td><td class="num">none</td><td class="num">none</td><td class="num">1/4</td><td class="num">1/4</td><td class="num">3/32</td><td class="num">7/128</td></tr>
+        <tr><td class="k">5</td><td>31, 223, …</td><td class="num">none</td><td class="num">none</td><td class="num">none</td><td class="num">1/4</td><td class="num">1/8</td><td class="num">5/64</td></tr>
+      </tbody></table></div>
+    <p class="cap">Share of the odd exponents k for which p<sup>k</sup> has each dropping time. The rest falls in later classes.</p>
+    <p>The script computes the dropping time of p<sup>k</sup> itself for 11 primes and every odd k below 2048. In every class whose period divides 1024, the count equals the share exactly: 67 counts, no exception. Two consequences: the powers of 3 meet every dropping class of odd numbers, and 3<sup>k</sup> follows the 59-step word of 27 exactly when k ≡ 3 mod 2<sup>57</sup>.</p>
+    <div class="fig"><img src="figs/s07_prime_powers.png" alt="Three panels. Left: share of the odd exponents in each dropping class for a = 2, 3 and 4. Lines are the exact shares, dots are counts over the powers of 3, 7 and 47, and the dots lie on the lines. Middle: excess in class 3 against x from one million to one billion. The curve for primes wanders around minus one half; the curve for prime powers with weight 1/k wanders around zero. Right: rate of visits times p to the j for p = 5, 7, 11, 13 and j = 1, 2, 3, each within its error bar of 1 or close to it."></div>
+    <p class="cap">Left: the shares, predicted and counted. Middle: class 3, primes against prime powers. Right: divisibility by p, p² and p³ along long orbits.</p>
+    <p><strong>Counted with their powers, the primes do not lag.</strong> Riemann counted p<sup>k</sup> with weight 1/k. Finding 4 said the primes of class 3 run behind because every prime square lies in that class. Adding the 3,661 odd prime powers below 10<sup>9</sup> with Riemann's weights moves the average excess of class 3 from −0.571 to +0.005. For the four residues mod 8 it moves −0.87, +0.28, +0.30, +0.29 to within 0.012 of zero. For the rarer classes the correction is smaller than their own wander, so the data cannot show it there.</p>
+    <p><strong>Along orbits, p<sup>j</sup> divides one term in p<sup>j</sup>.</strong> For p ≥ 5 this is exact on full periods of starting values and does not depend on the parity word. It was checked for 5, 25, 125, 49, 343, 121 and 169 on all 1,024 words of ten steps. On the long orbits of finding 1, the counts for p, p² and p³ with p = 5, 7, 11, 13 are all within 2.2 standard errors of expectation.</p>
+    <p>None of this is a new pattern in prime powers, and all of it passes to 3x − 1 with p + 1 and p − 1 exchanged. One correction to an older note: <code>Primes and the Circuit</code> prints 21 where 3³ = 27 has dropping time 96, and where 11<sup>5</sup> has 44.</p>
+  </div>
+
   <h2>Your prompt, scored</h2>
   <div class="scroll"><table>
     <thead><tr><th>You said</th><th>What holds up</th></tr></thead>
@@ -258,8 +280,8 @@ td.k { font-weight: 600; white-space: nowrap; }
   </ul>
 
   <h2>Where everything is</h2>
-  <p>Folder <code>research/orbits-on-spec-z/</code>: seven notes starting at <code>00 Index.md</code>, six scripts and a shared library in <code>scripts/</code>, numbers and figures in <code>results/</code>, and this page in <code>web/</code>.</p>
-  <p><strong>How far to trust it.</strong> Every number on this page is written by one of the six scripts, and each note says how to rerun it. Unlike the two earlier threads, this one has had no independent review. Citations marked "from memory" in the notes were not checked against the source. The account of the announcement rests on press coverage, the abstracts of two arXiv audits and the first pages of one.</p>
+  <p>Folder <code>research/orbits-on-spec-z/</code>: eight notes starting at <code>00 Index.md</code>, seven scripts and a shared library in <code>scripts/</code>, numbers and figures in <code>results/</code>, and this page in <code>web/</code>.</p>
+  <p><strong>How far to trust it.</strong> Every number on this page is written by one of the seven scripts, and each note says how to rerun it. Unlike the two earlier threads, this one has had no independent review. Citations marked "from memory" in the notes were not checked against the source. The account of the announcement rests on press coverage, the abstracts of two arXiv audits and the first pages of one.</p>
   <p><strong>On GitHub.</strong> The branch <code>claude/festive-turing-p5ur9r</code> is pushed. No pull request is open.</p>
 
   <h2>Open questions</h2>
@@ -267,6 +289,7 @@ td.k { font-weight: 600; white-space: nowrap; }
     <li>Does a dropping class stay one-to-one in the 3-adic tree beyond 15 odd steps? Either a collision exists further out or a sharper argument is needed.</li>
     <li>If a model is given n mod 2<sup>a</sup>, n mod 3<sup>b</sup> and log n as separate inputs, which does it read where? Finding 2 predicts that the class is read from the first alone and the landing residue is written to the second.</li>
     <li>Are the climbing orbits of the carry-free twins of 5 and 7 truly divergent, and is that in the literature? Divergence is proved for one other multiplier (Matthews and Leigh, 1987).</li>
+    <li>What does the order of the classes of p, p³, p⁵, … say about p? The set of classes met determines only the power of 2 in p + 1.</li>
     <li>When Alpöge's definition is published, the five questions in finding 5.</li>
   </ul>
 

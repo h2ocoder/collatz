@@ -84,6 +84,8 @@ For the twin of 5 and starts of degree at most 8, the unresolved share is the sa
 
 That divergence can be real is **Known**: Matthews and Leigh (J. Number Theory, 1987; from memory) proved it for the multiplier (x+1)³ started at 1 + x + x³. Here that orbit has degree 863 after 1000 steps and 15,437 after 20,000, in runs of odd steps of lengths 4, 8, 16, 32, …. I have not checked whether the two critical twins are treated in the literature.
 
+**Added 11 December (S11, [[Climbing Without Carries]]).** They are. For the twin of 5, Matthews and Leigh proved in 1987 that one orbit diverges (as reported by Nichols, arXiv 1610.02545, which I read; their own paper I have not). S11 proves it again and gives a family of such orbits. For the twin of 7 the existence of a divergent orbit is open in Nichols's paper and here. The climbing orbits of the twin of 5 gain 3/5, 15/17, 63/65, … of a degree per step, not "almost one" in general.
+
 The lesson for the integer problem: even where the integers are a curve, a law that holds for almost every start (here an exact one) says nothing about a given start. The twin of 3 is true because of monotonicity, not because of mixing. The repo's assessment of 2026-09-10 says the same of every mixing-type argument for Collatz.
 
 ## 6. What this means for shtukas

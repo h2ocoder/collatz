@@ -24,6 +24,7 @@ created: 2026-12-10
 | S8 | [[Two Numbers With One Drop]] | Open question 1, closed. A dropping class is one-to-one in the tree at 3 up to 21 odd steps and not from 22 (dropping time 57). A collision is two integers with the same dropping time and the same destination. The smallest are 311291 and 311295 (109 steps, to 230812); in class 57 they are 5348744187 and 5348744191. The two numbers are 4 apart because −1 and −5, the two smallest negative cycles, are. | Proved for s ≤ 20; exhaustive search for s = 21 to 30; all n below 2³³ scanned |
 | S9 | [[The Powers Determine the Prime]] | Open question from S7, closed. For numbers that are 3 mod 4, the dropping times of q, q³, q⁵, … determine q. Bit m of q is read from a power that is still above its start after m steps. 430 powers separate all 4,194,304 such numbers below 2²⁴. | Proved here; rate measured |
 | S10 | [[Roads and Houses]] | The author's picture after S7, made exact. An odd number has a district (the power of 2 in n + 1), a road (its residue class, a linear polynomial r + 2^e·t) and a house t; this is Paper 2's time, page and offset with one level added. Every road has primes, in order of house number. Factoring gives the address by addition of 2-adic logarithms, but a factor's class gives 0.00 of the 3.45 bits about a product's class. No proof follows: the map shows roads, and a number that never dropped would be on no road. Interactive map: https://claude.ai/artifact/3kVnJ2zhB1WoZPhAwsqonp | Known and in the repo already (address, logarithm law); verified again; the district rule, the bit counts and the cost of the + 1 are new |
+| S11 | [[Climbing Without Carries]] | Open question 3. The twin of 5 over F₂[x] has orbits that climb for ever: known since Matthews and Leigh (1987), proved again here with an explicit family that gains 4^b − 1 in degree every 4^b + 1 steps. The twin of 7 has a cycle of every length 2^(j+1); whether it has a divergent orbit is open here and in the literature. In both, the opening run of odd steps is the agreement of f with the fixed point 1/(x + q), the polynomial form of the district. | Known for b = 1 (not read in the original); proved here; checked to degree 32,640; twin of 7 open |
 
 ## The answers to the prompt
 
@@ -68,6 +69,7 @@ It proves nothing about the conjecture. It does not use Alpöge's definition, wh
 .venv/bin/python research/orbits-on-spec-z/scripts/s08_collisions_at_3.py          # about a minute, 3 GB of memory
 .venv/bin/python research/orbits-on-spec-z/scripts/s09_powers_determine_the_prime.py   # half a minute
 .venv/bin/python research/orbits-on-spec-z/scripts/s10_addresses.py                   # ten seconds
+.venv/bin/python research/orbits-on-spec-z/scripts/s11_carry_free_twins.py           # under a minute
 ```
 
 The scripts need `numba` (`pip install -e ".[research]"`) and reuse the plot style of `research/hilbert-trajectories/scripts/hstyle.py`.

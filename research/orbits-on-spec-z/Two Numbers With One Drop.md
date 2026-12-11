@@ -110,7 +110,9 @@ The same pairs of words collide for 3x − 1, on the numbers −n mod 2^e. Check
 
 ## Prior art
 
-Terras (1976) for one residue class and one affine map per word. That orbits of nearby numbers coalesce is classical (for example 8k + 4 and 8k + 5 meet after three steps). The negative cycles −1, −5, −17 are classical. I did not find the statement "two integers with the same stopping time and the same first value below the start" or the pair 311291, 311295 in the repo. The literature check for this is reported in [[00 Index]].
+Terras (1976) for one residue class and one affine map per word. That orbits of nearby numbers coalesce is classical (for example 8k + 4 and 8k + 5 meet after three steps). The negative cycles −1, −5, −17 are classical. I did not find the statement "two integers with the same stopping time and the same first value below the start" or the pair 311291, 311295 in the repo.
+
+**Literature check (a second agent, 11 December).** Not found in print, neither an example nor a statement that none exists. Searched in full text: Lagarias's two annotated bibliographies (arXiv math/0309224, math/0608208; the entries for Terras, Everett and Garner) and Winkler's two papers on stopping-time residue classes (arXiv 1504.00212, 1709.03385), which treat the classes mod 2^e and say nothing about the value reached. Not accessible from this session, so not checked: the originals of Terras and Everett, Lagarias 1985, Wirsching's book, Roosendaal's tables, OEIS. Closest known results: Garner (1985, via Lagarias) on consecutive integers whose orbits coalesce after equal times; and "balanced coalescence" (same number of steps and of odd steps, without the first-drop condition), stated to hold almost surely for every fixed shift in Petojević and Tamura, arXiv 2611.39424 (introduction read only). The agent re-derived the class-57 pair 5348744187, 5348744191 on its own by direct iteration. So the result may be new, but an absence in the sources that could be read is weak evidence.
 
 ## Reproduce
 

@@ -19,6 +19,7 @@ created: 2026-12-10
 | S3 | [[Deleting the Carries]] | Over F₂[x] the integers really are a curve. There the 3x+1 map is the integer map with the carries deleted, and every orbit reaches 1 by a two-line argument. All of the repo's log₂3 structure disappears with the carries: on a curve the sizes of all points are commensurable, so there is no comma. The carry out of the top bit is worth exactly {log₂3} = 0.585 bits per odd step. | Known theorem (Hicks, Mullen, Yucas, Zavislak 2008); verified to degree 22; the reading is new here |
 | S4 | [[Primes as Loops Around 2]] | The dropping class of a prime is its Frobenius element in the tower of fields branched only at 2. Class 3 is "p splits in Z[i]". The Riemann hypothesis for the 2-power characters predicts how the primes fill each class: class 3 runs behind by ½·√x/log x (Chebyshev's bias), the others share the surplus, and all classes are filled more evenly than chance. That explains the hyper-uniformity seen in [[Prime Dropping Residues]]. | Known theory (Rubinstein and Sarnak 1994), applied here; verified to 10⁹ |
 | S5 | [[The December Announcement]] | What Alpöge announced, what is and is not public, and what each item would give for Collatz. abc says an odd number and its successor cannot both be built from repeated primes; on the cycle equation it is weaker than Baker. Effective Roth does not apply to log₂3. The absolute shtuka is unpublished. | Sourced summary; verified computations; no bearing on the conjecture |
+| S6 | [[The Two Papers Seen From Three Points]] | The 2023 paper's stopping lines are the affine maps of the dropping words: 3^s·x + (2^e − 3^s)·y = c_w, with the word's fixed point as y-intercept and the Θ of S2 as x-intercept. The 2024 paper's Pythagorean triple is that plot followed by squaring in Z[i]; it keeps the ratio d/n, the coordinate at infinity. The even leg 2mn is the carry, so the triangle collapses over F₂[x]. | The papers' Conjecture 1 proved; identities sorted from Collatz content; verified for 81,119 words |
 
 ## The answers to the prompt
 
@@ -30,11 +31,13 @@ created: 2026-12-10
 
 **The neural nets and the "higher dimension".** An integer has one coordinate at every point: its 2-adic digits, its 3-adic digits, its 5-adic digits, …, and its size. That list is the number's adele, and it is the natural high-dimensional embedding. The repo's experiments already live in it. A transformer's Collatz accuracy depends on the base because base b shows the model the coordinates at the primes dividing b and nothing else: base 2 shows the point 2, base 3 only the point 3 (where the model could not tell how many halvings to apply), bases 6 and 24 both (finding 5 of `investigate-ternary-llms`). Of the six lenses in [[Collatz Embeddings]], `drop_class`, `alpha_prefix` and `force` are functions of the coordinate at 2, `mod3` of the coordinate at 3, and `slope_log` records the class's motion at infinity. A next experiment, **not done here**: give a model the three coordinates as separate inputs (n mod 2^a, n mod 3^b, log n) and probe which is read where. S2 predicts that the class is read from the first alone, the landing residue is written to the second, and no other prime's coordinate is ever used.
 
+**The Pythagorean triples of the two papers (added 11 December).** They are a shadow of the three-point object, and the 2023 plot is a sharper one than the triangle. Each dropping word is a line in the plot of stopping points; its intercepts are the word's fixed point and the Θ of the lemma in S2; its step is (2^e, 3^s). The triangle keeps only d/n. Its link to the function-field picture is the carry: the even leg 2mn is what squaring misses by when it is not a Frobenius. See S6.
+
 ## Labels
 
 Every claim carries one of: **Known** (in the literature, cited), **Proved here**, **Verified** (computed, with the bound), **Conjecture**, **Analogy**, **Dead end**. Citations marked "from memory" were not re-checked against the source in this session.
 
-**The −1 test.** A statement that holds equally for 3x−1 cannot bear on the conjecture. Everything in S1, S2, S4 and S5 passes to 3x−1 unchanged. S3 fails the test in the strongest way possible: in characteristic 2, +1 and −1 are the same, so the carry-free twin of 3x+1 *is* the carry-free twin of 3x−1. The sign, like the growth, is carried by the carries.
+**The −1 test.** A statement that holds equally for 3x−1 cannot bear on the conjecture. Everything in S1, S2, S4, S5 and S6 passes to 3x−1 unchanged. S3 fails the test in the strongest way possible: in characteristic 2, +1 and −1 are the same, so the carry-free twin of 3x+1 *is* the carry-free twin of 3x−1. The sign, like the growth, is carried by the carries.
 
 ## What this thread does not do
 
@@ -42,7 +45,7 @@ It proves nothing about the conjecture. It does not use Alpöge's definition, wh
 
 ## Report page
 
-`web/report.html` is the one-page report: the answer, the five findings with their figures, the prompt scored, corrections and open questions. It is published at https://claude.ai/artifact/Mf8dbGAAHsPfthocJsG9Ec (private to the owner). The page loads its figures from `figs/`, which on publishing are the PNGs in `results/`.
+`web/report.html` is the one-page report: the answer, the six findings with their figures, the prompt scored, corrections and open questions. It is published at https://claude.ai/artifact/Mf8dbGAAHsPfthocJsG9Ec (private to the owner). The page loads its figures from `figs/`, which on publishing are the PNGs in `results/`.
 
 ## Reproduce
 
@@ -52,6 +55,7 @@ It proves nothing about the conjecture. It does not use Alpöge's definition, wh
 .venv/bin/python research/orbits-on-spec-z/scripts/s03_delete_the_carries.py
 .venv/bin/python research/orbits-on-spec-z/scripts/s04_primes_as_loops_around_2.py   # sieve to 10^9, a few seconds
 .venv/bin/python research/orbits-on-spec-z/scripts/s05_abc_on_one_step.py          # 300 MB sieve, a quarter of a minute
+.venv/bin/python research/orbits-on-spec-z/scripts/s06_the_two_papers.py           # a few seconds
 ```
 
 The scripts need `numba` (`pip install -e ".[research]"`) and reuse the plot style of `research/hilbert-trajectories/scripts/hstyle.py`.

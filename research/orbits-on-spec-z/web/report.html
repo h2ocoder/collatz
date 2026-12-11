@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orbits on Spec Z</title>
-<meta name="claude:search" content="Research report on whether the picture of the integers as a shape whose points are the primes (Spec Z, shtukas) is of use for Collatz orbits and dropping classes. A single reading column with a short answer, five findings with figures and tables, a scored list of the original hunches, corrections, and open questions. Also covers the function-field 3x+1 map, Chebyshev's bias across dropping classes, and the abc conjecture on one Collatz step.">
+<meta name="claude:search" content="Research report on whether the picture of the integers as a shape whose points are the primes (Spec Z, shtukas) is of use for Collatz orbits and dropping classes. A single reading column with a short answer, six findings with figures and tables, a scored list of the original hunches, corrections, and open questions. Also covers the function-field 3x+1 map, Chebyshev's bias across dropping classes, the abc conjecture on one Collatz step, and Pythagorean triples built from stopping points.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one column to read top to bottom: the answer, the five findings with their figures, the prompt scored, then housekeeping. Same system as the earlier thread reports. */
+/* Layout: one column to read top to bottom: the answer, the six findings with their figures, the prompt scored, then housekeeping. Same system as the earlier thread reports. */
 :root {
   --bg: #f6f8fa; --surface: #ffffff; --ink: #14181d; --ink2: #5a6572; --line: #e2e6eb; --axis: #c2c8cf;
   --accent: #257de0; --hot: #f47230; --wash: #eaf2fd; --paper: #ffffff; --paperink: #5a6572;
@@ -72,6 +72,7 @@ td.k { font-weight: 600; white-space: nowrap; }
   <h1>Orbits on Spec Z</h1>
   <p class="lede">Report, 10 December 2026. Your prompt: Spec Z and absolute shtukas, orbits as a traversal of that shape, the neural nets and their "higher dimension", and Alpöge's announcement.</p>
   <p class="lede">No second agent has reviewed this thread. The account of the announcement comes from press coverage and two arXiv audits; I could not open the post or alpo.ge.</p>
+  <p class="lede">Finding 6 was added on 11 December, after reading your 2023 and 2024 papers.</p>
 
   <div class="answer">
     <p><strong>There is a shape under the orbits, and it is small.</strong> Of all the points of Spec Z, the Collatz map touches three: 2, 3 and the point at infinity, which is ordinary size. A dropping word is one motion seen in three places at once. In a tree at 2 it reads bits, in a tree at 3 it fixes the landing residue, and in a half-plane at infinity it shrinks the number. Every other prime is a spectator.</p>
@@ -204,6 +205,36 @@ td.k { font-weight: 600; white-space: nowrap; }
     <p>One inference of mine: abc and Vojta are statements about heights, which measure size at every point including infinity. A definition that yields them has to treat the infinite point together with the primes. That is the property an object would need to say anything about orbits.</p>
   </div>
 
+  <div class="finding">
+    <span class="chip">Added 11 December</span><span class="chip good">Verified for 81,119 words</span><span class="chip good">Conjecture 1 of the 2023 paper proved</span>
+    <h3>6. Your two papers show the same object, and the 2023 plot shows it best</h3>
+    <p>You asked whether the Pythagorean triples of the 2023 and 2024 papers are related to the shtuka, or are a shadow of this structure. They are a shadow. I read the copies in <code>my-writings/</code>; vixra.org could not be reached, so I could not confirm they are the v2 texts.</p>
+    <p><strong>The 2023 plot is the three-point object in one plane.</strong> With the stopping point (x, y) = (d − n, d), every dropping word with e halvings and s odd steps is the line 3<sup>s</sup>·x + (2<sup>e</sup> − 3<sup>s</sup>)·y = c. That proves the paper's Conjecture 1 and reproduces its table of slopes. Checked on three members of each of the 81,119 words: 243,357 cases, no failure.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Feature of the line</th><th>Value</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Slope</td><td>−3<sup>s</sup> / (2<sup>e</sup> − 3<sup>s</sup>)</td><td>the paper's table of slopes, all nine rows</td></tr>
+        <tr><td class="k">Lines per class</td><td>N(s)</td><td>the number of dropping words, the paper's stopping modulus</td></tr>
+        <tr><td class="k">y-intercept</td><td>c / (2<sup>e</sup> − 3<sup>s</sup>)</td><td>the fixed point of the word. For class 3 it is 1, the trivial cycle</td></tr>
+        <tr><td class="k">x-intercept</td><td>c / 3<sup>s</sup></td><td>the quantity in the lemma of finding 2</td></tr>
+        <tr><td class="k">Step along the line</td><td>(n, d) → (n + 2<sup>e</sup>, d + 3<sup>s</sup>)</td><td>the two legs, at 2 and at 3</td></tr>
+      </tbody></table></div>
+    <p>In these coordinates the lemma of finding 2 reads: two lines of one class land on the same residue mod 3<sup>s</sup> only if their x-intercepts differ by a whole number, and up to 15 odd steps they never do. Five of the paper's six closing questions now have exact answers. The sixth, why every integer has a stopping point, is the conjecture.</p>
+    <div class="fig"><img src="figs/s06_the_two_papers.png" alt="Three panels. Left: stopping points for odd numbers up to 131 in the plane of d minus n against d; classes 3, 6 and 8 lie on straight lines. Middle: the same lines near the origin, with their crossings of the y-axis at 1, 5/7, 19/5 and 23/5 and of the x-axis at 1/3, 5/9, 19/27 and 23/27. Right: the imaginary part of the complex multiplier for odd n up to 20,000, settling on one horizontal level per class."></div>
+    <p class="cap">Left: the plot of the 2023 paper. Middle: where its lines meet the axes. Right: the complex multiplier of the 2024 paper, one height per class.</p>
+    <p><strong>The triangle keeps the coordinate at infinity.</strong> The triple (n² − d², 2nd, n² + d²) is the square of the Gaussian integer n + di. Its shape depends only on d/n, and d/n = 3<sup>s</sup>/2<sup>e</sup> + c/(2<sup>e</sup>·n) exactly. So the triangles of a class converge to one shape, the triple of the pair (2<sup>e</sup>, 3<sup>s</sup>): (7, 24, 25) for class 3, (175, 288, 337) for class 6, (295, 1728, 1753) for class 8. In each, hypotenuse minus even leg is (2<sup>e</sup> − 3<sup>s</sup>)².</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Relation in the 2024 paper</th><th>With the dropping destination</th><th>With a random d below n</th></tr></thead>
+      <tbody>
+        <tr><td class="k">b + c = (n + d)²</td><td>always</td><td>always</td></tr>
+        <tr><td class="k">Incircle and circumcircle proportionality</td><td>always</td><td>always</td></tr>
+        <tr><td class="k">Real part of z₀ is ½</td><td>always</td><td>always</td></tr>
+        <tr><td class="k">Imaginary part of z₀ between 0 and ½</td><td>always</td><td>fails for 49,878 of 99,999 pairs</td></tr>
+      </tbody></table></div>
+    <p class="cap">The first three are identities of Euclid's formula. The fourth uses the map: it says n/2 &lt; d &lt; n.</p>
+    <p><strong>Polynomials, Frobenius and the carry.</strong> Euclid's formula is squaring. Compare m + n = (m XOR n) + 2·(m AND n) in binary with (m + n)² = (m² + n²) + 2mn. Without carries, squaring is the Frobenius and (f + g)² = f² + g² exactly. So the hypotenuse is the carry-free square of the sum, the even leg is the carry, and over F₂[x] the triangle has no width. That is the one link to the function-field picture of finding 3, and it holds for every pair of integers. The triple has no legs at 2 and 3. Those are in the 2023 plot.</p>
+  </div>
+
   <h2>Your prompt, scored</h2>
   <div class="scroll"><table>
     <thead><tr><th>You said</th><th>What holds up</th></tr></thead>
@@ -227,8 +258,8 @@ td.k { font-weight: 600; white-space: nowrap; }
   </ul>
 
   <h2>Where everything is</h2>
-  <p>Folder <code>research/orbits-on-spec-z/</code>: six notes starting at <code>00 Index.md</code>, five scripts and a shared library in <code>scripts/</code>, numbers and figures in <code>results/</code>, and this page in <code>web/</code>.</p>
-  <p><strong>How far to trust it.</strong> Every number on this page is written by one of the five scripts, and each note says how to rerun it. Unlike the two earlier threads, this one has had no independent review. Citations marked "from memory" in the notes were not checked against the source. The account of the announcement rests on press coverage, the abstracts of two arXiv audits and the first pages of one.</p>
+  <p>Folder <code>research/orbits-on-spec-z/</code>: seven notes starting at <code>00 Index.md</code>, six scripts and a shared library in <code>scripts/</code>, numbers and figures in <code>results/</code>, and this page in <code>web/</code>.</p>
+  <p><strong>How far to trust it.</strong> Every number on this page is written by one of the six scripts, and each note says how to rerun it. Unlike the two earlier threads, this one has had no independent review. Citations marked "from memory" in the notes were not checked against the source. The account of the announcement rests on press coverage, the abstracts of two arXiv audits and the first pages of one.</p>
   <p><strong>On GitHub.</strong> The branch <code>claude/festive-turing-p5ur9r</code> is pushed. No pull request is open.</p>
 
   <h2>Open questions</h2>

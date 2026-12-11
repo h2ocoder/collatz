@@ -1,0 +1,570 @@
+{
+ "A_identities": {
+  "odd_n_from_3_below": 200001,
+  "pairs": 99999,
+  "failures_with_dropping_destination": {
+   "a2+b2=c2": 0,
+   "b+c=(n+d)^2": 0,
+   "c-b=(n-d)^2": 0,
+   "inradius=d(n-d)": 0,
+   "in.x/(out.y*2/n)=(n-d)/2": 0,
+   "in.x/(out.y/n)=n-d": 0,
+   "Re z0=1/2": 0,
+   "Im z0=d/n-1/2": 0,
+   "0<Im z0<1/2": 0
+  },
+  "failures_with_a_random_integer_below_n": {
+   "a2+b2=c2": 0,
+   "b+c=(n+d)^2": 0,
+   "c-b=(n-d)^2": 0,
+   "inradius=d(n-d)": 0,
+   "in.x/(out.y*2/n)=(n-d)/2": 0,
+   "in.x/(out.y/n)=n-d": 0,
+   "Re z0=1/2": 0,
+   "Im z0=d/n-1/2": 0,
+   "0<Im z0<1/2": 49878
+  },
+  "note": "a relation with 0 failures in both columns holds for every pair and uses nothing about Collatz"
+ },
+ "B_tables": {
+  "z0_table_2024_matches": true,
+  "stopping_point_table_2023_matches": true,
+  "slope_table_2023_matches": true,
+  "slope_formula": "-3^s / (2^e - 3^s)",
+  "stopping_circles_class_3": [
+   {
+    "n": 5,
+    "centre": [
+     -0.5,
+     2.0
+    ],
+    "radius_squared": 4.25
+   },
+   {
+    "n": 9,
+    "centre": [
+     -1.0,
+     3.5
+    ],
+    "radius_squared": 13.25
+   },
+   {
+    "n": 13,
+    "centre": [
+     -1.5,
+     5.0
+    ],
+    "radius_squared": 27.25
+   },
+   {
+    "n": 17,
+    "centre": [
+     -2.0,
+     6.5
+    ],
+    "radius_squared": 46.25
+   },
+   {
+    "n": 21,
+    "centre": [
+     -2.5,
+     8.0
+    ],
+    "radius_squared": 70.25
+   },
+   {
+    "n": 25,
+    "centre": [
+     -3.0,
+     9.5
+    ],
+    "radius_squared": 99.25
+   },
+   {
+    "n": 29,
+    "centre": [
+     -3.5,
+     11.0
+    ],
+    "radius_squared": 133.25
+   },
+   {
+    "n": 33,
+    "centre": [
+     -4.0,
+     12.5
+    ],
+    "radius_squared": 172.25
+   }
+  ],
+  "stopping_circle_is_thales": "centre (x/2, y/2), radius^2 = (x^2 + y^2)/4: the circle on the diameter from 0 to x + yi",
+  "hydrogen_diagonal_class_3": [
+   {
+    "n": 5,
+    "t": 1.5,
+    "t_prime": 8.5,
+    "difference": 7,
+    "i(5i+2)": 7
+   },
+   {
+    "n": 9,
+    "t": 2.5,
+    "t_prime": 26.5,
+    "difference": 24,
+    "i(5i+2)": 24
+   },
+   {
+    "n": 13,
+    "t": 3.5,
+    "t_prime": 54.5,
+    "difference": 51,
+    "i(5i+2)": 51
+   },
+   {
+    "n": 17,
+    "t": 4.5,
+    "t_prime": 92.5,
+    "difference": 88,
+    "i(5i+2)": 88
+   },
+   {
+    "n": 21,
+    "t": 5.5,
+    "t_prime": 140.5,
+    "difference": 135,
+    "i(5i+2)": 135
+   },
+   {
+    "n": 25,
+    "t": 6.5,
+    "t_prime": 198.5,
+    "difference": 192,
+    "i(5i+2)": 192
+   },
+   {
+    "n": 29,
+    "t": 7.5,
+    "t_prime": 266.5,
+    "difference": 259,
+    "i(5i+2)": 259
+   },
+   {
+    "n": 33,
+    "t": 8.5,
+    "t_prime": 344.5,
+    "difference": 336,
+    "i(5i+2)": 336
+   }
+  ],
+  "hydrogen_diagonal_matches_i(5i+2)": true
+ },
+ "C_stopping_lines": {
+  "words": 81119,
+  "member_cases": 243357,
+  "failures": {},
+  "line": "3^s x + (2^e - 3^s) y = c_w, in the 2023 paper's coordinates x = d - n, y = d",
+  "per_class": [
+   {
+    "s": 0,
+    "class_k": 1,
+    "lines": 1,
+    "words": 1,
+    "slope": "-1/1",
+    "x_intercepts_min_max": [
+     0.0,
+     0.0
+    ],
+    "x_intercept_spread": 0.0,
+    "y_intercepts_min_max": [
+     0.0,
+     0.0
+    ],
+    "pairs_of_lines_whose_x_intercepts_differ_by_an_integer": 0
+   },
+   {
+    "s": 1,
+    "class_k": 3,
+    "lines": 1,
+    "words": 1,
+    "slope": "-3/1",
+    "x_intercepts_min_max": [
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "x_intercept_spread": 0.0,
+    "y_intercepts_min_max": [
+     1.0,
+     1.0
+    ],
+    "pairs_of_lines_whose_x_intercepts_differ_by_an_integer": 0
+   },
+   {
+    "s": 2,
+    "class_k": 6,
+    "lines": 1,
+    "words": 1,
+    "slope": "-9/7",
+    "x_intercepts_min_max": [
+     0.5555555555555556,
+     0.5555555555555556
+    ],
+    "x_intercept_spread": 0.0,
+    "y_intercepts_min_max": [
+     0.7142857142857143,
+     0.7142857142857143
+    ],
+    "pairs_of_lines_whose_x_intercepts_differ_by_an_integer": 0
+   },
+   {
+    "s": 3,
+    "class_k": 8,
+    "lines": 2,
+    "words": 2,
+    "slope": "-27/5",
+    "x_intercepts_min_max": [
+     0.7037037037037037,
+     0.8518518518518519
+    ],
+    "x_intercept_spread": 0.14814814814814814,
+    "y_intercepts_min_max": [
+     3.8,
+     4.6
+    ],
+    "pairs_of_lines_whose_x_intercepts_differ_by_an_integer": 0
+   },
+   {
+    "s": 4,
+    "class_k": 11,
+    "lines": 3,
+    "words": 3,
+    "slope": "-81/47",
+    "x_intercepts_min_max": [
+     0.8024691358024691,
+     1.0493827160493827
+    ],
+    "x_intercept_spread": 0.24691358024691357,
+    "y_intercepts_min_max": [
+     1.3829787234042554,
+     1.8085106382978724
+    ],
+    "pairs_of_lines_whose_x_intercepts_differ_by_an_integer": 0
+   },
+   {
+    "s": 5,
+    "class_k": 13,
+    "lines": 7,
+    "words": 7,
+    "slope": "-243/13",
+    "x_intercepts_min_max": [
+     0.8683127572016461,
+     1.3127572016460904
+    ],
+    "x_intercept_spread": 0.4444444444444444,
+    "y_intercepts_min_max": [
+     16.23076923076923,
+     24.53846153846154
+    ],
+    "pairs_of_lines_whose_x_intercepts_differ_by_an_integer": 0
+   },
+   {
+    "s": 6,
+    "class_k": 16,
+    "lines": 12,
+    "words": 12,
+    "slope": "-729/295",
+    "x_intercepts_min_max": [
+     0.9122085048010974,
+     1.4883401920438957
+    ],
+    "x_intercept_spread": 0.5761316872427984,
+    "y_intercepts_min_max": [
+     2.2542372881355934,
+     3.6779661016949152
+    ],
+    "pairs_of_lines_whose_x_intercepts_differ_by_an_integer": 0
+   },
+   {
+    "s": 7,
+    "class_k": 19,
+    "lines": 30,
+    "words": 30,
+    "slope": "-2187/1909",
+    "x_intercepts_min_max": [
+     0.9414723365340649,
+     1.722450845907636
+    ],
+    "x_intercept_spread": 0.780978509373571,
+    "y_intercepts_min_max": [
+     1.0785751702462023,
+     1.9732844421162912
+    ],
+    "pairs_of_lines_whose_x_intercepts_differ_by_an_integer": 0
+   },
+   {
+    "s": 8,
+    "class_k": 21,
+    "lines": 85,
+    "words": 85,
+    "slope": "-6561/1631",
+    "x_intercepts_min_max": [
+     0.9609815576893767,
+     2.034598384392623
+    ],
+    "x_intercept_spread": 1.0736168267032464,
+    "y_intercepts_min_max": [
+     3.8657265481299814,
+     8.184549356223176
+    ],
+    "pairs_of_lines_whose_x_intercepts_differ_by_an_integer": 0
+   },
+   {
+    "s": 9,
+    "class_k": 24,
+    "lines": 173,
+    "words": 173,
+    "slope": "-19683/13085",
+    "x_intercepts_min_max": [
+     0.9739877051262511,
+     2.2426967433826146
+    ],
+    "x_intercept_spread": 1.2687090382563633,
+    "y_intercepts_min_max": [
+     1.465112724493695,
+     3.373557508597631
+    ],
+    "pairs_of_lines_whose_x_intercepts_differ_by_an_integer": 0
+   },
+   {
+    "s": 10,
+    "class_k": 26,
+    "lines": 476,
+    "words": 476,
+    "slope": "-59049/6487",
+    "x_intercepts_min_max": [
+     0.9826584700841674,
+     2.520161222035936
+    ],
+    "x_intercept_spread": 1.5375027519517688,
+    "y_intercepts_min_max": [
+     8.944812702327733,
+     22.94018806844458
+    ],
+    "pairs_of_lines_whose_x_intercepts_differ_by_an_integer": 0
+   },
+   {
+    "s": 11,
+    "class_k": 29,
+    "lines": 961,
+    "words": 961,
+    "slope": "-177147/84997",
+    "x_intercepts_min_max": [
+     0.9884389800561116,
+     2.705137541138151
+    ],
+    "x_intercept_spread": 1.716698561082039,
+    "y_intercepts_min_max": [
+     2.0600609433274117,
+     5.637928397472852
+    ],
+    "pairs_of_lines_whose_x_intercepts_differ_by_an_integer": 0
+   },
+   {
+    "s": 12,
+    "class_k": 32,
+    "lines": 2652,
+    "words": 2652,
+    "slope": "-531441/517135",
+    "x_intercepts_min_max": [
+     0.992292653370741,
+     2.951772633274437
+    ],
+    "x_intercept_spread": 1.9594799799036957,
+    "y_intercepts_min_max": [
+     1.0197433938913436,
+     3.033430342173707
+    ],
+    "pairs_of_lines_whose_x_intercepts_differ_by_an_integer": 0
+   },
+   {
+    "s": 13,
+    "class_k": 34,
+    "lines": 8045,
+    "words": 8045,
+    "slope": "-1594323/502829",
+    "x_intercepts_min_max": [
+     0.9948617689138274,
+     3.280619422789485
+    ],
+    "x_intercept_spread": 2.2857576538756574,
+    "y_intercepts_min_max": [
+     3.1544143237561877,
+     10.40188016204316
+    ],
+    "pairs_of_lines_whose_x_intercepts_differ_by_an_integer": 0
+   },
+   {
+    "s": 14,
+    "class_k": 37,
+    "lines": 17637,
+    "words": 17637,
+    "slope": "-4782969/3605639",
+    "x_intercepts_min_max": [
+     0.9965745126092183,
+     3.499850615799517
+    ],
+    "x_intercept_spread": 2.5032761031902986,
+    "y_intercepts_min_max": [
+     1.3219806530825742,
+     4.642638101041174
+    ],
+    "pairs_of_lines_whose_x_intercepts_differ_by_an_integer": 0
+   },
+   {
+    "s": 15,
+    "class_k": 39,
+    "lines": 51033,
+    "words": 51033,
+    "slope": "-14348907/2428309",
+    "x_intercepts_min_max": [
+     0.9977163417394789,
+     3.7921588731462266
+    ],
+    "x_intercept_spread": 2.7944425314067476,
+    "y_intercepts_min_max": [
+     5.895517827426411,
+     22.407912254988965
+    ],
+    "pairs_of_lines_whose_x_intercepts_differ_by_an_integer": 0
+   }
+  ]
+ },
+ "D_polynomial_triples": {
+  "words": 81119,
+  "failures": {},
+  "limit_triples_by_class": {
+   "1": {
+    "s": 0,
+    "e": 1,
+    "limit_triple": [
+     3,
+     4,
+     5
+    ],
+    "c_minus_b": 1,
+    "2^e-3^s": 1
+   },
+   "3": {
+    "s": 1,
+    "e": 2,
+    "limit_triple": [
+     7,
+     24,
+     25
+    ],
+    "c_minus_b": 1,
+    "2^e-3^s": 1
+   },
+   "6": {
+    "s": 2,
+    "e": 4,
+    "limit_triple": [
+     175,
+     288,
+     337
+    ],
+    "c_minus_b": 49,
+    "2^e-3^s": 7
+   },
+   "8": {
+    "s": 3,
+    "e": 5,
+    "limit_triple": [
+     295,
+     1728,
+     1753
+    ],
+    "c_minus_b": 25,
+    "2^e-3^s": 5
+   },
+   "11": {
+    "s": 4,
+    "e": 7,
+    "limit_triple": [
+     9823,
+     20736,
+     22945
+    ],
+    "c_minus_b": 2209,
+    "2^e-3^s": 47
+   },
+   "13": {
+    "s": 5,
+    "e": 8,
+    "limit_triple": [
+     6487,
+     124416,
+     124585
+    ],
+    "c_minus_b": 169,
+    "2^e-3^s": 13
+   },
+   "16": {
+    "s": 6,
+    "e": 10,
+    "limit_triple": [
+     517135,
+     1492992,
+     1580017
+    ],
+    "c_minus_b": 87025,
+    "2^e-3^s": 295
+   },
+   "19": {
+    "s": 7,
+    "e": 12,
+    "limit_triple": [
+     11994247,
+     17915904,
+     21560185
+    ],
+    "c_minus_b": 3644281,
+    "2^e-3^s": 1909
+   },
+   "21": {
+    "s": 8,
+    "e": 13,
+    "limit_triple": [
+     24062143,
+     107495424,
+     110155585
+    ],
+    "c_minus_b": 2660161,
+    "2^e-3^s": 1631
+   }
+  }
+ },
+ "E_shape": {
+  "d/n = 3^s/2^e + c_w/(2^e n), failures": 0,
+  "largest |d/n - 3^s/2^e| for 100000 < n < 200001": 4.108245103051633e-05,
+  "angle": "the triangle's angle between the hypotenuse and the leg n^2 - d^2 is 2 arctan(d/n), between 53.13 and 90 degrees"
+ },
+ "F_hypotenuse_primes": {
+  "odd_n_from_3_below": 60001,
+  "kinds": {
+   "primitive as it stands": 14196,
+   "d odd: half the triple is primitive": 14103,
+   "n and d share a factor": 1700
+  },
+  "gcd(n, d) != gcd(n, c_w)": 0,
+  "prime_factors_of_the_primitive_hypotenuse_not_1_mod_4": 0,
+  "distinct_primes_seen": 22621,
+  "note": "p = 1 mod 4 is the dropping class 3; true of every primitive triple (Fermat), not only these"
+ },
+ "G_carry": {
+  "random_64_bit_pairs": 20000,
+  "failures": {},
+  "for_single_bits_the_carry_is_((x+y)^2-x^2-y^2)/2": true,
+  "consequence": "over F2[x] the triple of (f, g) is ((f+g)^2, 0, (f+g)^2): the triangle collapses"
+ },
+ "seconds": 5.33499813079834
+}

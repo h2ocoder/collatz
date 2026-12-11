@@ -228,6 +228,7 @@
  "B": {
   "plus_one_failures": 0,
   "plus_one_trials": 2000,
+  "plus_one_failures_1_mod_4": 0,
   "pure_rotations": 115,
   "word_failures": 0,
   "word_trials": 3904,
@@ -591,5 +592,5 @@
    1
   ]
  },
- "seconds": 10.4
+ "seconds": 12.9
 }

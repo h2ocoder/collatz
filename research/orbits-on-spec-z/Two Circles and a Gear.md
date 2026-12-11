@@ -99,7 +99,7 @@ The circle diagram places the odd numbers that are 3 mod 4 by their logarithm λ
 
 **Statement.** Let n + 1 = 2^a · m with m odd, and let u = n / m mod 32. If J ≥ a + 7, the map n → m (the odd part of n + 1) sends the 32 blocks of the arc of n onto the 32 blocks of an arc around m, and block i goes to block u · i + constant.
 
-**Result.** 2,000 random 50-bit numbers, 0 failures. The same holds for a whole dropping word, with gear u = 3^s · n / (odd part of d): 3,904 numbers, 0 failures.
+**Result.** 2,000 random 50-bit numbers that are 3 mod 4, 0 failures; 2,000 that are 1 mod 4 (where a = 1), 0 failures. The same holds for a whole dropping word, with gear u = 3^s · n / (odd part of d): 3,904 numbers, 0 failures.
 
 **Reason.** In logarithms the map is smooth, and its rate of change is the rate of change of log(n + 1) against log n, which is n / (n + 1) = (n / m) · 2^(−a). On a small enough arc a smooth map is its rate of change.
 

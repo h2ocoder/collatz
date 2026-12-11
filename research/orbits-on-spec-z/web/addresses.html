@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roads and houses</title>
-<meta name="claude:search" content="Interactive map of the odd numbers for the Collatz 3n + 1 problem. Every odd number gets an address: a district, a road (a residue class, written as a linear polynomial) and a house number. Type a number to see its address, browse a grid of roads and houses with the primes lit, follow the route of the powers of a prime, and multiply two numbers to see their addresses add. Also called a Collatz address space, stopping class map or dropping class explorer.">
+<meta name="claude:search" content="Interactive map of the odd numbers for the Collatz 3n + 1 problem. Every odd number gets an address: a district, a road (a residue class, written as a linear polynomial) and a house number. Type a number to see its address, browse a grid of roads and houses with the primes lit, follow the route of the powers of a prime, see what adding 1 does to the circle diagram (a turn and a change of gear), see the stopping circle of the number with its equation, and multiply two numbers to see their addresses add. Also called a Collatz address space, stopping class map or dropping class explorer.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: a tool to operate. A number is typed once at the top; its address card, the street grid, the route of its powers and the multiplication table all follow it. Same system as the thread report. */
+/* Layout: a tool to operate. A number is typed once at the top; its address card, the street grid, the route of its powers, the gear of its + 1, its stopping circle and the multiplication table all follow it. Same system as the thread report. */
 :root {
   --bg: #f6f8fa; --surface: #ffffff; --ink: #14181d; --ink2: #5a6572; --line: #e2e6eb; --axis: #c2c8cf;
   --accent: #257de0; --hot: #f47230; --wash: #eaf2fd; --mute: #dfe3e8;
@@ -166,6 +166,36 @@ svg text { fill: var(--ink2); font-family: var(--body); font-size: 11px; }
     </div>
   </div>
 
+  <h2>What + 1 does to the circle</h2>
+  <p>The route above is a rotation: every step is the same. Multiplying by 3 is a rotation of this diagram too. Adding 1 is not, but on a fine scale it is orderly. Take 32 neighbouring blocks around your number n, far down in the binary digits of the logarithm. Passing from n to the odd part of n + 1 sends block i to block u·i plus a constant. That is a turn and a change of gear.</p>
+  <div class="panel two">
+    <div>
+      <h3 id="geartitle">The gear of your number</h3>
+      <div class="circles" id="gears"></div>
+      <p class="cap" id="gearcap"></p>
+    </div>
+    <div>
+      <h3>The same fraction, seen from two sides</h3>
+      <div class="scroll"><table id="geartable"></table></div>
+      <p class="cap" id="gearcap2"></p>
+    </div>
+  </div>
+
+  <h2>The stopping circle</h2>
+  <p>The 2023 paper plots for each number its stopping point (d − n, d), where d is the number it drops to, and draws the circle that has the origin and the stopping point at the two ends of a diameter. Here it is for your number, with everything divided by n so that all numbers fit in one picture.</p>
+  <div class="panel two">
+    <div>
+      <h3 id="sctitle">Your circle among the circles of the first classes</h3>
+      <div class="circles" id="scfig"></div>
+      <p class="cap" id="sccap"></p>
+    </div>
+    <div>
+      <h3>Its equation</h3>
+      <div class="scroll"><table id="sctable"></table></div>
+      <p class="cap" id="sccap2"></p>
+    </div>
+  </div>
+
   <h2>Multiplying is adding</h2>
   <p>Every odd number is ±5<sup>λ</sup> for one sign and one exponent λ, read in base 2 from the low digits up. When two numbers are multiplied, the signs multiply and the exponents add. So the address of a product comes from the addresses of its factors. The classes of the factors are not enough.</p>
   <div class="panel">
@@ -183,8 +213,10 @@ svg text { fill: var(--ink2); font-family: var(--body); font-size: 11px; }
   <p><span class="chip good">Known</span> A road is a residue class, so it is a linear polynomial in the house number. The drop sends house t of the road <span class="mono">r + 2<sup>e</sup>·t</span> to house t of a second road, <span class="mono">d + 3<sup>s</sup>·t</span>. This is Terras's theorem of 1976, and it is the time, page and offset of Paper 2. Every road has infinitely many prime houses (Dirichlet), and roads of the same width get equal shares in the long run.</p>
   <p><span class="chip good">Proved in the notes</span> The odd powers of a number that is 3 mod 4 fill its district evenly, and the order in which they visit the roads determines the number.</p>
   <p><span class="chip">Verified</span> The classes of two primes tell you whether their product is 1 or 3 mod 4, and nothing more. For a prime that is 3 mod 4 times a prime that is 1 mod 4, the classes give 0.00 of the 3.45 bits there are to know about the product's class, over 75,320 products. The districts give 0.44 bits. The exponents λ give all of it. The repository's September note on factorisation found the same law.</p>
-  <p><span class="chip warn">Not a proof</span> Factoring gives the address of a number exactly. It does not show that every address drops. The map only shows roads, and every road drops by definition. A number that never dropped would be on no road at all. Such addresses exist: −1, −5 and −17 are on no road, and the conjecture says no positive integer is like them. The step that factoring cannot follow is the + 1: in these coordinates multiplying by 3 is a slide and adding 1 is a shuffle.</p>
-  <p class="foot">Part of the thread <code>research/orbits-on-spec-z</code> in the Collatz repository, note S10, "Roads and Houses". Numbers on this page are computed in your browser with exact integer arithmetic; the figures quoted above come from <code>scripts/s10_addresses.py</code>. Primality of numbers above 3.3 × 10<sup>24</sup> is a strong probable-prime test.</p>
+  <p><span class="chip warn">Not a proof</span> Factoring gives the address of a number exactly. It does not show that every address drops. The map only shows roads, and every road drops by definition. A number that never dropped would be on no road at all. Such addresses exist: −1, −5 and −17 are on no road, and the conjecture says no positive integer is like them. The step that factoring cannot follow is the + 1. Multiplying by 3 turns the circle diagram by a fixed amount. Adding 1 turns it and changes gear, with a different gear for every number, and each use magnifies the picture.</p>
+  <p><span class="chip good">Proved in the notes</span> For every odd q, almost every power of q drops, and the share of powers still above their start after e steps is exactly the share of the district (note S12). The same theorem is true for 3n − 1, where 5 and 17 never drop. So it cannot be sharpened to "every power" by any argument that does not tell + 1 from − 1.</p>
+  <p><span class="chip good">Known</span> There is a second circle. Place a number by log<sub>2</sub> n, keeping only the fraction: that is its leading binary digits. There, halving does nothing, multiplying by 3 is a turn by log<sub>2</sub> 3, and adding 1 moves n by about 1.44/n of a turn. A Dirichlet character with conductor a power of 2 winds the first circle round the unit circle, and the imaginary part of s in ζ(s) winds the second. The Euler factor of a prime is the sum over the route of its powers.</p>
+  <p class="foot">Part of the thread <code>research/orbits-on-spec-z</code> in the Collatz repository, notes S10, "Roads and Houses", and S12, "Two Circles and a Gear". Numbers on this page are computed in your browser with exact integer arithmetic; the figures quoted above come from <code>scripts/s10_addresses.py</code> and <code>scripts/s12_turning.py</code>. Primality of numbers above 3.3 × 10<sup>24</sup> is a strong probable-prime test.</p>
 </div>
 
 <script>
@@ -222,7 +254,7 @@ function address(n) {
     if (e > 20000) return null;
   }
   const r = n & ((1n << B(e)) - 1n), t = n >> B(e);
-  return { n, district: v2(n + 1n), e, s, klass: e + s, r, t, d0: (a3 * r + c) >> B(e), dest: x, word, pow3: a3 };
+  return { n, district: v2(n + 1n), e, s, klass: e + s, r, t, d0: (a3 * r + c) >> B(e), dest: x, word, pow3: a3, c };
 }
 // n = sign * 5^lam modulo 2^(D+2)
 function log5(n, D) {
@@ -392,7 +424,7 @@ function lookup() {
     cellEl("Drops to", fmt(ad.dest), "<span class='mono'>" + fmt(ad.d0) + " + 3" + sup(ad.s) + "·t</span><br>the same house number on the paired road"),
     cellEl("Logarithm", (lg.sign === 1 ? "+" : "−") + "5^λ", "<span class='mono'>λ = " + lg.lam + "</span> mod 2¹⁶" + (lg.sign === -1 && lg.lam !== 0n ? "<br>district = 2 + (number of times 2 divides λ)" : "")));
   $("word").textContent = "Steps until the drop (1 = odd step, 0 = halving): " + ad.word.join("");
-  roadTable(ad); route(ad); drawGrid();
+  roadTable(ad); route(ad); gear(ad); stopCircle(ad); drawGrid();
 }
 function roadTable(ad) {
   const step = 1n << B(ad.e); const rows = []; let t = 0n, tries = 0;
@@ -412,7 +444,7 @@ function roadTable(ad) {
 
 // ---------- the route of the powers ----------
 function svgEl(tag, attrs) { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
-function circle(pos, M, colour, title) {
+function circle(pos, M, colour, title, label = "q") {
   const S = 210, c = S / 2, rad = 84, fig = document.createElement("figure");
   const svg = svgEl("svg", { viewBox: "0 0 " + S + " " + S, width: S, height: S, role: "img", "aria-label": title });
   const pt = i => [c + rad * Math.sin(2 * Math.PI * i / M), c - rad * Math.cos(2 * Math.PI * i / M)];
@@ -420,7 +452,7 @@ function circle(pos, M, colour, title) {
   svg.append(svgEl("polyline", { points: pos.concat(pos[0]).map(i => pt(i).join(",")).join(" "), fill: "none", stroke: colour, "stroke-width": 1.2, "stroke-linejoin": "round" }));
   for (const i of pos) { const [x, y] = pt(i); svg.append(svgEl("circle", { cx: x, cy: y, r: 2.6, fill: colour })); }
   const [x0, y0] = pt(pos[0]); svg.append(svgEl("circle", { cx: x0, cy: y0, r: 4.5, fill: "var(--ink)" }));
-  const tx = svgEl("text", { x: c + (rad + 14) * Math.sin(2 * Math.PI * pos[0] / M), y: c - (rad + 14) * Math.cos(2 * Math.PI * pos[0] / M) + 4, "text-anchor": "middle" }); tx.textContent = "q"; svg.append(tx);
+  const tx = svgEl("text", { x: c + (rad + 14) * Math.sin(2 * Math.PI * pos[0] / M), y: c - (rad + 14) * Math.cos(2 * Math.PI * pos[0] / M) + 4, "text-anchor": "middle" }); tx.textContent = label; svg.append(tx);
   const cap = document.createElement("figcaption"); cap.textContent = title; fig.append(svg, cap); return fig;
 }
 function route(ad) {
@@ -459,6 +491,84 @@ function route(ad) {
   for (const k of keys) { const ex = share.get(k) * 512, got = count.get(k) || 0; shown += got; const bar = document.createElement("span"); bar.className = "bar"; bar.style.width = Math.max(1, Math.round(got / 512 * 220)) + "px"; tb.append(mk([String(k), String(+ex.toFixed(2)), String(got), bar])); }
   tb.append(mk(["other classes", "", String(512 - shown), ""]));
   $("powcap").textContent = "The exact share is the share of the district that the roads of that class cover. It depends on q only through its district. The count equals it exactly for roads with at most " + (a + 10) + " halvings; narrower roads need more than 512 powers to even out." + (late ? " " + late + " of the powers need more than 60 halvings and are counted under other classes." : "");
+}
+
+// ---------- what + 1 does to the circle ----------
+function inv32(x) { x = ((x % 32n) + 32n) % 32n; for (let y = 1n; y < 32n; y += 2n) if (x * y % 32n === 1n) return y; return 1n; }
+function turns(x) { if (x === 0) return "0"; const a = Math.abs(x); return a >= 0.001 ? x.toFixed(4) : x.toExponential(2); }
+function ratio(num, den) { return Number((num << 80n) / den) / 2 ** 80; }               // num / den for big integers, as a float
+function gear(ad) {
+  const n = ad.n, a = ad.district, m = (n + 1n) >> B(a), M = 32;
+  const u = Number(n * inv32(m) % 32n);
+  const dOdd = ad.dest >> B(v2(ad.dest)), uw = Number(ad.pow3 * n % 32n * inv32(dOdd) % 32n);
+  const box = $("gears"); box.replaceChildren();
+  const seq = g => Array.from({ length: M }, (_, i) => g * i % M);
+  box.append(circle(seq(1), M, "var(--accent)", "32 blocks in order", "n"),
+             circle(seq(u), M, "var(--hot)", "after + 1: gear " + u, ""),
+             circle(seq(uw), M, "var(--hot)", "after the whole drop: gear " + uw, ""));
+  $("geartitle").textContent = "The gear of " + fmt(n);
+  $("gearcap").textContent = "n + 1 = 2" + sup(a) + " × " + fmt(m) + ", and the gear is n divided by " + fmt(m) + ", taken mod 32: " + u + "." +
+    (u === 1 ? " Gear 1: here + 1 is a pure turn of these 32 blocks." : " A line joins each block to the next, so gear " + u + " draws a star that steps " + u + " blocks at a time. A pure turn would be gear 1.") +
+    " The arc the blocks land on is " + (a < 40 ? fmt(1n << B(a)) : "2" + sup(a)) + " times longer than the arc they left.";
+  const w1 = Math.log1p(ratio(1n, n)) / Math.LN2;
+  const theta = ratio(ad.c, ad.pow3 * n), ww = Math.log1p(theta) / Math.LN2;
+  const rot = ((ad.s * Math.log2(3)) % 1);
+  const tb = $("geartable"); tb.replaceChildren();
+  const mk = (cells, th) => { const tr = document.createElement("tr"); cells.forEach((c, i) => { const el = document.createElement(th ? "th" : "td"); el.textContent = c; if (i) el.className = "num"; tr.append(el); }); return tr; };
+  tb.append(mk(["", "one + 1", "the whole drop"], true),
+    mk(["the fraction", "n / (n + 1)", "n / (n + Θ)"]),
+    mk(["at 2: magnifies by", "2" + sup(a), "2" + sup(ad.e + v2(ad.dest))]),
+    mk(["at 2: gear mod 32", String(u), String(uw)]),
+    mk(["at infinity: turn that is a rotation", "0", turns(rot) + " (" + ad.s + " × log₂3)"]),
+    mk(["at infinity: turn that is not", turns(w1), turns(ww)]));
+  $("gearcap2").textContent = "Turns are fractions of a full turn on the circle of leading digits, where n sits at log₂ n. Halving does nothing there, each odd step turns by log₂ 3, and the + 1 adds the small amount in the last row. Θ is the constant of the dropping word divided by 3" + sup(ad.s) + ". The fraction is nearly 1 seen from infinity and large seen from 2: that is the whole difference between the two circles.";
+}
+
+// ---------- the stopping circle ----------
+function factorSmall(N) {                                  // trial division by primes below 200,000, then a primality test on what is left
+  const out = []; let r = N;
+  for (let p = 3n; p < 200000n && p * p <= r; p += 2n) { let k = 0; while (r % p === 0n) { r /= p; k++; } if (k) out.push([p, k]); }
+  let complete = true;
+  if (r > 1n) { if (r < 40000000000n || isPrime(r)) out.push([r, 1]); else { out.push([r, 0]); complete = false; } }
+  return { out, complete };
+}
+function gcdB(a, b) { while (b) { [a, b] = [b, a % b]; } return a < 0n ? -a : a; }
+function half(x) { const neg = x < 0n, ax = neg ? -x : x; return (neg ? "−" : "") + fmt(ax >> 1n) + ((ax & 1n) ? ".5" : ""); }
+function stopCircle(ad) {
+  const n = ad.n, d = ad.dest, x = d - n, y = d, N = x * x + y * y, g = gcdB(n, d), Nred = N / (g * g);
+  const S = 300, box = $("scfig"); box.replaceChildren();
+  const X0 = -1.08, X1 = 0.62, Y0 = -0.28, Y1 = 1.12, sc = S / (X1 - X0), H = Math.round((Y1 - Y0) * sc);
+  const px = v => (v - X0) * sc, py = v => (Y1 - v) * sc;
+  const svg = svgEl("svg", { viewBox: "0 0 " + S + " " + H, width: S, height: H, role: "img", "aria-label": "The stopping circle of " + n + " divided by " + n + ", drawn among the circles of the first five classes. All pass through the origin and the point (−½, ½)." });
+  svg.append(svgEl("line", { x1: px(X0), y1: py(0), x2: px(X1), y2: py(0), stroke: "var(--line)" }), svgEl("line", { x1: px(0), y1: py(Y0), x2: px(0), y2: py(Y1), stroke: "var(--line)" }));
+  const ring = (rho, stroke, w) => { const bx = rho - 1, by = rho, r = Math.hypot(bx, by) / 2; svg.append(svgEl("circle", { cx: px(bx / 2), cy: py(by / 2), r: r * sc, fill: "none", stroke, "stroke-width": w })); };
+  for (const [s3, e2] of [[1, 2], [2, 4], [3, 5], [4, 7], [5, 8]]) ring(3 ** s3 / 2 ** e2, "var(--axis)", 1);
+  const rho = ratio(d, n);
+  svg.append(svgEl("line", { x1: px(-0.5), y1: py(0.5), x2: px(0), y2: py(1), stroke: "var(--ink2)", "stroke-dasharray": "4 3" }));
+  ring(rho, "var(--accent)", 2.2);
+  svg.append(svgEl("circle", { cx: px(rho - 1), cy: py(rho), r: 4.5, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 2 }));
+  svg.append(svgEl("circle", { cx: px(0), cy: py(0), r: 4, fill: "var(--ink)" }), svgEl("rect", { x: px(-0.5) - 4, y: py(0.5) - 4, width: 8, height: 8, fill: "var(--hot)" }));
+  const lab = (tx, ty, str, anchor) => { const t = svgEl("text", { x: tx, y: ty, "text-anchor": anchor }); t.textContent = str; svg.append(t); };
+  lab(px(-0.5) - 8, py(0.5) + 4, "(−½, ½)", "end"); lab(px(0) + 7, py(0) + 14, "0", "start"); lab(px(rho - 1) + 8, py(rho) - 6, "stopping point", "start");
+  const fig = document.createElement("figure"); fig.append(svg); box.append(fig);
+  $("sctitle").textContent = "The circle of " + fmt(n) + " among the circles of the first classes";
+  $("sccap").textContent = "Blue: your circle, with its stopping point. Grey: the circles of classes 3, 6, 8, 11 and 13. Every stopping circle passes through the origin and the orange point, and the dashed line is where the stopping points lie. The class decides the circle: d/n = 3" + sup(ad.s) + "/2" + sup(ad.e) + " plus a correction of size 1/n. Here d/n = " + rho.toFixed(6) + " and 3" + sup(ad.s) + "/2" + sup(ad.e) + " = " + ratio(ad.pow3, 1n << B(ad.e)).toFixed(6) + ".";
+  const f = factorSmall(Nred);
+  const fstr = f.out.map(([p, k]) => k === 0 ? "(a factor of " + String(p).length + " digits, not prime)" : fmt(p) + (k > 1 ? sup(k) : "")).join(" × ");
+  const all1 = f.out.every(([p, k]) => k === 0 || p % 4n === 1n);
+  const tb = $("sctable"); tb.replaceChildren();
+  const mk = (cells) => { const tr = document.createElement("tr"); cells.forEach((c, i) => { const el = document.createElement("td"); el.textContent = c; if (i) { el.className = "num"; el.style.whiteSpace = "normal"; el.style.overflowWrap = "anywhere"; } tr.append(el); }); return tr; };
+  const sgn = v => (v < 0n ? "+ " : "− ") + half(v < 0n ? -v : v);
+  tb.append(mk(["stopping point z", (x < 0n ? "−" : "") + fmt(x < 0n ? -x : x) + " + " + fmt(y) + "·i"]),
+    mk(["circle", "(x " + sgn(x) + ")² + (y " + sgn(y) + ")² = " + fmt((N - 1n) / 4n) + ".25"]),
+    mk(["second common point", "(−" + half(n) + ", " + half(n) + ")"]),
+    mk(["squared diameter |z|²", fmt(N)]),
+    mk(["shared factor of n and d", fmt(g)]),
+    mk([g > 1n ? "|z|² ÷ " + fmt(g) + "²" : "its prime factors", fstr]),
+    mk(["next house on the road", "z + (" + (ad.pow3 < (1n << B(ad.e)) ? "−" + fmt((1n << B(ad.e)) - ad.pow3) : fmt(ad.pow3 - (1n << B(ad.e)))) + " + " + fmt(ad.pow3) + "·i)"]));
+  $("sccap2").textContent = (f.complete ? (all1 ? "Every prime factor in that row is 1 mod 4. " : "") : "The large factor was not split; its prime factors are all 1 mod 4 as well. ") +
+    "This holds for every odd number once the factor it shares with its destination is taken out, so for every prime. It does not tell primes from composites." +
+    (isPrime(n) ? " Because " + fmt(n) + " is prime, squaring z gives a primitive Pythagorean triple with hypotenuse " + fmt(N) + "." : "");
 }
 
 // ---------- multiplying ----------

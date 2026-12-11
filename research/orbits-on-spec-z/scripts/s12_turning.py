@@ -232,6 +232,29 @@ def part_b():
     rot = gears[1]
     examples.sort(key=lambda ex: ex["u"])
     print(f"   the gear is 1 (a pure rotation of the 32 blocks) in {rot} of 2000 cases; chance for a random odd residue is 1/16 = 125")
+    # 1b. the same for numbers that are 1 mod 4 (a = 1), with their own random numbers
+    rng1 = np.random.default_rng(121)
+    fails1 = 0
+    for trial in range(2000):
+        n0 = int(rng1.integers(1, 1 << 48)) * 4 + 1
+        sg0, lam0 = log5(n0, 2 * D + 40)
+        a = v2(n0 + 1)
+        Jd = a + D + 2
+        DIG = Jd + D + 30
+        lam0 = log5(n0, DIG)[1]
+        out = []
+        for i in range(M):
+            n = exp5(sg0, lam0 + (i << Jd), DIG)
+            assert v2(n + 1) == a == 1
+            m = ((n + 1) >> a) % (1 << (DIG + 2 - a))
+            out.append(log5(m, DIG - a))
+        base = out[0][1]
+        mod = 1 << (DIG - a)
+        idx = [(((mu - base) % mod) >> (Jd - a)) % M for _, mu in out]
+        u = (n0 * pow((n0 + 1) >> a, -1, M)) % M
+        fails1 += not (len({sg for sg, _ in out}) == 1 and all(idx[i] == (u * i) % M for i in range(M)))
+    print(f"   the same for numbers that are 1 mod 4: failures {fails1} of 2000")
+    assert fails1 == 0
     # 2. a whole dropping word: gear 3^s n / (odd part of d)
     fails_w = used = 0
     for _ in range(4000):
@@ -278,7 +301,7 @@ def part_b():
     assert worst < 1e-9
     # 4. how far + 1 is from a rotation, at the two places
     two_sizes = [{"n": n, "at_infinity": 1 / (n + 1), "at_2": 2 ** v2(n + 1)} for n in range(3, 132, 4)]
-    return {"plus_one_failures": fails, "plus_one_trials": 2000, "pure_rotations": rot, "word_failures": fails_w,
+    return {"plus_one_failures": fails, "plus_one_trials": 2000, "plus_one_failures_1_mod_4": fails1, "pure_rotations": rot, "word_failures": fails_w,
             "word_trials": used, "mantissa_identity_worst_error": worst,
             "median_non_rotation_turn": float(np.median(turns)), "examples": examples, "two_sizes": two_sizes}
 

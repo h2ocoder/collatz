@@ -23,6 +23,7 @@ created: 2026-12-10
 | S7 | [[The Powers of a Prime]] | The class of p^k is the k-th power of the Frobenius of p. Even powers are in class 3. The odd powers of p fill the ball of numbers that start with exactly a = v₂(p + 1) odd steps, so the class shares among the powers are exact fractions that depend on p only through a (powers of 3: half in class 6, a quarter in class 8). Counted with Riemann's weights 1/k, prime powers show no lag in class 3. Along orbits p^j divides one term in p^j for p ≥ 5. | Known lemmas, assembled; verified for 11 primes and exponents below 2048, and to 10⁹ |
 | S8 | [[Two Numbers With One Drop]] | Open question 1, closed. A dropping class is one-to-one in the tree at 3 up to 21 odd steps and not from 22 (dropping time 57). A collision is two integers with the same dropping time and the same destination. The smallest are 311291 and 311295 (109 steps, to 230812); in class 57 they are 5348744187 and 5348744191. The two numbers are 4 apart because −1 and −5, the two smallest negative cycles, are. | Proved for s ≤ 20; exhaustive search for s = 21 to 30; all n below 2³³ scanned |
 | S9 | [[The Powers Determine the Prime]] | Open question from S7, closed. For numbers that are 3 mod 4, the dropping times of q, q³, q⁵, … determine q. Bit m of q is read from a power that is still above its start after m steps. 430 powers separate all 4,194,304 such numbers below 2²⁴. | Proved here; rate measured |
+| S10 | [[Roads and Houses]] | The author's picture after S7, made exact. An odd number has a district (the power of 2 in n + 1), a road (its residue class, a linear polynomial r + 2^e·t) and a house t; this is Paper 2's time, page and offset with one level added. Every road has primes, in order of house number. Factoring gives the address by addition of 2-adic logarithms, but a factor's class gives 0.00 of the 3.45 bits about a product's class. No proof follows: the map shows roads, and a number that never dropped would be on no road. Interactive map: https://claude.ai/artifact/3kVnJ2zhB1WoZPhAwsqonp | Known and in the repo already (address, logarithm law); verified again; the district rule, the bit counts and the cost of the + 1 are new |
 
 ## The answers to the prompt
 
@@ -38,11 +39,13 @@ created: 2026-12-10
 
 **Have the powers of the primes been investigated? (added 11 December.)** Yes, in September and again in the ternary-LLM thread; both found the class of p^k periodic in k and nothing else. S7 gives the period its reason and its exact shares, and extends S1 and S4 to prime powers. No new pattern was found.
 
+**Are the classes addresses for the primes, and does factoring give a constructive proof? (added 11 December.)** The address picture is exact: district, road, house (S10), which is Paper 2's time, page and offset with the district on top. A road is a linear polynomial in the house number, every road has primes, and they are ordered. Factoring gives a number's address by adding the 2-adic logarithms of its prime factors, so the road can be written down without running the orbit. No proof follows. Every statement on the map is about roads, every road drops by definition, and a number that never dropped would be on no road; −1, −5 and −17 are such addresses. The factorisation of p + 1 gives the opening run of odd steps for free, and then the halvings need the factorisation of a neighbour. The interactive map is at https://claude.ai/artifact/3kVnJ2zhB1WoZPhAwsqonp.
+
 ## Labels
 
 Every claim carries one of: **Known** (in the literature, cited), **Proved here**, **Verified** (computed, with the bound), **Conjecture**, **Analogy**, **Dead end**. Citations marked "from memory" were not re-checked against the source in this session.
 
-**The −1 test.** A statement that holds equally for 3x−1 cannot bear on the conjecture. Everything in S1, S2, S4, S5 and S6 passes to 3x−1 unchanged, and S7 and S9 pass with p + 1 and p − 1 exchanged. The collisions of S8 are the same pairs of words for 3x−1 (checked). S3 fails the test in the strongest way possible: in characteristic 2, +1 and −1 are the same, so the carry-free twin of 3x+1 *is* the carry-free twin of 3x−1. The sign, like the growth, is carried by the carries.
+**The −1 test.** A statement that holds equally for 3x−1 cannot bear on the conjecture. Everything in S1, S2, S4, S5 and S6 passes to 3x−1 unchanged, and S7 and S9 pass with p + 1 and p − 1 exchanged. The collisions of S8 are the same pairs of words for 3x−1 (checked). S10 passes under n → −n, and there 5 and 17 are positive integers on no road, which is why the address picture cannot prove anything. S3 fails the test in the strongest way possible: in characteristic 2, +1 and −1 are the same, so the carry-free twin of 3x+1 *is* the carry-free twin of 3x−1. The sign, like the growth, is carried by the carries.
 
 ## What this thread does not do
 
@@ -64,6 +67,7 @@ It proves nothing about the conjecture. It does not use Alpöge's definition, wh
 .venv/bin/python research/orbits-on-spec-z/scripts/s07_prime_powers.py             # a quarter of a minute
 .venv/bin/python research/orbits-on-spec-z/scripts/s08_collisions_at_3.py          # about a minute, 3 GB of memory
 .venv/bin/python research/orbits-on-spec-z/scripts/s09_powers_determine_the_prime.py   # half a minute
+.venv/bin/python research/orbits-on-spec-z/scripts/s10_addresses.py                   # ten seconds
 ```
 
 The scripts need `numba` (`pip install -e ".[research]"`) and reuse the plot style of `research/hilbert-trajectories/scripts/hstyle.py`.

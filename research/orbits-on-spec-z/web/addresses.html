@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roads and houses</title>
+<meta name="claude:search" content="Interactive map of the odd numbers for the Collatz 3n + 1 problem. Every odd number gets an address: a district, a road (a residue class, written as a linear polynomial) and a house number. Type a number to see its address, browse a grid of roads and houses with the primes lit, follow the route of the powers of a prime, and multiply two numbers to see their addresses add. Also called a Collatz address space, stopping class map or dropping class explorer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a tool to operate. A number is typed once at the top; its address card, the street grid, the route of its powers and the multiplication table all follow it. Same system as the thread report. */
+:root {
+  --bg: #f6f8fa; --surface: #ffffff; --ink: #14181d; --ink2: #5a6572; --line: #e2e6eb; --axis: #c2c8cf;
+  --accent: #257de0; --hot: #f47230; --wash: #eaf2fd; --mute: #dfe3e8;
+  --good: #1a7f4b; --goodwash: #e6f4ec; --warnwash: #fdeee4;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1013; --surface: #161a1f; --ink: #eceff2; --ink2: #98a2ad; --line: #2a3037; --axis: #47505a;
+  --accent: #338ced; --hot: #e76624; --wash: #16263a; --mute: #2b3138;
+  --good: #58c48a; --goodwash: #13291d; --warnwash: #33200f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d1013; --surface: #161a1f; --ink: #eceff2; --ink2: #98a2ad; --line: #2a3037; --axis: #47505a;
+  --accent: #338ced; --hot: #e76624; --wash: #16263a; --mute: #2b3138;
+  --good: #58c48a; --goodwash: #13291d; --warnwash: #33200f; color-scheme: dark }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-family: var(--display); font-weight: 600; font-size: 1.8rem; letter-spacing: -0.01em; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.2rem; margin: 40px 0 8px; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 0.98rem; margin: 0 0 6px; }
+p { margin: 0 0 12px; max-width: 70ch; }
+ul { margin: 0 0 12px; padding-left: 20px; max-width: 70ch; }
+li { margin-bottom: 6px; }
+a { color: var(--accent); }
+code, .mono { font-family: var(--mono); font-size: 0.88em; }
+.lede { color: var(--ink2); margin-bottom: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+.row > div { min-width: 0; max-width: 100%; }
+select { max-width: 100%; }
+label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--ink2); margin-bottom: 4px; }
+input[type="text"], select { font: inherit; font-family: var(--mono); font-size: 0.95rem; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--axis); border-radius: 6px; padding: 7px 10px; min-width: 0; }
+input[type="text"] { width: 16ch; max-width: 100%; }
+input[type="text"].wide { width: 26ch; }
+button { font: inherit; font-weight: 500; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+button:hover { border-color: var(--accent); color: var(--accent); }
+button:focus-visible, input:focus-visible, select:focus-visible, canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.quick button { font-family: var(--mono); font-size: 0.82rem; padding: 4px 9px; }
+.err { color: var(--hot); font-size: 0.86rem; min-height: 1.3em; margin: 6px 0 0; }
+.card { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 14px; }
+.cell { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.cell .k { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink2); }
+.cell .v { font-family: var(--display); font-weight: 600; font-size: 1.25rem; overflow-wrap: anywhere; }
+.cell .d { font-size: 0.84rem; color: var(--ink2); overflow-wrap: anywhere; }
+.cell .d .mono { color: var(--ink); }
+.word { font-family: var(--mono); font-size: 0.8rem; overflow-wrap: anywhere; color: var(--ink2); }
+.chip { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 999px; padding: 2px 9px; margin: 0 6px 6px 0; background: var(--wash); color: var(--accent); }
+.chip.good { background: var(--goodwash); color: var(--good); }
+.chip.warn { background: var(--warnwash); color: var(--hot); }
+.gridwrap { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin-top: 12px; }
+canvas { display: block; }
+#tip { position: absolute; pointer-events: none; z-index: 5; background: var(--ink); color: var(--bg); border-radius: 6px; padding: 7px 10px; font-size: 0.8rem; line-height: 1.4; max-width: 300px; display: none; font-variant-numeric: tabular-nums; }
+#tip b { font-family: var(--mono); font-weight: 500; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; color: var(--ink2); margin-top: 8px; }
+.sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; border: 1px solid var(--axis); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+th { text-align: left; font-weight: 600; color: var(--ink2); padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.num { font-family: var(--mono); white-space: nowrap; }
+.bar { display: inline-block; height: 9px; background: var(--accent); border-radius: 2px; vertical-align: middle; }
+.circles { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-around; }
+.circles figure { margin: 0; text-align: center; font-size: 0.82rem; color: var(--ink2); }
+svg text { fill: var(--ink2); font-family: var(--body); font-size: 11px; }
+.cap { color: var(--ink2); font-size: 0.84rem; }
+.foot { margin-top: 30px; color: var(--ink2); font-size: 0.84rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Roads and houses</h1>
+  <p class="lede">A map of the odd numbers for the 3n + 1 problem. Every odd number has an address: a district, a road and a house number. The road alone decides when the number first falls below where it started. Type a number, or click a house in the grid.</p>
+
+  <div class="panel">
+    <div class="row">
+      <div>
+        <label for="num">An odd number, 3 or more</label>
+        <input type="text" id="num" class="wide" inputmode="numeric" autocomplete="off" value="311">
+      </div>
+      <button type="button" id="go">Show its address</button>
+      <div>
+        <label>Try</label>
+        <div class="quick" id="quick"></div>
+      </div>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="card" id="card"></div>
+    <p class="word" id="word"></p>
+  </div>
+
+  <h2>The street grid</h2>
+  <p>Each column is a road: all the numbers <span class="mono">r + 2<sup>e</sup>·t</span> that follow one pattern of odd and even steps until they drop. Each row is a house number <span class="mono">t</span>. A house is lit when the number living there is prime. The orange column is the road of your number.</p>
+  <div class="panel">
+    <div class="row">
+      <div>
+        <label for="smax">Roads shown</label>
+        <select id="smax">
+          <option value="6">up to 6 odd steps (26 roads)</option>
+          <option value="7">up to 7 odd steps (56 roads)</option>
+          <option value="8" selected>up to 8 odd steps (141 roads)</option>
+          <option value="9">up to 9 odd steps (314 roads)</option>
+        </select>
+      </div>
+      <div>
+        <label for="order">Order of the roads</label>
+        <select id="order">
+          <option value="district" selected>by district, then class</option>
+          <option value="class">by class, then residue (Paper 2: time, offset)</option>
+        </select>
+      </div>
+      <div>
+        <label for="mark3">Grey cells</label>
+        <select id="mark3">
+          <option value="3" selected>multiples of 3</option>
+          <option value="5">multiples of 5</option>
+          <option value="7">multiples of 7</option>
+          <option value="0">none</option>
+        </select>
+      </div>
+    </div>
+    <div class="gridwrap" id="gridwrap">
+      <canvas id="grid" tabindex="0" role="img" aria-label="Grid of roads and house numbers with the prime houses lit. The table under the grid lists the prime houses of the selected road."></canvas>
+      <div id="tip"></div>
+    </div>
+    <div class="legend">
+      <span><span class="sw" style="background: var(--accent)"></span>prime</span>
+      <span id="leg3"><span class="sw" style="background: var(--mute)"></span>multiple of 3</span>
+      <span><span class="sw" style="background: var(--surface)"></span>other composite</span>
+      <span><span class="sw" style="background: var(--hot)"></span>your number's road and house</span>
+    </div>
+    <p class="cap" id="gridcap" style="margin-top:10px"></p>
+    <h3 style="margin-top:14px" id="roadtitle">The selected road</h3>
+    <div class="scroll"><table id="roadtable"></table></div>
+  </div>
+
+  <h2>The route of the powers</h2>
+  <p>Take your number q and its odd powers q, q³, q⁵, … They are far too large to have a house in the grid, but each one still lies on a road. All of them stay in the district of q, and they visit its roads in exact proportions.</p>
+  <div class="panel two">
+    <div>
+      <h3 id="routetitle">Where the powers go</h3>
+      <div class="circles" id="circles"></div>
+      <p class="cap" id="routecap"></p>
+    </div>
+    <div>
+      <h3>Classes of the first 512 odd powers</h3>
+      <div class="scroll"><table id="powtable"></table></div>
+      <p class="cap" id="powcap"></p>
+    </div>
+  </div>
+
+  <h2>Multiplying is adding</h2>
+  <p>Every odd number is ±5<sup>λ</sup> for one sign and one exponent λ, read in base 2 from the low digits up. When two numbers are multiplied, the signs multiply and the exponents add. So the address of a product comes from the addresses of its factors. The classes of the factors are not enough.</p>
+  <div class="panel">
+    <div class="row">
+      <div><label for="ma">First odd number</label><input type="text" id="ma" inputmode="numeric" autocomplete="off" value="7"></div>
+      <div><label for="mb">Second odd number</label><input type="text" id="mb" inputmode="numeric" autocomplete="off" value="13"></div>
+      <button type="button" id="mgo">Multiply</button>
+    </div>
+    <p class="err" id="merr" role="alert"></p>
+    <div class="scroll"><table id="mtable"></table></div>
+    <p class="cap" id="mcap" style="margin-top:10px"></p>
+  </div>
+
+  <h2>What the map shows, and what it does not</h2>
+  <p><span class="chip good">Known</span> A road is a residue class, so it is a linear polynomial in the house number. The drop sends house t of the road <span class="mono">r + 2<sup>e</sup>·t</span> to house t of a second road, <span class="mono">d + 3<sup>s</sup>·t</span>. This is Terras's theorem of 1976, and it is the time, page and offset of Paper 2. Every road has infinitely many prime houses (Dirichlet), and roads of the same width get equal shares in the long run.</p>
+  <p><span class="chip good">Proved in the notes</span> The odd powers of a number that is 3 mod 4 fill its district evenly, and the order in which they visit the roads determines the number.</p>
+  <p><span class="chip">Verified</span> The classes of two primes tell you whether their product is 1 or 3 mod 4, and nothing more. For a prime that is 3 mod 4 times a prime that is 1 mod 4, the classes give 0.00 of the 3.45 bits there are to know about the product's class, over 75,320 products. The districts give 0.44 bits. The exponents λ give all of it. The repository's September note on factorisation found the same law.</p>
+  <p><span class="chip warn">Not a proof</span> Factoring gives the address of a number exactly. It does not show that every address drops. The map only shows roads, and every road drops by definition. A number that never dropped would be on no road at all. Such addresses exist: −1, −5 and −17 are on no road, and the conjecture says no positive integer is like them. The step that factoring cannot follow is the + 1: in these coordinates multiplying by 3 is a slide and adding 1 is a shuffle.</p>
+  <p class="foot">Part of the thread <code>research/orbits-on-spec-z</code> in the Collatz repository, note S10, "Roads and Houses". Numbers on this page are computed in your browser with exact integer arithmetic; the figures quoted above come from <code>scripts/s10_addresses.py</code>. Primality of numbers above 3.3 × 10<sup>24</sup> is a strong probable-prime test.</p>
+</div>
+
+<script>
+"use strict";
+const B = BigInt;
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US");
+const sup = k => String(k).split("").map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]).join("");
+
+// ---------- exact arithmetic ----------
+function v2(n) { let a = 0; while ((n & 1n) === 0n) { n >>= 1n; a++; } return a; }
+function modpow(b, e, m) { let r = 1n; b %= m; while (e > 0n) { if (e & 1n) r = r * b % m; b = b * b % m; e >>= 1n; } return r; }
+function isPrime(n) {
+  if (n < 2n) return false;
+  for (const p of [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n]) { if (n === p) return true; if (n % p === 0n) return false; }
+  let d = n - 1n, r = 0; while ((d & 1n) === 0n) { d >>= 1n; r++; }
+  outer: for (const a of [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n]) {
+    let x = modpow(a, d, n);
+    if (x === 1n || x === n - 1n) continue;
+    for (let i = 1; i < r; i++) { x = x * x % n; if (x === n - 1n) continue outer; }
+    return false;
+  }
+  return true;
+}
+function smallFactor(n) { for (let p = 3n; p * p <= n && p < 100000n; p += 2n) if (n % p === 0n) return p; return null; }
+
+// The address of an odd n >= 3: follow the orbit until it falls below n.
+function address(n) {
+  let x = n, e = 0, s = 0, c = 0n, a3 = 1n; const word = [];
+  while (true) {
+    if (x & 1n) { word.push(1); c = 3n * c + (1n << B(e)); a3 *= 3n; x = (3n * x + 1n) >> 1n; s++; }
+    else { word.push(0); x >>= 1n; }
+    e++;
+    if (x < n) break;
+    if (e > 20000) return null;
+  }
+  const r = n & ((1n << B(e)) - 1n), t = n >> B(e);
+  return { n, district: v2(n + 1n), e, s, klass: e + s, r, t, d0: (a3 * r + c) >> B(e), dest: x, word, pow3: a3 };
+}
+// n = sign * 5^lam modulo 2^(D+2)
+function log5(n, D) {
+  const M = 1n << B(D + 2);
+  const sign = (n & 3n) === 1n ? 1 : -1;
+  const x = ((sign === 1 ? n : -n) % M + M) % M;
+  let lam = 0n, g = 5n, cur = 1n;
+  for (let i = 0; i < D; i++) {
+    if (((x ^ cur) >> B(i + 2)) & 1n) { cur = cur * g % M; lam |= 1n << B(i); }
+    g = g * g % M;
+  }
+  return { sign, lam };
+}
+
+// ---------- the roads: every dropping word of odd numbers with at most S odd steps ----------
+function buildRoads(S) {
+  const out = [];
+  // a node: residue r modulo 2^j whose first j steps are known; y = image of r after j steps; p3 = 3^odd
+  const stack = [{ r: 1, j: 1, y: 2, s: 1, p3: 3, lead: 1, open: true }];
+  while (stack.length) {
+    const nd = stack.pop();
+    for (const add of [0, 1]) {
+      const r = nd.r + add * 2 ** nd.j, y0 = nd.y + add * nd.p3, j = nd.j + 1;
+      if (y0 % 2 === 1) {
+        if (nd.s + 1 <= S) stack.push({ r, j, y: (3 * y0 + 1) / 2, s: nd.s + 1, p3: nd.p3 * 3, lead: nd.open ? nd.lead + 1 : nd.lead, open: nd.open });
+      } else if (nd.p3 < 2 ** j) {
+        out.push({ r, e: j, s: nd.s, klass: j + nd.s, district: nd.lead, d0: y0 / 2, p3: nd.p3 });
+      } else {
+        stack.push({ r, j, y: y0 / 2, s: nd.s, p3: nd.p3, lead: nd.lead, open: false });
+      }
+    }
+  }
+  return out;
+}
+const ALL = buildRoads(12);                  // 4,403 roads; used for the exact shares
+function sieve(N) { const s = new Uint8Array(N + 1); s.fill(1); s[0] = s[1] = 0; for (let i = 2; i * i <= N; i++) if (s[i]) for (let k = i * i; k <= N; k += i) s[k] = 0; return s; }
+
+// ---------- state ----------
+const ROWS = 120;
+let roads = [], primes = null, sel = null, cellW = 6, cellH = 4, padTop = 34, padLeft = 40;
+
+function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+function setupGrid() {
+  const S = +$("smax").value;
+  roads = ALL.filter(R => R.s <= S);
+  const ord = $("order").value;
+  roads.sort(ord === "district" ? (a, b) => a.district - b.district || a.klass - b.klass || a.r - b.r
+                               : (a, b) => a.klass - b.klass || a.r - b.r);
+  const top = Math.max(...roads.map(R => R.r + 2 ** R.e * (ROWS - 1)));
+  if (!primes || primes.length <= top) primes = sieve(top);
+  drawGrid();
+}
+
+function drawGrid() {
+  const cv = $("grid"), wrap = $("gridwrap");
+  const avail = Math.max(wrap.clientWidth, 620) - padLeft - 8;
+  cellW = Math.max(2, Math.floor(avail / roads.length * 10) / 10);
+  cellH = 4;
+  const W = Math.ceil(padLeft + cellW * roads.length + 8), H = padTop + cellH * ROWS + 22;
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+  const g = cv.getContext("2d"); g.scale(dpr, dpr);
+  const cA = css("--accent"), cM = css("--mute"), cI = css("--ink2"), cL = css("--axis"), cH = css("--hot"), cS = css("--surface");
+  g.fillStyle = cS; g.fillRect(0, 0, W, H);
+  const m = +$("mark3").value;
+  const y0 = padTop + cellH * ROWS;
+  for (let j = 0; j < roads.length; j++) {
+    const R = roads[j], step = 2 ** R.e, x = padLeft + j * cellW;
+    for (let t = 0; t < ROWS; t++) {
+      const n = R.r + step * t;
+      if (primes[n]) g.fillStyle = cA; else if (m && n % m === 0) g.fillStyle = cM; else continue;
+      g.fillRect(x, y0 - (t + 1) * cellH, Math.max(cellW - (cellW >= 4 ? 1 : 0), 1), cellH - (cellH >= 4 ? 1 : 0));
+    }
+  }
+  // group brackets along the top
+  const key = $("order").value === "district" ? "district" : "klass";
+  const name = key === "district" ? "district " : "class ";
+  g.font = "11px Inter, system-ui, sans-serif"; g.textAlign = "center"; g.fillStyle = cI; g.strokeStyle = cL; g.lineWidth = 1;
+  let start = 0, lastLabelEnd = -1e9;
+  for (let j = 1; j <= roads.length; j++) {
+    if (j === roads.length || roads[j][key] !== roads[start][key]) {
+      const xa = padLeft + start * cellW + 1, xb = padLeft + j * cellW - 2;
+      g.beginPath(); g.moveTo(xa, padTop - 8); g.lineTo(xa, padTop - 12); g.lineTo(xb, padTop - 12); g.lineTo(xb, padTop - 8); g.stroke();
+      const label = name + roads[start][key], short = String(roads[start][key]);
+      const wFull = g.measureText(label).width, mid = (xa + xb) / 2;
+      const text = xb - xa > wFull + 6 ? label : short, wT = g.measureText(text).width;
+      if (mid - wT / 2 > lastLabelEnd + 4) { g.fillText(text, mid, padTop - 17); lastLabelEnd = mid + wT / 2; }
+      start = j;
+    }
+  }
+  // house-number axis
+  g.textAlign = "right"; g.textBaseline = "middle";
+  for (let t = 0; t <= ROWS; t += 20) { g.fillStyle = cI; g.fillText(String(t), padLeft - 6, y0 - t * cellH - (t < ROWS ? cellH / 2 : 0)); }
+  g.save(); g.translate(11, padTop + cellH * ROWS / 2); g.rotate(-Math.PI / 2); g.textAlign = "center"; g.fillText("house number t", 0, 0); g.restore();
+  g.textAlign = "left"; g.textBaseline = "alphabetic";
+  g.fillText(roads.length + " roads, each a column", padLeft, H - 6);
+  // the selected number
+  if (sel) {
+    const j = roads.findIndex(R => B(R.r) === sel.r && R.e === sel.e);
+    if (j >= 0) {
+      const x = padLeft + j * cellW;
+      g.strokeStyle = cH; g.lineWidth = 1.5; g.strokeRect(x - 1, padTop - 1, Math.max(cellW, 2) + 1, cellH * ROWS + 2);
+      if (sel.t < B(ROWS)) { g.fillStyle = cH; g.fillRect(x - 1, y0 - (Number(sel.t) + 1) * cellH - 1, Math.max(cellW, 3) + 1, cellH + 1); }
+    }
+  }
+  $("leg3").style.display = m ? "" : "none";
+  if (m) $("leg3").lastChild.textContent = "multiple of " + m;
+  let lit = 0; for (const R of roads) { const st = 2 ** R.e; for (let t = 0; t < ROWS; t++) lit += primes[R.r + st * t]; }
+  $("gridcap").textContent = fmt(lit) + " of the " + fmt(roads.length * ROWS) + " houses shown are prime. Narrow roads hold larger numbers, so their houses are prime a little less often. "
+    + "On every road one house in three is a multiple of 3, and which third depends on the road.";
+}
+
+function cellAt(ev) {
+  const cv = $("grid"), rc = cv.getBoundingClientRect();
+  const x = ev.clientX - rc.left, y = ev.clientY - rc.top;
+  const j = Math.floor((x - padLeft) / cellW), t = ROWS - 1 - Math.floor((y - padTop) / cellH);
+  if (j < 0 || j >= roads.length || t < 0 || t >= ROWS) return null;
+  return { j, t, x, y };
+}
+function showTip(ev) {
+  const c = cellAt(ev), tip = $("tip");
+  if (!c) { tip.style.display = "none"; return; }
+  const R = roads[c.j], n = R.r + 2 ** R.e * c.t;
+  let kind = "prime";
+  if (!primes[n]) { const f = n === 1 ? null : smallFactor(B(n)); kind = n === 1 ? "the number 1, in no class" : (f ? "= " + f + " × " + fmt(B(n) / f) : "composite"); }
+  tip.replaceChildren();
+  const lines = [
+    [fmt(n), " " + kind],
+    ["road ", R.r + " + 2" + sup(R.e) + "·t, house t = " + c.t],
+    ["district " + R.district, ", class " + R.klass + " (" + R.s + " odd steps, " + R.e + " halvings)"],
+    ["drops to ", R.d0 + " + 3" + sup(R.s) + "·" + c.t + " = " + fmt(R.d0 + R.p3 * c.t)]];
+  for (const [a, b] of lines) { const d = document.createElement("div"); const bb = document.createElement("b"); bb.textContent = a; d.append(bb, b); tip.append(d); }
+  tip.style.display = "block";
+  const wrap = $("gridwrap"), tw = tip.offsetWidth, th = tip.offsetHeight;
+  let left = c.x + 14 + wrap.scrollLeft; if (left + tw > wrap.scrollLeft + wrap.clientWidth - 4) left = c.x - tw - 10 + wrap.scrollLeft;
+  let topp = c.y + 14; if (topp + th > $("grid").clientHeight - 2) topp = c.y - th - 8;
+  tip.style.left = Math.max(2, left) + "px"; tip.style.top = Math.max(2, topp) + "px";
+}
+
+// ---------- the address card ----------
+function cellEl(k, v, d) {
+  const c = document.createElement("div"); c.className = "cell";
+  const a = document.createElement("div"); a.className = "k"; a.textContent = k;
+  const b = document.createElement("div"); b.className = "v"; b.textContent = v;
+  const e = document.createElement("div"); e.className = "d"; e.innerHTML = d;
+  c.append(a, b, e); return c;
+}
+function parseOdd(str, errEl) {
+  const s = str.replace(/[\s,_]/g, "");
+  if (!/^\d{1,36}$/.test(s)) { errEl.textContent = "Type a whole number of at most 36 digits."; return null; }
+  const n = B(s);
+  if (n < 3n || (n & 1n) === 0n) { errEl.textContent = "The number must be odd and at least 3. Even numbers drop in one step."; return null; }
+  errEl.textContent = ""; return n;
+}
+function lookup() {
+  const n = parseOdd($("num").value, $("err")); if (n === null) return;
+  const ad = address(n); if (!ad) { $("err").textContent = "This number did not drop within 20,000 steps."; return; }
+  sel = ad;
+  const prime = isPrime(n), m = (n + 1n) >> B(ad.district), lg = log5(n, 16);
+  const card = $("card"); card.replaceChildren();
+  card.append(
+    cellEl("Number", fmt(n), prime ? "prime" : (() => { const f = smallFactor(n); return f ? "composite: " + f + " × " + fmt(n / f) : "composite"; })()),
+    cellEl("District", String(ad.district), "<span class='mono'>n + 1 = 2" + sup(ad.district) + " × " + fmt(m) + "</span><br>the orbit opens with " + ad.district + " odd step" + (ad.district > 1 ? "s" : "")),
+    cellEl("Road", fmt(ad.r) + " + 2" + sup(ad.e) + "·t", "class " + ad.klass + ": drops after " + ad.s + " odd step" + (ad.s > 1 ? "s" : "") + " and " + ad.e + " halvings"),
+    cellEl("House", "t = " + fmt(ad.t), "Paper 2: time " + ad.klass + ", page " + fmt(ad.t + (ad.r === 1n ? 0n : 1n))),
+    cellEl("Drops to", fmt(ad.dest), "<span class='mono'>" + fmt(ad.d0) + " + 3" + sup(ad.s) + "·t</span><br>the same house number on the paired road"),
+    cellEl("Logarithm", (lg.sign === 1 ? "+" : "−") + "5^λ", "<span class='mono'>λ = " + lg.lam + "</span> mod 2¹⁶" + (lg.sign === -1 && lg.lam !== 0n ? "<br>district = 2 + (number of times 2 divides λ)" : "")));
+  $("word").textContent = "Steps until the drop (1 = odd step, 0 = halving): " + ad.word.join("");
+  roadTable(ad); route(ad); drawGrid();
+}
+function roadTable(ad) {
+  const step = 1n << B(ad.e); const rows = []; let t = 0n, tries = 0;
+  while (rows.length < 10 && tries < 4000) { const n = ad.r + step * t; if (isPrime(n)) rows.push([t, n]); t++; tries++; }
+  let prev = null, next = null;
+  for (let i = 1n; i <= 3000n && !next; i++) if (isPrime(ad.n + step * i)) next = ad.t + i;
+  for (let i = 1n; i <= 3000n && !prev && ad.t - i >= 0n; i++) if (isPrime(ad.n - step * i)) prev = ad.t - i;
+  $("roadtitle").textContent = "The road " + fmt(ad.r) + " + 2" + sup(ad.e) + "·t: its first prime houses";
+  const tb = $("roadtable"); tb.replaceChildren();
+  const mk = (cells, th) => { const tr = document.createElement("tr"); cells.forEach((c, i) => { const el = document.createElement(th ? "th" : "td"); el.textContent = c; if (i) el.className = "num"; tr.append(el); }); return tr; };
+  tb.append(mk(["", ...rows.map((_, i) => "#" + (i + 1))], true), mk(["house t", ...rows.map(r => fmt(r[0]))]), mk(["prime", ...rows.map(r => fmt(r[1]))]),
+    mk(["drops to", ...rows.map(r => fmt(ad.d0 + ad.pow3 * r[0]))]));
+  const cap = document.createElement("caption"); cap.style.captionSide = "bottom"; cap.style.textAlign = "left"; cap.className = "cap"; cap.style.paddingTop = "8px";
+  cap.textContent = "Nearest prime houses to yours (t = " + fmt(ad.t) + "): " + (prev === null ? "none below" : "t = " + fmt(prev) + " below") + ", " + (next === null ? "none found above" : "t = " + fmt(next) + " above") + ".";
+  tb.append(cap);
+}
+
+// ---------- the route of the powers ----------
+function svgEl(tag, attrs) { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+function circle(pos, M, colour, title) {
+  const S = 210, c = S / 2, rad = 84, fig = document.createElement("figure");
+  const svg = svgEl("svg", { viewBox: "0 0 " + S + " " + S, width: S, height: S, role: "img", "aria-label": title });
+  const pt = i => [c + rad * Math.sin(2 * Math.PI * i / M), c - rad * Math.cos(2 * Math.PI * i / M)];
+  svg.append(svgEl("circle", { cx: c, cy: c, r: rad, fill: "none", stroke: "var(--line)" }));
+  svg.append(svgEl("polyline", { points: pos.concat(pos[0]).map(i => pt(i).join(",")).join(" "), fill: "none", stroke: colour, "stroke-width": 1.2, "stroke-linejoin": "round" }));
+  for (const i of pos) { const [x, y] = pt(i); svg.append(svgEl("circle", { cx: x, cy: y, r: 2.6, fill: colour })); }
+  const [x0, y0] = pt(pos[0]); svg.append(svgEl("circle", { cx: x0, cy: y0, r: 4.5, fill: "var(--ink)" }));
+  const tx = svgEl("text", { x: c + (rad + 14) * Math.sin(2 * Math.PI * pos[0] / M), y: c - (rad + 14) * Math.cos(2 * Math.PI * pos[0] / M) + 4, "text-anchor": "middle" }); tx.textContent = "q"; svg.append(tx);
+  const cap = document.createElement("figcaption"); cap.textContent = title; fig.append(svg, cap); return fig;
+}
+function route(ad) {
+  const q = ad.n, a = ad.district, box = $("circles"), tb = $("powtable"); box.replaceChildren(); tb.replaceChildren();
+  if ((q & 3n) === 1n) {
+    $("routetitle").textContent = "Where the powers go";
+    $("routecap").textContent = fmt(q) + " is 1 mod 4. So is every power of it, and every number that is 1 mod 4 lies on the single road 1 + 4t: class 3, one odd step and two halvings. Choose a number that is 3 mod 4 to see a route.";
+    $("powcap").textContent = ""; return;
+  }
+  const D = 5, M = 1 << D, lg = log5(q, a + D + 4), lamOdd = lg.lam >> B(a - 2);
+  const posLog = [], posBin = [], mod = 1n << B(a + 1 + D);
+  for (let k = 1n; k < B(2 * M); k += 2n) {
+    posLog.push(Number(((k * lamOdd) % B(2 * M) - 1n) / 2n));
+    const n = modpow(q, k, mod), m = (n + 1n) >> B(a);                 // n = 2^a m - 1, m odd
+    let bits = Number(((m - 1n) / 2n) % B(M)), rev = 0; for (let i = 0; i < D; i++) { rev = rev * 2 + (bits & 1); bits >>= 1; }
+    posBin.push(rev);
+  }
+  $("routetitle").textContent = "Where the powers of " + fmt(q) + " go in district " + a;
+  box.append(circle(posLog, M, "var(--accent)", "blocks ordered by logarithm"), circle(posBin, M, "var(--hot)", "blocks ordered by binary digits"));
+  $("routecap").textContent = "District " + a + " cut into " + M + " equal blocks, drawn round a circle. A line joins each odd power to the next. The first " + M + " odd powers visit every block once. Ordered by the logarithm the steps are all equal, because the logarithm of q^k is k times the logarithm of q.";
+  // classes of the first 512 odd powers, against the exact share of the district
+  const share = new Map();
+  for (const R of ALL) if (R.district === a) share.set(R.klass, (share.get(R.klass) || 0) + 2 ** (a + 1 - R.e));
+  const M64 = 1n << 64n, count = new Map(); let late = 0;
+  const q2 = q * q % M64; let x = q % M64;
+  for (let i = 0; i < 512; i++) {
+    let y = x, e = 0, s = 0, p3 = 1n, done = false;
+    while (e < 60) { if (y & 1n) { y = (3n * y + 1n) >> 1n; s++; p3 *= 3n; } else { y >>= 1n; } e++; if (p3 < (1n << B(e))) { done = true; break; } }
+    if (done) count.set(e + s, (count.get(e + s) || 0) + 1); else late++;
+    x = x * q2 % M64;
+  }
+  const keys = [...share.keys()].sort((p, r) => p - r).filter(k => share.get(k) * 512 >= 1).slice(0, 12);
+  const mk = (cells, th) => { const tr = document.createElement("tr"); cells.forEach((c, i) => { const el = document.createElement(th ? "th" : "td"); if (c instanceof Node) el.append(c); else el.textContent = c; if (i && i < 3) el.className = "num"; tr.append(el); }); return tr; };
+  tb.append(mk(["class", "exact share × 512", "counted", ""], true));
+  let shown = 0;
+  for (const k of keys) { const ex = share.get(k) * 512, got = count.get(k) || 0; shown += got; const bar = document.createElement("span"); bar.className = "bar"; bar.style.width = Math.max(1, Math.round(got / 512 * 220)) + "px"; tb.append(mk([String(k), String(+ex.toFixed(2)), String(got), bar])); }
+  tb.append(mk(["other classes", "", String(512 - shown), ""]));
+  $("powcap").textContent = "The exact share is the share of the district that the roads of that class cover. It depends on q only through its district. The count equals it exactly for roads with at most " + (a + 10) + " halvings; narrower roads need more than 512 powers to even out." + (late ? " " + late + " of the powers need more than 60 halvings and are counted under other classes." : "");
+}
+
+// ---------- multiplying ----------
+function multiply() {
+  const a = parseOdd($("ma").value, $("merr")); if (a === null) return;
+  const b = parseOdd($("mb").value, $("merr")); if (b === null) return;
+  const D = 16, mask = (1n << B(D)) - 1n, tb = $("mtable"); tb.replaceChildren();
+  const mk = (cells, th) => { const tr = document.createElement("tr"); cells.forEach((c, i) => { const el = document.createElement(th ? "th" : "td"); el.textContent = c; if (i) el.className = "num"; tr.append(el); }); return tr; };
+  tb.append(mk(["", "number", "sign", "λ mod 2¹⁶", "district", "class"], true));
+  const rows = [["first", a], ["second", b], ["product", a * b]].map(([name, n]) => { const lg = log5(n, D), ad = address(n); tb.append(mk([name, fmt(n), lg.sign === 1 ? "+" : "−", String(lg.lam), String(ad.district), String(ad.klass)])); return { lg, ad }; });
+  const sum = (rows[0].lg.lam + rows[1].lg.lam) & mask, ok = sum === rows[2].lg.lam && rows[0].lg.sign * rows[1].lg.sign === rows[2].lg.sign;
+  let rule;
+  const sa = rows[0].lg.sign, sb = rows[1].lg.sign;
+  if (sa === sb) rule = "Both factors are on the same sheet (both 1 mod 4, or both 3 mod 4), so the product is 1 mod 4 and has class 3 whatever the factors' classes are.";
+  else { const p = sa === -1 ? a : b, q = sa === -1 ? b : a, va = v2(p + 1n), vb = v2(q - 1n);
+    rule = "One factor is 3 mod 4 and the other is 1 mod 4. 2 divides " + fmt(p) + " + 1 exactly " + va + " time" + (va > 1 ? "s" : "") + " and " + fmt(q) + " − 1 exactly " + vb + " time" + (vb > 1 ? "s" : "") + ". "
+      + (va !== vb ? "These differ, so the district of the product is the smaller one, " + Math.min(va, vb) + "." : "These are equal, so the district of the product is larger than " + va + ": it is " + rows[2].ad.district + "."); }
+  $("mcap").textContent = "λ adds: " + rows[0].lg.lam + " + " + rows[1].lg.lam + " = " + sum + " mod 2¹⁶" + (ok ? ", which is the λ of the product. " : " (mismatch). ") + rule;
+}
+
+// ---------- wiring ----------
+for (const v of ["27", "311", "703", "104723", "311291", "5348744187"]) { const b = document.createElement("button"); b.type = "button"; b.textContent = v; b.addEventListener("click", () => { $("num").value = v; lookup(); }); $("quick").append(b); }
+$("go").addEventListener("click", lookup);
+$("num").addEventListener("keydown", e => { if (e.key === "Enter") lookup(); });
+$("mgo").addEventListener("click", multiply);
+for (const id of ["ma", "mb"]) $(id).addEventListener("keydown", e => { if (e.key === "Enter") multiply(); });
+for (const id of ["smax", "order"]) $(id).addEventListener("change", setupGrid);
+$("mark3").addEventListener("change", drawGrid);
+const cv = $("grid");
+cv.addEventListener("mousemove", showTip);
+cv.addEventListener("mouseleave", () => { $("tip").style.display = "none"; });
+cv.addEventListener("click", ev => { const c = cellAt(ev); if (!c) return; const R = roads[c.j], n = R.r + 2 ** R.e * c.t; if (n >= 3) { $("num").value = String(n); lookup(); showTip(ev); } });
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawGrid, 120); });
+new MutationObserver(drawGrid).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawGrid);
+
+const _sel0 = address(311n); sel = _sel0;
+setupGrid(); lookup(); multiply();
+</script>
+</body>
+</html>

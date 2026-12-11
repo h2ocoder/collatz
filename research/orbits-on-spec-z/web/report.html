@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orbits on Spec Z</title>
-<meta name="claude:search" content="Research report on whether the picture of the integers as a shape whose points are the primes (Spec Z, shtukas) is of use for Collatz orbits and dropping classes. A single reading column with a short answer, seven findings with figures and tables, a scored list of the original hunches, corrections, and open questions. Also covers the function-field 3x+1 map, Chebyshev's bias across dropping classes, the abc conjecture on one Collatz step, Pythagorean triples built from stopping points, and the dropping classes of prime powers.">
+<meta name="claude:search" content="Research report on whether the picture of the integers as a shape whose points are the primes (Spec Z, shtukas) is of use for Collatz orbits and dropping classes. A single reading column with a short answer, twelve findings with figures and tables, a scored list of the original hunches and the later questions, corrections, and open questions. Also covers the function-field 3x+1 map, Chebyshev's bias across dropping classes, the abc conjecture on one Collatz step, Pythagorean triples and stopping circles built from stopping points, the dropping classes of prime powers, two integers with the same dropping time and destination, addresses of odd numbers (district, road, house), the 2-adic logarithm, what adding 1 does to it, Dirichlet characters and the Euler product, and why almost every power of an odd number drops.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one column to read top to bottom: the answer, the seven findings with their figures, the prompt scored, then housekeeping. Same system as the earlier thread reports. */
+/* Layout: one column to read top to bottom: the answer, the twelve findings with their figures, the prompt scored, then housekeeping. Same system as the earlier thread reports. */
 :root {
   --bg: #f6f8fa; --surface: #ffffff; --ink: #14181d; --ink2: #5a6572; --line: #e2e6eb; --axis: #c2c8cf;
   --accent: #257de0; --hot: #f47230; --wash: #eaf2fd; --paper: #ffffff; --paperink: #5a6572;
@@ -37,6 +37,7 @@ li { margin-bottom: 6px; }
 a { color: var(--accent); }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 code { font-family: var(--mono); font-size: 0.86em; }
+.mono { font-family: var(--mono); font-size: 0.9rem; overflow-wrap: anywhere; }
 .lede { color: var(--ink2); margin-bottom: 18px; }
 .answer { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; margin: 0 0 14px; }
 .answer p:last-child { margin-bottom: 0; }
@@ -73,11 +74,13 @@ td.k { font-weight: 600; white-space: nowrap; }
   <p class="lede">Report, 10 December 2026. Your prompt: Spec Z and absolute shtukas, orbits as a traversal of that shape, the neural nets and their "higher dimension", and Alpöge's announcement.</p>
   <p class="lede">No second agent has reviewed this thread. The account of the announcement comes from press coverage and two arXiv audits; I could not open the post or alpo.ge.</p>
   <p class="lede">Finding 6 was added on 11 December, after reading your 2023 and 2024 papers. Finding 7, on prime powers, was added the same day.</p>
+  <p class="lede">Findings 8 to 12 were added on 11 December as well: 8, 9 and 11 after you asked me to take over the open questions, 10 after your picture of roads and houses, and 12 after your three suggestions about the stopping circles, the + 1 and the zeta function.</p>
 
   <div class="answer">
     <p><strong>There is a shape under the orbits, and it is small.</strong> Of all the points of Spec Z, the Collatz map touches three: 2, 3 and the point at infinity, which is ordinary size. A dropping word is one motion seen in three places at once. In a tree at 2 it reads bits, in a tree at 3 it fixes the landing residue, and in a half-plane at infinity it shrinks the number. Every other prime is a spectator.</p>
     <p><strong>A shtuka-like object helps only if it handles the point at infinity.</strong> Shtukas exist over polynomials. There the 3x+1 problem is a two-line lemma, because polynomials add without carries. The integer problem is hard because of carries and size, and both live at infinity. Alpöge's definition is not published, so it cannot be tested yet.</p>
-    <p>One small result is new as far as I know. Within a dropping class, no two words land on the same residue mod 3<sup>s</sup>. It is proved for up to 15 odd steps and open beyond.</p>
+    <p>One small result is new as far as I know. Within a dropping class, no two words land on the same residue mod 3<sup>s</sup>, as long as the class has at most 21 odd steps. From 22 odd steps on they do. The smallest example is the pair 311291 and 311295, which first drop after the same number of steps to the same number (finding 8).</p>
+    <p><strong>Your later questions.</strong> The classes are exact addresses for the odd numbers, and factoring a number gives its address by addition (finding 10). Almost every power of an odd number drops, with exact shares (finding 12). Neither gives a proof, and the reason is the same both times: every tool here sees residue classes, and the conjecture is about single numbers.</p>
   </div>
 
   <h2>What was found</h2>
@@ -98,7 +101,7 @@ td.k { font-weight: 600; white-space: nowrap; }
   </div>
 
   <div class="finding">
-    <span class="chip">Known geometry, new reading</span><span class="chip good">One lemma proved here</span><span class="chip warn">Open beyond 15 odd steps</span>
+    <span class="chip">Known geometry, new reading</span><span class="chip good">One lemma proved here</span><span class="chip good">Settled in finding 8</span>
     <h3>2. A dropping class is one object seen from three points</h3>
     <p>A parity word with e steps, s of them odd, is the map T(x) = (3<sup>s</sup>·x + c) / 2<sup>e</sup>. Its coefficients involve only the primes 2 and 3, so it acts on three spaces at once. The three structural facts the repo already had about a dropping class are its three shadows.</p>
     <div class="scroll"><table>
@@ -111,6 +114,7 @@ td.k { font-weight: 600; white-space: nowrap; }
     <p>The group behind this is standard: the maps x → ax + b with a = ±2<sup>i</sup>3<sup>j</sup> and b in Z[1/6]. I checked the three coordinates in exact integers on three members of each of the 81,119 dropping words with at most 15 odd steps. That is 243,357 cases with no failure.</p>
     <p><strong>The new part.</strong> At 2, the words of a class are different residue classes by construction. At 3, nothing forces their landing residues to differ. If landing residues were random, about 136 pairs of words would coincide at 15 odd steps and about 230 in all. None do.</p>
     <p>The proof is short. If two words of the same class land together, a quantity built from the positions of their odd steps must differ by a nonzero multiple of 4. Staying above the start keeps that difference below 3.89 for up to 15 odd steps. At 16 odd steps the bound is 4.22 and the argument stops. The measured spread is smaller (2.79 at 15 odd steps) and grows by about a quarter per odd step. If that rate continues, collisions stay impossible until about 20 odd steps. I do not know what happens after that.</p>
+    <p><strong>Added 11 December.</strong> Finding 8 settles it. There are no collisions up to 21 odd steps, and there are collisions in every class from 22 on.</p>
     <div class="fig"><img src="figs/s02_three_points.png" alt="Three panels. Left: the residue classes of dropping words in the 2-adic integers, one row per number of odd steps from 1 to 9, forming a nested Cantor-like pattern. Middle: the landing balls of the same words in the 3-adic integers. Right: the image of the point i under each word, clustered on a few heights between 0.5 and 1."></div>
     <p class="cap">One row per number of odd steps. Left: which bits a class reads. Middle: where it lands 3-adically. Right: where each word sends the point i; the height is the change of size.</p>
     <p><strong>Where a shtuka would attach.</strong> A parity word changes the lattice Z² at the primes 2 and 3 and nowhere else. A shtuka with two legs is a bundle changed at two points, plus a Frobenius that closes the loop. Collatz words have the two legs and no Frobenius. This is an analogy, and it is as far as it can honestly be pushed today.</p>
@@ -132,7 +136,7 @@ td.k { font-weight: 600; white-space: nowrap; }
     <p>Deleting the carries replaces 1.585 bits by 1 bit. Everything the repo has built on the irrationality of log₂3 goes with them: the stopping-time spectrum, the lattice paths, the comma comb. On a curve every size is a whole number of units, so there is no comma.</p>
     <div class="fig"><img src="figs/s03_delete_the_carries.png" alt="Four panels. Top left: the bits of the orbit of 27 over the integers, a long ragged triangle, beside the same start without carries, which ends after seven steps. Top right: size along both orbits; the integer orbit climbs to 12 bits before falling, the carry-free one only falls. Bottom left: number of dropping words by length for the integers, for the carry-free twins of 5 and 7 (the Catalan numbers), and for the twin of 3 (always 1). Bottom right: longest and average number of steps to reach 1 by degree for the twin of 3."></div>
     <p class="cap">Top: 27 with and without carries. Bottom left: the number of ways to drop. Bottom right: every polynomial reaches 1, in about twice its degree on average.</p>
-    <p><strong>Almost all is not all, even on a curve.</strong> The carry-free twins of 5x+1 and 7x+1 sit at the critical slope, and their dropping words are counted by the Catalan numbers. Individual orbits behave differently from the average. Among the 2047 starts of degree at most 10, the twin of 5 has 96 cycles, and 25% of starts are in no cycle after 4000 steps and are still climbing. The twin of 7 has 85 cycles and 6% unresolved. The twin of 3 is true because size cannot grow, and mixing plays no part in it.</p>
+    <p><strong>Almost all is not all, even on a curve.</strong> The carry-free twins of 5x+1 and 7x+1 sit at the critical slope, and their dropping words are counted by the Catalan numbers. Individual orbits behave differently from the average. Among the 2047 starts of degree at most 10, the twin of 5 has 96 cycles, and 25% of starts are in no cycle after 4000 steps and are still climbing. The twin of 7 has 85 cycles and 6% unresolved. The twin of 3 is true because size cannot grow, and mixing plays no part in it. Finding 11 follows the climbing orbits up.</p>
   </div>
 
   <div class="finding">
@@ -219,7 +223,7 @@ td.k { font-weight: 600; white-space: nowrap; }
         <tr><td class="k">x-intercept</td><td>c / 3<sup>s</sup></td><td>the quantity in the lemma of finding 2</td></tr>
         <tr><td class="k">Step along the line</td><td>(n, d) → (n + 2<sup>e</sup>, d + 3<sup>s</sup>)</td><td>the two legs, at 2 and at 3</td></tr>
       </tbody></table></div>
-    <p>In these coordinates the lemma of finding 2 reads: two lines of one class land on the same residue mod 3<sup>s</sup> only if their x-intercepts differ by a whole number, and up to 15 odd steps they never do. Five of the paper's six closing questions now have exact answers. The sixth, why every integer has a stopping point, is the conjecture.</p>
+    <p>In these coordinates the lemma of finding 2 reads: two lines of one class land on the same residue mod 3<sup>s</sup> only if their x-intercepts differ by a whole number, and up to 21 odd steps they never do (finding 8). Five of the paper's six closing questions now have exact answers. The sixth, why every integer has a stopping point, is the conjecture.</p>
     <div class="fig"><img src="figs/s06_the_two_papers.png" alt="Three panels. Left: stopping points for odd numbers up to 131 in the plane of d minus n against d; classes 3, 6 and 8 lie on straight lines. Middle: the same lines near the origin, with their crossings of the y-axis at 1, 5/7, 19/5 and 23/5 and of the x-axis at 1/3, 5/9, 19/27 and 23/27. Right: the imaginary part of the complex multiplier for odd n up to 20,000, settling on one horizontal level per class."></div>
     <p class="cap">Left: the plot of the 2023 paper. Middle: where its lines meet the axes. Right: the complex multiplier of the 2024 paper, one height per class.</p>
     <p><strong>The triangle keeps the coordinate at infinity.</strong> The triple (n² − d², 2nd, n² + d²) is the square of the Gaussian integer n + di. Its shape depends only on d/n, and d/n = 3<sup>s</sup>/2<sup>e</sup> + c/(2<sup>e</sup>·n) exactly. So the triangles of a class converge to one shape, the triple of the pair (2<sup>e</sup>, 3<sup>s</sup>): (7, 24, 25) for class 3, (175, 288, 337) for class 6, (295, 1728, 1753) for class 8. In each, hypotenuse minus even leg is (2<sup>e</sup> − 3<sup>s</sup>)².</p>
@@ -257,6 +261,68 @@ td.k { font-weight: 600; white-space: nowrap; }
     <p>None of this is a new pattern in prime powers, and all of it passes to 3x − 1 with p + 1 and p − 1 exchanged. One correction to an older note: <code>Primes and the Circuit</code> prints 21 where 3³ = 27 has dropping time 96, and where 11<sup>5</sup> has 44.</p>
   </div>
 
+  <div class="finding">
+    <span class="chip">Added 11 December</span><span class="chip good">Proved to 20 odd steps, searched to 30</span><span class="chip">Not found in print</span>
+    <h3>8. Two numbers with one drop</h3>
+    <p>Finding 2 left a question open: can two words of one class land on the same residue mod 3<sup>s</sup>? They can, from 22 odd steps on. In plain numbers, a collision is two different integers with the same dropping time and the same destination. The smallest are</p>
+    <p class="mono">311291 and 311295: both first drop after 109 steps, to 230812.</p>
+    <p>In the first class that has any (dropping time 57) the smallest are 5348744187 and 5348744191, which both drop to 4885056415. The two numbers of a pair are 4 apart, and their orbits meet before either has dropped. The 4 is the distance between −1 and −5, the two smallest negative cycles.</p>
+    <p>The argument of finding 2 was pushed to 20 odd steps. An exhaustive search over the words finds no collision at 21 odd steps and five at 22, and collisions in every class up to 30, about as many as chance predicts. All numbers below 2<sup>33</sup> were scanned as a check. One literature search did not find such pairs in print, which is weak evidence that they are new.</p>
+    <div class="fig"><img src="figs/s08_collisions_at_3.png" alt="Three panels. Left: the largest gap in the quantity Θ between two words of a class, against the number of odd steps; it rises steadily and passes 4, the gap a collision needs, at 21 odd steps; the first collision is marked at 22. Middle: the distribution of Θ over the class with dropping time 57, one hump between 1 and 5.4, with the five colliding pairs at its two ends, exactly 4 apart. Right: colliding pairs found for 22 to 30 odd steps, rising from 5 to about 700,000, beside the number expected by chance for 22 to 24.">
+      <p class="cap">Left: when a collision becomes possible. Middle: where the first five sit. Right: how many there are.</p></div>
+  </div>
+
+  <div class="finding">
+    <span class="chip">Added 11 December</span><span class="chip good">Proved here</span><span class="chip">Rate measured</span>
+    <h3>9. The powers of a number determine the number</h3>
+    <p>Finding 7 showed that the set of classes met by p, p³, p⁵, … depends on p only through the power of 2 in p + 1. The order in which they are met says everything. For numbers that are 3 mod 4, the sequence of dropping times of q, q³, q⁵, … determines q.</p>
+    <p>The sequence reads q from its last binary digit upwards. A few powers fix the low digits, and each further digit costs a little more. The first 430 terms tell apart all 4,194,304 numbers that are 3 mod 4 below 2<sup>24</sup>. For a number that is 1 mod 4 every power drops in 3 steps, and the sequence says nothing.</p>
+    <div class="fig"><img src="figs/s09_powers_determine_the_prime.png" alt="Three panels. Left: the number of odd powers needed to tell apart all integers that are 3 mod 4 below 2 to the B, rising from 4 at B = 6 to 430 at B = 24, with slightly fewer needed for primes only. Middle: the number of powers needed to notice a change in binary digit m of q, for 4,000 random q; the median rises from 1 to about 100 at m = 50 and follows one over the share of numbers not yet dropped after m steps. Right: candidates below 2 to the 24 that match the dropping times of the powers of the prime 104723, falling from a million to one after 32 dropping times.">
+      <p class="cap">Left: how many powers are needed. Middle: deeper digits cost more. Right: one prime recovered from its dropping times.</p></div>
+  </div>
+
+  <div class="finding">
+    <span class="chip">Added 11 December</span><span class="chip">Known, and partly in the repo already</span><span class="chip good">Verified again</span><span class="chip warn">Not a proof</span>
+    <h3>10. Roads and houses: the classes are addresses</h3>
+    <p>After finding 7 you proposed that the classes are addresses: each road a polynomial for a residue class, the primes living at ordered addresses on the roads. The picture is exact.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Level</th><th>What it is</th><th>Paper 2</th></tr></thead>
+      <tbody>
+        <tr><td class="k">district</td><td>the power of 2 in n + 1, which is the number of odd steps the orbit opens with</td><td>new level</td></tr>
+        <tr><td class="k">road</td><td>the residue class of the dropping word, a linear polynomial r + 2<sup>e</sup>·t</td><td>time and offset</td></tr>
+        <tr><td class="k">house</td><td>the number t on that road</td><td>page</td></tr>
+      </tbody></table></div>
+    <p>The drop sends house t of a road to house t of a second road, d + 3<sup>s</sup>·t. Every road has infinitely many primes, in order of house number (Dirichlet). Among the first 200 houses a road of width 2<sup>4</sup> has 57 primes and roads of width 2<sup>15</sup> have 27 on average, as the prime number theorem predicts.</p>
+    <p><strong>Factoring gives the address by addition.</strong> Every odd number is ±5<sup>λ</sup> for one sign and one 2-adic exponent λ. Multiplying adds the exponents, and the district is 2 plus the number of times 2 divides λ. So the road of a product can be written down from its prime factors without running the orbit. The classes of the factors are not enough: over 75,320 products of two primes they give 0.00 of the 3.45 bits there are to know about the product's class. The repo's September note on factorisation had the addition law already.</p>
+    <p><strong>Why no constructive proof follows.</strong> Every statement on the map is about roads. Every road drops by definition. A number that never dropped would be on no road. Such addresses exist: −1, −5 and −17 are on no road. The factorisation of p + 1 gives the opening run of odd steps for free, 2<sup>a</sup>·m → 3<sup>a</sup>·m, and then the same question has to be asked about 3<sup>a</sup>·m − 1.</p>
+    <p>The interactive map is a separate page: <a href="https://claude.ai/artifact/3kVnJ2zhB1WoZPhAwsqonp">Roads and houses</a>. Type a number to see its address, its road with the prime houses, the route of its powers, the gear of its + 1 and its stopping circle.</p>
+    <div class="fig"><img src="figs/s10_addresses.png" alt="Four panels. (a) A street grid: 141 roads as columns grouped by district, house numbers 0 to 100 as rows, prime houses in blue, multiples of 3 in grey. (b) The route of the odd powers of 3 through the 32 blocks of district 2, drawn on a circle: ordered by logarithm it is a regular polygon, ordered by binary digits a tangle. (c) The logarithm of the result against the logarithm of n to 10 digits: multiplying by 3 gives straight parallel lines, passing to the odd part of n + 1 gives a scatter. (d) Bars: bits known about the class of a product from the classes of its factors, 0.00, from their districts, 0.44, and from their logarithms, 3.45, which is all there is.">
+      <p class="cap">(a) Primes at their addresses. (b) The route of the powers of 3. (c) At a coarse scale multiplying by 3 slides the logarithm and adding 1 scatters it; finding 12 looks closer. (d) What the factors tell about a product.</p></div>
+  </div>
+
+  <div class="finding">
+    <span class="chip">Added 11 December</span><span class="chip">Known since 1987 for the twin of 5</span><span class="chip good">A family proved here</span><span class="chip warn">Twin of 7 open</span>
+    <h3>11. Without carries, some orbits climb for ever</h3>
+    <p>Finding 3 saw orbits of the carry-free twins of 5x+1 and 7x+1 that kept climbing and asked whether they diverge. For the twin of 5 they do. One divergent orbit was proved by Matthews and Leigh in 1987, which finding 3 did not know. The note gives its own proof and an explicit family: for each b ≥ 1 there is a start whose degree gains 4<sup>b</sup> − 1 in every 4<sup>b</sup> + 1 steps. The slopes are 3/5, 15/17, 63/65. Each was checked step by step, up to degree 32,640.</p>
+    <p>The twin of 7 has a cycle of length exactly 2<sup>j+1</sup> for every j ≥ 1. The first is the 8-cycle found by Nichols in 2018. One start, x<sup>6</sup> + x<sup>2</sup> + x + 1, has reached degree 59,810 after 300,000 steps without repeating, climbing about one degree in five steps. Whether it diverges is open here and in the papers I could read.</p>
+    <p>In both twins the opening run of odd steps is the length over which f agrees with one fixed power series, 1/(x + q). That is the polynomial form of the district of finding 10.</p>
+    <div class="fig"><img src="figs/s11_carry_free_twins.png" alt="Three panels. (a) Degree against steps for two climbing orbits: the twin of 5 from x cubed plus 1 rises in a staircase along a line of slope 3/5 to degree 24,576, and the twin of 7 from x to the 6 plus x squared plus x plus 1 rises more slowly to about 8,000 after 40,000 steps. (b) For the twin of 7 the ratio of degree to steps settles at one fifth over 300,000 steps. (c) Stacked bars for all starts of degree at most 12: for the twin of 5, 74.1% end in a cycle, 7.5% join the proved climbing orbit and 18.3% do neither within 20,000 steps; for the twin of 7, 95.4% end in a cycle and 4.6% are unresolved.">
+      <p class="cap">(a) Two climbing orbits, one proved and one open. (b) The open one climbs at a steady rate. (c) What the small starts do.</p></div>
+  </div>
+
+  <div class="finding">
+    <span class="chip">Added 11 December</span><span class="chip good">One theorem proved here</span><span class="chip">Known: characters, Euler product</span><span class="chip warn">The bridge to zeta is an analogy</span>
+    <h3>12. Two circles and a gear</h3>
+    <p>After finding 10 you made three suggestions: look at the equations of the stopping circles of your 2023 paper for the primes; perhaps adding 1 is a rotation of the circle diagram and not a shuffle; perhaps the route of the powers is related to the imaginary term of the zeta function. You also said that finding 7 might lead towards a proof.</p>
+    <p><strong>The stopping circles.</strong> The stopping circle of n is one fixed circle multiplied by the Gaussian integer z = (d − n) + d·i, where d is the destination. Every stopping circle of n passes through 0 and (−n/2, n/2). So after dividing by n all stopping circles pass through the same two points, and the class decides which circle it is. For a prime, |z|² is a product of primes that are 1 mod 4, and z² is a primitive Pythagorean triple: 5 gives (15, 8, 17), the triple in your §7. The same is true for any n that shares no factor with its destination, so the circles do not tell primes from composites. Checked for all odd n below 200,000.</p>
+    <p><strong>The + 1.</strong> "Shuffle" was too crude, and your guess is half right. Take a fine arc of the circle diagram and cut it into 32 blocks. Passing from n to the odd part of n + 1 sends block i to block u·i plus a constant, where u = n/m and n + 1 = 2<sup>a</sup>·m. That is a turn and a change of gear, and the arc it lands on is 2<sup>a</sup> times longer. It is a pure turn only when u is 1. There were 7,904 cases and no failure.</p>
+    <p>There is a second circle, where a number is placed by its leading digits instead of its last ones. Seen from there the same fraction n/(n + 1) is almost 1, and adding 1 is a rotation to within 1/n. Along the whole orbit of 27 all the + 1 together add 0.26 of a turn. The repo had this half already, in base 6, in the note <code>Log-6 Rotation Duality</code>.</p>
+    <p><strong>The zeta function.</strong> A Dirichlet character with conductor a power of 2 winds the first circle round the unit circle. The imaginary part of s winds the second. The Euler factor of a prime is the sum over the route of its powers, each turned by the same angle. The even filling of finding 7 is the orthogonality of those characters. So your reading is correct, and it is classical: Tate's thesis of 1950 treats the two kinds of turning as one object. It does not connect the zeros of zeta to Collatz orbits.</p>
+    <p><strong>Towards a proof.</strong> Finding 7 does give a theorem. For every odd q, almost every power of q drops, and among the odd exponents the share for which q<sup>k</sup> has not dropped after e steps is exactly the share of the district. All 32,768 odd powers of 3 below 3<sup>65536</sup> drop; the longest takes 183 steps. The theorem does not give every power. Its count reaches only the last log₂ k binary digits of q<sup>k</sup>, and 1,386 of those 32,768 powers needed more. And the same theorem is true for 3x − 1, where 5 and 17 never drop. What is missing is control of the digits of q<sup>k</sup> between its two ends, which is where the two rotations meet. That is the territory of Furstenberg's ×2 ×3 problem.</p>
+    <div class="fig"><img src="figs/s12_turning.png" alt="Six panels. (a) The stopping circles of 5, 9, 13 up to 33 on the road 1 + 4t, all through the origin, with centres in equal steps and second common points on the line y = −x. (b) The circles of the odd powers of 3, each divided by its power: six circles through 0 and the point (−½, ½), carrying 128, 64, 16, 16, 6 and 5 of the first 256 powers. (c) What adding 1 does to 32 neighbouring blocks: a ring for gear 1, and stars for gears 7 and 11. (d) The size of 1/(n + 1) for n up to 131: below 0.3 and falling when measured at infinity, between 4 and 128 when measured at 2. (e) The extra turn from all the + 1 along the orbit of 27, rising to 0.262 of a turn over 41 odd steps, most of it at the end. (f) The terms of the Euler factor at 3 for one character spiralling into zero, and their running sum settling.">
+      <p class="cap">(a), (b) The stopping circles. (c), (d), (e) The + 1 at the two circles. (f) The route of the powers of 3 inside an L-function.</p></div>
+  </div>
+
   <h2>Your prompt, scored</h2>
   <div class="scroll"><table>
     <thead><tr><th>You said</th><th>What holds up</th></tr></thead>
@@ -268,32 +334,51 @@ td.k { font-weight: 600; white-space: nowrap; }
       <tr><td class="q">"Could there be any use for this type of object underlying the orbits and dropping classes?"</td><td>As a frame, yes: the three-point picture organises what the repo already knew and produced one new lemma. As a tool against the conjecture, only if the object handles the point at infinity, and nothing public shows that.</td></tr>
     </tbody></table></div>
 
+  <h2>Your later questions, scored</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>You said</th><th>What holds up</th></tr></thead>
+    <tbody>
+      <tr><td class="q">"the Pythagorean triples have some relation to polynomials, so perhaps there is something related to the shtuka"</td><td>A shadow, yes. The 2023 plot of stopping points is the sharper one: each dropping word is a line in it. The triangle keeps only the ratio d/n. Finding 6.</td></tr>
+      <tr><td class="q">"3<sup>s</sup>/2<sup>e</sup> + c/(2<sup>e</sup>·n). Is this known?"</td><td>Yes. It is the affine form of a parity word, in Terras 1976 and Lagarias 1985.</td></tr>
+      <tr><td class="q">"these are kind of like addresses for the primes … roads and houses"</td><td>Exact. District, road, house. Finding 10 and the interactive map.</td></tr>
+      <tr><td class="q">"couldn't we build some kind of constructive proof then just from the theory of arithmetic?"</td><td>The address is constructive. The proof is not there: the map shows roads, and a number that never dropped would be on no road. Finding 10.</td></tr>
+      <tr><td class="q">"maybe it's a rotating of the points of the circle diagrams"</td><td>Half right. At infinity adding 1 is a rotation to within 1/n. At 2 it is a turn with a change of gear. Finding 12.</td></tr>
+      <tr><td class="q">"perhaps this is related to the imaginary term in the Riemann zeta function … a bridge between the algebraic and analytic"</td><td>Right, and classical. The imaginary term and a 2-power character are two frequencies of the same kind. The Euler factor is the route of the powers. Finding 12.</td></tr>
+      <tr><td class="q">"S7 is going to perhaps lead us in the direction of a proof"</td><td>It leads to a theorem about almost every power. It cannot reach every power without something that tells + 1 from − 1. Finding 12.</td></tr>
+    </tbody></table></div>
+
   <h2>What this does not show</h2>
   <p>Nothing here bears on whether every orbit reaches 1. Findings 1, 2, 4 and 5 hold word for word for 3x − 1, which has extra cycles. Finding 3 cannot see the sign at all: over F₂, +1 and −1 are the same, so the carry-free twin of 3x+1 is also the twin of 3x − 1. The sign, like the growth, is carried by the carries.</p>
+  <p>Findings 7 to 10 and 12 pass to 3x − 1 as well. Finding 12 states this in its sharpest form: "almost every power drops" is a theorem for 3x − 1 too, and there 5<sup>1</sup> and 17<sup>1</sup> are exceptions.</p>
 
   <h2>Things I got wrong on the way</h2>
   <ul>
     <li>My first explanation for the missing 3-adic collisions was that the constant c of a word is usually smaller than 3<sup>s</sup>. The data showed that nearly all are larger. The real reason is the multiple-of-4 lemma in finding 2.</li>
     <li>A plain chi-square test flagged the residues mod 7 of orbit terms as uneven (31.4 on 6 degrees of freedom). Successive terms of one orbit are correlated, so the test was invalid. With errors taken from the scatter between the 240 orbits, nothing stands out.</li>
     <li>My first formula for the evenness of primes across classes was wrong. The corrected one is the prediction shown in finding 4.</li>
+    <li>Finding 2 guessed that collisions stay impossible "until about 20 odd steps" and stopped. They start at 22 (finding 8).</li>
+    <li>Finding 3 presented the climbing orbits of the twin of 5 as an observation. Divergence there was proved in 1987. Its note also said the orbits climb "almost one degree per step"; the slopes are 3/5, 15/17, 63/65 (finding 11).</li>
+    <li>Finding 10 said that adding 1 is a shuffle of the circle diagram. You suggested a rotation. On a fine scale it is a turn with a change of gear (finding 12). The figure and the map have been corrected.</li>
     <li>A figure title said class 3 is always behind. It is known to take the lead briefly, and under the same hypotheses it trails for 99.59% of all x in logarithmic measure. The title now says it runs behind.</li>
   </ul>
 
   <h2>Where everything is</h2>
-  <p>Folder <code>research/orbits-on-spec-z/</code>: eight notes starting at <code>00 Index.md</code>, seven scripts and a shared library in <code>scripts/</code>, numbers and figures in <code>results/</code>, and this page in <code>web/</code>.</p>
-  <p><strong>How far to trust it.</strong> Every number on this page is written by one of the seven scripts, and each note says how to rerun it. Unlike the two earlier threads, this one has had no independent review. Citations marked "from memory" in the notes were not checked against the source. The account of the announcement rests on press coverage, the abstracts of two arXiv audits and the first pages of one.</p>
+  <p>Folder <code>research/orbits-on-spec-z/</code>: thirteen notes starting at <code>00 Index.md</code>, twelve scripts and a shared library in <code>scripts/</code>, numbers and figures in <code>results/</code>, and this page in <code>web/</code>, beside the interactive map <a href="https://claude.ai/artifact/3kVnJ2zhB1WoZPhAwsqonp">Roads and houses</a>.</p>
+  <p><strong>How far to trust it.</strong> Every number on this page is written by one of the twelve scripts, and each note says how to rerun it. Unlike the two earlier threads, this one has had no independent review. Citations marked "from memory" in the notes were not checked against the source. The account of the announcement rests on press coverage, the abstracts of two arXiv audits and the first pages of one.</p>
   <p><strong>On GitHub.</strong> The branch <code>claude/festive-turing-p5ur9r</code> is pushed. No pull request is open.</p>
 
   <h2>Open questions</h2>
   <ul>
-    <li>Does a dropping class stay one-to-one in the 3-adic tree beyond 15 odd steps? Either a collision exists further out or a sharper argument is needed.</li>
+    <li>Closed by finding 8: a dropping class stays one-to-one in the 3-adic tree up to 21 odd steps and not beyond.</li>
+    <li>Closed by finding 9: the order of the classes of q, q³, q⁵, … determines q.</li>
     <li>If a model is given n mod 2<sup>a</sup>, n mod 3<sup>b</sup> and log n as separate inputs, which does it read where? Finding 2 predicts that the class is read from the first alone and the landing residue is written to the second.</li>
-    <li>Are the climbing orbits of the carry-free twins of 5 and 7 truly divergent, and is that in the literature? Divergence is proved for one other multiplier (Matthews and Leigh, 1987).</li>
-    <li>What does the order of the classes of p, p³, p⁵, … say about p? The set of classes met determines only the power of 2 in p + 1.</li>
+    <li>Does the carry-free twin of 7 have a divergent orbit? The twin of 5 does (finding 11).</li>
+    <li>Does every power of 3 drop? The theorem of finding 12 covers a share that tends to 1. Progress would be to show that the last C·log₂ K binary digits of q<sup>k</sup>, for k below K, are spread evenly for some C larger than 1.</li>
+    <li>Are pairs like 311291 and 311295 in print? One search found nothing.</li>
     <li>When Alpöge's definition is published, the five questions in finding 5.</li>
   </ul>
 
-  <p class="foot">Labels used in the notes: Known, Proved here, Verified, Conjecture, Analogy, Dead end. Mathematical sources: Terras 1976; Lagarias 1985; Tao 2022; Hicks, Mullen, Yucas and Zavislak 2008; Matthews and Leigh 1987; Rubinstein and Sarnak 1994; Serre, <em>Trees</em>; Scholze and Weinstein, <em>Berkeley Lectures on p-adic Geometry</em>; OEIS A100982. On the announcement: <a href="https://arxiv.org/abs/2611.37492">Schiller's audit</a>, <a href="https://arxiv.org/abs/2612.00887">Askianakis</a>, <a href="https://www.scientificamerican.com/article/anthropic-employee-claims-to-have-toppled-several-of-maths-most-famous-problems/">Scientific American</a>, <a href="https://officechai.com/ai/these-are-the-8-new-mathematical-results-anthropics-levent-alpoge-says-he-has-proved-with-claude-explained/">OfficeChai on the results</a>, <a href="https://officechai.com/ai/after-riemann-hypothesis-proof-anthropics-levent-alpoge-says-he-has-used-claude-to-prove-the-abc-conjecture-vojta-and-effective-mordell/">OfficeChai on the post</a>, <a href="https://the-decoder.com/anthropic-bans-cryptanalysis-with-claude-as-its-own-mathematician-claims-breakthroughs-in-number-theory/">The Decoder</a>, <a href="https://vibemathlab.com/news/levent-alpoge-abc-conjecture-vojta-zilber-pink-claude-claim-2026-12">Vibe Math Lab</a>, <a href="https://i10x.ai/news/abc-conjecture-proof-claim-claude-levent-alpoge-what-is-out">i10x</a>.</p>
+  <p class="foot">Labels used in the notes: Known, Proved here, Verified, Conjecture, Analogy, Dead end. Mathematical sources: Terras 1976; Lagarias 1985; Tao 2022; Hicks, Mullen, Yucas and Zavislak 2008; Matthews and Leigh 1987; Nichols 2018; Tate 1950; Furstenberg 1967; Blomer and Milićević 2015; Rubinstein and Sarnak 1994; Serre, <em>Trees</em>; Scholze and Weinstein, <em>Berkeley Lectures on p-adic Geometry</em>; OEIS A100982. On the announcement: <a href="https://arxiv.org/abs/2611.37492">Schiller's audit</a>, <a href="https://arxiv.org/abs/2612.00887">Askianakis</a>, <a href="https://www.scientificamerican.com/article/anthropic-employee-claims-to-have-toppled-several-of-maths-most-famous-problems/">Scientific American</a>, <a href="https://officechai.com/ai/these-are-the-8-new-mathematical-results-anthropics-levent-alpoge-says-he-has-proved-with-claude-explained/">OfficeChai on the results</a>, <a href="https://officechai.com/ai/after-riemann-hypothesis-proof-anthropics-levent-alpoge-says-he-has-used-claude-to-prove-the-abc-conjecture-vojta-and-effective-mordell/">OfficeChai on the post</a>, <a href="https://the-decoder.com/anthropic-bans-cryptanalysis-with-claude-as-its-own-mathematician-claims-breakthroughs-in-number-theory/">The Decoder</a>, <a href="https://vibemathlab.com/news/levent-alpoge-abc-conjecture-vojta-zilber-pink-claude-claim-2026-12">Vibe Math Lab</a>, <a href="https://i10x.ai/news/abc-conjecture-proof-claim-claude-levent-alpoge-what-is-out">i10x</a>.</p>
 </div>
 </body>
 </html>

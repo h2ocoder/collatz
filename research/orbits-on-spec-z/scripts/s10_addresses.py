@@ -500,7 +500,7 @@ def figure(roads, grid, res_d, scatter):
     ax.plot((lam_all - 1) // 2, (lam_all + l3) % (1 << 10), ".", ms=2.5, color=BLUE, label="n → 3n")
     ax.set_xlabel("logarithm of n (district 2, 10 digits)")
     ax.set_ylabel("logarithm of the result (10 digits)")
-    ax.set_title("(c) A slide and a shuffle", loc="left")
+    ax.set_title("(c) Coarse view: × 3 slides, + 1 scatters", loc="left")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, frameon=False, fontsize=9, markerscale=4)
 
     # (d) what the factors say about the product

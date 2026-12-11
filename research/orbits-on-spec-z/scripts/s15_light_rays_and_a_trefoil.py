@@ -18,6 +18,12 @@ B  The (2,3) winding in the orbits.  Write a loop in the two original letters
    whole-number loops, which of them are straight, and the knot each one makes
    when its word is drawn as a Lorenz braid.
 
+   Two short theorems on first drops.  In each class the road whose odd
+   steps come as late as the drop allows has the largest loop, and its odd
+   steps are at the places floor(i log2(3)).  A class has a straight road
+   exactly when s/e is a best approximation of log3(2) from below (a lower
+   convergent or intermediate fraction), and it is then that road.
+
 C  The spinor.  Euclid's two numbers (p, q) are a spinor and the triple
    (p^2 - q^2, 2pq, p^2 + q^2) is the light ray it squares to (Kocik 2007).
    For a drop n -> d the spinor is (n, d) and the class has the spinor
@@ -45,6 +51,7 @@ from __future__ import annotations
 
 import cmath
 import itertools
+from decimal import Decimal, getcontext
 import math
 import time
 from fractions import Fraction
@@ -365,6 +372,102 @@ def part_b():
     for r in straight_roads:
         print(f"     class {r['class']}: road {r['road']} mod {r['modulus']}, word {r['word']}, loop {r['loop']}")
     return res
+
+
+def lower_approximations(max_den: int):
+    """Lower convergents and lower intermediate fractions of log3(2), as (s, e)."""
+    getcontext().prec = 700
+    x = Decimal(2).ln() / Decimal(3).ln()
+    cf = []
+    for _ in range(40):
+        t = int(x)
+        cf.append(t)
+        x = 1 / (x - t)
+    out = []
+    p0, q0, p1, q1 = 1, 0, cf[0], 1          # convergents k-1 and k, starting at k = 0
+    out.append((p1, q1))                       # 0/1 is below
+    for k in range(1, len(cf)):
+        a = cf[k]
+        if k % 2 == 0:                         # even k: fractions on the lower side
+            for t in range(1, a + 1):
+                out.append((p0 + t * p1, q0 + t * q1))
+        p0, q0, p1, q1 = p1, q1, a * p1 + p0, a * q1 + q0
+        if q1 > 40 * max_den:
+            break
+    return [(sn, e) for sn, e in out if e <= max_den], cf[:12]
+
+
+def part_b2(s_max: int = 1000):
+    # the places of the odd steps of the tight road: P_i = floor((i - 1) log2(3)), exactly
+    places = []
+    for i in range(s_max + 1):
+        places.append((3 ** i).bit_length() - 1)          # floor(i log2 3)
+    # tight road of class s: odd steps at places[0..s-1], then one more even step
+    def tight_word(sn):
+        e = (3 ** sn).bit_length()
+        w = [0] * e
+        for i in range(sn):
+            w[places[i]] = 1
+        return tuple(w)
+
+    # (1) it is a dropping word and it has the largest loop of its class
+    by_class = {}
+    for w in slib.dropping_words(12):
+        if w[0] == 1:
+            by_class.setdefault(sum(w), []).append(w)
+    rows = []
+    for sn, words in sorted(by_class.items()):
+        tw = tight_word(sn)
+        assert tw in words
+        loops = {w: loop_of(w) for w in words}
+        assert max(loops.values()) == loops[tw] and sum(v == loops[tw] for v in loops.values()) == 1
+        e = len(tw)
+        frac = sn * LOG2_3 - (e - 1)
+        closed = sum(2.0 ** -((i * LOG2_3) % 1.0) for i in range(sn)) / (3 * (2 ** (1 - frac) - 1))
+        assert abs(closed / float(loops[tw]) - 1) < 1e-9
+        assert sn / 6 < loops[tw]
+        rows.append({"s": sn, "e": e, "class": e + sn, "roads": len(words), "largest_loop": str(loops[tw]),
+                     "largest_loop_float": float(loops[tw]), "road": slib.word_data(tw)["r"],
+                     "smallest_loop_float": float(min(loops.values()))})
+
+    # (2) straight roads: the tight road is straight iff ones(j) = ceil(j s / e) for all j < e
+    straight = []
+    c = 0
+    big = []
+    for sn in range(1, s_max + 1):
+        e = (3 ** sn).bit_length()
+        c = 3 * c + (1 << places[sn - 1])                 # c of the tight road of class sn
+        comma = (1 << e) - 3 ** sn
+        loop = Fraction(c, comma)
+        big.append((float(loop), sn, e))
+        ok = True
+        ones = 0
+        nxt = 0
+        for j in range(1, e):
+            if nxt < sn and places[nxt] < j:
+                ones += 1
+                nxt += 1
+            if ones != -((-j * sn) // e):
+                ok = False
+                break
+        if ok:
+            straight.append((sn, e))
+        if sn <= 40:                                       # cross-check with the direct test on the word
+            assert ok == is_balanced(th_word(tight_word(sn)))
+    predicted, cf = lower_approximations((3 ** s_max).bit_length())
+    predicted = [(sn, e) for sn, e in predicted if 1 <= sn <= s_max]
+    assert straight == predicted, (straight, predicted)
+    big.sort(reverse=True)
+    res = {"classes_checked_for_largest_loop": len(rows), "largest_loops": rows, "s_max": s_max,
+           "straight_roads_s_e": straight, "continued_fraction_of_log3_2": cf,
+           "largest_loops_up_to_s_max": [{"s": sn, "e": e, "loop": x} for x, sn, e in big[:8]]}
+    print(f"B2 the tight road has the largest loop of its class in all {len(rows)} classes with at most 12 odd steps")
+    print(f"   largest loops by class: {[round(r['largest_loop_float'], 2) for r in rows]}")
+    print(f"   straight roads for s <= {s_max}: {straight}")
+    print(f"   = lower convergents and intermediate fractions of log3(2) = {cf}")
+    print(f"   largest loops for s <= {s_max}: {[(sn, e, round(x, 1)) for x, sn, e in big[:6]]}")
+    return res
+
 
 
 # ------------------------------------------------------------- C: the spinor
@@ -943,10 +1046,12 @@ def main():
     t0 = time.time()
     res_a = part_a()
     res_b = part_b()
+    res_b2 = part_b2()
     res_c, speeds = part_c()
     res_d, hists, plot_rows = part_d(res_a)
     res_e = part_e()
-    slib.save_json("s15_light_rays_and_a_trefoil", {"A": res_a, "B": res_b, "C": res_c, "D": res_d, "E": res_e})
+    slib.save_json("s15_light_rays_and_a_trefoil", {"A": res_a, "B": res_b, "B2": res_b2, "C": res_c,
+                                                   "D": res_d, "E": res_e})
     figure(res_a, res_b, res_c, speeds, hists, plot_rows)
     print(f"total {time.time() - t0:.1f}s")
 

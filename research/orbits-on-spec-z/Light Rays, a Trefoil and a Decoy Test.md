@@ -11,7 +11,7 @@ created: 2026-12-11
 **Answer.**
 
 1. **The tweet.** Koide's relation is real, more than forty years old and unexplained: the measured masses give Q = 0.6666605 ± 0.0000068. The tweet's reasons for it do not hold up. A choice of units cannot change a ratio of masses. "Three modes 90° apart" is true of any three masses and forces nothing: Q = 2/3 says that one vector stands at 45° to a diagonal, and that is the whole relation. An exact 2/9 phase misses the measured muon mass by 442 of its measurement errors.
-2. **The (2, 3) winding is in the orbits.** Write a loop in the two original letters, T for "triple and add one" and H for "halve". The loop of −5 is T H T H H: two triplings and three halvings. It closes because 3² and 2³ differ by 1. On a doughnut it is the trefoil of the tweet's picture (panels (a) and (b)). The four whole-number loops that are forced are the four straight windings (0, 1), (1, 1), (1, 2) and (2, 3). The loop of −17 is a bent (7, 11).
+2. **The (2, 3) winding is in the orbits.** Write a loop in the two original letters, T for "triple and add one" and H for "halve". The loop of −5 is T H T H H: two triplings and three halvings. It closes because 3² and 2³ differ by 1. On a doughnut it is the trefoil of the tweet's picture (panels (a) and (b)). The four whole-number loops that are forced are the four straight windings (0, 1), (1, 1), (1, 2) and (2, 3). The loop of −17 is a bent (7, 11). Among first drops, a class has a straight road exactly when s/e is a best approximation of log₃2 from below: classes 3, 8, 13, 44, 75, 106 and on.
 3. **The two resonances are the primes 2 and 3.** A winding is a resonance between two frequencies, log 2 and log 3, and the loop x = c/(2^e − 3^s) has the resonance in its denominator. The two factorisations of S13 have a different exact description: multiplying by primes is sliding along one axis, and the Collatz words slide along other axes that share one end with it.
 4. **The spinor is in the 2023 and 2024 papers already.** Euclid's pair (p, q) is a spinor and the Pythagorean triple is the light ray it squares to (Kocik 2007). For a drop n → d the spinor is (n, d), the class has the spinor (2^e, 3^s), and the drop equation 2^e·d − 3^s·n = c is the area between the two. Each word moves light rays as a boost: its two fixed rays are infinity and its loop, and its speed is a Pythagorean ratio, 7/25 for class 3. No combination of steps is a rotation, so the map itself has no spin and no three perpendicular modes.
 5. **The tests find nothing in the orbits.** Koide's Q on 204,401 triples taken from the orbits shows nothing at 2/3. In a decoy test of expressions in 2, 3, π, log₂3 and the loop numbers against six measured constants, the only matches that are inside the measurements are Koide's own 2/3 and the phase near 2/9. Those belong to physics and use nothing of the orbits beyond the numbers 2 and 3. The same test flags 6π⁵ for the proton, which is wrong by a million measurement errors: beating the decoys is necessary and not enough.
@@ -65,7 +65,21 @@ To give a knot to a bent word a rule is needed. The rule used here is the Lorenz
 
 This is labelled **Analogy** for two reasons. The knot depends on the letters: in Terras's letters the same loop is 110 and its Lorenz knot is an unknot. And the Lorenz rule is borrowed. Ghys (2006) showed that the closed orbits of the modular flow, on a space that is the complement of a trefoil, are exactly the Lorenz knots, coded by two-letter words. The Collatz words are not elements of that modular group (section 5), so no theorem carries over.
 
-**First drops.** Of the 4,403 dropping words with at most 12 odd steps, three are straight.
+**First drops: the tight road and the straight roads — Proved here (short), Verified.** A word is a dropping word when the orbit stays above its start until the last step: among its first j steps there must be more than j·log₃2 odd ones, for every j below e. So the i-th odd step can come no later than place ⌊(i − 1)·log₂3⌋, counting places from 0. Those places are 0, 1, 3, 4, 6, 7, 9, 11, …
+
+*Theorem 1.* Put every odd step at its latest place. This "tight road" is a dropping word, and it has the largest loop of its class. With {·} for the fractional part and L = log₂3,
+
+    largest loop = ( Σ over i from 0 to s − 1 of 2^(−{i·L}) ) / ( 3·(2^(1 − {s·L}) − 1) ).
+
+*Proof.* c = Σ 3^(s−i)·2^(place of the i-th odd step), which grows with every place, and 2^e − 3^s is the same for the whole class. Dividing the latest places through by 3^s gives the formula. □
+
+Each term of the sum is between ½ and 1, so the largest loop of a class exceeds s/6, and it is large when 2^e is only just above 3^s. That is the resonance of section 3 with a number on it. Checked against all 4,403 dropping words with at most 12 odd steps: the largest loops of the twelve classes are 1, 0.71, 4.6, 1.81, 24.54, 3.68, 1.97, 8.18, 3.37, 22.94, 5.64 and 3.03, each on the tight road. Up to 1,000 odd steps the largest is 238,670, in the class with s = 971 and e = 1539.
+
+*Theorem 2.* A class has a straight road exactly when no fraction with a denominator below e lies from s/e up to log₃2. Those s/e are the lower convergents and lower intermediate fractions of log₃2 = [0; 1, 1, 1, 2, 2, 3, 1, 5, 2, 23, …]. The straight road is then the tight road, and it is the only one.
+
+*Proof.* Count in Terras's letters; a word is straight in the letters T and H exactly when it is straight in his (a standard fact about this substitution, checked here on the tight roads up to 40 odd steps). Of the e rotations of the straight necklace, one has ⌈j·s/e⌉ odd steps among its first j for every j, and that is the most any rotation has. Every other rotation has one fewer at some j, which is less than j·s/e and so less than j·log₃2: not a dropping word. The top rotation is a dropping word exactly when ⌈j·s/e⌉ > j·log₃2 for all j below e, that is, when no fraction m/j with j below e lies in [s/e, log₃2). In that case ⌈j·s/e⌉ = ⌈j·log₃2⌉, which is the tight road. □ The list then follows from the classical theorem on best approximations from one side.
+
+Up to 1,000 odd steps there are twelve such classes: (s, e) = (1, 2), (3, 5), (5, 8), (17, 27), (29, 46), (41, 65), (94, 149), (147, 233), (200, 317), (253, 401), (306, 485) and (971, 1539). The direct test with exact integers and the list from the continued fraction agree. The first three are in reach of the enumeration:
 
 | class | road | word | loop | 2^e − 3^s |
 |---|---|---|---|---|
@@ -73,7 +87,7 @@ This is labelled **Analogy** for two reasons. The knot depends on the letters: i
 | 8 | 11 mod 32 | THTHHTHH | 23/5 | 5 |
 | 13 | 123 mod 256 | THTHHTHTHHTHH | 319/13 | 13 |
 
-Their cells are (e, s) = (2, 1), (5, 3) and (8, 5), where e/s is closer to log₂3 from above than any fraction with a smaller denominator. **Verified**; the reason is presumably the best-approximation property of straight words, and it is not proved here.
+Words of this extreme kind are standard in the study of cycles (Eliahou 1993; Halbeisen and Hungerbühler 1997; from memory). The statement for first drops is short and I have not seen it written down. It does not settle the open question of S14, whether every loop is below the first number on its road: it bounds the loops of a class from above and says nothing about the first numbers.
 
 **Where the repo has this shape already.** [[Sector Monotonicity]] §4 gives each orbit a torus-knot type (p, q), with p the windings round twelve sectors and q the number of drops, and counts 77 trefoils below 5,000. That is a different count from this one: there p and q belong to a whole orbit, here they are the triplings and halvings of one loop. In [[Cycles as Temperaments]] (M2) the straight word of a cell is its most equal temperament, and the (2, 3) loop is the whole tone 9/8.
 
@@ -126,7 +140,7 @@ A Lorentz transformation with two fixed rays is a boost. Its Doppler factor is 3
 
     β = (4^e − 9^s) / (4^e + 9^s),   with   1/√(1 − β²) = (4^e + 9^s) / (2·2^e·3^s).
 
-These are the three sides of the class triple, and "γ²(1 − β²) = 1" is Pythagoras for that triple.
+These are the three sides of the class triple, and "γ²(1 − β²) = 1" is Pythagoras for that triple. In the half-plane of [[Three Points]] (S2) the same boost is a slide along the vertical line that stands on the loop, through the distance |log(3^s/2^e)|.
 
 | class | (e, s) | class triple | speed |
 |---|---|---|---|
@@ -227,7 +241,8 @@ Nothing in this note passes bar 3 except Koide's own relation, and that one fail
 
 All of it is small and elementary.
 
-- The reading of the loop of −5 as the (2, 3) winding and the trefoil, the table of straight and bent loops, and the three straight roads in classes 3, 8 and 13.
+- The reading of the loop of −5 as the (2, 3) winding and the trefoil, and the table of straight and bent loops.
+- Two short theorems on first drops: the tight road has the largest loop of its class, with a closed formula; and a class has a straight road exactly when s/e is a best approximation of log₃2 from below.
 - The drop equation as the area between two spinors, the constant Lorentz product −2c² along a road, and the road as a parabola of triples.
 - The word as a boost whose fixed rays are infinity and its loop, with the class triple as its speed.
 - The decoy test and its results.
@@ -250,7 +265,7 @@ Sections 2 to 6 hold for 3x − 1 with every loop mirrored. There the trefoil lo
 - **Spinors and Euclid's formula.** J. Kocik, *Clifford algebras and Euclid's parametrization of Pythagorean triples*, Adv. Appl. Clifford Algebras 17 (2007) 71–93, arXiv 1201.4418. The light cone and the hyperbolic plane were already remarked in S6.
 - **Lorenz knots.** J. Birman and R. Williams, *Knotted periodic orbits in dynamical systems I*, Topology 22 (1983). É. Ghys, *Knots and dynamics*, Proc. ICM Madrid 2006. Surveys: P. Dehornoy, arXiv 0904.2437; J. Birman, arXiv 1201.0214.
 - **Straight words.** Christoffel (1875); Berstel, Lauve, Reutenauer and Saliola, *Combinatorics on Words: Christoffel Words and Repetitions in Words* (2008), from memory.
-- **Loops and resonances.** Böhm and Sontacchi (1978); Steiner (1977); Lagarias (1990); Simons and de Weger (2005).
+- **Loops and resonances.** Böhm and Sontacchi (1978); Steiner (1977); Lagarias (1990); Simons and de Weger (2005). Extreme words for cycles: Eliahou (1993); Halbeisen and Hungerbühler (1997); both from memory. Best approximations from one side: classical (Khinchin, *Continued Fractions*).
 - **In this repo.** [[The Two Papers Seen From Three Points]] (Euclid's formula as squaring, the limit triple), [[Drops Built From Loops]] (loops, commas, the translation by ¼), [[Two Factorisations]], [[Cycles as Temperaments]] (straight words as temperaments), [[Sector Monotonicity]] (torus-knot types of orbits), [[Periodic Point Proximity]].
 - **Masses and constants.** CODATA 2022, as shipped in `scipy.constants` 1.18.1 and typed into the script. The 2024 tau mass is from memory and is used once, as a second opinion.
 

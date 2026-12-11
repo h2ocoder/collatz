@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roads and houses</title>
-<meta name="claude:search" content="Interactive map of the odd numbers for the Collatz 3n + 1 problem. Every odd number gets an address: a district, a road (a residue class, written as a linear polynomial) and a house number. Type a number to see its address, browse a grid of roads and houses with the primes lit, follow the route of the powers of a prime, see what adding 1 does to the circle diagram (a turn and a change of gear), see the stopping circle of the number with its equation, and multiply two numbers to see their addresses add. Also called a Collatz address space, stopping class map or dropping class explorer.">
+<meta name="claude:search" content="Interactive map of the odd numbers for the Collatz 3n + 1 problem. Every odd number gets an address: a district, a road (a residue class, written as a linear polynomial) and a house number. Type a number to see its address, browse a grid of roads and houses with the primes lit, follow the route of the powers of a prime, see what adding 1 does to the circle diagram (a turn and a change of gear), see the stopping circle of the number with its equation, see its two factorisations (into primes, placed on a dial of 2-adic angles, and into dropping words), and multiply two numbers to see their addresses add. Also called a Collatz address space, stopping class map or dropping class explorer.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: a tool to operate. A number is typed once at the top; its address card, the street grid, the route of its powers, the gear of its + 1, its stopping circle and the multiplication table all follow it. Same system as the thread report. */
+/* Layout: a tool to operate. A number is typed once at the top; its address card, the street grid, the route of its powers, the gear of its + 1, its stopping circle, its two factorisations and the multiplication table all follow it. Same system as the thread report. */
 :root {
   --bg: #f6f8fa; --surface: #ffffff; --ink: #14181d; --ink2: #5a6572; --line: #e2e6eb; --axis: #c2c8cf;
   --accent: #257de0; --hot: #f47230; --wash: #eaf2fd; --mute: #dfe3e8;
@@ -196,6 +196,22 @@ svg text { fill: var(--ink2); font-family: var(--body); font-size: 11px; }
     </div>
   </div>
 
+  <h2>Two factorisations</h2>
+  <p>Your number factors in two ways. Its value is a product of primes. Its orbit is a product of dropping words: cut the orbit each time it reaches a new lowest value. Both factorisations are unique. The conjecture says the second one always exists.</p>
+  <div class="panel two">
+    <div>
+      <h3 id="pftitle">By value: the primes on the dial</h3>
+      <div class="circles" id="dial"></div>
+      <div class="scroll"><table id="pftable"></table></div>
+      <p class="cap" id="pfcap"></p>
+    </div>
+    <div>
+      <h3 id="chtitle">By orbit: the dropping words</h3>
+      <div class="scroll"><table id="chtable"></table></div>
+      <p class="cap" id="chcap"></p>
+    </div>
+  </div>
+
   <h2>Multiplying is adding</h2>
   <p>Every odd number is ±5<sup>λ</sup> for one sign and one exponent λ, read in base 2 from the low digits up. When two numbers are multiplied, the signs multiply and the exponents add. So the address of a product comes from the addresses of its factors. The classes of the factors are not enough.</p>
   <div class="panel">
@@ -215,8 +231,9 @@ svg text { fill: var(--ink2); font-family: var(--body); font-size: 11px; }
   <p><span class="chip">Verified</span> The classes of two primes tell you whether their product is 1 or 3 mod 4, and nothing more. For a prime that is 3 mod 4 times a prime that is 1 mod 4, the classes give 0.00 of the 3.45 bits there are to know about the product's class, over 75,320 products. The districts give 0.44 bits. The exponents λ give all of it. The repository's September note on factorisation found the same law.</p>
   <p><span class="chip warn">Not a proof</span> Factoring gives the address of a number exactly. It does not show that every address drops. The map only shows roads, and every road drops by definition. A number that never dropped would be on no road at all. Such addresses exist: −1, −5 and −17 are on no road, and the conjecture says no positive integer is like them. The step that factoring cannot follow is the + 1. Multiplying by 3 turns the circle diagram by a fixed amount. Adding 1 turns it and changes gear, with a different gear for every number, and each use magnifies the picture.</p>
   <p><span class="chip good">Proved in the notes</span> For every odd q, almost every power of q drops, and the share of powers still above their start after e steps is exactly the share of the district (note S12). The same theorem is true for 3n − 1, where 5 and 17 never drop. So it cannot be sharpened to "every power" by any argument that does not tell + 1 from − 1.</p>
+  <p><span class="chip good">Proved in the notes</span> The roads of two primes fix the road of their product exactly when the product is 1 mod 4, which is the trivial case. Their angles always fix it. A prime's own circle shows only the first digits of its angle; the circles of its odd powers show the rest (note S13).</p>
   <p><span class="chip good">Known</span> There is a second circle. Place a number by log<sub>2</sub> n, keeping only the fraction: that is its leading binary digits. There, halving does nothing, multiplying by 3 is a turn by log<sub>2</sub> 3, and adding 1 moves n by about 1.44/n of a turn. A Dirichlet character with conductor a power of 2 winds the first circle round the unit circle, and the imaginary part of s in ζ(s) winds the second. The Euler factor of a prime is the sum over the route of its powers.</p>
-  <p class="foot">Part of the thread <code>research/orbits-on-spec-z</code> in the Collatz repository, notes S10, "Roads and Houses", and S12, "Two Circles and a Gear". Numbers on this page are computed in your browser with exact integer arithmetic; the figures quoted above come from <code>scripts/s10_addresses.py</code> and <code>scripts/s12_turning.py</code>. Primality of numbers above 3.3 × 10<sup>24</sup> is a strong probable-prime test.</p>
+  <p class="foot">Part of the thread <code>research/orbits-on-spec-z</code> in the Collatz repository, notes S10, "Roads and Houses", S12, "Two Circles and a Gear", and S13, "Two Factorisations". Numbers on this page are computed in your browser with exact integer arithmetic; the figures quoted above come from <code>scripts/s10_addresses.py</code>, <code>scripts/s12_turning.py</code> and <code>scripts/s13_two_factorisations.py</code>. Primality of numbers above 3.3 × 10<sup>24</sup> is a strong probable-prime test.</p>
 </div>
 
 <script>
@@ -424,7 +441,7 @@ function lookup() {
     cellEl("Drops to", fmt(ad.dest), "<span class='mono'>" + fmt(ad.d0) + " + 3" + sup(ad.s) + "·t</span><br>the same house number on the paired road"),
     cellEl("Logarithm", (lg.sign === 1 ? "+" : "−") + "5^λ", "<span class='mono'>λ = " + lg.lam + "</span> mod 2¹⁶" + (lg.sign === -1 && lg.lam !== 0n ? "<br>district = 2 + (number of times 2 divides λ)" : "")));
   $("word").textContent = "Steps until the drop (1 = odd step, 0 = halving): " + ad.word.join("");
-  roadTable(ad); route(ad); gear(ad); stopCircle(ad); drawGrid();
+  roadTable(ad); route(ad); gear(ad); stopCircle(ad); twoFactorisations(ad); drawGrid();
 }
 function roadTable(ad) {
   const step = 1n << B(ad.e); const rows = []; let t = 0n, tries = 0;
@@ -569,6 +586,72 @@ function stopCircle(ad) {
   $("sccap2").textContent = (f.complete ? (all1 ? "Every prime factor in that row is 1 mod 4. " : "") : "The large factor was not split; its prime factors are all 1 mod 4 as well. ") +
     "This holds for every odd number once the factor it shares with its destination is taken out, so for every prime. It does not tell primes from composites." +
     (isPrime(n) ? " Because " + fmt(n) + " is prime, squaring z gives a primitive Pythagorean triple with hypotenuse " + fmt(N) + "." : "");
+}
+
+// ---------- two factorisations ----------
+function chainOf(n) {                                      // the dropping words of n, of where it lands, and so on down to 1
+  const out = []; let x = n;
+  while (x > 1n && out.length < 5000) {
+    if ((x & 1n) === 0n) { out.push({ from: x, e: 1, s: 0, c: 0n, pow3: 1n, dest: x >> 1n, word: [0] }); x >>= 1n; continue; }
+    const ad = address(x); if (!ad) return null;
+    out.push({ from: x, e: ad.e, s: ad.s, c: ad.c, pow3: ad.pow3, dest: ad.dest, word: ad.word }); x = ad.dest;
+  }
+  return x === 1n ? out : null;
+}
+function twoFactorisations(ad) {
+  const n = ad.n, DG = 16, MOD = 1n << B(DG), TAU = 2 * Math.PI;
+  // ----- by value
+  const f = factorSmall(n), primes = f.out.filter(([p, k]) => k > 0);
+  const rows = primes.map(([p, k]) => { const lg = log5(p, DG), a = address(p); return { p, k, sign: lg.sign, lam: lg.lam, digits: a ? a.e - 2 : 0 }; });
+  let sign = 1, lam = 0n; for (const r of rows) for (let i = 0; i < r.k; i++) { sign *= r.sign; lam = (lam + r.lam) % MOD; }
+  const direct = log5(n, DG), need = ad.e - 2;
+  const S = 250, c = S / 2, RO = 104, RI = 76, box = $("dial"); box.replaceChildren();
+  const svg = svgEl("svg", { viewBox: "0 0 " + S + " " + S, width: S, height: S, role: "img", "aria-label": "A dial with two rings. The outer ring carries numbers that are 1 mod 4 and the inner ring numbers that are 3 mod 4. A path starts at the number 1 at the top of the outer ring and turns by the angle of each prime factor in turn, ending at the number " + n + "." });
+  svg.append(svgEl("circle", { cx: c, cy: c, r: RO, fill: "none", stroke: "var(--axis)" }), svgEl("circle", { cx: c, cy: c, r: RI, fill: "none", stroke: "var(--axis)" }));
+  const at = (sg, l) => { const r = sg === 1 ? RO : RI, a = TAU * Number(l) / 65536; return [c + r * Math.sin(a), c - r * Math.cos(a)]; };
+  if (f.complete) {
+    let sg = 1, l = 0n; const pts = [];
+    for (const r of rows) for (let i = 0; i < r.k; i++) {
+      const sg2 = sg * r.sign, steps = 48;
+      for (let j = 0; j <= steps; j++) { const rr = (sg === 1 ? RO : RI) + ((sg2 === 1 ? RO : RI) - (sg === 1 ? RO : RI)) * j / steps, a = TAU * (Number(l) + Number(r.lam) * j / steps) / 65536; pts.push((c + rr * Math.sin(a)).toFixed(1) + "," + (c - rr * Math.cos(a)).toFixed(1)); }
+      sg = sg2; l = (l + r.lam) % MOD;
+      const [mx, my] = at(sg, l); svg.append(svgEl("circle", { cx: mx, cy: my, r: 2.4, fill: "var(--accent)" }));
+    }
+    svg.insertBefore(svgEl("polyline", { points: pts.join(" "), fill: "none", stroke: "var(--accent)", "stroke-width": 1.3, "stroke-linejoin": "round" }), svg.children[2] || null);
+  }
+  rows.slice(0, 6).forEach(r => { const [x, y] = at(r.sign, r.lam); svg.append(svgEl("circle", { cx: x, cy: y, r: 4.2, fill: "var(--surface)", stroke: "var(--hot)", "stroke-width": 1.8 })); });
+  const [sx, sy] = at(1, 0n); svg.append(svgEl("circle", { cx: sx, cy: sy, r: 3.2, fill: "var(--ink2)" }));
+  const [nx, ny] = at(direct.sign, direct.lam); svg.append(svgEl("circle", { cx: nx, cy: ny, r: 5, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 2 }));
+  const t1 = svgEl("text", { x: c, y: c - 4, "text-anchor": "middle" }); t1.textContent = "outer: 1 mod 4"; const t2 = svgEl("text", { x: c, y: c + 12, "text-anchor": "middle" }); t2.textContent = "inner: 3 mod 4"; svg.append(t1, t2);
+  const fig = document.createElement("figure"); fig.append(svg); box.append(fig);
+  $("pftitle").textContent = "By value: the primes of " + fmt(n) + " on the dial";
+  const tb = $("pftable"); tb.replaceChildren();
+  const mk = (cells, th) => { const tr = document.createElement("tr"); cells.forEach((cc, i) => { const el = document.createElement(th ? "th" : "td"); el.textContent = cc; if (i) el.className = "num"; tr.append(el); }); return tr; };
+  tb.append(mk(["prime", "power", "ring", "angle λ", "digits its circle shows"], true));
+  for (const r of rows) tb.append(mk([fmt(r.p), String(r.k), r.sign === 1 ? "1 mod 4" : "3 mod 4", String(r.lam), String(r.digits)]));
+  if (!f.complete) tb.append(mk(["(a factor that was not split)", "", "", "", ""]));
+  tb.append(mk([f.complete ? "sum = n" : "n itself", "", direct.sign === 1 ? "1 mod 4" : "3 mod 4", String(f.complete ? lam : direct.lam), "needs " + need]));
+  const ok = f.complete && lam === direct.lam && sign === direct.sign, short = rows.filter(r => r.digits < need);
+  $("pfcap").textContent = "Hollow orange: each prime at its own angle. Grey: the number 1. The blue path turns by the angle of each prime factor in turn and ends at n. Angles are λ out of 65,536, clockwise from the top. " +
+    (ok ? "The sum of the angles equals the angle of " + fmt(n) + " computed directly. " : (f.complete ? "" : "The number was not fully factored, so the path is not drawn. ")) +
+    (need === 0 ? "Your number is 1 mod 4, so its road is 1 + 4t and needs no digit of the angle."
+      : "The road of your number is fixed by the first " + need + " binary digit" + (need > 1 ? "s" : "") + " of that sum. " +
+        (rows.length === 1 && rows[0].k === 1 ? "It is prime, so its own circle shows exactly those."
+          : short.length ? "The circle of " + fmt(short[0].p) + " shows only " + short[0].digits + " digit" + (short[0].digits === 1 ? "" : "s") + " of its angle, so the circles of the primes alone do not give the circle of the product. The angles do."
+          : "Here each prime's own circle happens to show that many digits of its angle."));
+  // ----- by orbit
+  const ch = chainOf(n), ct = $("chtable"); ct.replaceChildren();
+  $("chtitle").textContent = "By orbit: the dropping words of " + fmt(n);
+  if (!ch) { $("chcap").textContent = "The orbit was too long to cut here."; return; }
+  ct.append(mk(["from", "word", "class", "lands on"], true));
+  const SHOW = 14;
+  ch.slice(0, SHOW).forEach(w => ct.append(mk([fmt(w.from), w.word.length <= 14 ? w.word.join("") : w.e + " steps, " + w.s + " odd", String(w.e + w.s), fmt(w.dest)])));
+  if (ch.length > SHOW) ct.append(mk(["…", (ch.length - SHOW) + " more words", "", "1"]));
+  let x = 1n; for (let i = ch.length - 1; i >= 0; i--) x = ((x << B(ch[i].e)) - ch[i].c) / ch[i].pow3;
+  const bits = n.toString(2).length;
+  $("chcap").textContent = ch.length + " words (1 = odd step, 0 = halving). Each word ends at a new lowest value of the orbit. No word is the beginning of another, so the orbit can be cut in only this way. Read backwards from 1, each word has one inverse" +
+    (x === n ? ", and undoing the " + ch.length + " words in turn gives " + fmt(n) + " back." : ".") +
+    " A random number of " + bits + " binary digits has about " + (bits / 0.7248).toFixed(0) + " words; a number has about 1.38 of them per binary digit.";
 }
 
 // ---------- multiplying ----------

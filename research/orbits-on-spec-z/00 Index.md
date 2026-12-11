@@ -66,7 +66,7 @@ It proves nothing about the conjecture. It does not use Alpöge's definition, wh
 
 ## Report page
 
-`web/report.html` is the one-page report: the answer, the fifteen findings with their figures, the prompt and the later questions scored, corrections and open questions. `web/addresses.html` is the interactive map of S10, S12, S13 and S14, published at https://claude.ai/artifact/3kVnJ2zhB1WoZPhAwsqonp (private to the owner). It is published at https://claude.ai/artifact/Mf8dbGAAHsPfthocJsG9Ec (private to the owner). The page loads its figures from `figs/`, which on publishing are the PNGs in `results/`.
+`web/report.html` is the one-page report: the answer, the fifteen findings with their figures, the prompt and the later questions scored, corrections and open questions. `web/addresses.html` is the interactive map of S10, S12, S13, S14 and S15, published at https://claude.ai/artifact/3kVnJ2zhB1WoZPhAwsqonp (private to the owner). It is published at https://claude.ai/artifact/Mf8dbGAAHsPfthocJsG9Ec (private to the owner). The page loads its figures from `figs/`, which on publishing are the PNGs in `results/`.
 
 ## Reproduce
 

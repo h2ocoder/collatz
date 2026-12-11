@@ -18,7 +18,7 @@ created: 2026-12-11
 
 None of this bears on the conjecture, and sections 2 to 6 hold for 3x − 1 as they stand.
 
-Script: `scripts/s15_light_rays_and_a_trefoil.py`. Numbers: `results/s15_light_rays_and_a_trefoil.json`.
+Script: `scripts/s15_light_rays_and_a_trefoil.py`. Numbers: `results/s15_light_rays_and_a_trefoil.json`. The interactive map (`web/addresses.html`) has a panel, "The winding and the light ray", that shows the staircase, the spinor, the triple and the speed for any number.
 
 ![[results/s15_light_rays_and_a_trefoil.png]]
 

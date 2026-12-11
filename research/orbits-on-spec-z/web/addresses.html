@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roads and houses</title>
-<meta name="claude:search" content="Interactive map of the odd numbers for the Collatz 3n + 1 problem. Every odd number gets an address: a district, a road (a residue class, written as a linear polynomial) and a house number. Type a number to see its address, browse a grid of roads and houses with the primes lit, follow the route of the powers of a prime, see what adding 1 does to the circle diagram (a turn and a change of gear), see the stopping circle of the number with its equation, see its two factorisations (into primes, placed on a dial of 2-adic angles, and into dropping words), see the loop of its road (the rational cycle, or periodic point, from which the drop is a plain change of scale) and the whole-number cycles it copies, and multiply two numbers to see their addresses add. Also called a Collatz address space, stopping class map or dropping class explorer.">
+<meta name="claude:search" content="Interactive map of the odd numbers for the Collatz 3n + 1 problem. Every odd number gets an address: a district, a road (a residue class, written as a linear polynomial) and a house number. Type a number to see its address, browse a grid of roads and houses with the primes lit, follow the route of the powers of a prime, see what adding 1 does to the circle diagram (a turn and a change of gear), see the stopping circle of the number with its equation, see its two factorisations (into primes, placed on a dial of 2-adic angles, and into dropping words), see the loop of its road (the rational cycle, or periodic point, from which the drop is a plain change of scale) and the whole-number cycles it copies, see the staircase of triplings and halvings to its drop with the spinor, Pythagorean triple (light ray) and Lorentz boost of the drop, and multiply two numbers to see their addresses add. Also called a Collatz address space, stopping class map or dropping class explorer.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: a tool to operate. A number is typed once at the top; its address card, the street grid, the route of its powers, the gear of its + 1, its stopping circle, its two factorisations, the loop of its road and the multiplication table all follow it. Same system as the thread report. */
+/* Layout: a tool to operate. A number is typed once at the top; its address card, the street grid, the route of its powers, the gear of its + 1, its stopping circle, its two factorisations, the loop of its road, its staircase and light ray, and the multiplication table all follow it. Same system as the thread report. */
 :root {
   --bg: #f6f8fa; --surface: #ffffff; --ink: #14181d; --ink2: #5a6572; --line: #e2e6eb; --axis: #c2c8cf;
   --accent: #257de0; --hot: #f47230; --wash: #eaf2fd; --mute: #dfe3e8;
@@ -232,6 +232,21 @@ svg text { fill: var(--ink2); font-family: var(--body); font-size: 11px; }
     <p class="cap" id="lpcap3" style="margin-top:10px"></p>
   </div>
 
+  <h2>The winding and the light ray</h2>
+  <p>Write the steps to the drop in the two original letters, T for "triple and add one" and H for "halve". They make a staircase: up for T, across for H. The number stays above its start for as long as the staircase stays above one fixed line. Then pair the number with its landing place. Euclid's formula turns the pair into a Pythagorean triple, and in the language of physics the pair is a spinor and the triple is the ray of light it squares to. The steps move rays of light as a boost.</p>
+  <div class="panel two">
+    <div>
+      <h3 id="lrtitle">The staircase of the drop</h3>
+      <div class="circles" id="lrfig"></div>
+      <p class="cap" id="lrcap"></p>
+    </div>
+    <div>
+      <h3>The spinor, the light ray and the boost</h3>
+      <div class="scroll"><table id="lrtable"></table></div>
+      <p class="cap" id="lrcap2"></p>
+    </div>
+  </div>
+
   <h2>Multiplying is adding</h2>
   <p>Every odd number is ±5<sup>λ</sup> for one sign and one exponent λ, read in base 2 from the low digits up. When two numbers are multiplied, the signs multiply and the exponents add. So the address of a product comes from the addresses of its factors. The classes of the factors are not enough.</p>
   <div class="panel">
@@ -254,8 +269,10 @@ svg text { fill: var(--ink2); font-family: var(--body); font-size: 11px; }
   <p><span class="chip good">Proved in the notes</span> The roads of two primes fix the road of their product exactly when the product is 1 mod 4, which is the trivial case. Their angles always fix it. A prime's own circle shows only the first digits of its angle; the circles of its odd powers show the rest (note S13).</p>
   <p><span class="chip good">Known</span> Every road has a loop: the fraction c/(2<sup>e</sup> − 3<sup>s</sup>) that its steps bring back to itself. The road is the set of whole numbers that agree with the loop in their last e binary digits, the landing road agrees with it in the last s digits in base 3, and a number drops because it is larger than the loop. The loop was in the repository's September notes as the periodic point of the road.</p>
   <p><span class="chip good">Proved in the notes</span> The orbit of a number down to its drop is the loop's own lap plus a multiplication with no + 1 in it. Four of the five whole-number loops are whole because 2<sup>e</sup> − 3<sup>s</sup> is 1 or −1 there; the cycle of −17 is the one that is not forced. The district and the angle λ are distances to the loops −1 and 1 (note S14). All of it is equally true for 3n − 1, and it does not say which loop a number is near.</p>
+  <p><span class="chip good">Known</span> Euclid's two numbers are a spinor and the Pythagorean triple is the light ray they square to (Kocik, 2007). The triple that the 2024 paper attaches to a number is the square of the pair (number, landing place).</p>
+  <p><span class="chip good">Proved in the notes</span> The drop equation is the area between the pair of the number and the pair (2<sup>e</sup>, 3<sup>s</sup>) of its class. The steps to a drop act on light rays as a boost with a Pythagorean speed, and no combination of steps is a rotation. In each class the tight road has the largest loop, and a class has a straight road exactly when s/e is a best approximation of log 2 ÷ log 3 from below (note S15). All of it is equally true for 3n − 1, and none of it is physics: a test against measured constants found nothing.</p>
   <p><span class="chip good">Known</span> There is a second circle. Place a number by log<sub>2</sub> n, keeping only the fraction: that is its leading binary digits. There, halving does nothing, multiplying by 3 is a turn by log<sub>2</sub> 3, and adding 1 moves n by about 1.44/n of a turn. A Dirichlet character with conductor a power of 2 winds the first circle round the unit circle, and the imaginary part of s in ζ(s) winds the second. The Euler factor of a prime is the sum over the route of its powers.</p>
-  <p class="foot">Part of the thread <code>research/orbits-on-spec-z</code> in the Collatz repository, notes S10, "Roads and Houses", S12, "Two Circles and a Gear", S13, "Two Factorisations", and S14, "Drops Built From Loops". Numbers on this page are computed in your browser with exact integer arithmetic; the figures quoted above come from <code>scripts/s10_addresses.py</code>, <code>scripts/s12_turning.py</code>, <code>scripts/s13_two_factorisations.py</code> and <code>scripts/s14_drops_from_loops.py</code>. Primality of numbers above 3.3 × 10<sup>24</sup> is a strong probable-prime test.</p>
+  <p class="foot">Part of the thread <code>research/orbits-on-spec-z</code> in the Collatz repository, notes S10, "Roads and Houses", S12, "Two Circles and a Gear", S13, "Two Factorisations", S14, "Drops Built From Loops", and S15, "Light Rays, a Trefoil and a Decoy Test". Numbers on this page are computed in your browser with exact integer arithmetic; the figures quoted above come from <code>scripts/s10_addresses.py</code>, <code>scripts/s12_turning.py</code>, <code>scripts/s13_two_factorisations.py</code>, <code>scripts/s14_drops_from_loops.py</code> and <code>scripts/s15_light_rays_and_a_trefoil.py</code>. Primality of numbers above 3.3 × 10<sup>24</sup> is a strong probable-prime test.</p>
 </div>
 
 <script>
@@ -463,7 +480,7 @@ function lookup() {
     cellEl("Drops to", fmt(ad.dest), "<span class='mono'>" + fmt(ad.d0) + " + 3" + sup(ad.s) + "·t</span><br>the same house number on the paired road"),
     cellEl("Logarithm", (lg.sign === 1 ? "+" : "−") + "5^λ", "<span class='mono'>λ = " + lg.lam + "</span> mod 2¹⁶" + (lg.sign === -1 && lg.lam !== 0n ? "<br>district = 2 + (number of times 2 divides λ)" : "")));
   $("word").textContent = "Steps until the drop (1 = odd step, 0 = halving): " + ad.word.join("");
-  roadTable(ad); route(ad); gear(ad); stopCircle(ad); twoFactorisations(ad); loops(ad); drawGrid();
+  roadTable(ad); route(ad); gear(ad); stopCircle(ad); twoFactorisations(ad); loops(ad); lightRay(ad); drawGrid();
 }
 function roadTable(ad) {
   const step = 1n << B(ad.e); const rows = []; let t = 0n, tries = 0;
@@ -752,6 +769,59 @@ function loops(ad) {
     "For the loop −1 that count is the district, " + ad.district + ". " +
     (n % 4n === 1n ? "Your number is 1 mod 4, so it starts with " + lapsOne + " drop" + (lapsOne === 1 ? "" : "s") + " of class 3 in a row, one for each lap round the loop 1. " : "") +
     "Chance alone gives 6 steps or more on some loop point to about 28% of numbers, so a long copy is not a sign of anything.";
+}
+
+// ---------- the winding and the light ray ----------
+function lightRay(ad) {
+  const n = ad.n, d = ad.dest, E = B(ad.e), P2 = 1n << E, P3 = ad.pow3, c = ad.c, e = ad.e, sN = ad.s, L3 = Math.log(2) / Math.log(3);
+  // is the road tight (every odd step as late as the drop allows) and is it straight?
+  let tight = true, straight = true, ones = 0, a3 = 1n;
+  for (let j = 0; j < e; j++) {
+    if (ad.word[j]) { if (!(a3 < (1n << B(j + 1)))) tight = false; ones++; a3 *= 3n; }
+    if (j + 1 < e && ones !== Math.ceil(((j + 1) * sN) / e - 1e-12)) straight = false;
+  }
+  // ----- the staircase
+  const S = 320, H = 220, Lm = 30, Bm = 26, box = $("lrfig"); box.replaceChildren();
+  const sx = (S - Lm - 14) / e, sy = (H - Bm - 26) / Math.max(sN, 1), X = h => Lm + sx * h, Y = t => H - Bm - sy * t;
+  const svg = svgEl("svg", { viewBox: "0 0 " + S + " " + H, width: S, height: H, role: "img", "aria-label": "A staircase that goes up one for each tripling and across one for each halving, from the corner to the point " + e + " across and " + sN + " up. It stays above a dashed line until its last step." });
+  svg.append(svgEl("line", { x1: Lm, y1: Y(0), x2: S - 8, y2: Y(0), stroke: "var(--axis)" }), svgEl("line", { x1: Lm, y1: Y(0), x2: Lm, y2: 12, stroke: "var(--axis)" }));
+  const xe = Math.min(e, (sN + 0.35) / L3);
+  svg.append(svgEl("line", { x1: X(0), y1: Y(0), x2: X(xe), y2: Y(xe * L3), stroke: "var(--ink2)", "stroke-dasharray": "4 3" }));
+  const path = w => { let h = 0, t = 0; const pts = [[0, 0]]; for (const b of w) { if (b) { t++; pts.push([h, t]); } h++; pts.push([h, t]); } return pts.map(q => X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1)).join(" "); };
+  if (e <= 4000 && !tight) {
+    const tw = new Array(e).fill(0); for (let i = 0; i < sN; i++) tw[Math.floor(i / L3 + 1e-9)] = 1;
+    svg.append(svgEl("polyline", { points: path(tw), fill: "none", stroke: "var(--axis)", "stroke-width": 1.4 }));
+  }
+  if (e <= 20000) svg.append(svgEl("polyline", { points: path(ad.word), fill: "none", stroke: "var(--accent)", "stroke-width": 2, "stroke-linejoin": "round" }));
+  svg.append(svgEl("circle", { cx: X(0), cy: Y(0), r: 3.6, fill: "var(--ink2)", stroke: "var(--surface)", "stroke-width": 1.5 }), svgEl("circle", { cx: X(e), cy: Y(sN), r: 4.6, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 1.5 }));
+  const lab = (x, y, str, anchor = "middle") => { const tx = svgEl("text", { x, y, "text-anchor": anchor }); tx.textContent = str; svg.append(tx); };
+  lab(S - 8, H - 8, "halvings: " + e + " →", "end"); lab(Lm - 6, 10, "↑ triplings: " + sN, "start"); lab(X(e) + 4, Y(sN) - 9, "drop", "end");
+  const fig = document.createElement("figure"); fig.append(svg); box.append(fig);
+  const letters = ad.word.map(b => b ? "TH" : "H").join("");
+  $("lrtitle").textContent = "The staircase of the drop: " + sN + " up, " + e + " across";
+  $("lrcap").style.overflowWrap = "anywhere";
+  $("lrcap").textContent = "In letters: " + (letters.length <= 60 ? letters : letters.slice(0, 57) + "… (" + letters.length + " letters)") + ". Dashed: the line on which 3 to the triplings equals 2 to the halvings. Above it the number is larger than at the start; the drop is the first step that ends below it. " +
+    (tight ? "Your road is the tight road of its class: every tripling comes as late as it can, so the staircase hugs the line. It has the largest loop of its class. " : "Grey: the tight road of the same class, where every tripling comes as late as it can. It has the largest loop of the class. ") +
+    (straight ? "Your staircase is also straight: it is the one a ruler from corner to corner would draw. That happens only in classes where " + sN + "/" + e + " approximates log 2 ÷ log 3 better from below than any smaller fraction." : "A staircase is straight when it is the one a ruler from corner to corner would draw. Yours is not" + (tight ? ", because a smaller fraction lies between " + sN + "/" + e + " and log 2 ÷ log 3." : "."));
+  // ----- the spinor, the light ray, the boost
+  const tb = $("lrtable"); tb.replaceChildren();
+  const mk = cells => { const tr = document.createElement("tr"); cells.forEach((cc, i) => { const el = document.createElement("td"); el.textContent = cc; if (i) { el.className = "num"; el.style.whiteSpace = "normal"; el.style.overflowWrap = "anywhere"; } tr.append(el); }); return tr; };
+  const big = v => { const t = fmt(v); return t.length <= 26 ? t : "a number of " + String(v).length + " digits"; };
+  const trip = (p, q) => { const a = p * p - q * q, b = 2n * p * q, h = p * p + q * q; return String(a).length + String(b).length + String(h).length <= 44 ? "(" + fmt(a) + ", " + fmt(b) + ", " + fmt(h) + ")" : "three numbers of about " + String(h).length + " digits"; };
+  const areaV = P2 * d - P3 * n, bn = P2 * P2 - P3 * P3, bd = P2 * P2 + P3 * P3, speed = fracStr(bn, bd), g = gcdB(bn, bd);
+  const ang = 2 * Math.atan2(ratio(d, 1n), ratio(n, 1n)) * 180 / Math.PI, cang = 2 * Math.atan2(ratio(P3, 1n), ratio(P2, 1n)) * 180 / Math.PI;
+  tb.append(mk(["winds (triplings, halvings)", "(" + sN + ", " + e + ")" + (straight ? ", straight" : "") + (tight ? ", tight" : "")]),
+    mk(["spinor of the drop (n, landing)", "(" + big(n) + ", " + big(d) + ")"]),
+    mk(["its light ray (n² − d², 2nd, n² + d²)", trip(n, d)]),
+    mk(["spinor of the class (2" + sup(e) + ", 3" + sup(sN) + ")", "(" + big(P2) + ", " + big(P3) + ")"]),
+    mk(["light ray of the class", trip(P2, P3)]),
+    mk(["area between the spinors, 2" + sup(e) + "·d − 3" + sup(sN) + "·n", big(areaV) + (areaV === c ? " = c, the + 1s of the road" : "")]),
+    mk(["Lorentz product of the two rays", fmt(2n * c * c).length <= 26 ? "−2c² = −" + fmt(2n * c * c) : "−2c², a number of " + String(2n * c * c).length + " digits"]),
+    mk(["angle of the ray", ang.toFixed(4) + "° (class: " + cang.toFixed(4) + "°)"]),
+    mk(["red shift of the drop, 3" + sup(sN) + " ÷ 2" + sup(e), ratio(P3, P2).toFixed(6)]),
+    mk(["speed of the boost, as a share of light's", (speed === null ? "" : speed + " = ") + ratio(bn, bd).toFixed(6)]));
+  $("lrcap2").textContent = "A pair and its negative give the same triple, and turning the pair by an angle turns the triple by twice the angle: that is what makes Euclid's pair a spinor (Kocik, 2007). The area between the pair of your number and the pair of its class is the constant c of the road, so every house on the road has the same product with the class ray. " +
+    "The steps to the drop move all light rays by one boost. Its fixed rays are infinity and the loop of the road, and its speed is two sides of the class triple" + (g === 1n && speed !== null ? ", " + fmt(bn) + " over " + fmt(bd) : "") + ". No combination of steps is a rotation, so nothing here has spin.";
 }
 
 // ---------- multiplying ----------

@@ -54,7 +54,7 @@ The third length, in units of ln 2, is the repo's "bits destroyed", β(s) = e �
 
 **The ledger, with its caveat.** Bits read at 2 = trits written at 3 (counted in bits) + bits destroyed at ∞: e = s·log₂3 + β. This is the product formula for the number 3^s/2^e and holds for every map qx+1. The repo already withdrew a "knife edge" built on it ([[Proof Attempt - Adelic IFS Bridge]], caveat of 2026-04-26). It is bookkeeping, not a constraint.
 
-## 3. The class sits one-to-one in both trees — Proved here for s ≤ 15
+## 3. The class sits one-to-one in both trees — Proved here for s ≤ 15; settled in S8: true for s ≤ 21, false from s = 22
 
 At the point 2 the dropping words are disjoint balls: no dropping word extends another (0 cases among 81,119), and together with the even numbers the words with s ≤ 15 cover 98.29% of Z₂.
 
@@ -66,9 +66,11 @@ At the point 3 the natural question is whether two words of the same class can l
 
 **Corollary.** No coincidence is possible for σ ≤ 15. Being above the start before the k-th odd step means 2^(p_k) < 3^(k−1), and p_k ≥ k − 1, so the k-th terms of Θ and Θ′ differ by less than (3^(k−1) − 2^(k−1))/3^k. Summing from k = 3 gives |Θ′ − Θ| < (σ−2)/3 − 4/9 + (2/3)^σ, which is 3.89 at σ = 15 and 4.22 at σ = 16. The measured spread of Θ over a class is smaller than this bound at every s (2.79 at s = 15).
 
-For larger s the lemma leaves room, and the spread of Θ grows by about a quarter per odd step, so coincidences are not excluded from about s = 20. I do not know whether any occurs. **Open.**
+For larger s the lemma leaves room, and the spread of Θ grows by about a quarter per odd step, so coincidences are not excluded from about s = 20. ~~I do not know whether any occurs. **Open.**~~
 
-So for s ≤ 15 a dropping class is a set of N(s) vertices at depth e in the tree at 2, matched one-to-one with N(s) vertices at depth s in the tree at 3.
+**Closed on 11 December ([[Two Numbers With One Drop]], S8).** With the exact extremes of Θ the corollary reaches s = 20; an exhaustive search covers s = 21; and at s = 22 (dropping time 57) there are five coincidences, and some in every class after. A coincidence is two integers with the same dropping time and destination; the smallest are 311291 and 311295.
+
+So for s ≤ 21 a dropping class is a set of N(s) vertices at depth e in the tree at 2, matched one-to-one with N(s) vertices at depth s in the tree at 3. From s = 22 the match is two-to-one in a few places.
 
 ## 4. Where first drops land — Verified
 

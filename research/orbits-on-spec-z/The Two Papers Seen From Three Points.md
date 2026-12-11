@@ -36,7 +36,7 @@ So Conjecture 1 is a theorem, with one line for each dropping word. For the firs
 
 **The three coordinates are all in the plot.** The points of one word are the pairs (n, d) with n in one residue class mod 2^e (the coordinate at 2), d in one residue class mod 3^s (the coordinate at 3), lying on one line of slope 3^s/2^e in the (n, d) plane (the coordinate at infinity). The step vector (2^e, 3^s) is the pair of legs of [[Three Points]] §5.
 
-**The lemma of S2 in these coordinates.** Two lines of the same class carry the same landing residue mod 3^s exactly when their x-intercepts differ by a whole number. The lemma says that number would have to be a multiple of 4, and for at most 15 odd steps all the x-intercepts of a class lie in an interval shorter than 4 (2.79 at 15 odd steps). No two lines of a class have x-intercepts a whole number apart, for any s ≤ 15.
+**The lemma of S2 in these coordinates.** Two lines of the same class carry the same landing residue mod 3^s exactly when their x-intercepts differ by a whole number. The lemma says that number would have to be a multiple of 4, and for at most 15 odd steps all the x-intercepts of a class lie in an interval shorter than 4 (2.79 at 15 odd steps). No two lines of a class have x-intercepts a whole number apart, for any s ≤ 15. (Added later the same day: this holds up to s = 21 and fails from s = 22, where two stopping points of one class sit at the same height, 4 apart. See [[Two Numbers With One Drop]].)
 
 **The paper's six closing questions.** Five have exact answers.
 

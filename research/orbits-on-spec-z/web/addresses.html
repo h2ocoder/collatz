@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roads and houses</title>
-<meta name="claude:search" content="Interactive map of the odd numbers for the Collatz 3n + 1 problem. Every odd number gets an address: a district, a road (a residue class, written as a linear polynomial) and a house number. Type a number to see its address, browse a grid of roads and houses with the primes lit, follow the route of the powers of a prime, see what adding 1 does to the circle diagram (a turn and a change of gear), see the stopping circle of the number with its equation, see its two factorisations (into primes, placed on a dial of 2-adic angles, and into dropping words), see the loop of its road (the rational cycle, or periodic point, from which the drop is a plain change of scale) and the whole-number cycles it copies, see the staircase of triplings and halvings to its drop with the spinor, Pythagorean triple (light ray) and Lorentz boost of the drop, and multiply two numbers to see their addresses add. Also called a Collatz address space, stopping class map or dropping class explorer.">
+<meta name="claude:search" content="Interactive map of the odd numbers for the Collatz 3n + 1 problem. Every odd number gets an address: a district, a road (a residue class, written as a linear polynomial) and a house number. Type a number to see its address, browse a grid of roads and houses with the primes lit, follow the route of the powers of a prime, see what adding 1 does to the circle diagram (a turn and a change of gear), see the stopping circle of the number with its equation, see its two factorisations (into primes, placed on a dial of 2-adic angles, and into dropping words), see the loop of its road (the rational cycle, or periodic point, from which the drop is a plain change of scale) and the whole-number cycles it copies, see the staircase of triplings and halvings to its drop with the spinor, Pythagorean triple (light ray) and Lorentz boost of the drop, and multiply two numbers to see their addresses add. Also called a Collatz address space, stopping class map or dropping class explorer. A last section gives the Gaussian address: the number as lattice points a² + b², its Gaussian factors, Euler's factoring method, Gauss's test for 2 as a fourth power, and a Collatz map on the Gaussian integers that can be run from any start.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: a tool to operate. A number is typed once at the top; its address card, the street grid, the route of its powers, the gear of its + 1, its stopping circle, its two factorisations, the loop of its road, its staircase and light ray, and the multiplication table all follow it. Same system as the thread report. */
@@ -247,6 +247,42 @@ svg text { fill: var(--ink2); font-family: var(--body); font-size: 11px; }
     </div>
   </div>
 
+  <h2>The Gaussian address</h2>
+  <p>In the Gaussian integers, the numbers a + bi, a prime that is 1 mod 4 splits in two: p = (a + bi)(a − bi), with p = a² + b². A prime that is 3 mod 4 stays prime. So on the road 1 mod 4 a number can have a second address: a lattice point (a, b) on the circle of radius √n, with a odd and b even. With a = 2k + 1 and b = 2m, the house number is k(k + 1) + m². A house is prime exactly when it has one such point, off the axis and with a and b sharing no factor. Two points give a factor.</p>
+  <div class="panel two">
+    <div>
+      <h3 id="gatitle">Your number as lattice points</h3>
+      <div class="circles" id="gafig"></div>
+      <p class="cap" id="gacap"></p>
+    </div>
+    <div>
+      <h3>What the Gaussian factors hold</h3>
+      <div class="scroll"><table id="gatable"></table></div>
+      <p class="cap" id="gacap2"></p>
+    </div>
+  </div>
+  <h3 style="margin-top:18px">A map that uses the whole address</h3>
+  <p>The 3n + 1 map on whole numbers cannot see the direction of a lattice point. This one can. Divide by 1 + i, the square root of 2 up to a unit, as often as possible. Then multiply by 3 and add the one of 1, i, −1, −i that makes the result divisible by 1 + i three times: the + 1 is turned to point the way the number does. Call it the turned map. It shrinks at the rate of 3n + 1, and every start tried ends in one of five cycles.</p>
+  <div class="panel">
+    <div class="row">
+      <div><label for="tre">Real part</label><input type="text" id="tre" inputmode="text" autocomplete="off" value="27"></div>
+      <div><label for="tim">Imaginary part</label><input type="text" id="tim" inputmode="text" autocomplete="off" value="14"></div>
+      <button type="button" id="tgo">Run the turned map</button>
+    </div>
+    <p class="err" id="terr" role="alert"></p>
+    <p class="cap" id="tfill"></p>
+    <div class="two">
+      <div>
+        <div class="circles" id="tfig"></div>
+        <p class="cap" id="tcap"></p>
+      </div>
+      <div>
+        <div class="scroll"><table id="ttable"></table></div>
+        <p class="cap" id="tcap2"></p>
+      </div>
+    </div>
+  </div>
+
   <h2>Multiplying is adding</h2>
   <p>Every odd number is ±5<sup>λ</sup> for one sign and one exponent λ, read in base 2 from the low digits up. When two numbers are multiplied, the signs multiply and the exponents add. So the address of a product comes from the addresses of its factors. The classes of the factors are not enough.</p>
   <div class="panel">
@@ -271,8 +307,11 @@ svg text { fill: var(--ink2); font-family: var(--body); font-size: 11px; }
   <p><span class="chip good">Proved in the notes</span> The orbit of a number down to its drop is the loop's own lap plus a multiplication with no + 1 in it. Four of the five whole-number loops are whole because 2<sup>e</sup> − 3<sup>s</sup> is 1 or −1 there; the cycle of −17 is the one that is not forced. The district and the angle λ are distances to the loops −1 and 1 (note S14). All of it is equally true for 3n − 1, and it does not say which loop a number is near.</p>
   <p><span class="chip good">Known</span> Euclid's two numbers are a spinor and the Pythagorean triple is the light ray they square to (Kocik, 2007). The triple that the 2024 paper attaches to a number is the square of the pair (number, landing place).</p>
   <p><span class="chip good">Proved in the notes</span> The drop equation is the area between the pair of the number and the pair (2<sup>e</sup>, 3<sup>s</sup>) of its class. The steps to a drop act on light rays as a boost with a Pythagorean speed, and no combination of steps is a rotation. In each class the tight road has the largest loop, and a class has a straight road exactly when s/e is a best approximation of log 2 ÷ log 3 from below (note S15). All of it is equally true for 3n − 1, and none of it is physics: a test against measured constants found nothing.</p>
+  <p><span class="chip good">Known</span> A number that is 1 mod 4 is a sum of two squares exactly when every prime 3 mod 4 divides it an even number of times; the count of ways comes from its Gaussian factors; a prime has one way (Fermat); two ways give a factor (Euler). For a prime p that is 1 mod 8, 2 is a fourth power mod p exactly when 8 divides b (Gauss). The directions of the lattice points of the primes are evenly spread (Hecke).</p>
+  <p><span class="chip">Verified</span> The direction and the power of 2 in b are on no road, and the number of steps a prime takes to reach 1 does not depend on them: 107.12 steps against 107.05 for the two values of Gauss's digit, over 165,976 primes (note S16).</p>
+  <p><span class="chip warn">Observed, not proved</span> Every start of the turned map that was tried ends in one of five cycles: all 80,200 starts in a box of 400, and random starts of 30 and of 100 digits. The rule that the direction is kept is proved, and so is the rule on the line X + 2i: there two steps send X to (9X + c)/8 with c one of 1, −1, 5, −5, and the fixed points of those four maps are the factors of 5 and of 29, the two commonest cycles. The turned map is not the 3n + 1 problem: on whole numbers it is trivial, and it contains 3n − 1 as well as 3n + 1, so it cannot tell them apart.</p>
   <p><span class="chip good">Known</span> There is a second circle. Place a number by log<sub>2</sub> n, keeping only the fraction: that is its leading binary digits. There, halving does nothing, multiplying by 3 is a turn by log<sub>2</sub> 3, and adding 1 moves n by about 1.44/n of a turn. A Dirichlet character with conductor a power of 2 winds the first circle round the unit circle, and the imaginary part of s in ζ(s) winds the second. The Euler factor of a prime is the sum over the route of its powers.</p>
-  <p class="foot">Part of the thread <code>research/orbits-on-spec-z</code> in the Collatz repository, notes S10, "Roads and Houses", S12, "Two Circles and a Gear", S13, "Two Factorisations", S14, "Drops Built From Loops", and S15, "Light Rays, a Trefoil and a Decoy Test". Numbers on this page are computed in your browser with exact integer arithmetic; the figures quoted above come from <code>scripts/s10_addresses.py</code>, <code>scripts/s12_turning.py</code>, <code>scripts/s13_two_factorisations.py</code>, <code>scripts/s14_drops_from_loops.py</code> and <code>scripts/s15_light_rays_and_a_trefoil.py</code>. Primality of numbers above 3.3 × 10<sup>24</sup> is a strong probable-prime test.</p>
+  <p class="foot">Part of the thread <code>research/orbits-on-spec-z</code> in the Collatz repository, notes S10, "Roads and Houses", S12, "Two Circles and a Gear", S13, "Two Factorisations", S14, "Drops Built From Loops", S15, "Light Rays, a Trefoil and a Decoy Test", and S16, "The Gaussian Lens". Numbers on this page are computed in your browser with exact integer arithmetic; the figures quoted above come from <code>scripts/s10_addresses.py</code>, <code>scripts/s12_turning.py</code>, <code>scripts/s13_two_factorisations.py</code>, <code>scripts/s14_drops_from_loops.py</code>, <code>scripts/s15_light_rays_and_a_trefoil.py</code> and <code>scripts/s16_gaussian_lens.py</code>. Primality of numbers above 3.3 × 10<sup>24</sup> is a strong probable-prime test.</p>
 </div>
 
 <script>
@@ -480,7 +519,7 @@ function lookup() {
     cellEl("Drops to", fmt(ad.dest), "<span class='mono'>" + fmt(ad.d0) + " + 3" + sup(ad.s) + "·t</span><br>the same house number on the paired road"),
     cellEl("Logarithm", (lg.sign === 1 ? "+" : "−") + "5^λ", "<span class='mono'>λ = " + lg.lam + "</span> mod 2¹⁶" + (lg.sign === -1 && lg.lam !== 0n ? "<br>district = 2 + (number of times 2 divides λ)" : "")));
   $("word").textContent = "Steps until the drop (1 = odd step, 0 = halving): " + ad.word.join("");
-  roadTable(ad); route(ad); gear(ad); stopCircle(ad); twoFactorisations(ad); loops(ad); lightRay(ad); drawGrid();
+  roadTable(ad); route(ad); gear(ad); stopCircle(ad); twoFactorisations(ad); loops(ad); lightRay(ad); gaussian(ad); drawGrid();
 }
 function roadTable(ad) {
   const step = 1n << B(ad.e); const rows = []; let t = 0n, tries = 0;
@@ -824,6 +863,184 @@ function lightRay(ad) {
     "The steps to the drop move all light rays by one boost. Its fixed rays are infinity and the loop of the road, and its speed is two sides of the class triple" + (g === 1n && speed !== null ? ", " + fmt(bn) + " over " + fmt(bd) : "") + ". No combination of steps is a rotation, so nothing here has spin.";
 }
 
+// ---------- the Gaussian address (note S16) ----------
+const fmtS = x => (x < 0n ? "−" : "") + fmt(x < 0n ? -x : x);
+function gstr(u) {
+  const x = u[0], y = u[1]; if (y === 0n) return fmtS(x);
+  const ay = y < 0n ? -y : y, im = (ay === 1n ? "" : fmt(ay)) + "i";
+  return x === 0n ? (y < 0n ? "−" : "") + im : fmtS(x) + (y < 0n ? " − " : " + ") + im;
+}
+function isqrtB(n) { if (n < 2n) return n; let x = 1n << B((n.toString(2).length + 1) >> 1); while (true) { const y = (x + n / x) >> 1n; if (y >= x) return x; x = y; } }
+function twoSquares(p) {                                   // a prime p that is 1 mod 4 as a² + b², a odd, b even, both positive (Cornacchia)
+  let g = 2n; while (modpow(g, (p - 1n) >> 1n, p) !== p - 1n) g++;
+  let a = p, b = modpow(g, (p - 1n) >> 2n, p); const lim = isqrtB(p);
+  while (b > lim) { [a, b] = [b, a % b]; }
+  const c = isqrtB(p - b * b);
+  return (b & 1n) ? [b, c] : [c, b];
+}
+const gmul = (u, w) => [u[0] * w[0] - u[1] * w[1], u[0] * w[1] + u[1] * w[0]];
+const gnorm = u => u[0] * u[0] + u[1] * u[1];
+const mod4 = x => ((x % 4n) + 4n) % 4n;
+function gprim(u) {                                        // the one of u, iu, −u, −iu that is 1 mod 2 + 2i (u odd)
+  for (const w of [u, [-u[1], u[0]], [-u[0], -u[1]], [u[1], -u[0]]]) if ((w[0] & 1n) && !(w[1] & 1n) && mod4(w[0] + w[1]) === 1n) return w;
+  return null;
+}
+function floorDiv(a, b) { let q = a / b; if (a % b !== 0n && ((a < 0n) !== (b < 0n))) q -= 1n; return q; }
+function ggcd(u, w) {                                      // Euclid's algorithm in the Gaussian integers
+  while (w[0] !== 0n || w[1] !== 0n) {
+    const N = gnorm(w), q = [floorDiv(2n * (u[0] * w[0] + u[1] * w[1]) + N, 2n * N), floorDiv(2n * (u[1] * w[0] - u[0] * w[1]) + N, 2n * N)], t = gmul(q, w);
+    [u, w] = [w, [u[0] - t[0], u[1] - t[1]]];
+  }
+  return u;
+}
+function lamOdd(u) {                                       // divide by 1 + i as often as possible
+  let x = u[0], y = u[1], v = 0;
+  while (((x + y) & 1n) === 0n) { [x, y] = [(x + y) >> 1n, (y - x) >> 1n]; v++; }
+  return [[x, y], v];
+}
+function foldDeg(u) {                                      // direction of u, folded into 0° to 22.5° by the symmetries of the square and of 1 + i
+  const ax = absB(u[0]), ay = absB(u[1]); if (ax === 0n || ay === 0n || ax === ay) return 0;
+  const th = Math.atan2(ratio(ay, ax + ay), ratio(ax, ax + ay)) * 180 / Math.PI, f = th % 45;
+  return Math.min(f, 45 - f);
+}
+// every way to write n = a² + b² with a odd and b even, both at least 0; fac is the prime factorisation of n
+function fermatAddresses(fac) {
+  let base = [1n, 0n]; const split = [];
+  for (const [q, k] of fac) {
+    if ((q & 3n) === 3n) { if (k & 1) return { list: [], blocker: q }; base = gmul(base, [q ** B(k >> 1), 0n]); }
+    else split.push([twoSquares(q), k]);
+  }
+  let zs = [base], ways = 1;
+  for (const [ab, k] of split) {
+    ways *= k + 1; if (ways > 4096) return { tooMany: true };
+    const pw = [[1n, 0n]], pwb = [[1n, 0n]], next = [];
+    for (let j = 1; j <= k; j++) { pw.push(gmul(pw[j - 1], ab)); pwb.push(gmul(pwb[j - 1], [ab[0], -ab[1]])); }
+    for (const z of zs) for (let j = 0; j <= k; j++) next.push(gmul(z, gmul(pw[j], pwb[k - j])));
+    zs = next;
+  }
+  const seen = new Map();
+  for (const z of zs) { let x = absB(z[0]), y = absB(z[1]); if (!(x & 1n)) [x, y] = [y, x]; seen.set(x + "," + y, [x, y]); }
+  return { list: [...seen.values()].sort((u, w) => (u[1] < w[1] ? -1 : u[1] > w[1] ? 1 : 0)), split };
+}
+function gaussian(ad) {
+  const n = ad.n, one = (n & 3n) === 1n, prime = isPrime(n), f = factorSmall(n), fac = f.out.filter(q => q[1] > 0);
+  const res = f.complete ? fermatAddresses(fac) : { unknown: true }, list = res.list || [];
+  const mk = cells => { const tr = document.createElement("tr"); cells.forEach((cc, i) => { const el = document.createElement("td"); el.textContent = cc; if (i) { el.className = "num"; el.style.whiteSpace = "normal"; el.style.overflowWrap = "anywhere"; } tr.append(el); }); return tr; };
+  // ----- the lattice picture
+  const S = 300, H = 290, Lm = 34, Bm = 30, R = 232, box = $("gafig"); box.replaceChildren();
+  const rt = Math.sqrt(Number(n)), X = a => Lm + R * Number(a) / rt, Y = b => H - Bm - R * Number(b) / rt;
+  const svg = svgEl("svg", { viewBox: "0 0 " + S + " " + H, width: S, height: H, role: "img", "aria-label": "A quarter of the circle of radius the square root of " + n + ", with " + (list.length ? list.length + " lattice point" + (list.length > 1 ? "s" : "") + " on it" : "no lattice point shown on it") + "." });
+  svg.append(svgEl("line", { x1: Lm, y1: H - Bm, x2: S - 6, y2: H - Bm, stroke: "var(--axis)" }), svgEl("line", { x1: Lm, y1: H - Bm, x2: Lm, y2: 8, stroke: "var(--axis)" }));
+  svg.append(svgEl("path", { d: "M " + (Lm + R) + " " + (H - Bm) + " A " + R + " " + R + " 0 0 0 " + Lm + " " + (H - Bm - R), fill: "none", stroke: "var(--ink2)", "stroke-width": 1.4 }));
+  const lab = (x, y, str, anchor = "middle") => { const tx = svgEl("text", { x, y, "text-anchor": anchor }); tx.textContent = str; svg.append(tx); };
+  const shown = list.slice(0, 60);
+  for (const u of shown) svg.append(svgEl("line", { x1: Lm, y1: H - Bm, x2: X(u[0]), y2: Y(u[1]), stroke: "var(--accent)", "stroke-width": 1, opacity: 0.45 }));
+  for (const u of shown) { const c = svgEl("circle", { cx: X(u[0]), cy: Y(u[1]), r: 4.6, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 2 }); const tt = svgEl("title", {}); tt.textContent = gstr(u) + ": " + fmt(u[0]) + "² + " + fmt(u[1]) + "²"; c.append(tt); svg.append(c); }
+  if (shown.length <= 4) for (const u of shown) { const str = gstr(u); if (str.length <= 20) { const right = X(u[0]) < S - 90; lab(X(u[0]) + (right ? 8 : -8), Y(u[1]) - 8, str, right ? "start" : "end"); } }
+  lab(Lm + R / 2, H - 8, "a (odd) →"); lab(Lm + 6, 12, "↑ b (even)", "start"); lab(Lm + R, H - Bm + 14, "√n");
+  const fig = document.createElement("figure"); fig.append(svg); box.append(fig);
+  $("gatitle").textContent = fmt(n) + " as lattice points";
+  // ----- the table
+  const tb = $("gatable"); tb.replaceChildren();
+  const facStr = fac.map(([q, k]) => { if ((q & 3n) === 3n) return fmt(q) + (k > 1 ? sup(k) : ""); const pi = gprim(twoSquares(q)); return "(" + gstr(pi) + ")" + (k > 1 ? sup(k) : "") + "(" + gstr([pi[0], -pi[1]]) + ")" + (k > 1 ? sup(k) : ""); }).join(" · ")
+    + (f.complete ? "" : (fac.length ? " · " : "") + "(a factor of " + String(f.out[f.out.length - 1][0]).length + " digits that was not split)");
+  tb.append(mk(["n mod 4", one ? "1: on the road 1 mod 4, class 3, house " + fmt((n - 1n) >> 2n) : "3: not on the road 1 mod 4"]));
+  tb.append(mk(["n in the Gaussian integers", facStr.length <= 160 ? facStr : facStr.slice(0, 157) + "…"]));
+  let cap = "", cap2 = "";
+  if (res.unknown) { tb.append(mk(["lattice points", "not computed: the number was not fully factored here"])); cap = "The lattice points of a number come from its Gaussian factors, and this number has a large factor that was not split in the browser."; }
+  else if (res.tooMany) { tb.append(mk(["lattice points", "more than 2,048; not listed"])); cap = "This number has more than 2,048 lattice points; they are not drawn."; }
+  else if (!list.length) {
+    tb.append(mk(["lattice points", "none"]));
+    cap = (one ? "No lattice point: " : fmt(n) + " is 3 mod 4, and a² + b² with a odd and b even is always 1 mod 4. In terms of factors: ") + "the prime " + fmt(res.blocker) + " is 3 mod 4, stays prime in the Gaussian integers, and divides " + fmt(n) + " an odd number of times. A sum of two squares must contain such a prime an even number of times (Fermat, Euler).";
+  } else {
+    const ways = res.split.reduce((acc, q) => acc * (q[1] + 1), 1), sq = list[0][1] === 0n;
+    const sums = list.slice(0, 6).map(u => fmt(u[0]) + "² + " + fmt(u[1]) + "²").join(" = "), more = list.length > 6 ? " = … (" + (list.length - 6) + " more)" : "";
+    tb.append(mk(["lattice points: n = a² + b²", list.length + ": " + sums + more]));
+    const hs = list.slice(0, 6).map(u => { const k = (u[0] - 1n) >> 1n, m = u[1] >> 1n; return fmt(k) + "·" + fmt(k + 1n) + " + " + fmt(m) + "²"; }).join(" = ");
+    tb.append(mk(["house " + fmt((n - 1n) >> 2n) + " = k(k + 1) + m²", hs + (list.length > 6 ? " = …" : "")]));
+    tb.append(mk(["the count, from the factors", "(" + res.split.map(q => "(" + q[1] + " + 1)").join("") + (res.split.length ? "" : "1") + (sq ? " + 1" : " + 0") + ") ÷ 2 = " + ((ways + (sq ? 1 : 0)) / 2)]));
+    const u0 = list[0], g0 = gcdB(u0[0], u0[1]);
+    if (list.length === 1) {
+      tb.append(mk(["what the single point says", u0[1] > 0n && g0 === 1n ? "prime: one point, off the axis, a and b share no factor" : (u0[1] === 0n ? "not prime: the point is on the axis, so n is a square" : "not prime: a and b share the factor " + fmt(g0))]));
+    } else {
+      const g = ggcd(list[0], list[1]), N = gnorm(g);
+      tb.append(mk(["Euler's method", "the first two points share the Gaussian factor " + gstr(gprim(g) || g) + ", of size² " + fmt(N) + ": " + fmt(n) + " = " + fmt(N) + " × " + fmt(n / N)]));
+    }
+    cap = (list.length === 1 ? "One lattice point" : list.length + " lattice points" + (list.length > 60 ? " (the first 60 are drawn)" : "")) + " on the quarter circle a² + b² = " + fmt(n) + ", with a odd. Each point is one way to split " + fmt(n) + " into two Gaussian factors that mirror each other, a + bi and a − bi.";
+    if (prime) {
+      const pi = gprim(u0), b = absB(pi[1]), vb = v2(b), vp = v2(n - 1n), x4 = modpow(2n, (n - 1n) >> 2n, n), idx = vp + vb - 3;
+      const dir = Math.atan2(ratio(u0[1], u0[0] + u0[1]), ratio(u0[0], u0[0] + u0[1])) * 180 / Math.PI;
+      tb.append(mk(["the factor that is 1 mod 2 + 2i", gstr(pi)]));
+      tb.append(mk(["direction of the point (a, b)", dir.toFixed(3) + "°, folded: " + foldDeg(u0).toFixed(3) + "°"]));
+      tb.append(mk(["times 2 divides b", String(vb)]));
+      tb.append(mk(["is 2 a fourth power mod " + fmt(n) + "?", x4 === 1n ? "yes: 8 divides b = " + fmt(b) : (x4 === n - 1n ? "no, only a square: b = " + fmt(b) + " is 4 mod 8" : "no, not even a square: b = " + fmt(b) + " is 2 mod 4")]));
+      tb.append(mk(["products of powers of the two factors fill", idx === 0 ? "the whole sheet" : "1 part in " + fmt(2n ** B(idx)) + " of the sheet"]));
+      cap2 = "The road of " + fmt(n) + " is its residue modulo powers of 2. The point (a, b) holds two things that are on no road: its direction, and how often 2 divides b. Whether 2 is a fourth power mod p is read from b alone (Gauss), and the answer in the table was also computed directly as 2 to the power (p − 1)/4. The ordinary orbit of " + fmt(n) + " cannot see either: it is a function of n, and these are independent of every binary digit of n. The sheet is the set of Gaussian residues that are 1 mod 2 + 2i; the share filled is 2 to the power (times 2 divides p − 1) + (times 2 divides b) − 3, here " + vp + " + " + vb + " − 3.";
+    } else cap2 = list.length > 1 ? "The count of lattice points is (e₁ + 1)(e₂ + 1)…, over the primes 1 mod 4 with their exponents, plus 1 if n is a square, halved. Two different points can only exist if n is composite, and Euclid's algorithm on the two Gaussian numbers gives a factor. That is Euler's method, for when two points are known. On this page the points are found from the factors, so it is shown as a check." : "A single lattice point means a prime only if it is off the axis and a and b share no factor. Here it fails that test.";
+  }
+  if (!cap2) cap2 = "For the 3n + 1 map on whole numbers the Gaussian factors add one fact: a prime splits exactly when it is on the road 1 mod 4, the road that drops at once.";
+  $("gacap").textContent = cap; $("gacap2").textContent = cap2;
+  // ----- hand a start to the turned map
+  const pt = list.find(u => u[1] > 0n);
+  const st = pt || [n, ad.dest];
+  $("tre").value = String(st[0]); $("tim").value = String(st[1]);
+  turned(pt ? "Filled in from your number: its lattice point " + gstr(pt) + (prime ? ", a Gaussian factor of " + fmt(n) : "") + ". Type any other start." : "Your number has no lattice point off the axis, so the start is " + gstr(st) + ": the number and its landing place as one Gaussian integer, which is the pair the 2024 paper squares. Type any other start.");
+}
+
+// ---------- the turned map (note S16) ----------
+const TCYC = [
+  { name: "the two factors of 5", els: [[-1n, -2n], [-1n, 2n]] },
+  { name: "the two factors of 29", els: [[-5n, -2n], [-5n, 2n]] },
+  { name: "a cycle of five", els: [[19n, -6n], [19n, 10n], [7n, 22n], [11n, -22n], [25n, -8n]] },
+  { name: "the mirror image of the cycle of five", els: [[19n, 6n], [19n, -10n], [7n, -22n], [11n, 22n], [25n, 8n]] },
+  { name: "the number 1", els: [[1n, 0n]] }];
+const TKEY = new Map(); TCYC.forEach((c, i) => c.els.forEach(u => TKEY.set(u[0] + "," + u[1], i)));
+function turnedStep(z) { const [o, v] = lamOdd([3n * z[0] + 1n, 3n * z[1]]); return [gprim(o), v]; }    // z is 1 mod 2 + 2i
+function log10B(N) { const t = N.toString(); return t.length <= 15 ? Math.log10(Number(t)) : t.length - 15 + Math.log10(Number(t.slice(0, 15))); }
+function parseInt36(str) { const t = str.replace(/[\s,_]/g, "").replace("−", "-"); return /^-?\d{1,36}$/.test(t) ? B(t) : null; }
+function turned(note) {
+  const x = parseInt36($("tre").value), y = parseInt36($("tim").value);
+  if (x === null || y === null) { $("terr").textContent = "Type two whole numbers of at most 36 digits. A minus sign is allowed."; return; }
+  if (x === 0n && y === 0n) { $("terr").textContent = "Zero stays at zero. Type another start."; return; }
+  $("terr").textContent = ""; $("tfill").textContent = typeof note === "string" ? note : "";
+  const z0 = [x, y], [odd, v0] = lamOdd(z0), start = gprim(odd);
+  const orbit = [start], sizes = [log10B(gnorm(start)) / 2], vs = []; let z = start, end = -1, own = null; const seen = new Map();
+  for (let i = 0; i < 20000; i++) {
+    const key = z[0] + "," + z[1];
+    if (TKEY.has(key)) { end = TKEY.get(key); break; }
+    if (gnorm(z) < 1000000n) { if (seen.has(key)) { own = orbit.slice(seen.get(key), i); break; } seen.set(key, i); }
+    const [w, v] = turnedStep(z); z = w; vs.push(v); orbit.push(z); sizes.push(log10B(gnorm(z)) / 2);
+  }
+  const steps = orbit.length - 1;
+  // ----- the size against the steps
+  const S = 320, H = 220, Lm = 36, Bm = 28, box = $("tfig"); box.replaceChildren();
+  const top = Math.max(1, ...sizes) * 1.08, nx = Math.max(steps, 1), X = i => Lm + (S - Lm - 12) * i / nx, Y = v => H - Bm - (H - Bm - 14) * v / top;
+  const svg = svgEl("svg", { viewBox: "0 0 " + S + " " + H, width: S, height: H, role: "img", "aria-label": "The size of the number against the number of steps of the turned map, from the start " + gstr(start) + " down to a cycle in " + steps + " steps." });
+  const ticks = top > 8 ? Math.ceil(top / 5 / 5) * 5 : (top > 4 ? 2 : 1);
+  for (let g = 0; g <= top; g += ticks) { svg.append(svgEl("line", { x1: Lm, y1: Y(g), x2: S - 8, y2: Y(g), stroke: g ? "var(--line)" : "var(--axis)" })); const tx = svgEl("text", { x: Lm - 6, y: Y(g) + 4, "text-anchor": "end" }); tx.textContent = String(g); svg.append(tx); }
+  svg.append(svgEl("polyline", { points: sizes.map((v, i) => X(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" "), fill: "none", stroke: "var(--accent)", "stroke-width": 2, "stroke-linejoin": "round" }));
+  svg.append(svgEl("circle", { cx: X(steps), cy: Y(sizes[steps]), r: 4.6, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 2 }));
+  const lab = (px, py, str, anchor) => { const tx = svgEl("text", { x: px, y: py, "text-anchor": anchor }); tx.textContent = str; svg.append(tx); };
+  lab(S - 8, H - 8, "steps: " + steps + " →", "end"); lab(Lm - 28, 10, "↑ digits of |z|", "start");
+  const fig = document.createElement("figure"); fig.append(svg); box.append(fig);
+  const head = orbit.slice(0, 7).map(gstr).join(" → ");
+  $("tcap").style.overflowWrap = "anywhere";
+  $("tcap").textContent = "The path: " + (head.length <= 230 ? head + (orbit.length > 7 ? " → …" : "") : gstr(start) + " → … (" + steps + " steps)") + ". Each step multiplies the size by 3 and divides it by √2 once for every division by 1 + i: three divisions at least, four on average. So the size falls by a quarter per step on average, as for 3n + 1. A slow climb of several steps in a row is the number running along a line beside an axis: among the numbers X + 2i every other step has exactly three divisions, the next has three with an even chance, and the size grows by 9/8 per two steps while that lasts.";
+  // ----- the table
+  const tb = $("ttable"); tb.replaceChildren();
+  const mk = cells => { const tr = document.createElement("tr"); cells.forEach((cc, i) => { const el = document.createElement("td"); el.textContent = cc; if (i) { el.className = "num"; el.style.whiteSpace = "normal"; el.style.overflowWrap = "anywhere"; } tr.append(el); }); return tr; };
+  const fd = foldDeg(start), big = gnorm(start) > 1000000n;
+  const zone = fd === 0 ? "the number 1" : (fd >= 19.6 ? "the factors of 5 or the factors of 29" : (fd >= 16.5 && fd <= 19.15 ? "the factors of 5 or a cycle of five" : "the factors of 5 only"));
+  tb.append(mk(["start", gstr(z0)]));
+  tb.append(mk(["made ready: divided by 1 + i " + v0 + " time" + (v0 === 1 ? "" : "s") + ", turned to be 1 mod 2 + 2i", gstr(start)]));
+  tb.append(mk(["direction, folded into 0° to 22.5°", fd.toFixed(3) + "°"]));
+  tb.append(mk(["from that direction a large start can end at", zone]));
+  if (vs.length) tb.append(mk(["divisions by 1 + i in the first step", String(vs[0])]));
+  tb.append(mk(["steps to the cycle", String(steps)]));
+  tb.append(mk(["ends at", end >= 0 ? TCYC[end].name + ": " + TCYC[end].els.map(gstr).join(" → ") : (own ? "a cycle that is not on the list: " + own.map(gstr).join(" → ") : "no cycle within 20,000 steps")]));
+  $("tcap2").textContent = "A division by 1 + i turns the number by 45°, and the choice of unit turns it by a multiple of 90°. Only the + 1 turns it by anything else, and by less than 20°/|z|. So the direction, folded, is kept until the number is small" + (big ? "" : " (this start is small already, so its direction can still move)") + ". The cycles sit at fixed directions: the number 1 at 0°, the factors of 5 at 18.4°, the cycles of five near 17.5°, the factors of 29 at 21.8°. Among 80,000 twelve-digit starts the factors of 29 were reached only from 19.6° to 22.5° and the cycles of five only from 16.5° to 19.1°. On whole numbers this map is 3n + 1 for n that is 1 mod 4 and 3n − 1 for n that is 3 mod 4, then halving, and it always goes down to 1. That every start ends in one of the five cycles is an observation, not a theorem.";
+}
+
 // ---------- multiplying ----------
 function multiply() {
   const a = parseOdd($("ma").value, $("merr")); if (a === null) return;
@@ -847,6 +1064,8 @@ for (const v of ["27", "311", "703", "104723", "311291", "5348744187"]) { const 
 $("go").addEventListener("click", lookup);
 $("num").addEventListener("keydown", e => { if (e.key === "Enter") lookup(); });
 $("mgo").addEventListener("click", multiply);
+$("tgo").addEventListener("click", () => turned());
+for (const id of ["tre", "tim"]) $(id).addEventListener("keydown", e => { if (e.key === "Enter") turned(); });
 for (const id of ["ma", "mb"]) $(id).addEventListener("keydown", e => { if (e.key === "Enter") multiply(); });
 for (const id of ["smax", "order"]) $(id).addEventListener("change", setupGrid);
 $("mark3").addEventListener("change", drawGrid);

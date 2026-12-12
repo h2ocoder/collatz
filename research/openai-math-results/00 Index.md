@@ -1,0 +1,93 @@
+---
+tags: [research, openai-math, index, lean, abc, chowla]
+status: verified
+created: 2026-12-12
+---
+
+# OpenAI's maths results against this repo — Index
+
+**The prompt.** "Check this out into a Git submodule … scan … maybe the entire repo results … and see if there's anything in there that could help us try to solve some of the problems we're trying to solve, close some of the gaps … take some of the results and really try to think about what we built and work this into a formalized Lean proof." Two additions followed: look at the abc paper, and reframe the work in multiplicative terms, with the roots-of-unity work in mind.
+
+**The one-line answer.** Of the 379 result families in `github.com/openai/math`, four apply to objects in this repo and seventeen are near misses. None reaches the three open statements (`NoCycle`, `Bounded`, `CST`), and each of the four holds equally for 3x − 1, so none can. What the pass did produce: two new conditional theorems in Lean that use OpenAI's statements as hypotheses, one known theorem from our own list machine-checked, an exact yardstick for how far the abc paper is from mattering for cycles, and a sharper way to say where the difficulty of the problem sits.
+
+**Status of OpenAI's claims.** Every statement taken from the release is labelled **Claimed (OpenAI)**. The manuscripts are unrefereed and, by the release's own README, were written by a model. No OpenAI proof was rebuilt here. In our Lean library their statements are hypotheses of theorems, never axioms.
+
+## What was found
+
+| # | Note | Result in one sentence | Label |
+|---|---|---|---|
+| O1 | [[Catalogue]] | All 379 families with a verdict each: 4 bear on our work (003, 007, 383, 384), 17 are adjacent, 358 have no bearing; no manuscript mentions Collatz. | Our reading of the release |
+| O2 | [[The abc Paper]] | OpenAI's effective abc implies the free-constant abc hypothesis our library already worked from, with a constant that is a tower of exponentials (it does not give Alpöge's smaller constants); for cycles it is weaker than Rhin's 1987 bound at every length; it gives one sentence about a single odd step. | Proved here, conditional on Claimed (OpenAI) |
+| O3 | [[Steiner's Theorem in Lean]] | The only cycle that rises once and falls once is 1 → 2 → 1, machine-checked from Rhin's bound; with abc in its place the same proof needs a constant below about 10^368. | Known (Steiner 1977); formalized here, conditional on `RhinBound` |
+| O4 | [[Liouville Across a Step]] | The average of λ(n)·λ(T^k n) tends to (−1)^k / 2^k: only the halvings are remembered; measured to 6.7 × 10⁷ with deviations the size of random noise. With a logarithmic average the class-by-class statement follows from Tao's published 2016 theorem and needs nothing from OpenAI. | Proved here, conditional on Claimed (OpenAI), or on Known (Tao 2016) for the logarithmic form; Verified numerically |
+| O5 | [[The Multiplicative Picture]] | Described by characters modulo p, halving and tripling are fixed turns, and the + 1 spreads each character over all the others with equal weight (every off-diagonal entry has size exactly 1/(2√p)). Conditional on OpenAI's Elliott statement, a multiplicative function that keeps a correlation across a step has to imitate a character. Measured on 438 primes: the eigenvalues of a step do not follow the law for two random shuffles, and the largest stays near 0.695 at a typical prime, below the random value 0.707. | Known ingredients; assembled and verified numerically here; the Elliott part is conditional on Claimed (OpenAI) |
+| O6 | [[What Does Not Help]] | The seventeen near misses, why each does not apply, and a watch list for the next release. | Our reading |
+
+The plan this vault was built from is [[Roadmap]].
+
+## The Riemann hypothesis for characters
+
+Family 384 states, in Lean, the Riemann hypothesis, its generalisation to primitive Dirichlet characters, and the extended form for Dedekind zeta functions (`external/openai-math/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean`). Family 003 is a separate, weaker statement: no zeros of any Dirichlet L-function with real part above 7/8. Both are **Claimed (OpenAI)**.
+
+Several statements in the Spec Z vault were already written as conditional on exactly this hypothesis:
+
+| Where | What is conditional |
+|---|---|
+| `research/orbits-on-spec-z/Primes as Loops Around 2.md` (S4) | The count of primes in a dropping class D obeys \|π_D(x) − density(D)·π(x)\| ≤ C·√x·log x. |
+| same note | The race between classes: class 3 trails by ½·√x / log x on average, and trails for 99.59% of all x. This needs a second hypothesis as well, the linear independence of the zeros. |
+| `The Powers of a Prime.md` (S7), §2 | Riemann's weighted count of prime powers has mean zero in every residue class. |
+| `The Gaussian Lens.md` (S16) | The same kind of statement for Gaussian primes, with Hecke characters; the size was not derived. |
+
+What changes: little. S4 (its section 5) already recorded this for the Lean proof of the Riemann hypothesis released on 20 November 2026, which [[The December Announcement]] describes (`research/orbits-on-spec-z/The December Announcement.md`). OpenAI's release states the same hypotheses in its own Lean library, with a manuscript, and adds the separate and weaker family 003. We did not determine whether the November archive and family 384 are the same proof. If either stands, the square-root error bound in each dropping class is a theorem. With family 003 alone the error would be x^(7/8 + ε), which is weaker but is still a power saving.
+
+What does not change: the race statements also need linear independence of the zeros, which no result in the release addresses. And none of this was added to our Lean library: getting from the hypothesis to a prime count needs the explicit formula (the identity that writes a count of primes as a sum over the zeros), which is not in Mathlib.
+
+The mirror test applies here too. Dropping classes of primes are defined by residues modulo powers of 2, and the classes of 3x − 1 are the same kind of object. A statement about how evenly primes fill such classes says nothing about which map has cycles.
+
+## Lean
+
+New files in `lean/CollatzHopf/Collatz/`:
+
+| File | Contents | Hypotheses it names |
+|---|---|---|
+| `Circuits.lean` | `IsCircuit`, Steiner's equation, `steiner_of_rhin`, `circuit_unique_of_rhin`, `circuit_bound_of_abc`, `steiner_of_abc`, `mirror_circuit` | `RhinBound`; `Abc.NaturalInequalityAt 1 K` |
+| `OpenAIAbc.lean` | Transcription of OpenAI's effective abc; the bridge to `Collatz/Abc.lean`; `odd_step_abc`; circuits beyond the cutoff | `OpenAI.ExplicitAbcBound`, `OpenAI.LogRadicalBound`, `OpenAI.StrictCutoff` |
+| `Liouville.lean` | Transcription of OpenAI's two-point statements; `liouville_iterate_average_of_logSaving`; `elliott_class_of_affineCorrectedElliott`; `log_average_class_of_tao`; the mirror and cousin versions | `OpenAI.LiouvilleLogSaving`, `OpenAI.AffineCorrectedElliott` (claims of OpenAI); `OpenAI.TaoLogChowla` (a published theorem of Tao, 2016, kept in the same namespace only because it lives in the same file) |
+
+No `sorry`, no added axiom, no `native_decide`. The audit file `Collatz/Audit.lean` now lists 149 headline theorems; each depends only on the three standard axioms.
+
+## How to rerun
+
+```bash
+# the catalogue (reads the submodule as data, in isolated mode)
+.venv/Scripts/python.exe -I research/openai-math-results/scripts/build_catalogue.py
+
+# the measurements
+.venv/Scripts/python.exe research/openai-math-results/scripts/liouville_step.py
+.venv/Scripts/python.exe research/openai-math-results/scripts/multiplicative_basis.py
+
+# the cross-checks of the Lean statements and of the measurements
+.venv/Scripts/python.exe -m pytest tests/test_lean_circuits.py tests/test_lean_liouville.py \
+    tests/test_openai_math_liouville.py tests/test_openai_math_multiplicative.py
+
+# Lean: source scan and axiom audit (from lean/CollatzHopf)
+python scripts/check_sources.py
+lake env lean Collatz/Audit.lean
+```
+
+The submodule is at `external/openai-math`, pinned to commit `0a7d702` (12 December 2026). It is shallow. Nothing inside it is built or run.
+
+## What this vault does not do
+
+- It proves nothing about the Collatz conjecture.
+- It does not check any of OpenAI's proofs, in Lean or on paper. A text search of their abc folder for `sorry` is not a build.
+- It does not make the conditional theorems unconditional. If a claim of OpenAI's fails, the theorems that name it as a hypothesis stay true and become empty.
+- It read "multiplicative" for a dictated word that was unclear.
+
+## Open after this pass
+
+1. **Chowla with the number of steps growing.** The Liouville law is for a fixed number of steps. Along an orbit one needs about log n steps. The manuscript asserts no uniformity in the coefficients.
+2. **Two rising stretches in Lean.** Steiner's theorem is the one-rise case. The next case (Simons 2005) needs, as we understand the method, the convergents of log₂ 3 inside Lean. Also not in Lean: the rotation step that says every one-rise cycle has a start satisfying `IsCircuit`.
+3. **A constant one can write down.** `steiner_of_abc` shows that an abc inequality at exponent 2 with constant below about 10^368 would give Steiner's theorem without Rhin's bound. Nobody has announced one. The threshold comes from this library's 2966-step verification and would rise with a longer one.
+4. **Family 012 for a pair of linear forms.** It would say the largest prime factors of n and of its Collatz successor are independent.
+5. **Rebuilding OpenAI's Lean proofs** for families 007 and 383 under their own toolchain, so that "Claimed" can become "Checked here". This is a build job, not a research job, and was left out on purpose: it means running a large third-party build.

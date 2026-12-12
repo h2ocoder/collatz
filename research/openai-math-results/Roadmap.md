@@ -18,7 +18,7 @@ created: 2026-12-12
 
 | OpenAI family | Their claim | What it could give here | First verdict |
 |---|---|---|---|
-| 383 abc (the paper you linked) | For coprime a + b = c: c ≤ K·rad(abc)^(1+δ), with K explicit and computable | Replaces Alpöge's statement-only release as the hypothesis of `Collatz/Abc.lean`; a size gap between 2^k and 3^s | Usable, weak. Their K is a tower of four exponentials, so for powers of 2 and 3 the classical bound of Rhin (already our `RhinBound`) stays far stronger. What is new is one sentence in their Lean file: beyond the cutoff, c < rad(abc)^(1+δ) with no constant at all. |
+| 383 abc (the paper you linked) | For coprime a + b = c: c ≤ K·rad(abc)^(1+δ), with K explicit and computable | Supplies the free-constant hypothesis `Abc.NaturalInequalityAt` of `Collatz/Abc.lean` (not Alpöge's statement with his own, smaller constants); a size gap between 2^k and 3^s | Usable, weak. Their K is a tower of four exponentials, so for powers of 2 and 3 the classical bound of Rhin (already our `RhinBound`) stays far stronger. What is new is one sentence in their Lean file: beyond the cutoff, c < rad(abc)^(1+δ) with no constant at all. |
 | 007 two-point Chowla, corrected Elliott | The sign λ(n) = (−1)^(number of prime factors) is uncorrelated between two different straight-line functions of n, with a saving of a power of log | A theorem where we only had measurements: the prime factorisation of n says nothing about the factorisation of its Collatz successors and of its dropping destination | The best fit. Directly on the "does factorisation carry anything" question of the tree thread and the Spec Z thread. |
 | 384 Riemann hypothesis for Dirichlet characters | All zeros on the line | `Primes as Loops Around 2` (Spec Z, S4) was conditional on exactly this for the characters of 2-power modulus; also an explicit "first prime on every road" bound | Turns S4's conditional statements into consequences of one named claim. |
 | 012 largest prime factors of n and n + 1 are independent; 011 prime factors of p − 1 | Statistics of the factorisation of a neighbour | The coordinate n + 1 is where an odd step is a pure multiplication by 3/2 (the district of S10) | Adjacent. Worth one short note, no more. |
@@ -30,7 +30,7 @@ created: 2026-12-12
 
 **C. The catalogue.** `Catalogue.md`: every one of the 379 families with a verdict (bears on our work / adjacent / no relation) and a one-line reason, generated from their `CONTENTS.md` plus a hand-written verdict file, so that "the entire repo was scanned" is checkable.
 
-**A. The abc paper.** Read the paper and its Lean statement in full. Write `The abc Paper.md`: what is claimed, how big the constants are, and what it does for (1) the gap between 2^k and 3^s, (2) cycles, (3) a single odd step (S5 of the Spec Z thread, as a theorem). Lean: `Collatz/OpenAIAbc.lean` transcribes their statement and proves that it implies the hypothesis `Abc.NaturalInequalityAt` that `Collatz/Abc.lean` already works from, so every conditional theorem there becomes a consequence of their statement.
+**A. The abc paper.** Read the paper and its Lean statement in full. Write `The abc Paper.md`: what is claimed, how big the constants are, and what it does for (1) the gap between 2^k and 3^s, (2) cycles, (3) a single odd step (S5 of the Spec Z thread, as a theorem). Lean: `Collatz/OpenAIAbc.lean` transcribes their statement and proves that it implies the hypothesis `Abc.NaturalInequalityAt` that `Collatz/Abc.lean` already works from, so every theorem there that is stated for a free constant becomes a consequence of their statement (the three stated with Alpöge's own constants do not).
 
 **L. The sign of the factorisation across a step.** Lean: `Collatz/Liouville.lean` transcribes their Chowla statement and proves, from it, that λ(n)·λ(T^k(n)) averages to zero on every residue class whose first k steps contain an odd step, with their rate. Then the same for the dropping destination, using the density theorem already in `Collatz/Density.lean`. Script: measure the same sums to 10^8 and compare with the predicted limit (−1)^k/2^k coming from the all-even class.
 
@@ -38,7 +38,7 @@ created: 2026-12-12
 
 **P. Primes on roads.** `Primes on Roads under the Riemann Hypothesis.md`: restate S4 with its hypothesis named as OpenAI's Lean statement, add the explicit bound for the first prime on each road, check it on the existing 10^9 data.
 
-**S. A known theorem about cycles, in Lean.** Independent of OpenAI, and on our own list of next steps: Steiner's theorem (1977) that there is no cycle with a single rising stretch, proved in Lean from `RhinBound` and the existing `no_small_cycle`. The same argument run with OpenAI's abc in place of Rhin excludes such cycles only beyond a length that is a tower of exponentials; putting the two side by side shows exactly how much weaker abc is here.
+**S. A known theorem about cycles, in Lean.** Independent of OpenAI, and on our own list of next steps: Steiner's theorem (1977) that there is no cycle with a single rising stretch, proved in Lean from `RhinBound` and the existing `nontrivial_cycle_odds_ge_2966`. The same argument run with OpenAI's abc in place of Rhin excludes such cycles only beyond a length that is a tower of exponentials; putting the two side by side shows exactly how much weaker abc is here.
 
 **X. What does not help, and why.** One note, so the next session does not repeat the search.
 
@@ -52,3 +52,17 @@ created: 2026-12-12
 ## Labels
 
 **Claimed (OpenAI)**: stated in their release, not checked by us. **Proved here**: follows by a proof in this repository, possibly from a named hypothesis. **Verified**: computed, with the bound. **Known**: in the literature, cited. **Not applicable**: looked at, with the reason.
+
+## Outcome (12 December 2026)
+
+The plan above was written before the work. What was delivered, item by item:
+
+| Item | Delivered | Changed from the plan |
+|---|---|---|
+| C | [[Catalogue]], rebuilt by `scripts/build_catalogue.py` from `scripts/verdicts.json` | Family 003 (zero-free half-plane) moved up to "bears"; 022, 137 and 138 added as near misses; 107 and 379 moved down to "no bearing". |
+| A | [[The abc Paper]], `Collatz/OpenAIAbc.lean` | The paper's tower (six exponentials) and the Lean tower (four) are different; the note says so. |
+| L | [[Liouville Across a Step]], `Collatz/Liouville.lean`, `scripts/liouville_step.py` | Measured to 2^26 (6.7 × 10⁷), not 10⁸. The all-n law (−1)^k / 2^k is proved in Lean, not left as a paper proof. Added: the Elliott form, and a logarithmic form that rests on Tao's published theorem. **Not done:** the version for the dropping destination. |
+| M | [[The Multiplicative Picture]], `scripts/multiplicative_basis.py` | Went further than planned: the exact matrix of one step in the basis of characters modulo p. |
+| P | A section of [[00 Index]] | No separate note and no new computation: S4 of the Spec Z vault already had the conditional statement, and already knew of a Lean proof of the hypothesis from November. The bound for the first prime on each road was not done. |
+| S | [[Steiner's Theorem in Lean]], `Collatz/Circuits.lean` | As planned, plus the abc version with its exact threshold. |
+| X | [[What Does Not Help]] | As planned, plus a watch list. |

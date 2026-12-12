@@ -1,0 +1,45 @@
+{
+ "commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+ "families": 379,
+ "manuscripts": 748,
+ "families_with_lean": 252,
+ "first_id": 1,
+ "last_id": 384,
+ "missing_ids": [
+  45,
+  61,
+  70,
+  123,
+  163
+ ],
+ "verdicts": {
+  "bears": 4,
+  "adjacent": 17,
+  "none": 358
+ },
+ "bears": [
+  3,
+  7,
+  383,
+  384
+ ],
+ "adjacent": [
+  4,
+  11,
+  12,
+  17,
+  20,
+  21,
+  22,
+  26,
+  28,
+  29,
+  137,
+  138,
+  148,
+  153,
+  242,
+  378,
+  382
+ ]
+}

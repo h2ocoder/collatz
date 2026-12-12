@@ -180,7 +180,7 @@ def alpha_sequence(n):
 
     Example: alpha_sequence(3) = [1, 4]
              (3→5: alpha=1, 5→1: alpha=4, total even steps = 5)
-    Example: alpha_sequence(7) = [1, 1, 1, 3, 4]
+    Example: alpha_sequence(7) = [1, 1, 2, 3, 4]
     """
     if n <= 0 or n % 2 == 0:
         raise ValueError("n must be a positive odd integer")

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collatz tree explorer</title>
+<meta name="claude:search" content="An interactive drawing of the Collatz tree: every whole number sits one level above the number it steps to under the rule halve if even, triple and add one if odd. Pan and zoom, switch between all numbers and odd numbers only, colour the numbers by a property, and click one to see its orbit, its highest point and its step counts. A node-and-line diagram with a side panel, in light or dark. Also known as the 3n+1 problem, hailstone numbers or the Syracuse tree.">
+<style>
+  :root {
+    --surface: #ffffff; --panel: #f5f6f8; --ink: #191919; --ink2: #5f6368; --grid: #e7e7e7; --axis: #c2c2c2;
+    --edge: #b4bac3; --even: #257de0; --odd: #f47230; --leaf: #00b894; --muted: #c2c2c2; --focus: #191919;
+    --ramp: #cce3fd, #9dc8f7, #6aabf1, #338ced, #2370cd, #1757ac, #0e3d7e;
+  }
+  :root[data-theme="dark"] {
+    --surface: #141516; --panel: #1d1f22; --ink: #f1f1f1; --ink2: #a9adb3; --grid: #2a2d31; --axis: #4b4f55;
+    --edge: #50565f; --even: #338ced; --odd: #e76624; --leaf: #00a888; --muted: #5a5f66; --focus: #ffffff;
+    --ramp: #14325c, #184684, #1d5cae, #2a78d6, #5599ee, #8dbdf6, #c6dffc;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--surface); color: var(--ink); font: 14px/1.45 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+         display: flex; flex-direction: column; }
+  header { padding: 12px 16px 4px; }
+  h1 { font-size: 18px; margin: 0 0 2px; font-weight: 600; }
+  .sub { margin: 0; color: var(--ink2); max-width: 90ch; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 8px 16px; }
+  .controls label { color: var(--ink2); display: inline-flex; align-items: center; gap: 6px; }
+  button, select, input[type="text"] { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis);
+         border-radius: 6px; padding: 4px 10px; min-height: 30px; }
+  select { max-width: 230px; }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--ink2); }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .seg { display: inline-flex; }
+  .seg button { border-radius: 0; margin-left: -1px; }
+  .seg button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+  .seg button:last-child { border-radius: 0 6px 6px 0; }
+  .spacer { flex: 1; }
+  output { color: var(--ink); min-width: 2ch; display: inline-block; font-variant-numeric: tabular-nums; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding: 0 16px 8px; color: var(--ink2); min-height: 26px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.ring { background: var(--surface) !important; border: 2.5px solid var(--leaf); }
+  .rampbar { width: 150px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--ramp)); display: inline-block; }
+  main { flex: 1; display: flex; min-height: 0; border-top: 1px solid var(--grid); }
+  #stage { position: relative; flex: 1; min-width: 0; min-height: 320px; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; display: block; }
+  canvas.dragging { cursor: grabbing; }
+  #tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--surface); padding: 5px 9px; border-radius: 6px;
+         font-size: 12.5px; white-space: nowrap; z-index: 3; }
+  #notice { padding: 0 16px 8px; color: var(--ink2); font-size: 12.5px; }
+  aside { width: 340px; border-left: 1px solid var(--grid); background: var(--panel); padding: 12px 14px; overflow: auto; }
+  aside h2 { font-size: 22px; margin: 0 0 2px; font-variant-numeric: tabular-nums; }
+  aside h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink2); margin: 14px 0 4px; font-weight: 600; }
+  dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; margin: 6px 0 0; }
+  dt { color: var(--ink2); }
+  dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; max-width: 200px; overflow-wrap: break-word; }
+  .num { background: none; border: none; padding: 0 2px; min-height: 0; color: var(--ink); text-decoration: underline;
+         text-decoration-color: var(--axis); text-underline-offset: 3px; font-variant-numeric: tabular-nums; }
+  .orbit { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; color: var(--ink); margin: 0; }
+  .orbit .o { color: var(--ink); font-weight: 600; }
+  .small { color: var(--ink2); font-size: 12.5px; margin: 4px 0 0; }
+  #table-wrap { max-height: 38vh; overflow: auto; border-top: 1px solid var(--grid); padding: 0 16px 12px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 3px 10px; border-bottom: 1px solid var(--grid); }
+  th { position: sticky; top: 0; background: var(--surface); color: var(--ink2); font-weight: 600; }
+  th:nth-child(4), td:nth-child(4) { text-align: left; }
+  svg text { fill: var(--ink); font-size: 11px; }
+  @media (max-width: 820px) { main { flex-direction: column; } aside { width: auto; border-left: none; border-top: 1px solid var(--grid); max-height: 45vh; }
+    #stage { min-height: 52vh; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Collatz tree explorer</h1>
+  <p class="sub">Every number sits one level above the number it steps to (halve it if even, 3n + 1 if odd). Follow any line down and you reach 1.
+    Drag to move, scroll or pinch to zoom, click a number to see its orbit.</p>
+</header>
+<div class="controls" role="group" aria-label="View controls">
+  <div class="seg" role="group" aria-label="Which tree">
+    <button id="v-full" aria-pressed="true">Every step</button>
+    <button id="v-odd" aria-pressed="false">Odd numbers only</button>
+  </div>
+  <label>Levels <input type="range" id="levels" min="4" max="30" value="14"><output id="levels-out">14</output></label>
+  <label id="bound-wrap" hidden>Numbers below
+    <select id="bound"><option>128</option><option selected>256</option><option>512</option><option>1024</option><option>2048</option><option>4096</option><option>8192</option></select></label>
+  <label>Colour
+    <select id="colour">
+      <option value="kind">Odd or even</option>
+      <option value="mod3">Remainder mod 3 (decides the branches above)</option>
+      <option value="prime">Prime or not</option>
+      <option value="traffic">Share of 1 to __LIMIT__ passing through</option>
+      <option value="oddsteps">Odd steps to reach 1</option>
+      <option value="peak">Highest point of the orbit, as a multiple of n</option>
+    </select></label>
+  <form id="find"><label>Find <input type="text" inputmode="numeric" id="find-n" placeholder="27" size="9" aria-label="Number to find"></label>
+    <button type="submit">Go</button></form>
+  <span class="spacer"></span>
+  <button id="zoom-out" aria-label="Zoom out">&minus;</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="fit">Fit</button>
+  <button id="table-btn" aria-pressed="false">Table</button>
+  <button id="theme-btn" aria-pressed="false">Dark</button>
+</div>
+<div id="legend" class="legend"></div>
+<div id="notice" role="status" hidden></div>
+<main>
+  <div id="stage">
+    <canvas id="cv" tabindex="0" aria-label="Drawing of the Collatz tree. Arrow keys move between numbers. The Table button gives the same numbers as text."></canvas>
+    <div id="tip" role="tooltip" hidden></div>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<section id="table-wrap" hidden aria-label="The numbers drawn, as a table"></section>
+
+<script>
+(() => {
+'use strict';
+const TRAFFIC = __TRAFFIC__;
+const LIMIT = TRAFFIC.limit;
+const $ = id => document.getElementById(id);
+const fmt = n => (typeof n === 'bigint' ? n : Math.round(n)).toLocaleString('en-US');
+const SLOT = 26, LEVEL = 46, MAXN = 9000, LOG3 = Math.log2(3);
+const state = { view: 'full', levels: 14, bound: 256, moved: false, colour: 'kind', sel: 11, hover: null, kx: 1, ky: 1, tx: 0, ty: 0,
+                nodes: [], byN: new Map(), slots: 1, maxDepth: 1, route: null, truncated: false, table: false };
+const cv = $('cv'), ctx = cv.getContext('2d'), stage = $('stage');
+let W = 300, H = 300, dpr = 1, C = {}, RAMP = [];
+
+// ---------- the tree ----------
+function fullKids(n) {
+  const out = [{ n: 2 * n, k: 0 }];
+  if (n % 6 === 4 && n !== 4) out.push({ n: (n - 1) / 3, k: 0 });
+  return out;
+}
+function oddKids(m, bound) {
+  if (m % 3 === 0) return [];
+  const out = [];
+  for (let k = (m % 3 === 2) ? 1 : 2; k < 60; k += 2) {
+    const c = (m * Math.pow(2, k) - 1) / 3;
+    if (c > bound) break;
+    if (c !== m) out.push({ n: c, k });
+  }
+  return out;
+}
+function addNode(n, parent, k) {
+  const full = state.view === 'full';
+  const v = { n, parent, depth: parent ? parent.depth + 1 : 0, kids: [], halv: k, x: 0,
+    odd: parent ? parent.odd + (full ? n % 2 : 1) : 0,
+    peak: parent ? Math.max(parent.peak, full ? n : 3 * n + 1) : 1 };
+  state.nodes.push(v); state.byN.set(n, v);
+  if (parent) {
+    if (full && n !== 2 * parent.n) parent.kids.push(v);
+    else if (full) parent.kids.unshift(v);
+    else { parent.kids.push(v); parent.kids.sort((a, b) => a.n - b.n); }
+  }
+  return v;
+}
+function build() {
+  state.nodes = []; state.byN = new Map(); state.truncated = false;
+  let frontier = [addNode(1, null, 0)];
+  for (let d = 1; d <= state.levels && frontier.length; d++) {
+    const next = [];
+    for (const p of frontier) {
+      const kids = state.view === 'full' ? fullKids(p.n) : oddKids(p.n, state.bound);
+      for (const c of kids) {
+        if (state.nodes.length >= MAXN) { state.truncated = true; break; }
+        next.push(addNode(c.n, p, c.k));
+      }
+    }
+    frontier = next;
+  }
+  // the route of a number that is not in the picture: hang it on the tree as a chain
+  if (state.route) {
+    for (let i = state.route.length - 2; i >= 0; i--) {
+      const step = state.route[i];
+      if (!state.byN.has(step.n)) addNode(step.n, state.byN.get(state.route[i + 1].n), step.k);
+    }
+  }
+  let slot = 0, maxDepth = 1;
+  const stack = [[state.nodes[0], 0]];
+  while (stack.length) {                       // iterative post-order: leaves take the next slot, parents sit over their children
+    const top = stack[stack.length - 1], v = top[0];
+    if (top[1] < v.kids.length) { stack.push([v.kids[top[1]++], 0]); continue; }
+    v.x = v.kids.length ? (v.kids[0].x + v.kids[v.kids.length - 1].x) / 2 : slot++;
+    if (v.depth > maxDepth) maxDepth = v.depth;
+    stack.pop();
+  }
+  state.slots = Math.max(slot, 1); state.maxDepth = maxDepth;
+  const pk = state.nodes.map(v => Math.log2(v.peak / v.n));
+  state.maxOdd = Math.max(1, ...state.nodes.map(v => v.odd));
+  state.maxPeak = Math.max(1, ...pk);
+  const tr = state.nodes.map(v => share(v.n)).filter(s => s > 0);
+  state.minShare = tr.length ? Math.min(...tr) : 1e-6;
+}
+function share(n) {
+  if (n < TRAFFIC.small.length) return TRAFFIC.small[n] / LIMIT;
+  const big = TRAFFIC.big[n];
+  return big === undefined ? 0 : big / LIMIT;
+}
+
+// ---------- arithmetic on one number (BigInt, so that large orbits stay exact) ----------
+function orbitOf(n) {
+  const vals = [n]; let x = n, odd = 0, even = 0, peak = n, peakAt = 0, sum = n, oddSum = (n & 1n) ? n : 0n, entry = null;
+  while (x !== 1n && vals.length < 20000) {
+    if (x & 1n) { entry = x; x = 3n * x + 1n; odd++; } else { x >>= 1n; even++; }
+    vals.push(x); sum += x; if (x & 1n) oddSum += x;
+    if (x > peak) { peak = x; peakAt = vals.length - 1; }
+  }
+  return { vals, odd, even, peak, peakAt, sum, oddSum, entry };
+}
+function modpow(b, e, m) { let r = 1n; b %= m; while (e > 0n) { if (e & 1n) r = r * b % m; b = b * b % m; e >>= 1n; } return r; }
+function isPrime(num) {
+  const n = BigInt(num);
+  if (n < 2n) return false;
+  for (const p of [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n]) { if (n === p) return true; if (n % p === 0n) return false; }
+  let d = n - 1n, r = 0; while (!(d & 1n)) { d >>= 1n; r++; }
+  for (const a of [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n]) {
+    let x = modpow(a, d, n);
+    if (x === 1n || x === n - 1n) continue;
+    let comp = true;
+    for (let i = 1; i < r; i++) { x = x * x % n; if (x === n - 1n) { comp = false; break; } }
+    if (comp) return false;
+  }
+  return true;
+}
+const primeCache = new Map();
+function primeOf(n) { if (!primeCache.has(n)) primeCache.set(n, isPrime(n)); return primeCache.get(n); }
+function factorise(n) {            // n is a Number below 1e13
+  const out = []; let m = n;
+  for (let p = 2; p * p <= m; p += (p === 2 ? 1 : 2)) {
+    let e = 0; while (m % p === 0) { m /= p; e++; }
+    if (e) out.push(e > 1 ? p + '^' + e : '' + p);
+  }
+  if (m > 1) out.push(fmt(m));
+  return out.join(' × ') || '1';
+}
+
+// ---------- colour ----------
+function readTheme() {
+  const css = getComputedStyle(document.documentElement);
+  for (const k of ['surface', 'panel', 'ink', 'ink2', 'grid', 'axis', 'edge', 'even', 'odd', 'leaf', 'muted'])
+    C[k] = css.getPropertyValue('--' + k).trim();
+  RAMP = css.getPropertyValue('--ramp').split(',').map(s => s.trim()).map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+}
+function ramp(t) {
+  t = Math.min(1, Math.max(0, t)) * (RAMP.length - 1);
+  const i = Math.min(RAMP.length - 2, Math.floor(t)), f = t - i;
+  const c = RAMP[i].map((a, j) => Math.round(a + (RAMP[i + 1][j] - a) * f));
+  return 'rgb(' + c.join(',') + ')';
+}
+function colourOf(v) {
+  switch (state.colour) {
+    case 'kind': return state.view === 'odd' ? (v.n % 3 === 0 ? null : C.odd) : (v.n % 2 ? C.odd : C.even);
+    case 'mod3': return [C.leaf, C.even, C.odd][v.n % 3];
+    case 'prime': return primeOf(v.n) ? C.odd : C.muted;
+    case 'traffic': { const s = share(v.n); return s > 0 ? ramp(Math.log(s / state.minShare) / Math.log(1 / state.minShare)) : C.muted; }
+    case 'oddsteps': return ramp(v.odd / state.maxOdd);
+    case 'peak': return ramp(Math.log2(v.peak / v.n) / state.maxPeak);
+  }
+}
+function valueText(v) {
+  switch (state.colour) {
+    case 'kind': return v.n % 2 ? 'odd' : 'even';
+    case 'mod3': return 'remainder ' + (v.n % 3) + ' mod 3';
+    case 'prime': return primeOf(v.n) ? 'prime' : 'not prime';
+    case 'traffic': return pct(share(v.n)) + ' of 1 to ' + fmt(LIMIT) + ' pass through';
+    case 'oddsteps': return v.odd + ' odd step' + (v.odd === 1 ? '' : 's') + ' to reach 1';
+    case 'peak': return 'highest point ' + fmt(v.peak) + ' (' + (v.peak / v.n).toFixed(v.peak / v.n < 10 ? 2 : 0) + ' × n)';
+  }
+}
+function pct(s) { if (!s) return '0%'; const p = 100 * s; return (p >= 10 ? p.toFixed(1) : p >= 0.1 ? p.toFixed(2) : p.toPrecision(2)) + '%'; }
+function legend() {
+  const chip = (c, label, ring) => '<span class="chip"><span class="dot' + (ring ? ' ring' : '') + '" style="background:' + c + '"></span>' + label + '</span>';
+  const bar = (lo, hi, what) => '<span>' + what + '</span><span class="chip">' + lo + ' <span class="rampbar"></span> ' + hi + '</span>';
+  let html = '';
+  if (state.colour === 'kind' && state.view === 'full') html = chip(C.even, 'even: reached by doubling') + chip(C.odd, 'odd: reached by (n − 1) / 3');
+  if (state.colour === 'kind' && state.view === 'odd') html = chip(C.odd, 'odd number with odd numbers leading to it') + chip('', 'multiple of 3: nothing leads here', true);
+  if (state.colour === 'mod3') html = chip(C.leaf, 'remainder 0') + chip(C.even, 'remainder 1') + chip(C.odd, 'remainder 2');
+  if (state.colour === 'prime') html = chip(C.odd, 'prime') + chip(C.muted, 'not prime');
+  if (state.colour === 'traffic') html = bar(pct(state.minShare), '100%', 'Share of the numbers 1 to ' + fmt(LIMIT) + ' whose orbit passes through (log scale)') + chip(C.muted, 'none');
+  if (state.colour === 'oddsteps') html = bar('0', state.maxOdd, 'Odd steps on the way to 1');
+  if (state.colour === 'peak') html = bar('1 ×', fmt(Math.pow(2, state.maxPeak)) + ' ×', 'Highest point of the orbit, as a multiple of n (log scale)');
+  if (state.view === 'odd') html += '<span>Line labels: number of halvings in that step.</span>';
+  $('legend').innerHTML = html;
+}
+
+// ---------- drawing ----------
+const X = v => state.tx + v.x * SLOT * state.kx;
+const Y = v => state.ty - v.depth * LEVEL * state.ky;
+function resize() {
+  const r = stage.getBoundingClientRect();
+  W = Math.max(200, r.width); H = Math.max(200, r.height); dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+}
+function fit() {
+  const padL = 56, padR = 70, padT = 26, padB = 30;
+  state.kx = Math.min(3, (W - padL - padR) / (Math.max(state.slots - 1, 1) * SLOT));
+  state.ky = Math.min(1.6, (H - padT - padB) / (state.maxDepth * LEVEL));
+  const width = (state.slots - 1) * SLOT * state.kx;
+  state.tx = padL + (W - padL - padR - width) / 2; state.ty = H - padB; state.moved = false;
+}
+function pathToRoot(v) { const out = []; for (let u = v; u; u = u.parent) out.push(u); return out; }
+function draw() {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  ctx.font = '11px "Segoe UI", system-ui, sans-serif'; ctx.textBaseline = 'middle';
+  // level lines
+  const stepPx = LEVEL * state.ky, every = Math.max(1, Math.ceil(22 / stepPx));
+  ctx.lineWidth = 1; ctx.strokeStyle = C.grid; ctx.fillStyle = C.ink2; ctx.textAlign = 'left';
+  for (let d = 0; d <= state.maxDepth; d += every) {
+    const y = Math.round(state.ty - d * stepPx) + 0.5;
+    if (y < -5 || y > H + 5) continue;
+    ctx.beginPath(); ctx.moveTo(34, y); ctx.lineTo(W, y); ctx.stroke();
+    ctx.fillText(d, 8, y);
+  }
+  ctx.save(); ctx.translate(12, 14); ctx.fillText(state.view === 'full' ? 'level = steps to reach 1' : 'level = odd steps to reach 1', 0, 0); ctx.restore();
+  // edges
+  const vis = v => { const x = X(v), y = Y(v); return x > -30 && x < W + 30 && y > -30 && y < H + 30; };
+  ctx.strokeStyle = C.edge; ctx.lineWidth = 1; ctx.beginPath();
+  for (const v of state.nodes) if (v.parent && (vis(v) || vis(v.parent))) { ctx.moveTo(X(v), Y(v)); ctx.lineTo(X(v.parent), Y(v.parent)); }
+  ctx.stroke();
+  const sel = state.byN.get(state.sel);
+  const onPath = new Set();
+  if (sel) {
+    const path = pathToRoot(sel);
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.beginPath();
+    path.forEach((u, i) => { onPath.add(u); if (i) ctx.lineTo(X(u), Y(u)); else ctx.moveTo(X(u), Y(u)); });
+    ctx.stroke();
+  }
+  // nodes
+  const slotPx = SLOT * state.kx;
+  const r = Math.max(2, Math.min(5, slotPx * 0.3, stepPx * 0.42));
+  for (const v of state.nodes) {
+    if (!vis(v)) continue;
+    const x = X(v), y = Y(v), fill = colourOf(v);
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832);
+    if (fill === null) { ctx.fillStyle = C.surface; ctx.fill(); ctx.strokeStyle = C.leaf; ctx.lineWidth = Math.max(1.5, r * 0.5); ctx.stroke(); }
+    else { ctx.fillStyle = fill; ctx.fill(); if (r >= 3.5) { ctx.strokeStyle = C.surface; ctx.lineWidth = 1; ctx.stroke(); } }
+  }
+  for (const v of [sel, state.hover]) if (v) {
+    ctx.beginPath(); ctx.arc(X(v), Y(v), r + 3.5, 0, 6.2832); ctx.strokeStyle = C.ink; ctx.lineWidth = v === sel ? 2 : 1.2; ctx.stroke();
+  }
+  // labels: all when there is room, otherwise the selected route only; never two on top of each other
+  const roomy = slotPx >= 24 && stepPx >= 13;
+  const taken = new Map();
+  const label = (v, strong) => {
+    const x = X(v) + r + 4, y = Y(v), text = fmt(v.n), w = ctx.measureText(text).width, row = Math.round(y / 6);
+    const spans = taken.get(row) || [];
+    if (spans.some(s => x < s[1] + 4 && x + w > s[0] - 4)) return;
+    spans.push([x, x + w]); taken.set(row, spans);
+    ctx.fillStyle = C.surface; ctx.globalAlpha = 0.8; ctx.fillRect(x - 2, y - 7, w + 4, 14); ctx.globalAlpha = 1;
+    ctx.fillStyle = C.ink; ctx.font = (strong ? '600 ' : '') + '11px "Segoe UI", system-ui, sans-serif'; ctx.fillText(text, x, y);
+  };
+  ctx.textAlign = 'left';
+  if (sel && vis(sel)) label(sel, true);
+  if (state.hover && vis(state.hover)) label(state.hover, false);
+  if (stepPx >= 13) for (const v of onPath) if (vis(v)) label(v, false);
+  if (roomy) {
+    for (const v of state.nodes) if (vis(v) && !onPath.has(v)) label(v, false);
+    if (state.view === 'odd') {
+      ctx.fillStyle = C.ink2; ctx.textAlign = 'center'; ctx.font = '10px "Segoe UI", system-ui, sans-serif';
+      for (const v of state.nodes) if (v.parent && vis(v)) ctx.fillText(v.halv, (X(v) + X(v.parent)) / 2 - 7, (Y(v) + Y(v.parent)) / 2);
+    }
+  }
+}
+let queued = false;
+function redraw() { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } }
+
+// ---------- the panel ----------
+const numBtn = n => '<button class="num" data-n="' + n + '">' + fmt(n) + '</button>';
+function sparkline(o) {
+  const w = 300, h = 84, padX = 4, padT = 16, padB = 6;
+  const logs = o.vals.map(v => Math.log2(Number(v)));
+  const top = Math.max(...logs, 1), n = Math.max(o.vals.length - 1, 1);
+  const px = i => padX + (w - 2 * padX) * i / n, py = l => padT + (h - padT - padB) * (1 - l / top);
+  const d = logs.map((l, i) => (i ? 'L' : 'M') + px(i).toFixed(1) + ' ' + py(l).toFixed(1)).join('');
+  const anchor = o.peakAt > n * 0.6 ? 'end' : 'start', dx = anchor === 'end' ? -6 : 6;
+  return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" role="img" aria-label="Orbit on a log scale: starts at ' + fmt(o.vals[0]) +
+    ', highest point ' + fmt(o.peak) + ' at step ' + o.peakAt + ', reaches 1 after ' + n + ' steps">' +
+    '<line x1="0" x2="' + w + '" y1="' + py(0) + '" y2="' + py(0) + '" stroke="' + C.axis + '" stroke-width="1"/>' +
+    '<path d="' + d + '" fill="none" stroke="' + C.even + '" stroke-width="1.6" stroke-linejoin="round"/>' +
+    '<circle cx="' + px(o.peakAt) + '" cy="' + py(logs[o.peakAt]) + '" r="3.5" fill="' + C.odd + '" stroke="' + C.panel + '" stroke-width="1.5"/>' +
+    '<text x="' + (px(o.peakAt) + dx) + '" y="' + Math.max(10, py(logs[o.peakAt]) - 5) + '" text-anchor="' + anchor + '">' + fmt(o.peak) + '</text></svg>';
+}
+function panel() {
+  const n = state.sel;
+  if (!n) { $('panel').innerHTML = '<p class="small">Click a number in the tree, or type one in Find.</p>'; return; }
+  const big = BigInt(n), o = orbitOf(big), v = state.byN.get(n);
+  const steps = o.odd + o.even, evenSum = o.sum - o.oddSum;
+  const stretch = Math.pow(2, o.even - o.odd * LOG3 - Math.log2(n));
+  const kids = [numBtn(2 * n)].concat(n % 6 === 4 && n !== 4 ? [numBtn((n - 1) / 3)] : []);
+  const next = n === 1 ? '–' : numBtn(n % 2 ? 3 * n + 1 : n / 2);
+  const halvings = []; let run = 0, seenOdd = false;
+  for (let i = 1; i < o.vals.length; i++) {
+    if (o.vals[i - 1] & 1n) { if (seenOdd) halvings.push(run); seenOdd = true; run = 0; } else run++;
+  }
+  if (seenOdd) halvings.push(run);
+  const shown = o.vals.slice(0, 70).map(x => (x & 1n) ? '<span class="o">' + fmt(x) + '</span>' : fmt(x)).join(' → ');
+  const where = v ? '' : '<p class="small">' + fmt(n) + ' is above the levels drawn. Type it in Find to hang its whole route on the tree.</p>';
+  $('panel').innerHTML =
+    '<h2>' + fmt(n) + '</h2>' + where +
+    '<dl>' +
+    '<dt>Level (steps to reach 1)</dt><dd>' + steps + '</dd>' +
+    '<dt>Odd steps / halvings</dt><dd>' + o.odd + ' / ' + o.even + '</dd>' +
+    '<dt>Highest point (at step ' + o.peakAt + ')</dt><dd>' + fmt(o.peak) + '</dd>' +
+    '<dt>Sum of the orbit</dt><dd>' + fmt(o.sum) + '</dd>' +
+    '<dt>Last odd number before 1</dt><dd>' + (o.entry === null ? 'none' : fmt(o.entry)) + '</dd>' +
+    '<dt>Steps to</dt><dd>' + next + '</dd>' +
+    '<dt>Reached from</dt><dd>' + kids.join(', ') + '</dd>' +
+    '<dt>Remainder mod 3, mod 9</dt><dd>' + (n % 3) + ', ' + (n % 9) + '</dd>' +
+    '<dt>Prime factors</dt><dd>' + (n < 1e13 ? factorise(n) : 'too large') + '</dd>' +
+    '<dt>Share of 1 to ' + fmt(LIMIT) + ' passing through</dt><dd>' + (n < TRAFFIC.small.length || TRAFFIC.big[n] !== undefined ? pct(share(n)) : 'not counted') + '</dd>' +
+    '</dl>' +
+    '<h3>Orbit, log scale</h3>' + sparkline(o) +
+    '<h3>Two ledgers that always balance</h3>' +
+    '<p class="small">Sum of the even values = 4 × sum of the odd values + 2 × odd steps − 6 + 2n:<br>' +
+      fmt(evenSum) + ' = 4 × ' + fmt(o.oddSum) + ' + 2 × ' + o.odd + ' − 6 + 2 × ' + fmt(n) +
+      (evenSum === 4n * o.oddSum + 2n * BigInt(o.odd) - 6n + 2n * big ? ' ✓' : ' ✗') + '</p>' +
+    '<p class="small">2<sup>halvings</sup> = 3<sup>odd steps</sup> × n × stretch, with stretch = ' + stretch.toFixed(4) +
+      ' (it has never been seen above 1.2532).</p>' +
+    '<h3>Halvings after each odd step</h3><p class="orbit">' + (halvings.length ? halvings.slice(0, 60).join(', ') + (halvings.length > 60 ? ', …' : '') : 'no odd steps') + '</p>' +
+    '<h3>Values (odd in bold)</h3><p class="orbit">' + shown + (o.vals.length > 70 ? ' → … → 1' : '') + '</p>';
+}
+function table() {
+  const wrap = $('table-wrap');
+  wrap.hidden = !state.table;
+  if (!state.table) return;
+  const rows = state.nodes.slice().sort((a, b) => a.depth - b.depth || a.n - b.n).slice(0, 1500);
+  wrap.innerHTML = '<table><caption class="small" style="text-align:left;padding:8px 0">The ' + fmt(rows.length) + ' numbers drawn' +
+    (state.nodes.length > rows.length ? ' (first 1,500 of ' + fmt(state.nodes.length) + ')' : '') + ', by level.</caption><thead><tr><th>n</th><th>Level</th><th>Steps to</th><th>Kind</th>' +
+    '<th>Odd steps</th><th>Highest point / n</th><th>Share passing through</th></tr></thead><tbody>' +
+    rows.map(v => '<tr><td>' + numBtn(v.n) + '</td><td>' + v.depth + '</td><td>' + (v.parent ? fmt(v.parent.n) : '–') + '</td><td>' +
+      (v.n % 2 ? 'odd' : 'even') + (primeOf(v.n) ? ', prime' : '') + '</td><td>' + v.odd + '</td><td>' + (v.peak / v.n).toFixed(2) + '</td><td>' + pct(share(v.n)) + '</td></tr>').join('') +
+    '</tbody></table>';
+}
+
+// ---------- state changes ----------
+function notice() {
+  const msgs = [];
+  if (state.truncated) msgs.push('Stopped at ' + fmt(MAXN) + ' numbers: lower the levels to see whole levels.');
+  if (state.view === 'odd') msgs.push('Only odd numbers below ' + fmt(state.bound) + ' are drawn; each one has infinitely many more above it.');
+  $('notice').hidden = !msgs.length; $('notice').textContent = msgs.join(' ');
+}
+function rebuild(refit) {
+  build(); legend(); notice();
+  if (refit) fit();
+  panel(); table(); redraw();
+}
+function routeOf(n) {                 // the numbers from n down to 1, in the current view, or null if it cannot be drawn
+  const o = orbitOf(BigInt(n));
+  if (o.vals[o.vals.length - 1] !== 1n || o.peak > 9007199254740991n) return null;
+  const vals = o.vals.map(Number);
+  if (state.view === 'full') return vals.length <= 400 ? vals.map(x => ({ n: x, k: 0 })) : null;
+  const out = [];                     // odd values only; k = halvings between an odd number and the next odd number below it
+  for (let i = 0; i < vals.length; i++) if (vals[i] % 2) {
+    let k = 0; for (let t = i + 1; t < vals.length && vals[t] % 2 === 0; t++) k++;
+    out.push({ n: vals[i], k });
+  }
+  return out.length <= 400 ? out : null;
+}
+function select(n, fromFind) {
+  if (state.view === 'odd' && n % 2 === 0 && fromFind) while (n % 2 === 0) n /= 2;
+  state.sel = n;
+  if (fromFind && !state.byN.has(n)) {
+    state.route = routeOf(n);
+    rebuild(true);
+    if (!state.route) { $('notice').hidden = false; $('notice').textContent = fmt(n) + ' is too large or too deep to draw; its figures are in the panel.'; }
+    return;
+  }
+  panel(); redraw();
+}
+function reveal(v) {
+  const x = X(v), y = Y(v);
+  if (x < 50) state.tx += 50 - x; if (x > W - 90) state.tx -= x - (W - 90);
+  if (y < 30) state.ty += 30 - y; if (y > H - 30) state.ty -= y - (H - 30);
+}
+function zoom(f, cx, cy) {
+  const kx = Math.min(8, Math.max(0.002, state.kx * f)), g = kx / state.kx;
+  state.tx = cx - (cx - state.tx) * g; state.ty = cy - (cy - state.ty) * g; state.kx = kx; state.ky *= g; state.moved = true; redraw();
+}
+function nearest(px, py) {
+  let best = null, bd = 16 * 16;
+  for (const v of state.nodes) { const dx = X(v) - px, dy = Y(v) - py, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = v; } }
+  return best;
+}
+
+// ---------- events ----------
+const pointers = new Map(); let dragged = 0, pinch = 0;
+const local = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pointers.set(e.pointerId, local(e)); dragged = 0; cv.classList.add('dragging');
+  if (pointers.size === 2) { const p = [...pointers.values()]; pinch = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); } });
+cv.addEventListener('pointermove', e => {
+  const [x, y] = local(e);
+  if (pointers.has(e.pointerId)) {
+    const prev = pointers.get(e.pointerId); pointers.set(e.pointerId, [x, y]);
+    if (pointers.size === 1) { state.tx += x - prev[0]; state.ty += y - prev[1]; dragged += Math.abs(x - prev[0]) + Math.abs(y - prev[1]); if (dragged >= 5) state.moved = true; redraw(); }
+    else if (pointers.size === 2) { const p = [...pointers.values()], d = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]);
+      if (pinch > 0) zoom(d / pinch, (p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2); pinch = d; dragged = 99; }
+    $('tip').hidden = true; return;
+  }
+  const v = nearest(x, y), tip = $('tip');
+  if (v !== state.hover) { state.hover = v; redraw(); }
+  if (!v) { tip.hidden = true; return; }
+  tip.textContent = fmt(v.n) + ' · level ' + v.depth + ' · ' + valueText(v);
+  tip.hidden = false;
+  const tw = tip.offsetWidth;
+  tip.style.left = Math.max(4, Math.min(W - tw - 4, X(v) + 12)) + 'px'; tip.style.top = Math.max(4, Y(v) - 34) + 'px';
+});
+const release = e => { const had = pointers.has(e.pointerId); pointers.delete(e.pointerId); if (!pointers.size) cv.classList.remove('dragging');
+  if (had && e.type === 'pointerup' && dragged < 5) { const [x, y] = local(e), v = nearest(x, y); if (v) select(v.n, false); } };
+cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', release);
+cv.addEventListener('pointerleave', () => { state.hover = null; $('tip').hidden = true; redraw(); });
+cv.addEventListener('wheel', e => { e.preventDefault(); const [x, y] = local(e); zoom(Math.exp(-e.deltaY * 0.0015), x, y); }, { passive: false });
+cv.addEventListener('keydown', e => {
+  const v = state.byN.get(state.sel) || state.nodes[0]; let to = null;
+  if (e.key === 'ArrowDown') to = v.parent;
+  else if (e.key === 'ArrowUp') to = v.kids[0];
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    const row = state.nodes.filter(u => u.depth === v.depth).sort((a, b) => a.x - b.x);
+    to = row[row.indexOf(v) + (e.key === 'ArrowLeft' ? -1 : 1)];
+  } else if (e.key === '+' || e.key === '=') { zoom(1.25, W / 2, H / 2); return; }
+  else if (e.key === '-') { zoom(0.8, W / 2, H / 2); return; }
+  else if (e.key === '0') { fit(); redraw(); return; }
+  else return;
+  e.preventDefault();
+  if (to) { state.sel = to.n; reveal(to); state.moved = true; panel(); redraw(); }
+});
+document.addEventListener('click', e => { const b = e.target.closest('.num'); if (b) select(Number(b.dataset.n), true); });
+function setView(view) {
+  state.view = view; state.route = null;
+  $('v-full').setAttribute('aria-pressed', view === 'full'); $('v-odd').setAttribute('aria-pressed', view === 'odd');
+  $('bound-wrap').hidden = view === 'full';
+  const lv = $('levels'); lv.max = view === 'full' ? 30 : 16; state.levels = view === 'full' ? 14 : 8; lv.value = state.levels; $('levels-out').textContent = state.levels;
+  if (view === 'odd' && state.sel % 2 === 0) { let n = state.sel; while (n % 2 === 0) n /= 2; state.sel = n; }
+  rebuild(true);
+}
+$('v-full').onclick = () => setView('full'); $('v-odd').onclick = () => setView('odd');
+$('levels').oninput = e => { state.levels = +e.target.value; $('levels-out').textContent = state.levels; state.route = null; rebuild(true); };
+$('bound').onchange = e => { state.bound = +e.target.value; state.route = null; rebuild(true); };
+$('colour').onchange = e => { state.colour = e.target.value; legend(); redraw(); };
+$('find').onsubmit = e => { e.preventDefault(); const raw = $('find-n').value.replace(/[,\s_]/g, ''); const n = Number(raw);
+  if (/^\d+$/.test(raw) && n >= 1 && n <= 1e12) select(n, true);
+  else { $('notice').hidden = false; $('notice').textContent = 'Type a whole number from 1 to 1,000,000,000,000.'; } };
+$('zoom-in').onclick = () => zoom(1.3, W / 2, H / 2); $('zoom-out').onclick = () => zoom(1 / 1.3, W / 2, H / 2);
+$('fit').onclick = () => { fit(); redraw(); };
+$('table-btn').onclick = () => { state.table = !state.table; $('table-btn').setAttribute('aria-pressed', state.table); table(); resize(); redraw(); };
+function setTheme(dark) { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; $('theme-btn').setAttribute('aria-pressed', dark); readTheme(); legend(); panel(); redraw(); }
+$('theme-btn').onclick = () => setTheme(document.documentElement.dataset.theme !== 'dark');
+new ResizeObserver(() => { resize(); if (!state.moved) fit(); redraw(); }).observe(stage);   // until the reader moves the picture, keep it fitted
+
+// ---------- start ----------
+document.documentElement.dataset.theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+$('theme-btn').setAttribute('aria-pressed', document.documentElement.dataset.theme === 'dark');
+readTheme(); resize();
+rebuild(true);
+})();
+</script>
+</body>
+</html>

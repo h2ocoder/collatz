@@ -1,0 +1,1883 @@
+{
+ "sanity_symbols_against_exact_dropping": {
+  "cases": 2000,
+  "failures": 0
+ },
+ "A_terms_needed": {
+  "all_integers_3_mod_4_below_2^B": [
+   {
+    "B": 6,
+    "numbers": 16,
+    "terms_needed": 4,
+    "still_tied_after_1_2_4_8_16_32_terms": [
+     13,
+     4,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "B": 8,
+    "numbers": 64,
+    "terms_needed": 10,
+    "still_tied_after_1_2_4_8_16_32_terms": [
+     52,
+     36,
+     20,
+     2,
+     0,
+     0
+    ]
+   },
+   {
+    "B": 10,
+    "numbers": 256,
+    "terms_needed": 21,
+    "still_tied_after_1_2_4_8_16_32_terms": [
+     244,
+     181,
+     117,
+     52,
+     2,
+     0
+    ]
+   },
+   {
+    "B": 12,
+    "numbers": 1024,
+    "terms_needed": 36,
+    "still_tied_after_1_2_4_8_16_32_terms": [
+     1016,
+     898,
+     685,
+     410,
+     117,
+     2
+    ]
+   },
+   {
+    "B": 14,
+    "numbers": 4096,
+    "terms_needed": 73,
+    "still_tied_after_1_2_4_8_16_32_terms": [
+     4094,
+     3903,
+     3221,
+     2259,
+     998,
+     107
+    ]
+   },
+   {
+    "B": 16,
+    "numbers": 16384,
+    "terms_needed": 109,
+    "still_tied_after_1_2_4_8_16_32_terms": [
+     16384,
+     16118,
+     13824,
+     10943,
+     6249,
+     1384
+    ]
+   },
+   {
+    "B": 18,
+    "numbers": 65536,
+    "terms_needed": 191,
+    "still_tied_after_1_2_4_8_16_32_terms": [
+     65536,
+     65297,
+     58489,
+     48953,
+     33004,
+     11649
+    ]
+   },
+   {
+    "B": 20,
+    "numbers": 262144,
+    "terms_needed": 232,
+    "still_tied_after_1_2_4_8_16_32_terms": [
+     262144,
+     262029,
+     243825,
+     213056,
+     159538,
+     77245
+    ]
+   },
+   {
+    "B": 22,
+    "numbers": 1048576,
+    "terms_needed": 325,
+    "still_tied_after_1_2_4_8_16_32_terms": [
+     1048576,
+     1048549,
+     1003918,
+     902732,
+     725859,
+     431089
+    ]
+   },
+   {
+    "B": 24,
+    "numbers": 4194304,
+    "terms_needed": 430,
+    "still_tied_after_1_2_4_8_16_32_terms": [
+     4194304,
+     4194302,
+     4095366,
+     3753014,
+     3162663,
+     2144301
+    ]
+   }
+  ],
+  "primes_3_mod_4_below_2^B": [
+   {
+    "B": 12,
+    "primes_3_mod_4": 287,
+    "terms_needed": 36,
+    "still_tied_after_1_2_4_8_16_32_terms": [
+     277,
+     217,
+     157,
+     80,
+     17,
+     2
+    ]
+   },
+   {
+    "B": 16,
+    "primes_3_mod_4": 3284,
+    "terms_needed": 83,
+    "still_tied_after_1_2_4_8_16_32_terms": [
+     3282,
+     3064,
+     2501,
+     1740,
+     762,
+     67
+    ]
+   },
+   {
+    "B": 20,
+    "primes_3_mod_4": 41072,
+    "terms_needed": 197,
+    "still_tied_after_1_2_4_8_16_32_terms": [
+     41072,
+     40831,
+     36097,
+     29854,
+     19419,
+     6444
+    ]
+   },
+   {
+    "B": 24,
+    "primes_3_mod_4": 539107,
+    "terms_needed": 296,
+    "still_tied_after_1_2_4_8_16_32_terms": [
+     539107,
+     539044,
+     510194,
+     453601,
+     354715,
+     194538
+    ]
+   }
+  ]
+ },
+ "B_q_against_q_plus_2^m": {
+  "3": {
+   "a": 2,
+   "rows": [
+    {
+     "m": 3,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 1.0,
+     "one_over_that_share": 1.0
+    },
+    {
+     "m": 4,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.5,
+     "one_over_that_share": 2.0
+    },
+    {
+     "m": 5,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.25,
+     "one_over_that_share": 4.0
+    },
+    {
+     "m": 6,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.25,
+     "one_over_that_share": 4.0
+    },
+    {
+     "m": 7,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.1875,
+     "one_over_that_share": 5.333333333333333
+    },
+    {
+     "m": 8,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.125,
+     "one_over_that_share": 8.0
+    },
+    {
+     "m": 9,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.125,
+     "one_over_that_share": 8.0
+    },
+    {
+     "m": 10,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.1015625,
+     "one_over_that_share": 9.846153846153847
+    },
+    {
+     "m": 11,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.1015625,
+     "one_over_that_share": 9.846153846153847
+    },
+    {
+     "m": 12,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.087890625,
+     "one_over_that_share": 11.377777777777778
+    },
+    {
+     "m": 13,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.0693359375,
+     "one_over_that_share": 14.422535211267606
+    },
+    {
+     "m": 14,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.0693359375,
+     "one_over_that_share": 14.422535211267606
+    },
+    {
+     "m": 15,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.060302734375,
+     "one_over_that_share": 16.582995951417004
+    },
+    {
+     "m": 16,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.0482177734375,
+     "one_over_that_share": 20.739240506329114
+    },
+    {
+     "m": 17,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.0482177734375,
+     "one_over_that_share": 20.739240506329114
+    },
+    {
+     "m": 18,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.04229736328125,
+     "one_over_that_share": 23.642135642135642
+    },
+    {
+     "m": 19,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.04229736328125,
+     "one_over_that_share": 23.642135642135642
+    },
+    {
+     "m": 20,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.03829193115234375,
+     "one_over_that_share": 26.11516238294481
+    },
+    {
+     "m": 21,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.0323028564453125,
+     "one_over_that_share": 30.95701464336325
+    },
+    {
+     "m": 22,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.0323028564453125,
+     "one_over_that_share": 30.95701464336325
+    },
+    {
+     "m": 23,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.02907276153564453,
+     "one_over_that_share": 34.39645727406921
+    },
+    {
+     "m": 24,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.02445220947265625,
+     "one_over_that_share": 40.89609984399376
+    },
+    {
+     "m": 25,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.02445220947265625,
+     "one_over_that_share": 40.89609984399376
+    },
+    {
+     "m": 26,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.022017598152160645,
+     "one_over_that_share": 45.418214697585775
+    },
+    {
+     "m": 27,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.018558144569396973,
+     "one_over_that_share": 53.884697161430395
+    },
+    {
+     "m": 28,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.018558144569396973,
+     "one_over_that_share": 53.884697161430395
+    },
+    {
+     "m": 29,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.016740545630455017,
+     "one_over_that_share": 59.7352094773281
+    },
+    {
+     "m": 30,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.016740545630455017,
+     "one_over_that_share": 59.7352094773281
+    },
+    {
+     "m": 31,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.015448730438947678,
+     "one_over_that_share": 64.7302381222801
+    },
+    {
+     "m": 32,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.013442791998386383,
+     "one_over_that_share": 74.3893084204558
+    },
+    {
+     "m": 33,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.013442791998386383,
+     "one_over_that_share": 74.3893084204558
+    },
+    {
+     "m": 34,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.012312534730881453,
+     "one_over_that_share": 81.21804501325538
+    },
+    {
+     "m": 35,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.010643438436090946,
+     "one_over_that_share": 93.95459991661056
+    },
+    {
+     "m": 36,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.010643438436090946,
+     "one_over_that_share": 93.95459991661056
+    },
+    {
+     "m": 37,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.009730926482006907,
+     "one_over_that_share": 102.76513771315226
+    },
+    {
+     "m": 38,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.009730926482006907,
+     "one_over_that_share": 102.76513771315226
+    },
+    {
+     "m": 39,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.009065022619324736,
+     "one_over_that_share": 110.31412076878978
+    },
+    {
+     "m": 40,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.008010205128812231,
+     "one_over_that_share": 124.84074801069195
+    },
+    {
+     "m": 41,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.008010205128812231,
+     "one_over_that_share": 124.84074801069195
+    },
+    {
+     "m": 42,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.00740214765392011,
+     "one_over_that_share": 135.09592712196292
+    },
+    {
+     "m": 43,
+     "first_index_where_they_differ": 289,
+     "share_of_ball_alive_after_m_steps": 0.006489123235041916,
+     "one_over_that_share": 154.10402357592776
+    },
+    {
+     "m": 44,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.006489123235041916,
+     "one_over_that_share": 154.10402357592776
+    },
+    {
+     "m": 45,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.005980229342185339,
+     "one_over_that_share": 167.21766721317292
+    },
+    {
+     "m": 46,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.005226902479421369,
+     "one_over_that_share": 191.31789887740595
+    },
+    {
+     "m": 47,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.005226902479421369,
+     "one_over_that_share": 191.31789887740595
+    },
+    {
+     "m": 48,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.00481176276261408,
+     "one_over_that_share": 207.8240448115383
+    },
+    {
+     "m": 49,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.00481176276261408,
+     "one_over_that_share": 207.8240448115383
+    },
+    {
+     "m": 50,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 0.004506228510251731,
+     "one_over_that_share": 221.9150666072496
+    }
+   ]
+  },
+  "7": {
+   "a": 3,
+   "rows": [
+    {
+     "m": 4,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 1.0,
+     "one_over_that_share": 1.0
+    },
+    {
+     "m": 5,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.5,
+     "one_over_that_share": 2.0
+    },
+    {
+     "m": 6,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.5,
+     "one_over_that_share": 2.0
+    },
+    {
+     "m": 7,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.375,
+     "one_over_that_share": 2.6666666666666665
+    },
+    {
+     "m": 8,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.25,
+     "one_over_that_share": 4.0
+    },
+    {
+     "m": 9,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.25,
+     "one_over_that_share": 4.0
+    },
+    {
+     "m": 10,
+     "first_index_where_they_differ": 4,
+     "share_of_ball_alive_after_m_steps": 0.203125,
+     "one_over_that_share": 4.923076923076923
+    },
+    {
+     "m": 11,
+     "first_index_where_they_differ": 4,
+     "share_of_ball_alive_after_m_steps": 0.203125,
+     "one_over_that_share": 4.923076923076923
+    },
+    {
+     "m": 12,
+     "first_index_where_they_differ": 6,
+     "share_of_ball_alive_after_m_steps": 0.17578125,
+     "one_over_that_share": 5.688888888888889
+    },
+    {
+     "m": 13,
+     "first_index_where_they_differ": 14,
+     "share_of_ball_alive_after_m_steps": 0.138671875,
+     "one_over_that_share": 7.211267605633803
+    },
+    {
+     "m": 14,
+     "first_index_where_they_differ": 30,
+     "share_of_ball_alive_after_m_steps": 0.138671875,
+     "one_over_that_share": 7.211267605633803
+    },
+    {
+     "m": 15,
+     "first_index_where_they_differ": 14,
+     "share_of_ball_alive_after_m_steps": 0.12060546875,
+     "one_over_that_share": 8.291497975708502
+    },
+    {
+     "m": 16,
+     "first_index_where_they_differ": 14,
+     "share_of_ball_alive_after_m_steps": 0.096435546875,
+     "one_over_that_share": 10.369620253164557
+    },
+    {
+     "m": 17,
+     "first_index_where_they_differ": 14,
+     "share_of_ball_alive_after_m_steps": 0.096435546875,
+     "one_over_that_share": 10.369620253164557
+    },
+    {
+     "m": 18,
+     "first_index_where_they_differ": 30,
+     "share_of_ball_alive_after_m_steps": 0.0845947265625,
+     "one_over_that_share": 11.821067821067821
+    },
+    {
+     "m": 19,
+     "first_index_where_they_differ": 30,
+     "share_of_ball_alive_after_m_steps": 0.0845947265625,
+     "one_over_that_share": 11.821067821067821
+    },
+    {
+     "m": 20,
+     "first_index_where_they_differ": 30,
+     "share_of_ball_alive_after_m_steps": 0.0765838623046875,
+     "one_over_that_share": 13.057581191472405
+    },
+    {
+     "m": 21,
+     "first_index_where_they_differ": 30,
+     "share_of_ball_alive_after_m_steps": 0.064605712890625,
+     "one_over_that_share": 15.478507321681626
+    },
+    {
+     "m": 22,
+     "first_index_where_they_differ": 30,
+     "share_of_ball_alive_after_m_steps": 0.064605712890625,
+     "one_over_that_share": 15.478507321681626
+    },
+    {
+     "m": 23,
+     "first_index_where_they_differ": 30,
+     "share_of_ball_alive_after_m_steps": 0.05814552307128906,
+     "one_over_that_share": 17.198228637034607
+    },
+    {
+     "m": 24,
+     "first_index_where_they_differ": 30,
+     "share_of_ball_alive_after_m_steps": 0.0489044189453125,
+     "one_over_that_share": 20.44804992199688
+    },
+    {
+     "m": 25,
+     "first_index_where_they_differ": 30,
+     "share_of_ball_alive_after_m_steps": 0.0489044189453125,
+     "one_over_that_share": 20.44804992199688
+    },
+    {
+     "m": 26,
+     "first_index_where_they_differ": 30,
+     "share_of_ball_alive_after_m_steps": 0.04403519630432129,
+     "one_over_that_share": 22.709107348792887
+    },
+    {
+     "m": 27,
+     "first_index_where_they_differ": 30,
+     "share_of_ball_alive_after_m_steps": 0.037116289138793945,
+     "one_over_that_share": 26.942348580715198
+    },
+    {
+     "m": 28,
+     "first_index_where_they_differ": 50,
+     "share_of_ball_alive_after_m_steps": 0.037116289138793945,
+     "one_over_that_share": 26.942348580715198
+    },
+    {
+     "m": 29,
+     "first_index_where_they_differ": 30,
+     "share_of_ball_alive_after_m_steps": 0.033481091260910034,
+     "one_over_that_share": 29.86760473866405
+    },
+    {
+     "m": 30,
+     "first_index_where_they_differ": 30,
+     "share_of_ball_alive_after_m_steps": 0.033481091260910034,
+     "one_over_that_share": 29.86760473866405
+    },
+    {
+     "m": 31,
+     "first_index_where_they_differ": 30,
+     "share_of_ball_alive_after_m_steps": 0.030897460877895355,
+     "one_over_that_share": 32.36511906114005
+    },
+    {
+     "m": 32,
+     "first_index_where_they_differ": 142,
+     "share_of_ball_alive_after_m_steps": 0.026885583996772766,
+     "one_over_that_share": 37.1946542102279
+    },
+    {
+     "m": 33,
+     "first_index_where_they_differ": 142,
+     "share_of_ball_alive_after_m_steps": 0.026885583996772766,
+     "one_over_that_share": 37.1946542102279
+    },
+    {
+     "m": 34,
+     "first_index_where_they_differ": 142,
+     "share_of_ball_alive_after_m_steps": 0.024625069461762905,
+     "one_over_that_share": 40.60902250662769
+    },
+    {
+     "m": 35,
+     "first_index_where_they_differ": 142,
+     "share_of_ball_alive_after_m_steps": 0.021286876872181892,
+     "one_over_that_share": 46.97729995830528
+    },
+    {
+     "m": 36,
+     "first_index_where_they_differ": 142,
+     "share_of_ball_alive_after_m_steps": 0.021286876872181892,
+     "one_over_that_share": 46.97729995830528
+    },
+    {
+     "m": 37,
+     "first_index_where_they_differ": 142,
+     "share_of_ball_alive_after_m_steps": 0.019461852964013815,
+     "one_over_that_share": 51.38256885657613
+    },
+    {
+     "m": 38,
+     "first_index_where_they_differ": 142,
+     "share_of_ball_alive_after_m_steps": 0.019461852964013815,
+     "one_over_that_share": 51.38256885657613
+    },
+    {
+     "m": 39,
+     "first_index_where_they_differ": 228,
+     "share_of_ball_alive_after_m_steps": 0.018130045238649473,
+     "one_over_that_share": 55.15706038439489
+    },
+    {
+     "m": 40,
+     "first_index_where_they_differ": 142,
+     "share_of_ball_alive_after_m_steps": 0.016020410257624462,
+     "one_over_that_share": 62.42037400534598
+    },
+    {
+     "m": 41,
+     "first_index_where_they_differ": 142,
+     "share_of_ball_alive_after_m_steps": 0.016020410257624462,
+     "one_over_that_share": 62.42037400534598
+    },
+    {
+     "m": 42,
+     "first_index_where_they_differ": 142,
+     "share_of_ball_alive_after_m_steps": 0.01480429530784022,
+     "one_over_that_share": 67.54796356098146
+    },
+    {
+     "m": 43,
+     "first_index_where_they_differ": 164,
+     "share_of_ball_alive_after_m_steps": 0.012978246470083832,
+     "one_over_that_share": 77.05201178796388
+    },
+    {
+     "m": 44,
+     "first_index_where_they_differ": 228,
+     "share_of_ball_alive_after_m_steps": 0.012978246470083832,
+     "one_over_that_share": 77.05201178796388
+    },
+    {
+     "m": 45,
+     "first_index_where_they_differ": 228,
+     "share_of_ball_alive_after_m_steps": 0.011960458684370678,
+     "one_over_that_share": 83.60883360658646
+    },
+    {
+     "m": 46,
+     "first_index_where_they_differ": 228,
+     "share_of_ball_alive_after_m_steps": 0.010453804958842738,
+     "one_over_that_share": 95.65894943870298
+    },
+    {
+     "m": 47,
+     "first_index_where_they_differ": 164,
+     "share_of_ball_alive_after_m_steps": 0.010453804958842738,
+     "one_over_that_share": 95.65894943870298
+    },
+    {
+     "m": 48,
+     "first_index_where_they_differ": 228,
+     "share_of_ball_alive_after_m_steps": 0.00962352552522816,
+     "one_over_that_share": 103.91202240576915
+    },
+    {
+     "m": 49,
+     "first_index_where_they_differ": 228,
+     "share_of_ball_alive_after_m_steps": 0.00962352552522816,
+     "one_over_that_share": 103.91202240576915
+    },
+    {
+     "m": 50,
+     "first_index_where_they_differ": 164,
+     "share_of_ball_alive_after_m_steps": 0.009012457020503462,
+     "one_over_that_share": 110.9575333036248
+    }
+   ]
+  },
+  "31": {
+   "a": 5,
+   "rows": [
+    {
+     "m": 6,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 1.0,
+     "one_over_that_share": 1.0
+    },
+    {
+     "m": 7,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 1.0,
+     "one_over_that_share": 1.0
+    },
+    {
+     "m": 8,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.75,
+     "one_over_that_share": 1.3333333333333333
+    },
+    {
+     "m": 9,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.75,
+     "one_over_that_share": 1.3333333333333333
+    },
+    {
+     "m": 10,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.625,
+     "one_over_that_share": 1.6
+    },
+    {
+     "m": 11,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.625,
+     "one_over_that_share": 1.6
+    },
+    {
+     "m": 12,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.546875,
+     "one_over_that_share": 1.8285714285714285
+    },
+    {
+     "m": 13,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.4375,
+     "one_over_that_share": 2.2857142857142856
+    },
+    {
+     "m": 14,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.4375,
+     "one_over_that_share": 2.2857142857142856
+    },
+    {
+     "m": 15,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.3828125,
+     "one_over_that_share": 2.6122448979591835
+    },
+    {
+     "m": 16,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.30859375,
+     "one_over_that_share": 3.240506329113924
+    },
+    {
+     "m": 17,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.30859375,
+     "one_over_that_share": 3.240506329113924
+    },
+    {
+     "m": 18,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.271728515625,
+     "one_over_that_share": 3.680143755615454
+    },
+    {
+     "m": 19,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.271728515625,
+     "one_over_that_share": 3.680143755615454
+    },
+    {
+     "m": 20,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.24658203125,
+     "one_over_that_share": 4.0554455445544555
+    },
+    {
+     "m": 21,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.208770751953125,
+     "one_over_that_share": 4.78994299079082
+    },
+    {
+     "m": 22,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.208770751953125,
+     "one_over_that_share": 4.78994299079082
+    },
+    {
+     "m": 23,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.18825531005859375,
+     "one_over_that_share": 5.31193515704154
+    },
+    {
+     "m": 24,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.15879058837890625,
+     "one_over_that_share": 6.297602460000961
+    },
+    {
+     "m": 25,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.15879058837890625,
+     "one_over_that_share": 6.297602460000961
+    },
+    {
+     "m": 26,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.14319705963134766,
+     "one_over_that_share": 6.98338361537898
+    },
+    {
+     "m": 27,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.12097311019897461,
+     "one_over_that_share": 8.26629982774863
+    },
+    {
+     "m": 28,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.12097311019897461,
+     "one_over_that_share": 8.26629982774863
+    },
+    {
+     "m": 29,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.10925769805908203,
+     "one_over_that_share": 9.152673154977524
+    },
+    {
+     "m": 30,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.10925769805908203,
+     "one_over_that_share": 9.152673154977524
+    },
+    {
+     "m": 31,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.10091200470924377,
+     "one_over_that_share": 9.909623764598521
+    },
+    {
+     "m": 32,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.08792984485626221,
+     "one_over_that_share": 11.372702881879153
+    },
+    {
+     "m": 33,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.08792984485626221,
+     "one_over_that_share": 11.372702881879153
+    },
+    {
+     "m": 34,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.08060004934668541,
+     "one_over_that_share": 12.406940294771966
+    },
+    {
+     "m": 35,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.06975973397493362,
+     "one_over_that_share": 14.334917050562785
+    },
+    {
+     "m": 36,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.06975973397493362,
+     "one_over_that_share": 14.334917050562785
+    },
+    {
+     "m": 37,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.06382301170378923,
+     "one_over_that_share": 15.668329859473383
+    },
+    {
+     "m": 38,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.06382301170378923,
+     "one_over_that_share": 15.668329859473383
+    },
+    {
+     "m": 39,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.05948526214342564,
+     "one_over_that_share": 16.810886662798723
+    },
+    {
+     "m": 40,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.05260723322862759,
+     "one_over_that_share": 19.008792871772318
+    },
+    {
+     "m": 41,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.05260723322862759,
+     "one_over_that_share": 19.008792871772318
+    },
+    {
+     "m": 42,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.04863765204208903,
+     "one_over_that_share": 20.560203011745735
+    },
+    {
+     "m": 43,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.042671842136769556,
+     "one_over_that_share": 23.434657374173167
+    },
+    {
+     "m": 44,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.042671842136769556,
+     "one_over_that_share": 23.434657374173167
+    },
+    {
+     "m": 45,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.039343165553873405,
+     "one_over_that_share": 25.41737518885407
+    },
+    {
+     "m": 46,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.03441176647993416,
+     "one_over_that_share": 29.059827561689108
+    },
+    {
+     "m": 47,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.03441176647993416,
+     "one_over_that_share": 29.059827561689108
+    },
+    {
+     "m": 48,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.031691658211912,
+     "one_over_that_share": 31.554044705181386
+    },
+    {
+     "m": 49,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.031691658211912,
+     "one_over_that_share": 31.554044705181386
+    },
+    {
+     "m": 50,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.0296883164600672,
+     "one_over_that_share": 33.68328417494026
+    }
+   ]
+  },
+  "127": {
+   "a": 7,
+   "rows": [
+    {
+     "m": 8,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 1.0,
+     "one_over_that_share": 1.0
+    },
+    {
+     "m": 9,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 1.0,
+     "one_over_that_share": 1.0
+    },
+    {
+     "m": 10,
+     "first_index_where_they_differ": 1,
+     "share_of_ball_alive_after_m_steps": 1.0,
+     "one_over_that_share": 1.0
+    },
+    {
+     "m": 11,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 1.0,
+     "one_over_that_share": 1.0
+    },
+    {
+     "m": 12,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.9375,
+     "one_over_that_share": 1.0666666666666667
+    },
+    {
+     "m": 13,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.8125,
+     "one_over_that_share": 1.2307692307692308
+    },
+    {
+     "m": 14,
+     "first_index_where_they_differ": 0,
+     "share_of_ball_alive_after_m_steps": 0.8125,
+     "one_over_that_share": 1.2307692307692308
+    },
+    {
+     "m": 15,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.734375,
+     "one_over_that_share": 1.3617021276595744
+    },
+    {
+     "m": 16,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.6171875,
+     "one_over_that_share": 1.620253164556962
+    },
+    {
+     "m": 17,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.6171875,
+     "one_over_that_share": 1.620253164556962
+    },
+    {
+     "m": 18,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.5537109375,
+     "one_over_that_share": 1.8059964726631392
+    },
+    {
+     "m": 19,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.5537109375,
+     "one_over_that_share": 1.8059964726631392
+    },
+    {
+     "m": 20,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.50830078125,
+     "one_over_that_share": 1.967339097022094
+    },
+    {
+     "m": 21,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.4378662109375,
+     "one_over_that_share": 2.283802620574296
+    },
+    {
+     "m": 22,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.4378662109375,
+     "one_over_that_share": 2.283802620574296
+    },
+    {
+     "m": 23,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.398406982421875,
+     "one_over_that_share": 2.5099961700497895
+    },
+    {
+     "m": 24,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.340545654296875,
+     "one_over_that_share": 2.936463840845954
+    },
+    {
+     "m": 25,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.340545654296875,
+     "one_over_that_share": 2.936463840845954
+    },
+    {
+     "m": 26,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.3092384338378906,
+     "one_over_that_share": 3.2337506938876213
+    },
+    {
+     "m": 27,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.26395606994628906,
+     "one_over_that_share": 3.7885092023209936
+    },
+    {
+     "m": 28,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.26395606994628906,
+     "one_over_that_share": 3.7885092023209936
+    },
+    {
+     "m": 29,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.23969745635986328,
+     "one_over_that_share": 4.171925790062107
+    },
+    {
+     "m": 30,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.23969745635986328,
+     "one_over_that_share": 4.171925790062107
+    },
+    {
+     "m": 31,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.22222530841827393,
+     "one_over_that_share": 4.49993750539787
+    },
+    {
+     "m": 32,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.19481945037841797,
+     "one_over_that_share": 5.132957710626925
+    },
+    {
+     "m": 33,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.19481945037841797,
+     "one_over_that_share": 5.132957710626925
+    },
+    {
+     "m": 34,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.17919836938381195,
+     "one_over_that_share": 5.5804079213364535
+    },
+    {
+     "m": 35,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.15593674778938293,
+     "one_over_that_share": 6.412856585611603
+    },
+    {
+     "m": 36,
+     "first_index_where_they_differ": 5,
+     "share_of_ball_alive_after_m_steps": 0.15593674778938293,
+     "one_over_that_share": 6.412856585611603
+    },
+    {
+     "m": 37,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.14309684559702873,
+     "one_over_that_share": 6.988274240622143
+    },
+    {
+     "m": 38,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.14309684559702873,
+     "one_over_that_share": 6.988274240622143
+    },
+    {
+     "m": 39,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.1336616980843246,
+     "one_over_that_share": 7.481574859007995
+    },
+    {
+     "m": 40,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.11863367049954832,
+     "one_over_that_share": 8.42931012577755
+    },
+    {
+     "m": 41,
+     "first_index_where_they_differ": 2,
+     "share_of_ball_alive_after_m_steps": 0.11863367049954832,
+     "one_over_that_share": 8.42931012577755
+    },
+    {
+     "m": 42,
+     "first_index_where_they_differ": 10,
+     "share_of_ball_alive_after_m_steps": 0.1099143746541813,
+     "one_over_that_share": 9.097991078475909
+    },
+    {
+     "m": 43,
+     "first_index_where_they_differ": 21,
+     "share_of_ball_alive_after_m_steps": 0.09675821859855205,
+     "one_over_that_share": 10.33503938460236
+    },
+    {
+     "m": 44,
+     "first_index_where_they_differ": 21,
+     "share_of_ball_alive_after_m_steps": 0.09675821859855205,
+     "one_over_that_share": 10.33503938460236
+    },
+    {
+     "m": 45,
+     "first_index_where_they_differ": 21,
+     "share_of_ball_alive_after_m_steps": 0.08938330874661915,
+     "one_over_that_share": 11.187771117701258
+    },
+    {
+     "m": 46,
+     "first_index_where_they_differ": 21,
+     "share_of_ball_alive_after_m_steps": 0.07841943907624227,
+     "one_over_that_share": 12.751940230377867
+    },
+    {
+     "m": 47,
+     "first_index_where_they_differ": 21,
+     "share_of_ball_alive_after_m_steps": 0.07841943907624227,
+     "one_over_that_share": 12.751940230377867
+    },
+    {
+     "m": 48,
+     "first_index_where_they_differ": 21,
+     "share_of_ball_alive_after_m_steps": 0.07234708173564286,
+     "one_over_that_share": 13.822257595047336
+    },
+    {
+     "m": 49,
+     "first_index_where_they_differ": 21,
+     "share_of_ball_alive_after_m_steps": 0.07234708173564286,
+     "one_over_that_share": 13.822257595047336
+    },
+    {
+     "m": 50,
+     "first_index_where_they_differ": 21,
+     "share_of_ball_alive_after_m_steps": 0.06786117286469562,
+     "one_over_that_share": 14.735966942302056
+    }
+   ]
+  }
+ },
+ "B_random_q_bit_flip": {
+  "samples": 4000,
+  "rows": [
+   {
+    "m": 2,
+    "median_powers_needed": 1.0,
+    "tenth_and_ninetieth_percentile": [
+     1.0,
+     1.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 1.0
+   },
+   {
+    "m": 3,
+    "median_powers_needed": 1.0,
+    "tenth_and_ninetieth_percentile": [
+     1.0,
+     1.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 1.0
+   },
+   {
+    "m": 4,
+    "median_powers_needed": 1.0,
+    "tenth_and_ninetieth_percentile": [
+     1.0,
+     2.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.75
+   },
+   {
+    "m": 5,
+    "median_powers_needed": 2.0,
+    "tenth_and_ninetieth_percentile": [
+     1.0,
+     4.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.5
+   },
+   {
+    "m": 6,
+    "median_powers_needed": 2.0,
+    "tenth_and_ninetieth_percentile": [
+     1.0,
+     4.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.5
+   },
+   {
+    "m": 7,
+    "median_powers_needed": 2.0,
+    "tenth_and_ninetieth_percentile": [
+     1.0,
+     6.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.40625
+   },
+   {
+    "m": 8,
+    "median_powers_needed": 3.0,
+    "tenth_and_ninetieth_percentile": [
+     1.0,
+     9.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.296875
+   },
+   {
+    "m": 9,
+    "median_powers_needed": 3.0,
+    "tenth_and_ninetieth_percentile": [
+     1.0,
+     9.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.296875
+   },
+   {
+    "m": 10,
+    "median_powers_needed": 3.0,
+    "tenth_and_ninetieth_percentile": [
+     1.0,
+     12.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.25
+   },
+   {
+    "m": 11,
+    "median_powers_needed": 3.0,
+    "tenth_and_ninetieth_percentile": [
+     1.0,
+     12.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.25
+   },
+   {
+    "m": 12,
+    "median_powers_needed": 4.0,
+    "tenth_and_ninetieth_percentile": [
+     1.0,
+     14.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.220703125
+   },
+   {
+    "m": 13,
+    "median_powers_needed": 5.0,
+    "tenth_and_ninetieth_percentile": [
+     1.0,
+     19.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.17919921875
+   },
+   {
+    "m": 14,
+    "median_powers_needed": 5.0,
+    "tenth_and_ninetieth_percentile": [
+     1.0,
+     18.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.17919921875
+   },
+   {
+    "m": 15,
+    "median_powers_needed": 6.0,
+    "tenth_and_ninetieth_percentile": [
+     1.0,
+     22.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.1580810546875
+   },
+   {
+    "m": 16,
+    "median_powers_needed": 7.0,
+    "tenth_and_ninetieth_percentile": [
+     1.0,
+     29.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.1290283203125
+   },
+   {
+    "m": 17,
+    "median_powers_needed": 7.0,
+    "tenth_and_ninetieth_percentile": [
+     1.0,
+     29.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.1290283203125
+   },
+   {
+    "m": 18,
+    "median_powers_needed": 8.0,
+    "tenth_and_ninetieth_percentile": [
+     1.0,
+     34.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.1143646240234375
+   },
+   {
+    "m": 19,
+    "median_powers_needed": 8.0,
+    "tenth_and_ninetieth_percentile": [
+     1.0,
+     33.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.1143646240234375
+   },
+   {
+    "m": 20,
+    "median_powers_needed": 9.0,
+    "tenth_and_ninetieth_percentile": [
+     1.0,
+     38.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.104248046875
+   },
+   {
+    "m": 21,
+    "median_powers_needed": 11.0,
+    "tenth_and_ninetieth_percentile": [
+     2.0,
+     47.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.08890342712402344
+   },
+   {
+    "m": 22,
+    "median_powers_needed": 11.0,
+    "tenth_and_ninetieth_percentile": [
+     2.0,
+     45.09999999999991
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.08890342712402344
+   },
+   {
+    "m": 23,
+    "median_powers_needed": 12.0,
+    "tenth_and_ninetieth_percentile": [
+     2.0,
+     51.09999999999991
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.08049345016479492
+   },
+   {
+    "m": 24,
+    "median_powers_needed": 15.0,
+    "tenth_and_ninetieth_percentile": [
+     2.0,
+     65.09999999999991
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.06832623481750488
+   },
+   {
+    "m": 25,
+    "median_powers_needed": 14.0,
+    "tenth_and_ninetieth_percentile": [
+     2.0,
+     64.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.06832623481750488
+   },
+   {
+    "m": 26,
+    "median_powers_needed": 16.0,
+    "tenth_and_ninetieth_percentile": [
+     2.0,
+     71.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.061832308769226074
+   },
+   {
+    "m": 27,
+    "median_powers_needed": 20.0,
+    "tenth_and_ninetieth_percentile": [
+     3.0,
+     91.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.052520424127578735
+   },
+   {
+    "m": 28,
+    "median_powers_needed": 20.0,
+    "tenth_and_ninetieth_percentile": [
+     3.0,
+     90.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.052520424127578735
+   },
+   {
+    "m": 29,
+    "median_powers_needed": 22.0,
+    "tenth_and_ninetieth_percentile": [
+     3.0,
+     101.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.04757670313119888
+   },
+   {
+    "m": 30,
+    "median_powers_needed": 22.0,
+    "tenth_and_ninetieth_percentile": [
+     3.0,
+     98.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.04757670313119888
+   },
+   {
+    "m": 31,
+    "median_powers_needed": 24.5,
+    "tenth_and_ninetieth_percentile": [
+     3.0,
+     107.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.044036801904439926
+   },
+   {
+    "m": 32,
+    "median_powers_needed": 29.0,
+    "tenth_and_ninetieth_percentile": [
+     3.0,
+     127.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.03850784432142973
+   },
+   {
+    "m": 33,
+    "median_powers_needed": 28.0,
+    "tenth_and_ninetieth_percentile": [
+     3.0,
+     121.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.03850784432142973
+   },
+   {
+    "m": 34,
+    "median_powers_needed": 31.0,
+    "tenth_and_ninetieth_percentile": [
+     4.0,
+     136.0999999999999
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.035371080972254276
+   },
+   {
+    "m": 35,
+    "median_powers_needed": 37.0,
+    "tenth_and_ninetieth_percentile": [
+     4.0,
+     161.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.030715178814716637
+   },
+   {
+    "m": 36,
+    "median_powers_needed": 36.0,
+    "tenth_and_ninetieth_percentile": [
+     4.0,
+     161.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.030715178814716637
+   },
+   {
+    "m": 37,
+    "median_powers_needed": 41.5,
+    "tenth_and_ninetieth_percentile": [
+     5.0,
+     186.0999999999999
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.028154422499937937
+   },
+   {
+    "m": 38,
+    "median_powers_needed": 42.0,
+    "tenth_and_ninetieth_percentile": [
+     5.0,
+     183.0999999999999
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.028154422499937937
+   },
+   {
+    "m": 39,
+    "median_powers_needed": 44.0,
+    "tenth_and_ninetieth_percentile": [
+     5.0,
+     198.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.026277381854015402
+   },
+   {
+    "m": 40,
+    "median_powers_needed": 51.0,
+    "tenth_and_ninetieth_percentile": [
+     6.0,
+     226.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.023293378035305068
+   },
+   {
+    "m": 41,
+    "median_powers_needed": 50.0,
+    "tenth_and_ninetieth_percentile": [
+     6.0,
+     226.0999999999999
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.023293378035305068
+   },
+   {
+    "m": 42,
+    "median_powers_needed": 56.0,
+    "tenth_and_ninetieth_percentile": [
+     7.0,
+     253.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.02156581587951223
+   },
+   {
+    "m": 43,
+    "median_powers_needed": 64.5,
+    "tenth_and_ninetieth_percentile": [
+     8.0,
+     319.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.01896328288148652
+   },
+   {
+    "m": 44,
+    "median_powers_needed": 64.0,
+    "tenth_and_ninetieth_percentile": [
+     7.0,
+     310.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.01896328288148652
+   },
+   {
+    "m": 45,
+    "median_powers_needed": 74.0,
+    "tenth_and_ninetieth_percentile": [
+     8.0,
+     349.0999999999999
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.017507013887552603
+   },
+   {
+    "m": 46,
+    "median_powers_needed": 88.0,
+    "tenth_and_ninetieth_percentile": [
+     10.0,
+     430.0999999999999
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.015344869381237913
+   },
+   {
+    "m": 47,
+    "median_powers_needed": 88.0,
+    "tenth_and_ninetieth_percentile": [
+     11.0,
+     436.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.015344869381237913
+   },
+   {
+    "m": 48,
+    "median_powers_needed": 105.0,
+    "tenth_and_ninetieth_percentile": [
+     12.0,
+     500.0999999999999
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.01414914241381382
+   },
+   {
+    "m": 49,
+    "median_powers_needed": 105.0,
+    "tenth_and_ninetieth_percentile": [
+     12.0,
+     493.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.01414914241381382
+   },
+   {
+    "m": 50,
+    "median_powers_needed": 114.0,
+    "tenth_and_ninetieth_percentile": [
+     14.0,
+     553.0
+    ],
+    "not_separated_within_65536_powers": 0,
+    "share_of_3_mod_4_alive_after_m_steps": 0.013266756331518081
+   }
+  ]
+ },
+ "C_decoding": {
+  "hidden_prime": 104723,
+  "searched": "all integers 3 mod 4 below 2^24",
+  "symbols_(odd_steps_to_drop)": [
+   2,
+   3,
+   2,
+   5,
+   2,
+   3,
+   2,
+   5,
+   2,
+   3,
+   2,
+   4,
+   2,
+   3,
+   2,
+   255,
+   2,
+   3,
+   2,
+   7,
+   2,
+   3,
+   2,
+   14,
+   2,
+   3,
+   2,
+   4,
+   2,
+   3,
+   2,
+   11
+  ],
+  "candidates_left_after_each_term": [
+   1048576,
+   524288,
+   524288,
+   131072,
+   131072,
+   131072,
+   131072,
+   65536,
+   65536,
+   65536,
+   65536,
+   65536,
+   65536,
+   65536,
+   65536,
+   758,
+   758,
+   758,
+   758,
+   230,
+   230,
+   230,
+   230,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   1
+  ],
+  "recovered": 104723
+ },
+ "seconds": 23.901995182037354
+}

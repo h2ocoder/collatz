@@ -1,0 +1,110 @@
+{
+ "A": {
+  "words": 4404,
+  "prefix_hits": 0,
+  "kraft": 0.97393798828125,
+  "decode_failures": 0,
+  "chain_27": [
+   [
+    59,
+    37
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "mean_word_length": 3.492651852186425,
+  "bits_per_word": 0.7247907452915381,
+  "big": [
+   {
+    "bits": 64,
+    "mean_words": 88.24,
+    "sd": 4.083593189010547
+   },
+   {
+    "bits": 128,
+    "mean_words": 176.34666666666666,
+    "sd": 5.591644560313977
+   },
+   {
+    "bits": 256,
+    "mean_words": 352.5133333333333,
+    "sd": 8.427523690595924
+   },
+   {
+    "bits": 512,
+    "mean_words": 705.36,
+    "sd": 10.963138236837114
+   }
+  ],
+  "pairs": 1211,
+  "pairs_exact": true
+ },
+ "B": {
+  "pairs": 45753,
+  "pairs_fixed": 22968,
+  "fixed_iff_1_mod_4": true,
+  "composites": 82016,
+  "angle_failures": 0,
+  "one_digit_fewer_exceptions": 0,
+  "digits_needed": {
+   "median": 0,
+   "p90": 11,
+   "max": 133,
+   "median_3_mod_4": 3,
+   "p90_3_mod_4": 19
+  },
+  "need_more_than_own_circle": [
+   39028,
+   40994
+  ],
+  "terms_needed_plus": 36,
+  "terms_needed_minus": 53
+ },
+ "C": {
+  "no_dropping_word": [
+   5,
+   17
+  ],
+  "ends": {
+   "1": 33030,
+   "5": 32104,
+   "17": 34866
+  }
+ },
+ "figure_example": {
+  "p": 20231,
+  "q": [
+   20021,
+   20029,
+   20089
+  ],
+  "classes_of_products": [
+   6,
+   8,
+   13
+  ]
+ },
+ "seconds": 4.6
+}

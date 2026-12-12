@@ -51,3 +51,6 @@ research/investigate-pinball-analogy/paper/*.aux
 research/investigate-pinball-analogy/paper/*.log
 research/investigate-pinball-analogy/paper/*.out
 scripts/double_halving_rs/target2/
+
+# Large regenerable eigenvector dumps (up to 1.4 GB; exceed GitHub limits)
+data/kl_eigvec_k*.npy

@@ -1,0 +1,196 @@
+<title>Collatz Halton Square</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: two squares side by side. Left: integers as points, stepped by the map. Right: where the rows settle. */
+:root {
+  --bg: #f6f8fa; --surface: #ffffff; --ink: #14181d; --ink2: #5a6572; --line: #e2e6eb;
+  --accent: #257de0; --hot: #f47230; --guide: #c2c8cf;
+  --seq0: #e6f0fe; --seq1: #84b9f3; --seq2: #338ced; --seq3: #1b64be; --seq4: #0e3d7e;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1013; --surface: #161a1f; --ink: #eceff2; --ink2: #98a2ad; --line: #2a3037;
+  --accent: #4a9af0; --hot: #f0803f; --guide: #47505a;
+  --seq0: #142a47; --seq1: #1b5aa8; --seq2: #338ced; --seq3: #84b9f3; --seq4: #d6e8fd; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d1013; --surface: #161a1f; --ink: #eceff2; --ink2: #98a2ad; --line: #2a3037;
+  --accent: #4a9af0; --hot: #f0803f; --guide: #47505a;
+  --seq0: #142a47; --seq1: #1b5aa8; --seq2: #338ced; --seq3: #84b9f3; --seq4: #d6e8fd; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-family: var(--display); font-weight: 600; font-size: 1.7rem; letter-spacing: -0.01em; margin: 0 0 6px; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.05rem; margin: 0 0 4px; }
+p { margin: 0 0 12px; max-width: 68ch; }
+.lede { color: var(--ink2); margin-bottom: 18px; }
+.sub { color: var(--ink2); font-size: 0.86rem; margin-bottom: 10px; }
+.top { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; margin-bottom: 16px; }
+.ctl { display: flex; flex-direction: column; gap: 5px; }
+.ctl > span { font-size: 0.8rem; color: var(--ink2); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { font: 500 0.86rem var(--body); color: var(--ink2); background: none; border: 0; padding: 7px 12px; cursor: pointer; border-radius: 0; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+button.act { font: 500 0.86rem var(--body); border-radius: 8px; padding: 7px 14px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+button.act.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button:focus-visible, canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+@media (max-width: 760px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0; }
+canvas { display: block; width: 100%; aspect-ratio: 1; border-radius: 4px; }
+#peano { image-rendering: pixelated; cursor: crosshair; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-top: 10px; }
+.read { font-family: var(--mono); font-size: 0.8rem; color: var(--ink2); min-height: 2.6em; margin: 8px 0 0; font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 0.8rem; color: var(--ink2); margin-top: 8px; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+.ramp { width: 130px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, var(--seq0), var(--seq1), var(--seq2), var(--seq3), var(--seq4)); }
+.scroll { overflow-x: auto; margin-top: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+th { text-align: right; font-weight: 600; color: var(--ink2); padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 4px 10px; text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+.notes { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px 28px; }
+.notes p { margin: 0; color: var(--ink2); font-size: 0.9rem; }
+.notes strong { color: var(--ink); font-weight: 600; }
+.foot { margin-top: 26px; color: var(--ink2); font-size: 0.82rem; max-width: 80ch; }
+</style>
+
+<div class="wrap">
+  <h1>The Halton square</h1>
+  <p class="lede">Give every integer two coordinates: its bits reversed (across) and its base-<span class="qv">3</span> digits reversed (up). One step of the map then stretches the square sideways and squeezes it vertically, like a baker folding dough.</p>
+
+  <div class="top">
+    <div class="ctl"><span id="lab-map">Map</span>
+      <div class="seg" role="group" aria-labelledby="lab-map">
+        <button type="button" id="q3" data-q="3" aria-pressed="true">3x+1</button>
+        <button type="button" id="q5" data-q="5" aria-pressed="false">5x+1</button>
+        <button type="button" id="q7" data-q="7" aria-pressed="false">7x+1</button>
+      </div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Integers as points</h2>
+      <p class="sub">4,000 random 60-bit integers. Colour shows the branch each one just took.</p>
+      <canvas id="sq" width="560" height="560" aria-label="Halton square"></canvas>
+      <div class="legend"><span><span class="dot" style="background:var(--accent)"></span>halved (was even)</span><span><span class="dot" style="background:var(--hot)"></span>multiplied (was odd)</span></div>
+      <div class="row">
+        <button type="button" class="act primary" id="step">Step</button>
+        <button type="button" class="act" id="play">Play 12 steps</button>
+        <button type="button" class="act" id="reset">Reset</button>
+      </div>
+      <p class="read" id="sq-read" role="status"></p>
+    </div>
+    <div class="card">
+      <h2>Where the rows settle</h2>
+      <p class="sub">The stationary law of the vertical coordinate, residues mod <span class="qv">3</span><sup id="lvl">10</sup>, on a Peano-type curve. Blank cells get no mass.</p>
+      <canvas id="peano" width="243" height="243" tabindex="0" aria-label="stationary law on a Peano curve"></canvas>
+      <div class="legend"><span>thin</span><span class="ramp" aria-hidden="true"></span><span>dense (log scale)</span></div>
+      <p class="read" id="pe-read">hover a cell</p>
+      <div class="scroll"><table id="tab"><thead><tr><th>level</th><th>squared norm</th><th>change</th><th>peak density</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <p><strong>Why it is a square of points.</strong> The first 2<sup>a</sup>·<span class="qv">3</span><sup>b</sup> integers put exactly one point in each small cell. That is the Chinese remainder theorem, and these are the Halton points used for even sampling.</p>
+    <p><strong>One step.</strong> An even number is halved: its point moves in the left half stretched to full width, and its row is permuted without distortion. An odd number goes to (<span class="qv">3</span>n+1)/2: stretched the same way, and squeezed into the rows whose last digit is fixed.</p>
+    <p><strong>For 3x+1 the rows fill up.</strong> The law on the right has a density. It is uneven: its squared norm grows by about 0.47 at every level computed, which suggests it never settles. Its sharpest peak is at −1, the number an orbit approaches 3-adically during a long run of odd steps, with equally sharp, smaller peaks at −1/2, −1/4, −1/8 and so on.</p>
+    <p><strong>For 5x+1 and 7x+1 they do not.</strong> The law lives on a fractal dust of dimension at most 2/log₂q: 0.86 for 5, 0.71 for 7. Two bits of choice per odd step are not enough to fill a digit that needs log₂5 or log₂7 bits. Filling needs q below 4, which is also when orbits shrink on average. The two conditions are one fact seen from two sides.</p>
+    <p><strong>What this cannot show.</strong> The law is the same for positive and negative integers. Its sharpest peak is −1, yet it cannot tell which side of zero an integer is on.</p>
+  </div>
+  <p class="foot">The vertical law is the Syracuse distribution of Tao (2022), computed here exactly as the fixed point of y → y/2 or (qy+1)/2 with equal chances. From <code>research/hilbert-trajectories/The Halton Square and the 3-adic Law.md</code>.</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var q = 3, pts = [], last = [], steps = 0, timer = null, LAW = null;
+  var sq = $("sq"), sctx = sq.getContext("2d"), pe = $("peano"), pctx = pe.getContext("2d");
+  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function rgb(hex) { var v = parseInt(hex.slice(1), 16); return [(v >> 16) & 255, (v >> 8) & 255, v & 255]; }
+  function ramp(t) { var s = [css("--seq0"), css("--seq1"), css("--seq2"), css("--seq3"), css("--seq4")].map(rgb), u = Math.max(0, Math.min(1, t)) * 4, i = Math.min(3, Math.floor(u)), f = u - i; return [0, 1, 2].map(function (c) { return Math.round(s[i][c] + f * (s[i + 1][c] - s[i][c])); }); }
+  function rand60() { var v = 1n; for (var i = 0; i < 59; i++) v = (v << 1n) | BigInt(Math.random() < 0.5 ? 1 : 0); return v; }
+  function monna(n, base, digits) { var B = BigInt(base), v = Number(((n % (B ** BigInt(digits))) + (B ** BigInt(digits))) % (B ** BigInt(digits))), r = 0, s = 1; for (var i = 0; i < digits; i++) { s /= base; r += (v % base) * s; v = Math.floor(v / base); } return r; }
+  function reset() { pts = []; last = []; for (var i = 0; i < 4000; i++) { var n = rand60(); pts.push(n); last.push(Number(n & 1n)); } steps = 0; drawSq(true); }
+  function stepOnce() { var Q = BigInt(q); for (var i = 0; i < pts.length; i++) { var n = pts[i]; if (n & 1n) { last[i] = 1; pts[i] = (Q * n + 1n) >> 1n; } else { last[i] = 0; pts[i] = n >> 1n; } } steps++; drawSq(false); }
+  function drawSq(fresh) {
+    var W = sq.width, pad = 6, S = W - 2 * pad;
+    sctx.clearRect(0, 0, W, W);
+    sctx.strokeStyle = css("--guide"); sctx.lineWidth = 1;
+    sctx.strokeRect(pad + 0.5, pad + 0.5, S - 1, S - 1);
+    sctx.beginPath(); sctx.moveTo(pad + S / 2, pad); sctx.lineTo(pad + S / 2, pad + S);
+    for (var k = 1; k < q; k++) { sctx.moveTo(pad, pad + S * k / q); sctx.lineTo(pad + S, pad + S * k / q); }
+    sctx.stroke();
+    var a = css("--accent"), h = css("--hot");
+    for (var i = 0; i < pts.length; i++) {
+      var x = monna(pts[i], 2, 16), y = monna(pts[i], q, q === 3 ? 10 : q === 5 ? 7 : 6);
+      sctx.fillStyle = fresh ? (last[i] ? h : a) : (last[i] ? h : a);
+      sctx.beginPath(); sctx.arc(pad + x * S, pad + (1 - y) * S, 2.1, 0, 6.2832); sctx.fill();
+    }
+    var odd = last.reduce(function (s, v) { return s + v; }, 0);
+    $("sq-read").textContent = steps === 0
+      ? "Start: colour marks which numbers are odd (right half) and even (left half)."
+      : "After " + steps + " step" + (steps === 1 ? "" : "s") + ": " + odd + " of 4000 were just multiplied; they sit in the row block with last digit " + ((q + 1) / 2) + ".";
+  }
+  function law(mmax) {
+    var prev = new Float64Array([1]), out = [];
+    for (var m = 1; m <= mmax; m++) {
+      var M = Math.pow(q, m), Mp = M / q, rho = new Float64Array(M), cur, nxt = new Float64Array(M);
+      for (var z = 0; z < M; z++) { var t = 2 * z - 1; if (t >= 0 && t % q === 0) rho[z] = prev[(t / q) % Mp]; }
+      cur = rho.slice();
+      for (var it = 0; it < 60; it++) { for (z = 0; z < M; z++) nxt[z] = 0.5 * cur[(2 * z) % M] + 0.5 * rho[z]; var tmp = cur; cur = nxt; nxt = tmp; }
+      var s = 0, s2 = 0, mx = 0, imx = 0; for (z = 0; z < M; z++) { s += cur[z]; }
+      for (z = 0; z < M; z++) { cur[z] /= s; s2 += cur[z] * cur[z]; if (cur[z] > mx) { mx = cur[z]; imx = z; } }
+      out.push({ m: m, M: M, pi: cur, l2: M * s2, max: mx * M, at: imx });
+      prev = cur;
+    }
+    return out;
+  }
+  function peanoXY(order, d) {
+    var digs = [], t = d; for (var i = 0; i < 2 * order; i++) { digs.push(t % q); t = Math.floor(t / q); } digs.reverse();
+    var x = 0, y = 0, so = 0, se = 0;
+    for (i = 0; i < order; i++) { var a = digs[2 * i], b = digs[2 * i + 1]; var xi = se % 2 === 0 ? a : q - 1 - a; so += a; var yi = so % 2 === 0 ? b : q - 1 - b; se += b; x = x * q + xi; y = y * q + yi; }
+    return [x, y];
+  }
+  function digitrev(v, n) { var r = 0; for (var i = 0; i < n; i++) { r = r * q + v % q; v = Math.floor(v / q); } return r; }
+  var cellOf = null, shown = null;
+  function drawLaw() {
+    var mmax = q === 3 ? 10 : q === 5 ? 6 : 6, show = q === 3 ? 10 : q === 5 ? 6 : 4;
+    if (!LAW || LAW.q !== q) { LAW = { q: q, lv: law(mmax) }; }
+    var L = LAW.lv[show - 1], order = show / 2, side = Math.pow(q, order);
+    pe.width = side; pe.height = side; shown = L;
+    var img = pctx.createImageData(side, side), px = img.data, lo = Math.log(0.25), hi = Math.log(L.max);
+    cellOf = new Int32Array(side * side);
+    for (var r = 0; r < L.M; r++) {
+      var xy = peanoXY(order, digitrev(r, show)), k = (side - 1 - xy[1]) * side + xy[0], dens = L.pi[r] * L.M;
+      cellOf[k] = r;
+      if (dens > 0) { var c = ramp((Math.log(Math.max(dens, 0.25)) - lo) / (hi - lo)); px[4 * k] = c[0]; px[4 * k + 1] = c[1]; px[4 * k + 2] = c[2]; px[4 * k + 3] = 255; }
+    }
+    pctx.putImageData(img, 0, 0);
+    $("lvl").textContent = show;
+    var tb = $("tab").tBodies[0]; tb.textContent = "";
+    LAW.lv.forEach(function (v, i) { var tr = tb.insertRow(); var ch = i ? (q === 3 ? "+" + (v.l2 - LAW.lv[i - 1].l2).toFixed(3) : "×" + (v.l2 / LAW.lv[i - 1].l2).toFixed(3)) : ""; [v.m, v.l2.toFixed(3), ch, v.max.toFixed(2) + " at " + (v.at - v.M === -1 ? "−1" : "residue " + v.at)].forEach(function (t) { tr.insertCell().textContent = t; }); });
+  }
+  pe.addEventListener("mousemove", function (ev) {
+    if (!shown) return; var rect = pe.getBoundingClientRect(), side = pe.width;
+    var cx = Math.floor((ev.clientX - rect.left) / rect.width * side), cy = Math.floor((ev.clientY - rect.top) / rect.height * side);
+    if (cx < 0 || cy < 0 || cx >= side || cy >= side) return;
+    var r = cellOf[cy * side + cx], d = shown.pi[r] * shown.M;
+    $("pe-read").textContent = "y ≡ " + r + " (mod " + q + "^" + shown.m + ")   density " + (d === 0 ? "0 (a multiple of " + q + ")" : d.toFixed(3) + " × uniform");
+  });
+  function setQ(v) { q = v; [$("q3"), $("q5"), $("q7")].forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.q === q ? "true" : "false"); }); document.querySelectorAll(".qv").forEach(function (e) { e.textContent = q; }); stop(); reset(); drawLaw(); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; $("play").textContent = "Play 12 steps"; } }
+  [$("q3"), $("q5"), $("q7")].forEach(function (b) { b.addEventListener("click", function () { setQ(+b.dataset.q); }); });
+  $("step").addEventListener("click", function () { stop(); stepOnce(); });
+  $("reset").addEventListener("click", function () { stop(); reset(); });
+  $("play").addEventListener("click", function () { if (timer) { stop(); return; } var left = 12; $("play").textContent = "Pause"; timer = setInterval(function () { stepOnce(); if (--left <= 0) stop(); }, 650); });
+  function redraw() { drawSq(steps === 0); drawLaw(); }
+  if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
+  new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  setQ(3);
+})();
+</script>

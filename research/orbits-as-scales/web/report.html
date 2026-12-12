@@ -1,0 +1,200 @@
+<title>Orbits as Scales</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column to read top to bottom: the answer, the six findings with their figures, the hunches scored, then housekeeping. */
+:root {
+  --bg: #f6f8fa; --surface: #ffffff; --ink: #14181d; --ink2: #5a6572; --line: #e2e6eb; --axis: #c2c8cf;
+  --accent: #257de0; --hot: #f47230; --wash: #eaf2fd; --paper: #ffffff; --paperink: #5a6572;
+  --good: #1a7f4b; --goodwash: #e6f4ec; --warnwash: #fdeee4;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1013; --surface: #161a1f; --ink: #eceff2; --ink2: #98a2ad; --line: #2a3037; --axis: #47505a;
+  --accent: #4a9af0; --hot: #f0803f; --wash: #16263a; --paper: #ffffff;
+  --good: #58c48a; --goodwash: #13291d; --warnwash: #33200f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d1013; --surface: #161a1f; --ink: #eceff2; --ink2: #98a2ad; --line: #2a3037; --axis: #47505a;
+  --accent: #4a9af0; --hot: #f0803f; --wash: #16263a; --paper: #ffffff;
+  --good: #58c48a; --goodwash: #13291d; --warnwash: #33200f; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 880px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-family: var(--display); font-weight: 600; font-size: 1.8rem; letter-spacing: -0.01em; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.2rem; margin: 40px 0 8px; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 1.02rem; margin: 0 0 6px; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 70ch; }
+ul { margin: 0 0 12px; padding-left: 20px; max-width: 70ch; }
+li { margin-bottom: 6px; }
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: 0.86em; }
+.lede { color: var(--ink2); margin-bottom: 18px; }
+.answer { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; margin: 0 0 14px; }
+.answer p:last-child { margin-bottom: 0; }
+.listen { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; background: var(--wash); border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; }
+.listen a { font-weight: 600; }
+.finding { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+.chip { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 999px; padding: 2px 9px; margin: 0 6px 8px 0; background: var(--wash); color: var(--accent); }
+.chip.good { background: var(--goodwash); color: var(--good); }
+.chip.warn { background: var(--warnwash); color: var(--hot); }
+.fig { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin: 12px 0 6px; overflow-x: auto; }
+.fig img { display: block; width: 100%; height: auto; }
+/* The figures are three panels wide. On a phone they keep a readable size and slide sideways inside their own frame. */
+@media (max-width: 700px) {
+  .fig img { width: 860px; max-width: none; }
+  .fig::after { content: "Slide sideways to see the whole figure."; display: block; position: sticky; left: 0; padding-top: 6px; font-size: 0.78rem; color: var(--paperink); }
+}
+.cap { color: var(--ink2); font-size: 0.84rem; margin-bottom: 0; }
+.cap + p { margin-top: 14px; }
+.scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin: 10px 0 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+th { text-align: left; font-weight: 600; color: var(--ink2); padding: 8px 12px; border-bottom: 1px solid var(--line); }
+td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.q { color: var(--ink2); font-style: italic; min-width: 180px; }
+td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.foot { margin-top: 30px; color: var(--ink2); font-size: 0.84rem; }
+</style>
+
+<div class="wrap">
+  <h1>Orbits as Scales</h1>
+  <p class="lede">Overnight report, 5 December 2026. Your three prompts: the Sphere of Fifths and scales, closed timelike curves, and 1/137.</p>
+  <p class="lede">Updated after a second independent review. It reproduced every exact statement and corrected three summary claims, which are listed under "Things I got wrong on the way".</p>
+
+  <div class="answer">
+    <p><strong>The Collatz map plays two intervals.</strong> An odd step is a perfect fifth up, slightly sharp. An even step is an octave down. Taken literally, that sentence turns your hunches into exact statements, and it produced one result I had not seen before:</p>
+    <p><strong>Two integers of the same size can differ in total stopping time only by a comma</strong>: 19 steps (the Pythagorean comma), 38, 27, 46, 57, 8, and so on, and never by 1, 2, 4 or 7. That is the acoustic-peak structure you were reaching for with baryon acoustic oscillations. How often each difference occurs follows a scaling law: the pattern at three quarters of the size is the same pattern, two steps earlier.</p>
+  </div>
+  <div class="listen"><a href="https://claude.ai/artifact/MyqD7rZh1MEeLzvc3Y3M5n">Open Collatz in Fifths</a><span>Type a number and hear its orbit. Hear the commas, and the −17 cycle as a seven-note tuning.</span></div>
+
+  <h2>What was found</h2>
+
+  <div class="finding">
+    <span class="chip good">Verified below 2²⁸</span><span class="chip">Proved, given Roosendaal's bound</span>
+    <h3>1. Same-size integers sit on a comb, and the comb's teeth are the commas of tuning theory</h3>
+    <p>Follow n down to 1: k steps, o of them odd. Then k octaves down and o fifths up take n to 1, apart from a small detuning caused by the +1s. That detuning is never more than 390.7 cents (Roosendaal's residue conjecture; I checked every n below 2²⁸, and the maximum is at n = 993 as he conjectured).</p>
+    <p>So at a fixed size only one stopping time in five is possible, with gaps of 3, 5 and 8. Two same-size integers differ by 0 or by a number of steps that some number of fifths almost cancels. The commonest differences are, in order: 19 (12 fifths, the Pythagorean comma, 4.1% each way), 38, 27, 46, 57, 8 (the limma), 65, 11 (the apotome) and 84 (53 fifths, Mercator's comma). In the windows I sampled, every other difference has probability exactly zero. The Fourier transform has sharp peaks at the multiples of log₃2.</p>
+    <p><strong>Every pair, not a sample.</strong> "Same size" has an exact meaning: a difference in size shifts the rule by precisely that difference. No pair can break the shifted rule, so I counted which differences it lets in, over every pair below 2²⁸. Among the 36 trillion pairs that agree in size to 0.1%, one further difference occurs, 155 steps. Among the 357 trillion that agree to 1%, six more occur, including a difference of 6 in exactly 221 pairs.</p>
+    <p>The same comb appears for 3x − 1, and for 5x + 1 it moves to the commas of the major third. It is a property of the multiplier, and it says nothing about whether orbits reach 1.</p>
+    <div class="fig"><img src="figs/m04_comma_comb.png" alt="Six panels: the lattice of allowed stopping times, the comb at one size, the differences between same-size integers, the detuning density, the collapse of peak heights onto one curve, and the diffraction pattern."></div>
+    <p class="cap">Middle left: differences between same-size integers. Bottom right: the diffraction pattern, the counterpart of acoustic peaks.</p>
+    <p><strong>How tall each tooth is depends on what "same size" means.</strong> The positions of the teeth are exact. The heights are not fixed numbers. The closer two sizes are, the more often the two integers take exactly as long: near 2<sup>27</sup> it is 6.7% of pairs within 1% of each other, 9.5% within 0.1% and 18.6% within 0.001%. The same happens for 100-bit numbers that are 2<sup>50</sup> apart, so what counts is the ratio of the sizes, not the gap between them.</p>
+    <p>The reason is merging. Two numbers whose sizes differ by a fraction ε can have fallen into one orbit at any value up to about 1/ε, and each factor of ten in that value contributes about the same share of pairs. On 160,000 pairs of 100-bit numbers, every pair with equal stopping times had merged at the same step in both orbits, and no pair with unequal times shares a value above 100,000. The other teeth give up what the unison gains and keep their proportions.</p>
+    <div class="fig"><img src="figs/m04f_unison_and_window.png" alt="Left: the share of pairs with equal stopping time rises as the two sizes are brought closer, for integers near 2 to the 27, near 2 to the 24, and for 100-bit numbers. Middle: the other teeth as a share of the pairs that are not unisons stay level. Right: the first value two orbits share, by power of ten, for pairs with equal and with unequal stopping times."></div>
+    <p class="cap">Left: the closer the sizes, the more unisons. Right: for pairs 10<sup>−15</sup> apart, the value where two orbits first meet is spread over fifteen powers of ten when their stopping times are equal, and is always small when they are not.</p>
+    <p><strong>The heights obey a scaling law.</strong> Scale a window of integers down by 3/4. Its comb is the same comb, two steps earlier, and the heights of the common teeth agree to 0.8%. Each further factor of 3/4 adds another 0.8%, always in the same direction: the comb widens slowly as numbers grow, so a copy taken from smaller integers is a little too narrow. Using all integers between 0.18 and 0.75 of the size, the 24 commonest differences come out to 2.5% on average (worst 8%), and all seven diffraction peaks to within 0.003.</p>
+    <p>This is a law about how the comb changes with size. It does not derive the heights. And the two windows are not independent: a quarter of the integers in a window land in its 3/4 copy after two steps of the map.</p>
+    <p>My first formula was 14% off on the same peaks, because it treated the detuning as independent of the number of fifths. They are tied together by the last few steps of an orbit. The clearest case: 6.2% of integers never pass through 5, and those are about 30 steps quicker than other integers of their size.</p>
+    <div class="fig"><img src="figs/m04c_joint_law.png" alt="Left: the joint density of detuning and fifths-minus-octaves, with the mean of the latter shifting from band to band. Middle: predicted against measured share of each stopping time in each window. Right: predicted over measured height of each peak against the difference in steps, for the first formula, for smaller integers, and for one copy at three quarters of the size."></div>
+    <p class="cap">Right: predicted over measured, for each of the 47 commonest differences. Grey: the first formula. Blue: from integers 0.18 to 0.75 of the size. Green: from one copy at 0.75 of the size. The far peaks come out too low.</p>
+  </div>
+
+  <div class="finding">
+    <span class="chip">Known arithmetic, new reading</span><span class="chip good">Two small proofs</span>
+    <h3>2. A dropping class is a scale, and at the record classes it is a list of tunings</h3>
+    <p>The class with s odd steps sounds the scale of s + 1 notes made by stacking fifths: class 4 the pentatonic, class 6 the diatonic, class 11 the chromatic. This is the path the Sphere of Fifths calls "over the skin". The members share the scale, the length, and one scalar, the interval 3^s/2^k. They differ only in the order of ups and downs. That is your "different shapes, sharing something scalar-like".</p>
+    <p><strong>And an orbit is a chain of scales.</strong> Cut an orbit each time it reaches a new lowest note. Every stretch between cuts is a dropping word, so the orbit plays one scale, lands lower, and starts another. 27 is one long phrase of class 37 and then six short ones. For a random start the phrases are independent draws: half are a bare octave down, a quarter are a fifth up and an octave down, and class s turns up as often as its dropping class is dense. I checked this on 400,000 phrases of 2000-bit numbers. A phrase lasts 3.49 steps on average and lands 870 cents lower.</p>
+    <div class="fig"><img src="figs/m01b_phrases.png" alt="Left: the orbit of 27 with its new lowest notes marked. Middle: predicted and observed share of phrases of each class. Right: the interval by which a phrase of each class lands below its first note."></div>
+    <p class="cap">Left: the orbit of 27 cut at its new lows. Middle: how often each scale is played, predicted (bars) and observed (dots).</p>
+    <p>A cycle is a closed tuning: its odd elements say how much each fifth is tempered so that the circle closes. The −17 cycle is a seven-note tuning with fifths between 667.7 and 695.6 cents. The cycle 1 → 2 → 1 is the sentence "a fifth plus a fourth is an octave": 3/2 × 4/3 = 2.</p>
+    <p>And the two fit together. The 2652 dropping words of class 12 are exactly the 2652 ways a rational cycle can share out the Pythagorean comma among twelve fifths, each in its one rotation that never dips below its start. The 30 words of class 7 are the 30 seven-note tunings, and one of them is the −17 cycle: the numbers 2031, 6127, 10223, … copy that cycle for eleven steps and then drop.</p>
+    <div class="fig"><img src="figs/m01_dictionary.png" alt="The orbit of 27 as a melody, the accumulation of detuning, the scales of the first twelve dropping classes, and the density of each class."></div>
+    <div class="fig"><img src="figs/m02_temperaments.png" alt="The 2652 twelve-note temperaments, the minus 17 cycle as a seven-note tuning, evenness against discrepancy, and the ladder of commas."></div>
+    <p class="cap">A check against the literature: the same inequality reproduces Eliahou's bounds exactly, 17,087,915 steps and 114,208,327,604 steps. A new cycle would be a tuning with at least 72 billion notes.</p>
+    <p><strong>Which tunings are dropping words.</strong> Seven fifths and five octaves can be arranged around a circle in 66 ways, and only 30 of them are dropping words. The other 36 are medleys. Follow a tuning's walk lap after lap and cut it wherever it reaches a new low: every piece is a dropping word, and no other cutting works. A tuning is a dropping word itself when it reaches one new low per lap. The 36 split as 12 + 7 + 6 + 7 + 4 according to the classes of their pieces, and those counts follow from the numbers of smaller dropping words alone. The diatonic pattern, the seven fifths spread as evenly as possible among the twelve steps, is three pieces: 10 · 11010 · 11010.</p>
+    <div class="fig"><img src="figs/m02b_factorisation.png" alt="Left: the walks of the minus 17 tuning and the diatonic pattern over two laps, with their new lows marked. Middle: for each cell, the share of tunings that split into one, two, three or more dropping words. Right: the share of words that are rotations of a dropping word against how far the cell is on the sharp side."></div>
+    <p class="cap">Left: one new low per lap (blue) against three (orange). Right: the nearer a cell is to its comma, the more of its tunings are dropping words; the steps are where a new small class can be split off.</p>
+  </div>
+
+  <div class="finding">
+    <span class="chip good">Verified</span>
+    <h3>3. Chords: the map hears fifths and octaves, and is deaf to thirds</h3>
+    <p>Stopping times of p·m and q·m are correlated only when p/q is a power of 3. For 64-bit numbers the correlation is 0.39 for a ratio of 3, falling slowly along the chain of fifths to 0.10 at 3⁷; for ratios 5, 7, 15, 25 it is zero within error. The fifth strengthens with size, from 0.07 at 8 bits to 0.65 at 512 bits. An octave adds exactly one step, so chords are compared with their octaves removed. Two stacked fifths (4 : 6 : 9, reduced to m, 3m, 9m) share a stopping time 11.7% of the time; a major triad (4 : 5 : 6, reduced to m, 5m, 3m) never does. In fact, given the same bound on the detuning, m and 5m can never have the same total stopping time, and neither can m and 7m.</p>
+    <div class="fig"><img src="figs/m03_consonance.png" alt="Consonance profile of the total stopping time over musical intervals."></div>
+    <p><strong>What a third does instead.</strong> Two numbers an interval apart sit on the same comb, slid along by the interval. Each tooth is then one way of spelling the interval with fifths and octaves, and the amount by which the spelling misses is a comma. I counted every pair below 2<sup>28</sup> for fifteen intervals.</p>
+    <p>A fifth apart, 2m and 3m never take equally long. 39.6% of the time they differ by exactly one step, which is m and 3m agreeing once the octave is allowed for. A major third apart, the commonest difference between 4m and 5m is 13 steps: eight fifths down, the spelling that misses the third by the schisma (2 cents). Next comes four fifths up, the Pythagorean third, which misses by the syntonic comma (21.5 cents). So the classical commas are the layout of the third's comb.</p>
+    <p>But the third's tallest tooth is no taller than it would be for two unrelated numbers of those sizes: 7.47% against 7.47% in the control. For stacks of fifths the tooth stands far above its control: 39.6% against 12.5% for one fifth, 23.6% against 12.2% for two. The map hears stacks of fifths. A small dependence is left over for the others, 0.3% of pairs for the major third and 1.0% for the harmonic seventh. For the seventh, half of it is that m and 7m share their low binary digits, which ties the first steps of their orbits together. That is an effect of the octave, not of the interval.</p>
+    <div class="fig"><img src="figs/m04e_interval_combs.png" alt="Left: the comb of a major third, differences in steps between 4m and 5m, with the tallest tooth at the schisma and the control as circles. Middle: the comb of a fifth, one tooth far above the control. Right: for fifteen intervals, the share of pairs on the tallest tooth against the control."></div>
+    <p class="cap">Left: a major third apart. Circles are the control, with 5m replaced by 5 times another number the size of m. Middle: a fifth apart. Right: only stacks of fifths stand above their control.</p>
+  </div>
+
+  <div class="finding">
+    <span class="chip good">Verified to 16,384 bits</span><span class="chip">Reduction proved</span><span class="chip warn">Limit law conjectured</span>
+    <h3>4. The fifth, predicted with nothing fitted</h3>
+    <p>How often do m and 3m reach 1 in exactly the same number of steps? This turned out to be the pair chain from the Hilbert night, started one tripling apart instead of one unit apart. If m leaves remainder 3 on division by 4, then after two steps m and 3m have become neighbours: 9t + 8 and 9t + 7. The earliest they can fall into step is after five steps, as 23 and 69 do at 20.</p>
+    <p>That one Markov chain gives the answer from 128 bits to 16,384 bits to within 0.007: <strong>51% of 64-bit integers, 75% of 512-bit integers and 95% of 16,384-bit integers take exactly as many steps as their triple.</strong> Started two, three, … seven triplings apart it gives the ratios 9, 27, … 2187 as well. The share that disagree falls like 6.4/√bits once numbers pass 4,000 to 8,000 bits. That is the slow weakening with scale in finding 6, followed thirty times further.</p>
+    <p>For small numbers the chain is slightly optimistic: at 64 bits it says 52.1% agree and 51.1% do (400,000 integers). Most of that is because the race between the two orbits ends when the first of them reaches 1, about 21 steps before the average orbit does. How much belongs to the last few steps, where numbers are small and stop behaving like coin flips, is not settled.</p>
+    <div class="fig"><img src="figs/m07_fifth_chain.png" alt="Left: share of m whose total stopping time differs from that of 3m, against size, with the chain's prediction. Middle: the chain of fifths at 64 bits, measured and predicted. Right: the unmerged share times the square root of the number of steps levels off."></div>
+    <p class="cap">Left: dots are random integers, the line is the chain. Right: the square-root law takes over only for very large numbers.</p>
+  </div>
+
+  <div class="finding">
+    <span class="chip">Known (Lagarias 1990), new reading</span><span class="chip warn">Analogy</span>
+    <h3>5. Closed timelike curves: cycles are; orbits are laps around ones that exist only as fractions</h3>
+    <p>In the Aaronson–Watrous paper a closed timelike curve must hold a state that the evolution maps to itself. Here that is the cycle equation. Every finite pattern of odd and even steps has exactly one self-consistent starting value, a rational number, and a dropping class contracts toward its own by the class interval 3^s/2^k. In ordinary distance the fixed point attracts; in 2-adic distance it repels, which is why an integer cannot be captured. Whether a fixed point is a whole number depends on the "+1": the same fractions are honest integer cycles of 3x + 5, 3x + 13 and 3x − 139.</p>
+    <p>Close an orbit by hand, sending 1 back to n, and you get the loop the paper uses in its proof. The Collatz conjecture is then the statement that this loop is always the only consistent history. That is a restatement and not progress.</p>
+    <div class="fig"><img src="figs/m05_closed_curves.png" alt="A dropping class contracting toward its fixed point; how nearly loops of each length can close; how often orbits almost close."></div>
+    <p class="cap">Middle: the tightest almost-closed loops are the commas. The best one shorter than 791 steps has 137 steps.</p>
+  </div>
+
+  <div class="finding">
+    <span class="chip good">Verified null</span><span class="chip warn">Numerology flagged</span>
+    <h3>6. 1/137: nothing beats chance; the integer 137 is real and has a plain cause</h3>
+    <p>I searched three families of Collatz constants against 1/137.036 and against 20,000 control targets each. In every family about one control in ten does as well. The nearest exact probabilities are the densities of dropping classes 7 and 10: one integer in 136.53 and one in 137.68.</p>
+    <p>The integer 137 does appear. 53 triplings and 84 halvings, 137 steps, bring a number back to within 0.21% of itself. It is the tightest near-loop below 791 steps and one of the nine commonest gaps between same-size integers. The cause is that 53 fifths nearly equal 31 octaves, the fact behind 53-note keyboards.</p>
+    <p>A second 137 turned up where I was not looking. Under 5x + 1 the third commonest gap between same-size integers is 137 steps, because 5⁵⁹ is within 0.43% of 2¹³⁷. It is unrelated to the first. Two 137s from four places to look is a fair measure of how little either one means.</p>
+    <p>The most striking coincidence I found is 137 + (46 − 29·log₂3) = 137.036087, against 137.035999 measured. I do not think it means anything: it is 4,200 measurement uncertainties away, a formula of that family matches a random target as well about one time in eight, and I chose the family after seeing 137.</p>
+    <div class="fig"><img src="figs/m06_alpha_search.png" alt="Controls for the 1/137 search, where 137 appears in the comb, and what weakens with scale."></div>
+    <p class="cap">Right: what does weaken with scale. The share of pairs (m, 3m) that reach 1 at different times falls like (bits)<sup>−0.29</sup> up to 512 bits. Finding 4 follows it to 16,384 bits, where it has become 6.4/√bits.</p>
+  </div>
+
+  <h2>Your hunches, scored</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>You said</th><th>What holds up</th></tr></thead>
+    <tbody>
+      <tr><td class="q">"Orbits remind me of scales"</td><td>Exact. An orbit is a melody of fifths and octaves, and it is a chain of scales: a new dropping word begins each time it reaches a new lowest note.</td></tr>
+      <tr><td class="q">"dropping classes with different shapes … sharing something scalar-like"</td><td>Exact. One scale and one interval 3^s/2^k per class; the shapes are the orders of play. At classes 7 and 12 the shapes are the tunings.</td></tr>
+      <tr><td class="q">"it reminds me of Baryonic Acoustic Oscillations"</td><td>The site has no physics, but the data has acoustic peaks: preferred separations of 19, 38, 57 steps and overtones of log₃2. An analogy in the mathematics, not in the physics.</td></tr>
+      <tr><td class="q">"chords or some other structure from music theory"</td><td>Chords built from fifths are heard; chords with thirds are not. How strongly the fifth is heard is now an exact prediction (finding 4).</td></tr>
+      <tr><td class="q">"orbits are similar to closed timelike curves"</td><td>Cycles are. Orbits are laps around closed curves that are almost never integers.</td></tr>
+      <tr><td class="q">"look for 1/137"</td><td>No match beyond chance. The integer 137 is the length of the best near-loop.</td></tr>
+      <tr><td class="q">"dark matter and its apparent weakening"</td><td>I took this to mean the survey hint that dark energy weakens. Nothing here computes cosmology. What weakens with scale in Collatz is the share of numbers that disagree with their triple: 49% at 64 bits, 5% at 16,384 bits, a square-root law in the bit length.</td></tr>
+    </tbody></table></div>
+
+  <h2>What this does not show</h2>
+  <p>Nothing here bears on whether every orbit reaches 1. The dictionary, the comb, the consonance profile and the fixed points all hold word for word for 3x − 1, which has three cycles. Only the tuning picture sees the sign, and it restates the cycle problem without attacking it.</p>
+
+  <h2>Things I got wrong on the way</h2>
+  <ul>
+    <li>I predicted a correlation near 0.5 for the fifth at 18 bits. It is 0.23: pairs that have not merged move in contrary motion and pull it down.</li>
+    <li>My first formula for the heights of the comb's peaks was 14% off on the 24 commonest. It assumed the detuning was independent of the number of fifths. With the two taken together the error is 2.5%.</li>
+    <li>I explained a shortfall in the predicted diffraction peaks by contamination from neighbouring peaks. That was wrong: the formula computed the wrong average. The corrected law gets all seven.</li>
+    <li>I reported the slope −0.29 for the weakening and called −1/2 a conjecture for "thousands of bits". The slope does reach −0.49, but only beyond 4,000 bits.</li>
+    <li>Jackknife error bars in the consonance experiment were far too small, because small orbits merge. The independent 64-bit samples are the ones to trust; the note says so.</li>
+    <li>A first control for the multiplier returned only noise and was replaced by the 5x + 1 experiment.</li>
+    <li>Four errors were caught by the independent review, and are corrected. I had written that integers within 1% of each other never differ by 6 steps; 32,217,481 and 32,538,624 do, and 220 other pairs. I had dropped the size term from my own inequality. I gave the 11.7% for the chord 4 : 6 : 9 without saying the octaves had been removed. I said no integer has a detuning between 0.02 and 0.093; the numbers 21·2<sup>j</sup> do. And the 5x + 1 control stopped counting at 120 steps, which hid a sixth of the pairs.</li>
+    <li>I gave the heights of the comb's teeth as if they were fixed numbers. They depend on how strictly "same size" is meant: the unison runs from 7% to 19% of pairs. I found this late, while checking a control.</li>
+    <li>Three more errors were caught by the second review, and are corrected. I wrote that the 24 commonest peaks are predicted to 2.2%. Those were the 24 commonest differences of at most 95 steps, because the script stopped there, and the three it left out are among the worst predicted. On the true 24 it is 2.5%, worst 8%. I put the pair chain's bias at 64 bits at 0.008 and explained half of it with a figure that came from nothing; it is 0.010, measured now on 400,000 integers. And I quoted four percentages that the script never produced; they came from a scratch run. A fourth error was in the notes only: a check I had called out of sample used a range that contains the windows themselves.</li>
+    <li>I stated the rule for two integers of different sizes with the wrong upper side. A difference in size shifts the allowed window; it does not only widen it. The second review pointed that out as well.</li>
+    <li>The Sphere of Fifths' depth coordinate turned out to be a weak predictor of how even a tuning is (r = −0.18). The word's discrepancy does it (r = +0.92).</li>
+  </ul>
+
+  <h2>Where everything is</h2>
+  <p>Folder <code>research/orbits-as-scales/</code>: nine notes starting at <code>00 Index.md</code>, fourteen scripts in <code>scripts/</code>, numbers and figures in <code>results/</code>, the interactive page in <code>web/</code>, and the second review with its own code in <code>review/</code>.</p>
+  <p><strong>How far to trust it.</strong> There were two reviews. Each was done by a second agent that recomputed the numbers with its own code and did not see my reasoning. The first covered findings 1, 2, 3, 5 and 6. It ran out of usage allowance after 18 checks, before writing a report; I recovered its outputs and re-ran each discrepancy myself. It reproduced the counts, the tunings, the bounds, the control levels and the tables, and caught four errors.</p>
+  <p>The second covered finding 4 and three parts of finding 1: the count over every pair, the heights, and the diffraction peaks. It reproduced every exact statement, including the count over all 357 trillion pairs from its own table of stopping times, and it caught the errors listed above. I recomputed each of its points before changing anything. Its report and code are in the folder.</p>
+  <p>Four pieces were written after the second review began and have <strong>not</strong> been independently checked: the chain of scales in finding 2, the splitting of tunings into dropping words, the comb of an interval in finding 3, and the growth of the unison in finding 1.</p>
+  <p><strong>On GitHub.</strong> The branch <code>claude/collatz-hilbert-trajectories-j986bg</code> is pushed, and pull request #43 into <code>main</code> is open. It holds both nights: the Hilbert run of 30 November and this one.</p>
+
+  <h2>Open questions</h2>
+  <ul>
+    <li>The comb's heights follow a scaling law that drifts by 0.8% for each factor of 3/4 in size. Does the comb settle to a limit shape as numbers grow?</li>
+    <li>The share of pairs with equal stopping times keeps growing as two sizes are brought closer, over thirteen powers of ten. Does it grow without limit?</li>
+    <li>Is the comb in the literature? Three searches found nothing, but it is two lines from a known bound.</li>
+    <li>The square-root law of the pair chain is measured, not proved. Its constants are 14.0 for a number and its triple and 11.3 for neighbours. Why those?</li>
+  </ul>
+
+  <p class="foot">Labels used in the notes: Known, Proved here, Verified, Conjecture, Analogy, Numerology, Dead end. Sources: Roosendaal's 3x+1 pages; Luo, arXiv:2506.23070; Lagarias 1985 and 1990; Eliahou 1993; Winkler, arXiv:2609.22303; Carey and Clampitt 1989; Aaronson and Watrous, arXiv:0808.2669; sphereoffifths.com.</p>
+</div>

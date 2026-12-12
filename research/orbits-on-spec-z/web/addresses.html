@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roads and houses</title>
+<meta name="claude:search" content="Interactive map of the odd numbers for the Collatz 3n + 1 problem. Every odd number gets an address: a district, a road (a residue class, written as a linear polynomial) and a house number. Type a number to see its address, browse a grid of roads and houses with the primes lit, follow the route of the powers of a prime, see what adding 1 does to the circle diagram (a turn and a change of gear), see the stopping circle of the number with its equation, see its two factorisations (into primes, placed on a dial of 2-adic angles, and into dropping words), see the loop of its road (the rational cycle, or periodic point, from which the drop is a plain change of scale) and the whole-number cycles it copies, see the staircase of triplings and halvings to its drop with the spinor, Pythagorean triple (light ray) and Lorentz boost of the drop, and multiply two numbers to see their addresses add. Also called a Collatz address space, stopping class map or dropping class explorer. A last section gives the Gaussian address: the number as lattice points a² + b², its Gaussian factors, Euler's factoring method, Gauss's test for 2 as a fourth power, and a Collatz map on the Gaussian integers that can be run from any start.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a tool to operate. A number is typed once at the top; its address card, the street grid, the route of its powers, the gear of its + 1, its stopping circle, its two factorisations, the loop of its road, its staircase and light ray, and the multiplication table all follow it. Same system as the thread report. */
+:root {
+  --bg: #f6f8fa; --surface: #ffffff; --ink: #14181d; --ink2: #5a6572; --line: #e2e6eb; --axis: #c2c8cf;
+  --accent: #257de0; --hot: #f47230; --wash: #eaf2fd; --mute: #dfe3e8;
+  --good: #1a7f4b; --goodwash: #e6f4ec; --warnwash: #fdeee4;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1013; --surface: #161a1f; --ink: #eceff2; --ink2: #98a2ad; --line: #2a3037; --axis: #47505a;
+  --accent: #338ced; --hot: #e76624; --wash: #16263a; --mute: #2b3138;
+  --good: #58c48a; --goodwash: #13291d; --warnwash: #33200f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d1013; --surface: #161a1f; --ink: #eceff2; --ink2: #98a2ad; --line: #2a3037; --axis: #47505a;
+  --accent: #338ced; --hot: #e76624; --wash: #16263a; --mute: #2b3138;
+  --good: #58c48a; --goodwash: #13291d; --warnwash: #33200f; color-scheme: dark }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-family: var(--display); font-weight: 600; font-size: 1.8rem; letter-spacing: -0.01em; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.2rem; margin: 40px 0 8px; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 0.98rem; margin: 0 0 6px; }
+p { margin: 0 0 12px; max-width: 70ch; }
+ul { margin: 0 0 12px; padding-left: 20px; max-width: 70ch; }
+li { margin-bottom: 6px; }
+a { color: var(--accent); }
+code, .mono { font-family: var(--mono); font-size: 0.88em; }
+.lede { color: var(--ink2); margin-bottom: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+.row > div { min-width: 0; max-width: 100%; }
+select { max-width: 100%; }
+label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--ink2); margin-bottom: 4px; }
+input[type="text"], select { font: inherit; font-family: var(--mono); font-size: 0.95rem; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--axis); border-radius: 6px; padding: 7px 10px; min-width: 0; }
+input[type="text"] { width: 16ch; max-width: 100%; }
+input[type="text"].wide { width: 26ch; }
+button { font: inherit; font-weight: 500; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+button:hover { border-color: var(--accent); color: var(--accent); }
+button:focus-visible, input:focus-visible, select:focus-visible, canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.quick button { font-family: var(--mono); font-size: 0.82rem; padding: 4px 9px; }
+.err { color: var(--hot); font-size: 0.86rem; min-height: 1.3em; margin: 6px 0 0; }
+.card { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 14px; }
+.cell { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.cell .k { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink2); }
+.cell .v { font-family: var(--display); font-weight: 600; font-size: 1.25rem; overflow-wrap: anywhere; }
+.cell .d { font-size: 0.84rem; color: var(--ink2); overflow-wrap: anywhere; }
+.cell .d .mono { color: var(--ink); }
+.word { font-family: var(--mono); font-size: 0.8rem; overflow-wrap: anywhere; color: var(--ink2); }
+.chip { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 999px; padding: 2px 9px; margin: 0 6px 6px 0; background: var(--wash); color: var(--accent); }
+.chip.good { background: var(--goodwash); color: var(--good); }
+.chip.warn { background: var(--warnwash); color: var(--hot); }
+.gridwrap { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin-top: 12px; }
+canvas { display: block; }
+#tip { position: absolute; pointer-events: none; z-index: 5; background: var(--ink); color: var(--bg); border-radius: 6px; padding: 7px 10px; font-size: 0.8rem; line-height: 1.4; max-width: 300px; display: none; font-variant-numeric: tabular-nums; }
+#tip b { font-family: var(--mono); font-weight: 500; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; color: var(--ink2); margin-top: 8px; }
+.sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; border: 1px solid var(--axis); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+th { text-align: left; font-weight: 600; color: var(--ink2); padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.num { font-family: var(--mono); white-space: nowrap; }
+.bar { display: inline-block; height: 9px; background: var(--accent); border-radius: 2px; vertical-align: middle; }
+.circles { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-around; }
+.circles figure { margin: 0; text-align: center; font-size: 0.82rem; color: var(--ink2); }
+svg text { fill: var(--ink2); font-family: var(--body); font-size: 11px; }
+.cap { color: var(--ink2); font-size: 0.84rem; }
+.foot { margin-top: 30px; color: var(--ink2); font-size: 0.84rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Roads and houses</h1>
+  <p class="lede">A map of the odd numbers for the 3n + 1 problem. Every odd number has an address: a district, a road and a house number. The road alone decides when the number first falls below where it started. Type a number, or click a house in the grid.</p>
+
+  <div class="panel">
+    <div class="row">
+      <div>
+        <label for="num">An odd number, 3 or more</label>
+        <input type="text" id="num" class="wide" inputmode="numeric" autocomplete="off" value="311">
+      </div>
+      <button type="button" id="go">Show its address</button>
+      <div>
+        <label>Try</label>
+        <div class="quick" id="quick"></div>
+      </div>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="card" id="card"></div>
+    <p class="word" id="word"></p>
+  </div>
+
+  <h2>The street grid</h2>
+  <p>Each column is a road: all the numbers <span class="mono">r + 2<sup>e</sup>·t</span> that follow one pattern of odd and even steps until they drop. Each row is a house number <span class="mono">t</span>. A house is lit when the number living there is prime. The orange column is the road of your number.</p>
+  <div class="panel">
+    <div class="row">
+      <div>
+        <label for="smax">Roads shown</label>
+        <select id="smax">
+          <option value="6">up to 6 odd steps (26 roads)</option>
+          <option value="7">up to 7 odd steps (56 roads)</option>
+          <option value="8" selected>up to 8 odd steps (141 roads)</option>
+          <option value="9">up to 9 odd steps (314 roads)</option>
+        </select>
+      </div>
+      <div>
+        <label for="order">Order of the roads</label>
+        <select id="order">
+          <option value="district" selected>by district, then class</option>
+          <option value="class">by class, then residue (Paper 2: time, offset)</option>
+        </select>
+      </div>
+      <div>
+        <label for="mark3">Grey cells</label>
+        <select id="mark3">
+          <option value="3" selected>multiples of 3</option>
+          <option value="5">multiples of 5</option>
+          <option value="7">multiples of 7</option>
+          <option value="0">none</option>
+        </select>
+      </div>
+    </div>
+    <div class="gridwrap" id="gridwrap">
+      <canvas id="grid" tabindex="0" role="img" aria-label="Grid of roads and house numbers with the prime houses lit. The table under the grid lists the prime houses of the selected road."></canvas>
+      <div id="tip"></div>
+    </div>
+    <div class="legend">
+      <span><span class="sw" style="background: var(--accent)"></span>prime</span>
+      <span id="leg3"><span class="sw" style="background: var(--mute)"></span>multiple of 3</span>
+      <span><span class="sw" style="background: var(--surface)"></span>other composite</span>
+      <span><span class="sw" style="background: var(--hot)"></span>your number's road and house</span>
+    </div>
+    <p class="cap" id="gridcap" style="margin-top:10px"></p>
+    <h3 style="margin-top:14px" id="roadtitle">The selected road</h3>
+    <div class="scroll"><table id="roadtable"></table></div>
+  </div>
+
+  <h2>The route of the powers</h2>
+  <p>Take your number q and its odd powers q, q³, q⁵, … They are far too large to have a house in the grid, but each one still lies on a road. All of them stay in the district of q, and they visit its roads in exact proportions.</p>
+  <div class="panel two">
+    <div>
+      <h3 id="routetitle">Where the powers go</h3>
+      <div class="circles" id="circles"></div>
+      <p class="cap" id="routecap"></p>
+    </div>
+    <div>
+      <h3>Classes of the first 512 odd powers</h3>
+      <div class="scroll"><table id="powtable"></table></div>
+      <p class="cap" id="powcap"></p>
+    </div>
+  </div>
+
+  <h2>What + 1 does to the circle</h2>
+  <p>The route above is a rotation: every step is the same. Multiplying by 3 is a rotation of this diagram too. Adding 1 is not, but on a fine scale it is orderly. Take 32 neighbouring blocks around your number n, far down in the binary digits of the logarithm. Passing from n to the odd part of n + 1 sends block i to block u·i plus a constant. That is a turn and a change of gear.</p>
+  <div class="panel two">
+    <div>
+      <h3 id="geartitle">The gear of your number</h3>
+      <div class="circles" id="gears"></div>
+      <p class="cap" id="gearcap"></p>
+    </div>
+    <div>
+      <h3>The same fraction, seen from two sides</h3>
+      <div class="scroll"><table id="geartable"></table></div>
+      <p class="cap" id="gearcap2"></p>
+    </div>
+  </div>
+
+  <h2>The stopping circle</h2>
+  <p>The 2023 paper plots for each number its stopping point (d − n, d), where d is the number it drops to, and draws the circle that has the origin and the stopping point at the two ends of a diameter. Here it is for your number, with everything divided by n so that all numbers fit in one picture.</p>
+  <div class="panel two">
+    <div>
+      <h3 id="sctitle">Your circle among the circles of the first classes</h3>
+      <div class="circles" id="scfig"></div>
+      <p class="cap" id="sccap"></p>
+    </div>
+    <div>
+      <h3>Its equation</h3>
+      <div class="scroll"><table id="sctable"></table></div>
+      <p class="cap" id="sccap2"></p>
+    </div>
+  </div>
+
+  <h2>Two factorisations</h2>
+  <p>Your number factors in two ways. Its value is a product of primes. Its orbit is a product of dropping words: cut the orbit each time it reaches a new lowest value. Both factorisations are unique. The conjecture says the second one always exists.</p>
+  <div class="panel two">
+    <div>
+      <h3 id="pftitle">By value: the primes on the dial</h3>
+      <div class="circles" id="dial"></div>
+      <div class="scroll"><table id="pftable"></table></div>
+      <p class="cap" id="pfcap"></p>
+    </div>
+    <div>
+      <h3 id="chtitle">By orbit: the dropping words</h3>
+      <div class="scroll"><table id="chtable"></table></div>
+      <p class="cap" id="chcap"></p>
+    </div>
+  </div>
+
+  <h2>The loop of your number</h2>
+  <p>Repeat for ever the steps that take your number to its drop, and exactly one number comes back to itself. It is a fraction, and it is the loop of the road. Measured from the loop, the drop is a plain change of scale. The two halves of the map are steps of the same kind: halving moves a number halfway to 0, and the odd step moves it to 3/2 of its distance from −1.</p>
+  <div class="panel two">
+    <div>
+      <h3 id="lptitle">The road and its landing road, pinned at the loop</h3>
+      <div class="circles" id="lpfig"></div>
+      <p class="cap" id="lpcap"></p>
+    </div>
+    <div>
+      <h3>The drop, measured from the loop</h3>
+      <div class="scroll"><table id="lptable"></table></div>
+      <p class="cap" id="lpcap2"></p>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <h3 id="lptitle3">The whole-number loops your number copies</h3>
+    <div class="scroll"><table id="lptable3"></table></div>
+    <p class="cap" id="lpcap3" style="margin-top:10px"></p>
+  </div>
+
+  <h2>The winding and the light ray</h2>
+  <p>Write the steps to the drop in the two original letters, T for "triple and add one" and H for "halve". They make a staircase: up for T, across for H. The number stays above its start for as long as the staircase stays above one fixed line. Then pair the number with its landing place. Euclid's formula turns the pair into a Pythagorean triple, and in the language of physics the pair is a spinor and the triple is the ray of light it squares to. The steps move rays of light as a boost.</p>
+  <div class="panel two">
+    <div>
+      <h3 id="lrtitle">The staircase of the drop</h3>
+      <div class="circles" id="lrfig"></div>
+      <p class="cap" id="lrcap"></p>
+    </div>
+    <div>
+      <h3>The spinor, the light ray and the boost</h3>
+      <div class="scroll"><table id="lrtable"></table></div>
+      <p class="cap" id="lrcap2"></p>
+    </div>
+  </div>
+
+  <h2>The Gaussian address</h2>
+  <p>In the Gaussian integers, the numbers a + bi, a prime that is 1 mod 4 splits in two: p = (a + bi)(a − bi), with p = a² + b². A prime that is 3 mod 4 stays prime. So on the road 1 mod 4 a number can have a second address: a lattice point (a, b) on the circle of radius √n, with a odd and b even. With a = 2k + 1 and b = 2m, the house number is k(k + 1) + m². A house is prime exactly when it has one such point, off the axis and with a and b sharing no factor. Two points give a factor.</p>
+  <div class="panel two">
+    <div>
+      <h3 id="gatitle">Your number as lattice points</h3>
+      <div class="circles" id="gafig"></div>
+      <p class="cap" id="gacap"></p>
+    </div>
+    <div>
+      <h3>What the Gaussian factors hold</h3>
+      <div class="scroll"><table id="gatable"></table></div>
+      <p class="cap" id="gacap2"></p>
+    </div>
+  </div>
+  <h3 style="margin-top:18px">A map that uses the whole address</h3>
+  <p>The 3n + 1 map on whole numbers cannot see the direction of a lattice point. This one can. Divide by 1 + i, the square root of 2 up to a unit, as often as possible. Then multiply by 3 and add the one of 1, i, −1, −i that makes the result divisible by 1 + i three times: the + 1 is turned to point the way the number does. Call it the turned map. It shrinks at the rate of 3n + 1, and every start tried ends in one of five cycles.</p>
+  <div class="panel">
+    <div class="row">
+      <div><label for="tre">Real part</label><input type="text" id="tre" inputmode="text" autocomplete="off" value="27"></div>
+      <div><label for="tim">Imaginary part</label><input type="text" id="tim" inputmode="text" autocomplete="off" value="14"></div>
+      <button type="button" id="tgo">Run the turned map</button>
+    </div>
+    <p class="err" id="terr" role="alert"></p>
+    <p class="cap" id="tfill"></p>
+    <div class="two">
+      <div>
+        <div class="circles" id="tfig"></div>
+        <p class="cap" id="tcap"></p>
+      </div>
+      <div>
+        <div class="scroll"><table id="ttable"></table></div>
+        <p class="cap" id="tcap2"></p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Multiplying is adding</h2>
+  <p>Every odd number is ±5<sup>λ</sup> for one sign and one exponent λ, read in base 2 from the low digits up. When two numbers are multiplied, the signs multiply and the exponents add. So the address of a product comes from the addresses of its factors. The classes of the factors are not enough.</p>
+  <div class="panel">
+    <div class="row">
+      <div><label for="ma">First odd number</label><input type="text" id="ma" inputmode="numeric" autocomplete="off" value="7"></div>
+      <div><label for="mb">Second odd number</label><input type="text" id="mb" inputmode="numeric" autocomplete="off" value="13"></div>
+      <button type="button" id="mgo">Multiply</button>
+    </div>
+    <p class="err" id="merr" role="alert"></p>
+    <div class="scroll"><table id="mtable"></table></div>
+    <p class="cap" id="mcap" style="margin-top:10px"></p>
+  </div>
+
+  <h2>What the map shows, and what it does not</h2>
+  <p><span class="chip good">Known</span> A road is a residue class, so it is a linear polynomial in the house number. The drop sends house t of the road <span class="mono">r + 2<sup>e</sup>·t</span> to house t of a second road, <span class="mono">d + 3<sup>s</sup>·t</span>. This is Terras's theorem of 1976, and it is the time, page and offset of Paper 2. Every road has infinitely many prime houses (Dirichlet), and roads of the same width get equal shares in the long run.</p>
+  <p><span class="chip good">Proved in the notes</span> The odd powers of a number that is 3 mod 4 fill its district evenly, and the order in which they visit the roads determines the number.</p>
+  <p><span class="chip">Verified</span> The classes of two primes tell you whether their product is 1 or 3 mod 4, and nothing more. For a prime that is 3 mod 4 times a prime that is 1 mod 4, the classes give 0.00 of the 3.45 bits there are to know about the product's class, over 75,320 products. The districts give 0.44 bits. The exponents λ give all of it. The repository's September note on factorisation found the same law.</p>
+  <p><span class="chip warn">Not a proof</span> Factoring gives the address of a number exactly. It does not show that every address drops. The map only shows roads, and every road drops by definition. A number that never dropped would be on no road at all. Such addresses exist: −1, −5 and −17 are on no road, and the conjecture says no positive integer is like them. The step that factoring cannot follow is the + 1. Multiplying by 3 turns the circle diagram by a fixed amount. Adding 1 turns it and changes gear, with a different gear for every number, and each use magnifies the picture.</p>
+  <p><span class="chip good">Proved in the notes</span> For every odd q, almost every power of q drops, and the share of powers still above their start after e steps is exactly the share of the district (note S12). The same theorem is true for 3n − 1, where 5 and 17 never drop. So it cannot be sharpened to "every power" by any argument that does not tell + 1 from − 1.</p>
+  <p><span class="chip good">Proved in the notes</span> The roads of two primes fix the road of their product exactly when the product is 1 mod 4, which is the trivial case. Their angles always fix it. A prime's own circle shows only the first digits of its angle; the circles of its odd powers show the rest (note S13).</p>
+  <p><span class="chip good">Known</span> Every road has a loop: the fraction c/(2<sup>e</sup> − 3<sup>s</sup>) that its steps bring back to itself. The road is the set of whole numbers that agree with the loop in their last e binary digits, the landing road agrees with it in the last s digits in base 3, and a number drops because it is larger than the loop. The loop was in the repository's September notes as the periodic point of the road.</p>
+  <p><span class="chip good">Proved in the notes</span> The orbit of a number down to its drop is the loop's own lap plus a multiplication with no + 1 in it. Four of the five whole-number loops are whole because 2<sup>e</sup> − 3<sup>s</sup> is 1 or −1 there; the cycle of −17 is the one that is not forced. The district and the angle λ are distances to the loops −1 and 1 (note S14). All of it is equally true for 3n − 1, and it does not say which loop a number is near.</p>
+  <p><span class="chip good">Known</span> Euclid's two numbers are a spinor and the Pythagorean triple is the light ray they square to (Kocik, 2007). The triple that the 2024 paper attaches to a number is the square of the pair (number, landing place).</p>
+  <p><span class="chip good">Proved in the notes</span> The drop equation is the area between the pair of the number and the pair (2<sup>e</sup>, 3<sup>s</sup>) of its class. The steps to a drop act on light rays as a boost with a Pythagorean speed, and no combination of steps is a rotation. In each class the tight road has the largest loop, and a class has a straight road exactly when s/e is a best approximation of log 2 ÷ log 3 from below (note S15). All of it is equally true for 3n − 1, and none of it is physics: a test against measured constants found nothing.</p>
+  <p><span class="chip good">Known</span> A number that is 1 mod 4 is a sum of two squares exactly when every prime 3 mod 4 divides it an even number of times; the count of ways comes from its Gaussian factors; a prime has one way (Fermat); two ways give a factor (Euler). For a prime p that is 1 mod 8, 2 is a fourth power mod p exactly when 8 divides b (Gauss). The directions of the lattice points of the primes are evenly spread (Hecke).</p>
+  <p><span class="chip">Verified</span> The direction and the power of 2 in b are on no road, and the number of steps a prime takes to reach 1 does not depend on them: 107.12 steps against 107.05 for the two values of Gauss's digit, over 165,976 primes (note S16).</p>
+  <p><span class="chip warn">Observed, not proved</span> Every start of the turned map that was tried ends in one of five cycles: all 80,200 starts in a box of 400, and random starts of 30 and of 100 digits. The rule that the direction is kept is proved, and so is the rule on the line X + 2i: there two steps send X to (9X + c)/8 with c one of 1, −1, 5, −5, and the fixed points of those four maps are the factors of 5 and of 29, the two commonest cycles. The turned map is not the 3n + 1 problem: on whole numbers it is trivial, and it contains 3n − 1 as well as 3n + 1, so it cannot tell them apart.</p>
+  <p><span class="chip good">Known</span> There is a second circle. Place a number by log<sub>2</sub> n, keeping only the fraction: that is its leading binary digits. There, halving does nothing, multiplying by 3 is a turn by log<sub>2</sub> 3, and adding 1 moves n by about 1.44/n of a turn. A Dirichlet character with conductor a power of 2 winds the first circle round the unit circle, and the imaginary part of s in ζ(s) winds the second. The Euler factor of a prime is the sum over the route of its powers.</p>
+  <p class="foot">Part of the thread <code>research/orbits-on-spec-z</code> in the Collatz repository, notes S10, "Roads and Houses", S12, "Two Circles and a Gear", S13, "Two Factorisations", S14, "Drops Built From Loops", S15, "Light Rays, a Trefoil and a Decoy Test", and S16, "The Gaussian Lens". Numbers on this page are computed in your browser with exact integer arithmetic; the figures quoted above come from <code>scripts/s10_addresses.py</code>, <code>scripts/s12_turning.py</code>, <code>scripts/s13_two_factorisations.py</code>, <code>scripts/s14_drops_from_loops.py</code>, <code>scripts/s15_light_rays_and_a_trefoil.py</code> and <code>scripts/s16_gaussian_lens.py</code>. Primality of numbers above 3.3 × 10<sup>24</sup> is a strong probable-prime test.</p>
+</div>
+
+<script>
+"use strict";
+const B = BigInt;
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US");
+const sup = k => String(k).split("").map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]).join("");
+
+// ---------- exact arithmetic ----------
+function v2(n) { let a = 0; while ((n & 1n) === 0n) { n >>= 1n; a++; } return a; }
+function modpow(b, e, m) { let r = 1n; b %= m; while (e > 0n) { if (e & 1n) r = r * b % m; b = b * b % m; e >>= 1n; } return r; }
+function isPrime(n) {
+  if (n < 2n) return false;
+  for (const p of [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n]) { if (n === p) return true; if (n % p === 0n) return false; }
+  let d = n - 1n, r = 0; while ((d & 1n) === 0n) { d >>= 1n; r++; }
+  outer: for (const a of [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n]) {
+    let x = modpow(a, d, n);
+    if (x === 1n || x === n - 1n) continue;
+    for (let i = 1; i < r; i++) { x = x * x % n; if (x === n - 1n) continue outer; }
+    return false;
+  }
+  return true;
+}
+function smallFactor(n) { for (let p = 3n; p * p <= n && p < 100000n; p += 2n) if (n % p === 0n) return p; return null; }
+
+// The address of an odd n >= 3: follow the orbit until it falls below n.
+function address(n) {
+  let x = n, e = 0, s = 0, c = 0n, a3 = 1n; const word = [];
+  while (true) {
+    if (x & 1n) { word.push(1); c = 3n * c + (1n << B(e)); a3 *= 3n; x = (3n * x + 1n) >> 1n; s++; }
+    else { word.push(0); x >>= 1n; }
+    e++;
+    if (x < n) break;
+    if (e > 20000) return null;
+  }
+  const r = n & ((1n << B(e)) - 1n), t = n >> B(e);
+  return { n, district: v2(n + 1n), e, s, klass: e + s, r, t, d0: (a3 * r + c) >> B(e), dest: x, word, pow3: a3, c };
+}
+// n = sign * 5^lam modulo 2^(D+2)
+function log5(n, D) {
+  const M = 1n << B(D + 2);
+  const sign = (n & 3n) === 1n ? 1 : -1;
+  const x = ((sign === 1 ? n : -n) % M + M) % M;
+  let lam = 0n, g = 5n, cur = 1n;
+  for (let i = 0; i < D; i++) {
+    if (((x ^ cur) >> B(i + 2)) & 1n) { cur = cur * g % M; lam |= 1n << B(i); }
+    g = g * g % M;
+  }
+  return { sign, lam };
+}
+
+// ---------- the roads: every dropping word of odd numbers with at most S odd steps ----------
+function buildRoads(S) {
+  const out = [];
+  // a node: residue r modulo 2^j whose first j steps are known; y = image of r after j steps; p3 = 3^odd
+  const stack = [{ r: 1, j: 1, y: 2, s: 1, p3: 3, lead: 1, open: true }];
+  while (stack.length) {
+    const nd = stack.pop();
+    for (const add of [0, 1]) {
+      const r = nd.r + add * 2 ** nd.j, y0 = nd.y + add * nd.p3, j = nd.j + 1;
+      if (y0 % 2 === 1) {
+        if (nd.s + 1 <= S) stack.push({ r, j, y: (3 * y0 + 1) / 2, s: nd.s + 1, p3: nd.p3 * 3, lead: nd.open ? nd.lead + 1 : nd.lead, open: nd.open });
+      } else if (nd.p3 < 2 ** j) {
+        out.push({ r, e: j, s: nd.s, klass: j + nd.s, district: nd.lead, d0: y0 / 2, p3: nd.p3 });
+      } else {
+        stack.push({ r, j, y: y0 / 2, s: nd.s, p3: nd.p3, lead: nd.lead, open: false });
+      }
+    }
+  }
+  return out;
+}
+const ALL = buildRoads(12);                  // 4,403 roads; used for the exact shares
+function sieve(N) { const s = new Uint8Array(N + 1); s.fill(1); s[0] = s[1] = 0; for (let i = 2; i * i <= N; i++) if (s[i]) for (let k = i * i; k <= N; k += i) s[k] = 0; return s; }
+
+// ---------- state ----------
+const ROWS = 120;
+let roads = [], primes = null, sel = null, cellW = 6, cellH = 4, padTop = 34, padLeft = 40;
+
+function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+function setupGrid() {
+  const S = +$("smax").value;
+  roads = ALL.filter(R => R.s <= S);
+  const ord = $("order").value;
+  roads.sort(ord === "district" ? (a, b) => a.district - b.district || a.klass - b.klass || a.r - b.r
+                               : (a, b) => a.klass - b.klass || a.r - b.r);
+  const top = Math.max(...roads.map(R => R.r + 2 ** R.e * (ROWS - 1)));
+  if (!primes || primes.length <= top) primes = sieve(top);
+  drawGrid();
+}
+
+function drawGrid() {
+  const cv = $("grid"), wrap = $("gridwrap");
+  const avail = Math.max(wrap.clientWidth, 620) - padLeft - 8;
+  cellW = Math.max(2, Math.floor(avail / roads.length * 10) / 10);
+  cellH = 4;
+  const W = Math.ceil(padLeft + cellW * roads.length + 8), H = padTop + cellH * ROWS + 22;
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+  const g = cv.getContext("2d"); g.scale(dpr, dpr);
+  const cA = css("--accent"), cM = css("--mute"), cI = css("--ink2"), cL = css("--axis"), cH = css("--hot"), cS = css("--surface");
+  g.fillStyle = cS; g.fillRect(0, 0, W, H);
+  const m = +$("mark3").value;
+  const y0 = padTop + cellH * ROWS;
+  for (let j = 0; j < roads.length; j++) {
+    const R = roads[j], step = 2 ** R.e, x = padLeft + j * cellW;
+    for (let t = 0; t < ROWS; t++) {
+      const n = R.r + step * t;
+      if (primes[n]) g.fillStyle = cA; else if (m && n % m === 0) g.fillStyle = cM; else continue;
+      g.fillRect(x, y0 - (t + 1) * cellH, Math.max(cellW - (cellW >= 4 ? 1 : 0), 1), cellH - (cellH >= 4 ? 1 : 0));
+    }
+  }
+  // group brackets along the top
+  const key = $("order").value === "district" ? "district" : "klass";
+  const name = key === "district" ? "district " : "class ";
+  g.font = "11px Inter, system-ui, sans-serif"; g.textAlign = "center"; g.fillStyle = cI; g.strokeStyle = cL; g.lineWidth = 1;
+  let start = 0, lastLabelEnd = -1e9;
+  for (let j = 1; j <= roads.length; j++) {
+    if (j === roads.length || roads[j][key] !== roads[start][key]) {
+      const xa = padLeft + start * cellW + 1, xb = padLeft + j * cellW - 2;
+      g.beginPath(); g.moveTo(xa, padTop - 8); g.lineTo(xa, padTop - 12); g.lineTo(xb, padTop - 12); g.lineTo(xb, padTop - 8); g.stroke();
+      const label = name + roads[start][key], short = String(roads[start][key]);
+      const wFull = g.measureText(label).width, mid = (xa + xb) / 2;
+      const text = xb - xa > wFull + 6 ? label : short, wT = g.measureText(text).width;
+      if (mid - wT / 2 > lastLabelEnd + 4) { g.fillText(text, mid, padTop - 17); lastLabelEnd = mid + wT / 2; }
+      start = j;
+    }
+  }
+  // house-number axis
+  g.textAlign = "right"; g.textBaseline = "middle";
+  for (let t = 0; t <= ROWS; t += 20) { g.fillStyle = cI; g.fillText(String(t), padLeft - 6, y0 - t * cellH - (t < ROWS ? cellH / 2 : 0)); }
+  g.save(); g.translate(11, padTop + cellH * ROWS / 2); g.rotate(-Math.PI / 2); g.textAlign = "center"; g.fillText("house number t", 0, 0); g.restore();
+  g.textAlign = "left"; g.textBaseline = "alphabetic";
+  g.fillText(roads.length + " roads, each a column", padLeft, H - 6);
+  // the selected number
+  if (sel) {
+    const j = roads.findIndex(R => B(R.r) === sel.r && R.e === sel.e);
+    if (j >= 0) {
+      const x = padLeft + j * cellW;
+      g.strokeStyle = cH; g.lineWidth = 1.5; g.strokeRect(x - 1, padTop - 1, Math.max(cellW, 2) + 1, cellH * ROWS + 2);
+      if (sel.t < B(ROWS)) { g.fillStyle = cH; g.fillRect(x - 1, y0 - (Number(sel.t) + 1) * cellH - 1, Math.max(cellW, 3) + 1, cellH + 1); }
+    }
+  }
+  $("leg3").style.display = m ? "" : "none";
+  if (m) $("leg3").lastChild.textContent = "multiple of " + m;
+  let lit = 0; for (const R of roads) { const st = 2 ** R.e; for (let t = 0; t < ROWS; t++) lit += primes[R.r + st * t]; }
+  $("gridcap").textContent = fmt(lit) + " of the " + fmt(roads.length * ROWS) + " houses shown are prime. Narrow roads hold larger numbers, so their houses are prime a little less often. "
+    + "On every road one house in three is a multiple of 3, and which third depends on the road.";
+}
+
+function cellAt(ev) {
+  const cv = $("grid"), rc = cv.getBoundingClientRect();
+  const x = ev.clientX - rc.left, y = ev.clientY - rc.top;
+  const j = Math.floor((x - padLeft) / cellW), t = ROWS - 1 - Math.floor((y - padTop) / cellH);
+  if (j < 0 || j >= roads.length || t < 0 || t >= ROWS) return null;
+  return { j, t, x, y };
+}
+function showTip(ev) {
+  const c = cellAt(ev), tip = $("tip");
+  if (!c) { tip.style.display = "none"; return; }
+  const R = roads[c.j], n = R.r + 2 ** R.e * c.t;
+  let kind = "prime";
+  if (!primes[n]) { const f = n === 1 ? null : smallFactor(B(n)); kind = n === 1 ? "the number 1, in no class" : (f ? "= " + f + " × " + fmt(B(n) / f) : "composite"); }
+  tip.replaceChildren();
+  const lines = [
+    [fmt(n), " " + kind],
+    ["road ", R.r + " + 2" + sup(R.e) + "·t, house t = " + c.t],
+    ["district " + R.district, ", class " + R.klass + " (" + R.s + " odd steps, " + R.e + " halvings)"],
+    ["drops to ", R.d0 + " + 3" + sup(R.s) + "·" + c.t + " = " + fmt(R.d0 + R.p3 * c.t)]];
+  for (const [a, b] of lines) { const d = document.createElement("div"); const bb = document.createElement("b"); bb.textContent = a; d.append(bb, b); tip.append(d); }
+  tip.style.display = "block";
+  const wrap = $("gridwrap"), tw = tip.offsetWidth, th = tip.offsetHeight;
+  let left = c.x + 14 + wrap.scrollLeft; if (left + tw > wrap.scrollLeft + wrap.clientWidth - 4) left = c.x - tw - 10 + wrap.scrollLeft;
+  let topp = c.y + 14; if (topp + th > $("grid").clientHeight - 2) topp = c.y - th - 8;
+  tip.style.left = Math.max(2, left) + "px"; tip.style.top = Math.max(2, topp) + "px";
+}
+
+// ---------- the address card ----------
+function cellEl(k, v, d) {
+  const c = document.createElement("div"); c.className = "cell";
+  const a = document.createElement("div"); a.className = "k"; a.textContent = k;
+  const b = document.createElement("div"); b.className = "v"; b.textContent = v;
+  const e = document.createElement("div"); e.className = "d"; e.innerHTML = d;
+  c.append(a, b, e); return c;
+}
+function parseOdd(str, errEl) {
+  const s = str.replace(/[\s,_]/g, "");
+  if (!/^\d{1,36}$/.test(s)) { errEl.textContent = "Type a whole number of at most 36 digits."; return null; }
+  const n = B(s);
+  if (n < 3n || (n & 1n) === 0n) { errEl.textContent = "The number must be odd and at least 3. Even numbers drop in one step."; return null; }
+  errEl.textContent = ""; return n;
+}
+function lookup() {
+  const n = parseOdd($("num").value, $("err")); if (n === null) return;
+  const ad = address(n); if (!ad) { $("err").textContent = "This number did not drop within 20,000 steps."; return; }
+  sel = ad;
+  const prime = isPrime(n), m = (n + 1n) >> B(ad.district), lg = log5(n, 16);
+  const card = $("card"); card.replaceChildren();
+  card.append(
+    cellEl("Number", fmt(n), prime ? "prime" : (() => { const f = smallFactor(n); return f ? "composite: " + f + " × " + fmt(n / f) : "composite"; })()),
+    cellEl("District", String(ad.district), "<span class='mono'>n + 1 = 2" + sup(ad.district) + " × " + fmt(m) + "</span><br>the orbit opens with " + ad.district + " odd step" + (ad.district > 1 ? "s" : "")),
+    cellEl("Road", fmt(ad.r) + " + 2" + sup(ad.e) + "·t", "class " + ad.klass + ": drops after " + ad.s + " odd step" + (ad.s > 1 ? "s" : "") + " and " + ad.e + " halvings"),
+    cellEl("House", "t = " + fmt(ad.t), "Paper 2: time " + ad.klass + ", page " + fmt(ad.t + (ad.r === 1n ? 0n : 1n))),
+    cellEl("Drops to", fmt(ad.dest), "<span class='mono'>" + fmt(ad.d0) + " + 3" + sup(ad.s) + "·t</span><br>the same house number on the paired road"),
+    cellEl("Logarithm", (lg.sign === 1 ? "+" : "−") + "5^λ", "<span class='mono'>λ = " + lg.lam + "</span> mod 2¹⁶" + (lg.sign === -1 && lg.lam !== 0n ? "<br>district = 2 + (number of times 2 divides λ)" : "")));
+  $("word").textContent = "Steps until the drop (1 = odd step, 0 = halving): " + ad.word.join("");
+  roadTable(ad); route(ad); gear(ad); stopCircle(ad); twoFactorisations(ad); loops(ad); lightRay(ad); gaussian(ad); drawGrid();
+}
+function roadTable(ad) {
+  const step = 1n << B(ad.e); const rows = []; let t = 0n, tries = 0;
+  while (rows.length < 10 && tries < 4000) { const n = ad.r + step * t; if (isPrime(n)) rows.push([t, n]); t++; tries++; }
+  let prev = null, next = null;
+  for (let i = 1n; i <= 3000n && !next; i++) if (isPrime(ad.n + step * i)) next = ad.t + i;
+  for (let i = 1n; i <= 3000n && !prev && ad.t - i >= 0n; i++) if (isPrime(ad.n - step * i)) prev = ad.t - i;
+  $("roadtitle").textContent = "The road " + fmt(ad.r) + " + 2" + sup(ad.e) + "·t: its first prime houses";
+  const tb = $("roadtable"); tb.replaceChildren();
+  const mk = (cells, th) => { const tr = document.createElement("tr"); cells.forEach((c, i) => { const el = document.createElement(th ? "th" : "td"); el.textContent = c; if (i) el.className = "num"; tr.append(el); }); return tr; };
+  tb.append(mk(["", ...rows.map((_, i) => "#" + (i + 1))], true), mk(["house t", ...rows.map(r => fmt(r[0]))]), mk(["prime", ...rows.map(r => fmt(r[1]))]),
+    mk(["drops to", ...rows.map(r => fmt(ad.d0 + ad.pow3 * r[0]))]));
+  const cap = document.createElement("caption"); cap.style.captionSide = "bottom"; cap.style.textAlign = "left"; cap.className = "cap"; cap.style.paddingTop = "8px";
+  cap.textContent = "Nearest prime houses to yours (t = " + fmt(ad.t) + "): " + (prev === null ? "none below" : "t = " + fmt(prev) + " below") + ", " + (next === null ? "none found above" : "t = " + fmt(next) + " above") + ".";
+  tb.append(cap);
+}
+
+// ---------- the route of the powers ----------
+function svgEl(tag, attrs) { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+function circle(pos, M, colour, title, label = "q") {
+  const S = 210, c = S / 2, rad = 84, fig = document.createElement("figure");
+  const svg = svgEl("svg", { viewBox: "0 0 " + S + " " + S, width: S, height: S, role: "img", "aria-label": title });
+  const pt = i => [c + rad * Math.sin(2 * Math.PI * i / M), c - rad * Math.cos(2 * Math.PI * i / M)];
+  svg.append(svgEl("circle", { cx: c, cy: c, r: rad, fill: "none", stroke: "var(--line)" }));
+  svg.append(svgEl("polyline", { points: pos.concat(pos[0]).map(i => pt(i).join(",")).join(" "), fill: "none", stroke: colour, "stroke-width": 1.2, "stroke-linejoin": "round" }));
+  for (const i of pos) { const [x, y] = pt(i); svg.append(svgEl("circle", { cx: x, cy: y, r: 2.6, fill: colour })); }
+  const [x0, y0] = pt(pos[0]); svg.append(svgEl("circle", { cx: x0, cy: y0, r: 4.5, fill: "var(--ink)" }));
+  const tx = svgEl("text", { x: c + (rad + 14) * Math.sin(2 * Math.PI * pos[0] / M), y: c - (rad + 14) * Math.cos(2 * Math.PI * pos[0] / M) + 4, "text-anchor": "middle" }); tx.textContent = label; svg.append(tx);
+  const cap = document.createElement("figcaption"); cap.textContent = title; fig.append(svg, cap); return fig;
+}
+function route(ad) {
+  const q = ad.n, a = ad.district, box = $("circles"), tb = $("powtable"); box.replaceChildren(); tb.replaceChildren();
+  if ((q & 3n) === 1n) {
+    $("routetitle").textContent = "Where the powers go";
+    $("routecap").textContent = fmt(q) + " is 1 mod 4. So is every power of it, and every number that is 1 mod 4 lies on the single road 1 + 4t: class 3, one odd step and two halvings. Choose a number that is 3 mod 4 to see a route.";
+    $("powcap").textContent = ""; return;
+  }
+  const D = 5, M = 1 << D, lg = log5(q, a + D + 4), lamOdd = lg.lam >> B(a - 2);
+  const posLog = [], posBin = [], mod = 1n << B(a + 1 + D);
+  for (let k = 1n; k < B(2 * M); k += 2n) {
+    posLog.push(Number(((k * lamOdd) % B(2 * M) - 1n) / 2n));
+    const n = modpow(q, k, mod), m = (n + 1n) >> B(a);                 // n = 2^a m - 1, m odd
+    let bits = Number(((m - 1n) / 2n) % B(M)), rev = 0; for (let i = 0; i < D; i++) { rev = rev * 2 + (bits & 1); bits >>= 1; }
+    posBin.push(rev);
+  }
+  $("routetitle").textContent = "Where the powers of " + fmt(q) + " go in district " + a;
+  box.append(circle(posLog, M, "var(--accent)", "blocks ordered by logarithm"), circle(posBin, M, "var(--hot)", "blocks ordered by binary digits"));
+  $("routecap").textContent = "District " + a + " cut into " + M + " equal blocks, drawn round a circle. A line joins each odd power to the next. The first " + M + " odd powers visit every block once. Ordered by the logarithm the steps are all equal, because the logarithm of q^k is k times the logarithm of q.";
+  // classes of the first 512 odd powers, against the exact share of the district
+  const share = new Map();
+  for (const R of ALL) if (R.district === a) share.set(R.klass, (share.get(R.klass) || 0) + 2 ** (a + 1 - R.e));
+  const M64 = 1n << 64n, count = new Map(); let late = 0;
+  const q2 = q * q % M64; let x = q % M64;
+  for (let i = 0; i < 512; i++) {
+    let y = x, e = 0, s = 0, p3 = 1n, done = false;
+    while (e < 60) { if (y & 1n) { y = (3n * y + 1n) >> 1n; s++; p3 *= 3n; } else { y >>= 1n; } e++; if (p3 < (1n << B(e))) { done = true; break; } }
+    if (done) count.set(e + s, (count.get(e + s) || 0) + 1); else late++;
+    x = x * q2 % M64;
+  }
+  const keys = [...share.keys()].sort((p, r) => p - r).filter(k => share.get(k) * 512 >= 1).slice(0, 12);
+  const mk = (cells, th) => { const tr = document.createElement("tr"); cells.forEach((c, i) => { const el = document.createElement(th ? "th" : "td"); if (c instanceof Node) el.append(c); else el.textContent = c; if (i && i < 3) el.className = "num"; tr.append(el); }); return tr; };
+  tb.append(mk(["class", "exact share × 512", "counted", ""], true));
+  let shown = 0;
+  for (const k of keys) { const ex = share.get(k) * 512, got = count.get(k) || 0; shown += got; const bar = document.createElement("span"); bar.className = "bar"; bar.style.width = Math.max(1, Math.round(got / 512 * 220)) + "px"; tb.append(mk([String(k), String(+ex.toFixed(2)), String(got), bar])); }
+  tb.append(mk(["other classes", "", String(512 - shown), ""]));
+  $("powcap").textContent = "The exact share is the share of the district that the roads of that class cover. It depends on q only through its district. The count equals it exactly for roads with at most " + (a + 10) + " halvings; narrower roads need more than 512 powers to even out." + (late ? " " + late + " of the powers need more than 60 halvings and are counted under other classes." : "");
+}
+
+// ---------- what + 1 does to the circle ----------
+function inv32(x) { x = ((x % 32n) + 32n) % 32n; for (let y = 1n; y < 32n; y += 2n) if (x * y % 32n === 1n) return y; return 1n; }
+function turns(x) { if (x === 0) return "0"; const a = Math.abs(x); return a >= 0.001 ? x.toFixed(4) : x.toExponential(2); }
+function ratio(num, den) { return Number((num << 80n) / den) / 2 ** 80; }               // num / den for big integers, as a float
+function gear(ad) {
+  const n = ad.n, a = ad.district, m = (n + 1n) >> B(a), M = 32;
+  const u = Number(n * inv32(m) % 32n);
+  const dOdd = ad.dest >> B(v2(ad.dest)), uw = Number(ad.pow3 * n % 32n * inv32(dOdd) % 32n);
+  const box = $("gears"); box.replaceChildren();
+  const seq = g => Array.from({ length: M }, (_, i) => g * i % M);
+  box.append(circle(seq(1), M, "var(--accent)", "32 blocks in order", "n"),
+             circle(seq(u), M, "var(--hot)", "after + 1: gear " + u, ""),
+             circle(seq(uw), M, "var(--hot)", "after the whole drop: gear " + uw, ""));
+  $("geartitle").textContent = "The gear of " + fmt(n);
+  $("gearcap").textContent = "n + 1 = 2" + sup(a) + " × " + fmt(m) + ", and the gear is n divided by " + fmt(m) + ", taken mod 32: " + u + "." +
+    (u === 1 ? " Gear 1: here + 1 is a pure turn of these 32 blocks." : " A line joins each block to the next, so gear " + u + " draws a star that steps " + u + " blocks at a time. A pure turn would be gear 1.") +
+    " The arc the blocks land on is " + (a < 40 ? fmt(1n << B(a)) : "2" + sup(a)) + " times longer than the arc they left.";
+  const w1 = Math.log1p(ratio(1n, n)) / Math.LN2;
+  const theta = ratio(ad.c, ad.pow3 * n), ww = Math.log1p(theta) / Math.LN2;
+  const rot = ((ad.s * Math.log2(3)) % 1);
+  const tb = $("geartable"); tb.replaceChildren();
+  const mk = (cells, th) => { const tr = document.createElement("tr"); cells.forEach((c, i) => { const el = document.createElement(th ? "th" : "td"); el.textContent = c; if (i) el.className = "num"; tr.append(el); }); return tr; };
+  tb.append(mk(["", "one + 1", "the whole drop"], true),
+    mk(["the fraction", "n / (n + 1)", "n / (n + Θ)"]),
+    mk(["at 2: magnifies by", "2" + sup(a), "2" + sup(ad.e + v2(ad.dest))]),
+    mk(["at 2: gear mod 32", String(u), String(uw)]),
+    mk(["at infinity: turn that is a rotation", "0", turns(rot) + " (" + ad.s + " × log₂3)"]),
+    mk(["at infinity: turn that is not", turns(w1), turns(ww)]));
+  $("gearcap2").textContent = "Turns are fractions of a full turn on the circle of leading digits, where n sits at log₂ n. Halving does nothing there, each odd step turns by log₂ 3, and the + 1 adds the small amount in the last row. Θ is the constant of the dropping word divided by 3" + sup(ad.s) + ". The fraction is nearly 1 seen from infinity and large seen from 2: that is the whole difference between the two circles.";
+}
+
+// ---------- the stopping circle ----------
+function factorSmall(N) {                                  // trial division by primes below 200,000, then a primality test on what is left
+  const out = []; let r = N;
+  for (let p = 3n; p < 200000n && p * p <= r; p += 2n) { let k = 0; while (r % p === 0n) { r /= p; k++; } if (k) out.push([p, k]); }
+  let complete = true;
+  if (r > 1n) { if (r < 40000000000n || isPrime(r)) out.push([r, 1]); else { out.push([r, 0]); complete = false; } }
+  return { out, complete };
+}
+function gcdB(a, b) { while (b) { [a, b] = [b, a % b]; } return a < 0n ? -a : a; }
+function half(x) { const neg = x < 0n, ax = neg ? -x : x; return (neg ? "−" : "") + fmt(ax >> 1n) + ((ax & 1n) ? ".5" : ""); }
+function stopCircle(ad) {
+  const n = ad.n, d = ad.dest, x = d - n, y = d, N = x * x + y * y, g = gcdB(n, d), Nred = N / (g * g);
+  const S = 300, box = $("scfig"); box.replaceChildren();
+  const X0 = -1.08, X1 = 0.62, Y0 = -0.28, Y1 = 1.12, sc = S / (X1 - X0), H = Math.round((Y1 - Y0) * sc);
+  const px = v => (v - X0) * sc, py = v => (Y1 - v) * sc;
+  const svg = svgEl("svg", { viewBox: "0 0 " + S + " " + H, width: S, height: H, role: "img", "aria-label": "The stopping circle of " + n + " divided by " + n + ", drawn among the circles of the first five classes. All pass through the origin and the point (−½, ½)." });
+  svg.append(svgEl("line", { x1: px(X0), y1: py(0), x2: px(X1), y2: py(0), stroke: "var(--line)" }), svgEl("line", { x1: px(0), y1: py(Y0), x2: px(0), y2: py(Y1), stroke: "var(--line)" }));
+  const ring = (rho, stroke, w) => { const bx = rho - 1, by = rho, r = Math.hypot(bx, by) / 2; svg.append(svgEl("circle", { cx: px(bx / 2), cy: py(by / 2), r: r * sc, fill: "none", stroke, "stroke-width": w })); };
+  for (const [s3, e2] of [[1, 2], [2, 4], [3, 5], [4, 7], [5, 8]]) ring(3 ** s3 / 2 ** e2, "var(--axis)", 1);
+  const rho = ratio(d, n);
+  svg.append(svgEl("line", { x1: px(-0.5), y1: py(0.5), x2: px(0), y2: py(1), stroke: "var(--ink2)", "stroke-dasharray": "4 3" }));
+  ring(rho, "var(--accent)", 2.2);
+  svg.append(svgEl("circle", { cx: px(rho - 1), cy: py(rho), r: 4.5, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 2 }));
+  svg.append(svgEl("circle", { cx: px(0), cy: py(0), r: 4, fill: "var(--ink)" }), svgEl("rect", { x: px(-0.5) - 4, y: py(0.5) - 4, width: 8, height: 8, fill: "var(--hot)" }));
+  const lab = (tx, ty, str, anchor) => { const t = svgEl("text", { x: tx, y: ty, "text-anchor": anchor }); t.textContent = str; svg.append(t); };
+  lab(px(-0.5) - 8, py(0.5) + 4, "(−½, ½)", "end"); lab(px(0) + 7, py(0) + 14, "0", "start"); lab(px(rho - 1) + 8, py(rho) - 6, "stopping point", "start");
+  const fig = document.createElement("figure"); fig.append(svg); box.append(fig);
+  $("sctitle").textContent = "The circle of " + fmt(n) + " among the circles of the first classes";
+  $("sccap").textContent = "Blue: your circle, with its stopping point. Grey: the circles of classes 3, 6, 8, 11 and 13. Every stopping circle passes through the origin and the orange point, and the dashed line is where the stopping points lie. The class decides the circle: d/n = 3" + sup(ad.s) + "/2" + sup(ad.e) + " plus a correction of size 1/n. Here d/n = " + rho.toFixed(6) + " and 3" + sup(ad.s) + "/2" + sup(ad.e) + " = " + ratio(ad.pow3, 1n << B(ad.e)).toFixed(6) + ".";
+  const f = factorSmall(Nred);
+  const fstr = f.out.map(([p, k]) => k === 0 ? "(a factor of " + String(p).length + " digits, not prime)" : fmt(p) + (k > 1 ? sup(k) : "")).join(" × ");
+  const all1 = f.out.every(([p, k]) => k === 0 || p % 4n === 1n);
+  const tb = $("sctable"); tb.replaceChildren();
+  const mk = (cells) => { const tr = document.createElement("tr"); cells.forEach((c, i) => { const el = document.createElement("td"); el.textContent = c; if (i) { el.className = "num"; el.style.whiteSpace = "normal"; el.style.overflowWrap = "anywhere"; } tr.append(el); }); return tr; };
+  const sgn = v => (v < 0n ? "+ " : "− ") + half(v < 0n ? -v : v);
+  tb.append(mk(["stopping point z", (x < 0n ? "−" : "") + fmt(x < 0n ? -x : x) + " + " + fmt(y) + "·i"]),
+    mk(["circle", "(x " + sgn(x) + ")² + (y " + sgn(y) + ")² = " + fmt((N - 1n) / 4n) + ".25"]),
+    mk(["second common point", "(−" + half(n) + ", " + half(n) + ")"]),
+    mk(["squared diameter |z|²", fmt(N)]),
+    mk(["shared factor of n and d", fmt(g)]),
+    mk([g > 1n ? "|z|² ÷ " + fmt(g) + "²" : "its prime factors", fstr]),
+    mk(["next house on the road", "z + (" + (ad.pow3 < (1n << B(ad.e)) ? "−" + fmt((1n << B(ad.e)) - ad.pow3) : fmt(ad.pow3 - (1n << B(ad.e)))) + " + " + fmt(ad.pow3) + "·i)"]));
+  $("sccap2").textContent = (f.complete ? (all1 ? "Every prime factor in that row is 1 mod 4. " : "") : "The large factor was not split; its prime factors are all 1 mod 4 as well. ") +
+    "This holds for every odd number once the factor it shares with its destination is taken out, so for every prime. It does not tell primes from composites." +
+    (isPrime(n) ? " Because " + fmt(n) + " is prime, squaring z gives a primitive Pythagorean triple with hypotenuse " + fmt(N) + "." : "");
+}
+
+// ---------- two factorisations ----------
+function chainOf(n) {                                      // the dropping words of n, of where it lands, and so on down to 1
+  const out = []; let x = n;
+  while (x > 1n && out.length < 5000) {
+    if ((x & 1n) === 0n) { out.push({ from: x, e: 1, s: 0, c: 0n, pow3: 1n, dest: x >> 1n, word: [0] }); x >>= 1n; continue; }
+    const ad = address(x); if (!ad) return null;
+    out.push({ from: x, e: ad.e, s: ad.s, c: ad.c, pow3: ad.pow3, dest: ad.dest, word: ad.word }); x = ad.dest;
+  }
+  return x === 1n ? out : null;
+}
+function twoFactorisations(ad) {
+  const n = ad.n, DG = 16, MOD = 1n << B(DG), TAU = 2 * Math.PI;
+  // ----- by value
+  const f = factorSmall(n), primes = f.out.filter(([p, k]) => k > 0);
+  const rows = primes.map(([p, k]) => { const lg = log5(p, DG), a = address(p); return { p, k, sign: lg.sign, lam: lg.lam, digits: a ? a.e - 2 : 0 }; });
+  let sign = 1, lam = 0n; for (const r of rows) for (let i = 0; i < r.k; i++) { sign *= r.sign; lam = (lam + r.lam) % MOD; }
+  const direct = log5(n, DG), need = ad.e - 2;
+  const S = 250, c = S / 2, RO = 104, RI = 76, box = $("dial"); box.replaceChildren();
+  const svg = svgEl("svg", { viewBox: "0 0 " + S + " " + S, width: S, height: S, role: "img", "aria-label": "A dial with two rings. The outer ring carries numbers that are 1 mod 4 and the inner ring numbers that are 3 mod 4. A path starts at the number 1 at the top of the outer ring and turns by the angle of each prime factor in turn, ending at the number " + n + "." });
+  svg.append(svgEl("circle", { cx: c, cy: c, r: RO, fill: "none", stroke: "var(--axis)" }), svgEl("circle", { cx: c, cy: c, r: RI, fill: "none", stroke: "var(--axis)" }));
+  const at = (sg, l) => { const r = sg === 1 ? RO : RI, a = TAU * Number(l) / 65536; return [c + r * Math.sin(a), c - r * Math.cos(a)]; };
+  if (f.complete) {
+    let sg = 1, l = 0n; const pts = [];
+    for (const r of rows) for (let i = 0; i < r.k; i++) {
+      const sg2 = sg * r.sign, steps = 48;
+      for (let j = 0; j <= steps; j++) { const rr = (sg === 1 ? RO : RI) + ((sg2 === 1 ? RO : RI) - (sg === 1 ? RO : RI)) * j / steps, a = TAU * (Number(l) + Number(r.lam) * j / steps) / 65536; pts.push((c + rr * Math.sin(a)).toFixed(1) + "," + (c - rr * Math.cos(a)).toFixed(1)); }
+      sg = sg2; l = (l + r.lam) % MOD;
+      const [mx, my] = at(sg, l); svg.append(svgEl("circle", { cx: mx, cy: my, r: 2.4, fill: "var(--accent)" }));
+    }
+    svg.insertBefore(svgEl("polyline", { points: pts.join(" "), fill: "none", stroke: "var(--accent)", "stroke-width": 1.3, "stroke-linejoin": "round" }), svg.children[2] || null);
+  }
+  rows.slice(0, 6).forEach(r => { const [x, y] = at(r.sign, r.lam); svg.append(svgEl("circle", { cx: x, cy: y, r: 4.2, fill: "var(--surface)", stroke: "var(--hot)", "stroke-width": 1.8 })); });
+  const [sx, sy] = at(1, 0n); svg.append(svgEl("circle", { cx: sx, cy: sy, r: 3.2, fill: "var(--ink2)" }));
+  const [nx, ny] = at(direct.sign, direct.lam); svg.append(svgEl("circle", { cx: nx, cy: ny, r: 5, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 2 }));
+  const t1 = svgEl("text", { x: c, y: c - 4, "text-anchor": "middle" }); t1.textContent = "outer: 1 mod 4"; const t2 = svgEl("text", { x: c, y: c + 12, "text-anchor": "middle" }); t2.textContent = "inner: 3 mod 4"; svg.append(t1, t2);
+  const fig = document.createElement("figure"); fig.append(svg); box.append(fig);
+  $("pftitle").textContent = "By value: the primes of " + fmt(n) + " on the dial";
+  const tb = $("pftable"); tb.replaceChildren();
+  const mk = (cells, th) => { const tr = document.createElement("tr"); cells.forEach((cc, i) => { const el = document.createElement(th ? "th" : "td"); el.textContent = cc; if (i) el.className = "num"; tr.append(el); }); return tr; };
+  tb.append(mk(["prime", "power", "ring", "angle λ", "digits its circle shows"], true));
+  for (const r of rows) tb.append(mk([fmt(r.p), String(r.k), r.sign === 1 ? "1 mod 4" : "3 mod 4", String(r.lam), String(r.digits)]));
+  if (!f.complete) tb.append(mk(["(a factor that was not split)", "", "", "", ""]));
+  tb.append(mk([f.complete ? "sum = n" : "n itself", "", direct.sign === 1 ? "1 mod 4" : "3 mod 4", String(f.complete ? lam : direct.lam), "needs " + need]));
+  const ok = f.complete && lam === direct.lam && sign === direct.sign, short = rows.filter(r => r.digits < need);
+  $("pfcap").textContent = "Hollow orange: each prime at its own angle. Grey: the number 1. The blue path turns by the angle of each prime factor in turn and ends at n. Angles are λ out of 65,536, clockwise from the top. " +
+    (ok ? "The sum of the angles equals the angle of " + fmt(n) + " computed directly. " : (f.complete ? "" : "The number was not fully factored, so the path is not drawn. ")) +
+    (need === 0 ? "Your number is 1 mod 4, so its road is 1 + 4t and needs no digit of the angle."
+      : "The road of your number is fixed by the first " + need + " binary digit" + (need > 1 ? "s" : "") + " of that sum. " +
+        (rows.length === 1 && rows[0].k === 1 ? "It is prime, so its own circle shows exactly those."
+          : short.length ? "The circle of " + fmt(short[0].p) + " shows only " + short[0].digits + " digit" + (short[0].digits === 1 ? "" : "s") + " of its angle, so the circles of the primes alone do not give the circle of the product. The angles do."
+          : "Here each prime's own circle happens to show that many digits of its angle."));
+  // ----- by orbit
+  const ch = chainOf(n), ct = $("chtable"); ct.replaceChildren();
+  $("chtitle").textContent = "By orbit: the dropping words of " + fmt(n);
+  if (!ch) { $("chcap").textContent = "The orbit was too long to cut here."; return; }
+  ct.append(mk(["from", "word", "class", "lands on"], true));
+  const SHOW = 14;
+  ch.slice(0, SHOW).forEach(w => ct.append(mk([fmt(w.from), w.word.length <= 14 ? w.word.join("") : w.e + " steps, " + w.s + " odd", String(w.e + w.s), fmt(w.dest)])));
+  if (ch.length > SHOW) ct.append(mk(["…", (ch.length - SHOW) + " more words", "", "1"]));
+  let x = 1n; for (let i = ch.length - 1; i >= 0; i--) x = ((x << B(ch[i].e)) - ch[i].c) / ch[i].pow3;
+  const bits = n.toString(2).length;
+  $("chcap").textContent = ch.length + " words (1 = odd step, 0 = halving). Each word ends at a new lowest value of the orbit. No word is the beginning of another, so the orbit can be cut in only this way. Read backwards from 1, each word has one inverse" +
+    (x === n ? ", and undoing the " + ch.length + " words in turn gives " + fmt(n) + " back." : ".") +
+    " A random number of " + bits + " binary digits has about " + (bits / 0.7248).toFixed(0) + " words; a number has about 1.38 of them per binary digit.";
+}
+
+// ---------- the loop of the road ----------
+function absB(x) { return x < 0n ? -x : x; }
+function fracStr(num, den) {                               // exact if it is short, else null
+  const g = gcdB(num, den) || 1n; num /= g; den /= g; if (den < 0n) { num = -num; den = -den; }
+  const s = (num < 0n ? "−" : "") + fmt(absB(num)) + (den === 1n ? "" : "/" + fmt(den));
+  return s.length <= 24 ? s : null;
+}
+function decStr(num, den) {                                // num / den as a decimal with 7 figures
+  const neg = (num < 0n) !== (den < 0n), v = ratio(absB(num), absB(den));
+  return (neg && v !== 0 ? "−" : "") + (v >= 1e12 || (v !== 0 && v < 1e-4) ? v.toExponential(4) : v.toLocaleString("en-US", { maximumSignificantDigits: 7 }));
+}
+function showFrac(num, den) { const f = fracStr(num, den); return f === null ? decStr(num, den) + " (a fraction with a denominator of " + String(absB(den) / (gcdB(num, den) || 1n)).length + " digits)" : (f.includes("/") ? f + " = " + decStr(num, den) : f); }
+const LOOPS = [                                            // the five whole-number cycles of 3n + 1, one lap each
+  { name: "0", pts: [0n], note: "halvings: an odd number copies it for no steps" },
+  { name: "−1", pts: [-1n], note: "this is the district" },
+  { name: "1 → 2", pts: [1n, 2n], note: "each lap is one drop of class 3" },
+  { name: "−5 → −7 → −10", pts: [-5n, -7n, -10n], note: "each lap multiplies the distance by 9/8" },
+  { name: "the cycle of −17", pts: [-17n, -25n, -37n, -55n, -82n, -41n, -61n, -91n, -136n, -68n, -34n], note: "each lap multiplies the distance by 2187/2048" }];
+function loops(ad) {
+  const n = ad.n, d = ad.dest, E = B(ad.e), P2 = 1n << E, P3 = ad.pow3, D = P2 - P3, c = ad.c;
+  // ----- two rulers pinned at the loop
+  const S = 320, H = 196, L = 44, sp = 62, yT = 62, yB = 138, box = $("lpfig"); box.replaceChildren();
+  const fr = ratio(ad.r * D - c, D * P2), rho = ratio(P3, P2);                       // house 0 is this far past the loop, in houses
+  const svg = svgEl("svg", { viewBox: "0 0 " + S + " " + H, width: S, height: H, role: "img", "aria-label": "Two rulers. The upper one carries the first four numbers of the road, the lower one the numbers they drop to. Both are measured from the loop of the road, at the left, and the lower ruler is the upper one shrunk towards the loop by the class ratio." });
+  svg.append(svgEl("line", { x1: L - 26, y1: yT, x2: S - 8, y2: yT, stroke: "var(--axis)" }), svgEl("line", { x1: L - 26, y1: yB, x2: S - 8, y2: yB, stroke: "var(--axis)" }),
+    svgEl("line", { x1: L, y1: yT - 18, x2: L, y2: yB + 18, stroke: "var(--ink2)", "stroke-dasharray": "4 3" }));
+  const lab = (x, y, str, anchor = "middle") => { const tx = svgEl("text", { x, y, "text-anchor": anchor }); tx.textContent = str; svg.append(tx); };
+  const short = v => { const s = fmt(v); return s.length <= 8 ? s : null; };
+  svg.append(svgEl("circle", { cx: L, cy: yT, r: 6.5, fill: "var(--surface)", stroke: "var(--ink)", "stroke-width": 1.6 }), svgEl("circle", { cx: L, cy: yB, r: 6.5, fill: "var(--surface)", stroke: "var(--ink)", "stroke-width": 1.6 }));
+  for (let k = 3; k >= 0; k--) {
+    const tt = B(k), mine = tt === ad.t, xt = L + sp * (k + fr), xb = L + sp * rho * (k + fr), col = mine ? "var(--accent)" : "var(--ink2)";
+    svg.append(svgEl("line", { x1: xt, y1: yT, x2: xb, y2: yB, stroke: mine ? "var(--accent)" : "var(--axis)", "stroke-width": mine ? 2 : 1 }),
+      svgEl("circle", { cx: xt, cy: yT, r: mine ? 5 : 3.6, fill: col, stroke: "var(--surface)", "stroke-width": 1.5 }), svgEl("circle", { cx: xb, cy: yB, r: mine ? 5 : 3.6, fill: col, stroke: "var(--surface)", "stroke-width": 1.5 }));
+    const top = short(ad.r + P2 * tt), bot = short(ad.d0 + P3 * tt);
+    lab(xt, yT - 10, top === null ? "t = " + k : top); lab(xb, yB + 17 + (k % 2 ? 13 : 0), bot === null ? "t = " + k : bot);
+  }
+  lab(L, yT - 26, "loop"); lab(S - 8, 14, "numbers on the road", "end"); lab(S - 8, H - 6, "where they land", "end");
+  if (ad.t > 3n) lab(S - 8, yT + 18, "house " + (String(ad.t).length <= 12 ? fmt(ad.t) : "t") + " is further on →", "end");
+  const fig = document.createElement("figure"); fig.append(svg); box.append(fig);
+  $("lptitle").textContent = "Road " + (short(ad.r) || "r") + " + 2" + sup(ad.e) + "·t and its landing road, pinned at the loop";
+  $("lpcap").textContent = "Open circles: the loop, the same point on both rulers. Upper dots: the first four numbers on the road, 2" + sup(ad.e) + " apart. Lower dots: where they land, 3" + sup(ad.s) + " apart. The lower ruler is the upper one shrunk towards the loop to " + (rho * 100).toFixed(1) + "% of its size. " +
+    (ad.t <= 3n ? "Your number is the blue one." : "Your number is house " + (String(ad.t).length <= 12 ? fmt(ad.t) : "t") + ", off to the right; the picture is the same at every distance.") +
+    " The loop sits " + (fr === 0 ? "exactly on the first house: this is the trivial loop, 1." : (fr >= 0.0005 ? (fr * 100).toFixed(1) + "% of a house" : fr.toExponential(1) + " of a house") + " before the first number on the road.");
+  // ----- the drop measured from the loop
+  const tb = $("lptable"); tb.replaceChildren();
+  const mk = (cells, th) => { const tr = document.createElement("tr"); cells.forEach((cc, i) => { const el = document.createElement(th ? "th" : "td"); el.textContent = cc; if (i) { el.className = "num"; el.style.whiteSpace = "normal"; el.style.overflowWrap = "anywhere"; } tr.append(el); }); return tr; };
+  const big = v => { const s = fmt(v); return s.length <= 30 ? s : "a number of " + String(v).length + " digits"; };
+  const sigma = ratio(c, D * n), turn = Math.atan2(ratio(n - d, 1n), ratio(d, 1n)) * 180 / Math.PI, cturn = Math.atan2(ratio(D, 1n), ratio(P3, 1n)) * 180 / Math.PI;
+  tb.append(mk(["comma 2" + sup(ad.e) + " − 3" + sup(ad.s), big(D)]),
+    mk(["loop x = c ÷ comma", showFrac(c, D)]),
+    mk(["τ = (n − x) ÷ 2" + sup(ad.e), showFrac(n - d, D)]),
+    mk(["n = x + 2" + sup(ad.e) + "·τ", big(n)]),
+    mk(["lands on x + 3" + sup(ad.s) + "·τ", big(d)]),
+    mk(["size of the drop = comma × τ", big(n - d)]),
+    mk(["loop as a share of n", sigma < 1e-4 ? sigma.toExponential(3) : sigma.toFixed(5)]),
+    mk(["turn of its circle from the loop circle", turn.toFixed(3) + "° (class: " + cturn.toFixed(3) + "°)"]),
+    mk(["as a Gaussian integer", (String(d).length + String(n - d).length <= 34 ? fmt(d) + " + " + fmt(n - d) + "·i" : "d + (n − d)·i") + " = x + τ·(3" + sup(ad.s) + " + comma·i)"]));
+  $("lpcap2").textContent = "The stopping circle of the number 1 is the upright circle of diameter 1. Every stopping circle is that circle multiplied by the Gaussian integer in the last row: landing place as real part, size of the drop as imaginary part. A number on a loop is not turned at all. Yours is turned by the angle shown, and the larger the number, the closer that is to the angle of its class. The share in the row above is all that separates them: d/n = " + ratio(d, n).toFixed(6) + " is " + rho.toFixed(6) + " plus " + (sigma < 1e-4 ? sigma.toExponential(2) : sigma.toFixed(5)) + " of the way to 1.";
+  // ----- the whole-number loops it copies
+  const t3 = $("lptable3"); t3.replaceChildren();
+  $("lptitle3").textContent = "The whole-number loops that " + (String(n).length <= 20 ? fmt(n) : "your number") + " copies";
+  const hd = mk(["loop", "nearest point y", "steps copied", "laps", "what it means"], true); hd.lastChild.className = ""; t3.append(hd);
+  let best = null;
+  for (const lp of LOOPS) {
+    let y = lp.pts[0], k = -1;
+    for (const q of lp.pts) { const kk = v2(n - q); if (kk > k) { k = kk; y = q; } }
+    const laps = Math.floor(k / lp.pts.length);
+    const tr = mk([lp.name, (y < 0n ? "−" : "") + fmt(absB(y)), String(k), String(laps), lp.note]);
+    tr.lastChild.className = ""; t3.append(tr);
+    if (lp.name !== "−1" && lp.name !== "0" && (!best || k > best.k)) best = { k, name: lp.name, y };
+  }
+  const lapsOne = Math.floor(v2(n - 1n) / 2);
+  $("lpcap3").textContent = "A number makes the same odd and even steps as a loop point y for exactly as many steps as 2 divides n − y, and all that time its distance to the loop is only multiplied. " +
+    "For the loop −1 that count is the district, " + ad.district + ". " +
+    (n % 4n === 1n ? "Your number is 1 mod 4, so it starts with " + lapsOne + " drop" + (lapsOne === 1 ? "" : "s") + " of class 3 in a row, one for each lap round the loop 1. " : "") +
+    "Chance alone gives 6 steps or more on some loop point to about 28% of numbers, so a long copy is not a sign of anything.";
+}
+
+// ---------- the winding and the light ray ----------
+function lightRay(ad) {
+  const n = ad.n, d = ad.dest, E = B(ad.e), P2 = 1n << E, P3 = ad.pow3, c = ad.c, e = ad.e, sN = ad.s, L3 = Math.log(2) / Math.log(3);
+  // is the road tight (every odd step as late as the drop allows) and is it straight?
+  let tight = true, straight = true, ones = 0, a3 = 1n;
+  for (let j = 0; j < e; j++) {
+    if (ad.word[j]) { if (!(a3 < (1n << B(j + 1)))) tight = false; ones++; a3 *= 3n; }
+    if (j + 1 < e && ones !== Math.ceil(((j + 1) * sN) / e - 1e-12)) straight = false;
+  }
+  // ----- the staircase
+  const S = 320, H = 220, Lm = 30, Bm = 26, box = $("lrfig"); box.replaceChildren();
+  const sx = (S - Lm - 14) / e, sy = (H - Bm - 26) / Math.max(sN, 1), X = h => Lm + sx * h, Y = t => H - Bm - sy * t;
+  const svg = svgEl("svg", { viewBox: "0 0 " + S + " " + H, width: S, height: H, role: "img", "aria-label": "A staircase that goes up one for each tripling and across one for each halving, from the corner to the point " + e + " across and " + sN + " up. It stays above a dashed line until its last step." });
+  svg.append(svgEl("line", { x1: Lm, y1: Y(0), x2: S - 8, y2: Y(0), stroke: "var(--axis)" }), svgEl("line", { x1: Lm, y1: Y(0), x2: Lm, y2: 12, stroke: "var(--axis)" }));
+  const xe = Math.min(e, (sN + 0.35) / L3);
+  svg.append(svgEl("line", { x1: X(0), y1: Y(0), x2: X(xe), y2: Y(xe * L3), stroke: "var(--ink2)", "stroke-dasharray": "4 3" }));
+  const path = w => { let h = 0, t = 0; const pts = [[0, 0]]; for (const b of w) { if (b) { t++; pts.push([h, t]); } h++; pts.push([h, t]); } return pts.map(q => X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1)).join(" "); };
+  if (e <= 4000 && !tight) {
+    const tw = new Array(e).fill(0); for (let i = 0; i < sN; i++) tw[Math.floor(i / L3 + 1e-9)] = 1;
+    svg.append(svgEl("polyline", { points: path(tw), fill: "none", stroke: "var(--axis)", "stroke-width": 1.4 }));
+  }
+  if (e <= 20000) svg.append(svgEl("polyline", { points: path(ad.word), fill: "none", stroke: "var(--accent)", "stroke-width": 2, "stroke-linejoin": "round" }));
+  svg.append(svgEl("circle", { cx: X(0), cy: Y(0), r: 3.6, fill: "var(--ink2)", stroke: "var(--surface)", "stroke-width": 1.5 }), svgEl("circle", { cx: X(e), cy: Y(sN), r: 4.6, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 1.5 }));
+  const lab = (x, y, str, anchor = "middle") => { const tx = svgEl("text", { x, y, "text-anchor": anchor }); tx.textContent = str; svg.append(tx); };
+  lab(S - 8, H - 8, "halvings: " + e + " →", "end"); lab(Lm - 6, 10, "↑ triplings: " + sN, "start"); lab(X(e) + 4, Y(sN) - 9, "drop", "end");
+  const fig = document.createElement("figure"); fig.append(svg); box.append(fig);
+  const letters = ad.word.map(b => b ? "TH" : "H").join("");
+  $("lrtitle").textContent = "The staircase of the drop: " + sN + " up, " + e + " across";
+  $("lrcap").style.overflowWrap = "anywhere";
+  $("lrcap").textContent = "In letters: " + (letters.length <= 60 ? letters : letters.slice(0, 57) + "… (" + letters.length + " letters)") + ". Dashed: the line on which 3 to the triplings equals 2 to the halvings. Above it the number is larger than at the start; the drop is the first step that ends below it. " +
+    (tight ? "Your road is the tight road of its class: every tripling comes as late as it can, so the staircase hugs the line. It has the largest loop of its class. " : "Grey: the tight road of the same class, where every tripling comes as late as it can. It has the largest loop of the class. ") +
+    (straight ? "Your staircase is also straight: it is the one a ruler from corner to corner would draw. That happens only in classes where " + sN + "/" + e + " approximates log 2 ÷ log 3 better from below than any smaller fraction." : "A staircase is straight when it is the one a ruler from corner to corner would draw. Yours is not" + (tight ? ", because a smaller fraction lies between " + sN + "/" + e + " and log 2 ÷ log 3." : "."));
+  // ----- the spinor, the light ray, the boost
+  const tb = $("lrtable"); tb.replaceChildren();
+  const mk = cells => { const tr = document.createElement("tr"); cells.forEach((cc, i) => { const el = document.createElement("td"); el.textContent = cc; if (i) { el.className = "num"; el.style.whiteSpace = "normal"; el.style.overflowWrap = "anywhere"; } tr.append(el); }); return tr; };
+  const big = v => { const t = fmt(v); return t.length <= 26 ? t : "a number of " + String(v).length + " digits"; };
+  const trip = (p, q) => { const a = p * p - q * q, b = 2n * p * q, h = p * p + q * q; return String(a).length + String(b).length + String(h).length <= 44 ? "(" + fmt(a) + ", " + fmt(b) + ", " + fmt(h) + ")" : "three numbers of about " + String(h).length + " digits"; };
+  const areaV = P2 * d - P3 * n, bn = P2 * P2 - P3 * P3, bd = P2 * P2 + P3 * P3, speed = fracStr(bn, bd), g = gcdB(bn, bd);
+  const ang = 2 * Math.atan2(ratio(d, 1n), ratio(n, 1n)) * 180 / Math.PI, cang = 2 * Math.atan2(ratio(P3, 1n), ratio(P2, 1n)) * 180 / Math.PI;
+  tb.append(mk(["winds (triplings, halvings)", "(" + sN + ", " + e + ")" + (straight ? ", straight" : "") + (tight ? ", tight" : "")]),
+    mk(["spinor of the drop (n, landing)", "(" + big(n) + ", " + big(d) + ")"]),
+    mk(["its light ray (n² − d², 2nd, n² + d²)", trip(n, d)]),
+    mk(["spinor of the class (2" + sup(e) + ", 3" + sup(sN) + ")", "(" + big(P2) + ", " + big(P3) + ")"]),
+    mk(["light ray of the class", trip(P2, P3)]),
+    mk(["area between the spinors, 2" + sup(e) + "·d − 3" + sup(sN) + "·n", big(areaV) + (areaV === c ? " = c, the + 1s of the road" : "")]),
+    mk(["Lorentz product of the two rays", fmt(2n * c * c).length <= 26 ? "−2c² = −" + fmt(2n * c * c) : "−2c², a number of " + String(2n * c * c).length + " digits"]),
+    mk(["angle of the ray", ang.toFixed(4) + "° (class: " + cang.toFixed(4) + "°)"]),
+    mk(["red shift of the drop, 3" + sup(sN) + " ÷ 2" + sup(e), ratio(P3, P2).toFixed(6)]),
+    mk(["speed of the boost, as a share of light's", (speed === null ? "" : speed + " = ") + ratio(bn, bd).toFixed(6)]));
+  $("lrcap2").textContent = "A pair and its negative give the same triple, and turning the pair by an angle turns the triple by twice the angle: that is what makes Euclid's pair a spinor (Kocik, 2007). The area between the pair of your number and the pair of its class is the constant c of the road, so every house on the road has the same product with the class ray. " +
+    "The steps to the drop move all light rays by one boost. Its fixed rays are infinity and the loop of the road, and its speed is two sides of the class triple" + (g === 1n && speed !== null ? ", " + fmt(bn) + " over " + fmt(bd) : "") + ". No combination of steps is a rotation, so nothing here has spin.";
+}
+
+// ---------- the Gaussian address (note S16) ----------
+const fmtS = x => (x < 0n ? "−" : "") + fmt(x < 0n ? -x : x);
+function gstr(u) {
+  const x = u[0], y = u[1]; if (y === 0n) return fmtS(x);
+  const ay = y < 0n ? -y : y, im = (ay === 1n ? "" : fmt(ay)) + "i";
+  return x === 0n ? (y < 0n ? "−" : "") + im : fmtS(x) + (y < 0n ? " − " : " + ") + im;
+}
+function isqrtB(n) { if (n < 2n) return n; let x = 1n << B((n.toString(2).length + 1) >> 1); while (true) { const y = (x + n / x) >> 1n; if (y >= x) return x; x = y; } }
+function twoSquares(p) {                                   // a prime p that is 1 mod 4 as a² + b², a odd, b even, both positive (Cornacchia)
+  let g = 2n; while (modpow(g, (p - 1n) >> 1n, p) !== p - 1n) g++;
+  let a = p, b = modpow(g, (p - 1n) >> 2n, p); const lim = isqrtB(p);
+  while (b > lim) { [a, b] = [b, a % b]; }
+  const c = isqrtB(p - b * b);
+  return (b & 1n) ? [b, c] : [c, b];
+}
+const gmul = (u, w) => [u[0] * w[0] - u[1] * w[1], u[0] * w[1] + u[1] * w[0]];
+const gnorm = u => u[0] * u[0] + u[1] * u[1];
+const mod4 = x => ((x % 4n) + 4n) % 4n;
+function gprim(u) {                                        // the one of u, iu, −u, −iu that is 1 mod 2 + 2i (u odd)
+  for (const w of [u, [-u[1], u[0]], [-u[0], -u[1]], [u[1], -u[0]]]) if ((w[0] & 1n) && !(w[1] & 1n) && mod4(w[0] + w[1]) === 1n) return w;
+  return null;
+}
+function floorDiv(a, b) { let q = a / b; if (a % b !== 0n && ((a < 0n) !== (b < 0n))) q -= 1n; return q; }
+function ggcd(u, w) {                                      // Euclid's algorithm in the Gaussian integers
+  while (w[0] !== 0n || w[1] !== 0n) {
+    const N = gnorm(w), q = [floorDiv(2n * (u[0] * w[0] + u[1] * w[1]) + N, 2n * N), floorDiv(2n * (u[1] * w[0] - u[0] * w[1]) + N, 2n * N)], t = gmul(q, w);
+    [u, w] = [w, [u[0] - t[0], u[1] - t[1]]];
+  }
+  return u;
+}
+function lamOdd(u) {                                       // divide by 1 + i as often as possible
+  let x = u[0], y = u[1], v = 0;
+  while (((x + y) & 1n) === 0n) { [x, y] = [(x + y) >> 1n, (y - x) >> 1n]; v++; }
+  return [[x, y], v];
+}
+function foldDeg(u) {                                      // direction of u, folded into 0° to 22.5° by the symmetries of the square and of 1 + i
+  const ax = absB(u[0]), ay = absB(u[1]); if (ax === 0n || ay === 0n || ax === ay) return 0;
+  const th = Math.atan2(ratio(ay, ax + ay), ratio(ax, ax + ay)) * 180 / Math.PI, f = th % 45;
+  return Math.min(f, 45 - f);
+}
+// every way to write n = a² + b² with a odd and b even, both at least 0; fac is the prime factorisation of n
+function fermatAddresses(fac) {
+  let base = [1n, 0n]; const split = [];
+  for (const [q, k] of fac) {
+    if ((q & 3n) === 3n) { if (k & 1) return { list: [], blocker: q }; base = gmul(base, [q ** B(k >> 1), 0n]); }
+    else split.push([twoSquares(q), k]);
+  }
+  let zs = [base], ways = 1;
+  for (const [ab, k] of split) {
+    ways *= k + 1; if (ways > 4096) return { tooMany: true };
+    const pw = [[1n, 0n]], pwb = [[1n, 0n]], next = [];
+    for (let j = 1; j <= k; j++) { pw.push(gmul(pw[j - 1], ab)); pwb.push(gmul(pwb[j - 1], [ab[0], -ab[1]])); }
+    for (const z of zs) for (let j = 0; j <= k; j++) next.push(gmul(z, gmul(pw[j], pwb[k - j])));
+    zs = next;
+  }
+  const seen = new Map();
+  for (const z of zs) { let x = absB(z[0]), y = absB(z[1]); if (!(x & 1n)) [x, y] = [y, x]; seen.set(x + "," + y, [x, y]); }
+  return { list: [...seen.values()].sort((u, w) => (u[1] < w[1] ? -1 : u[1] > w[1] ? 1 : 0)), split };
+}
+function gaussian(ad) {
+  const n = ad.n, one = (n & 3n) === 1n, prime = isPrime(n), f = factorSmall(n), fac = f.out.filter(q => q[1] > 0);
+  const res = f.complete ? fermatAddresses(fac) : { unknown: true }, list = res.list || [];
+  const mk = cells => { const tr = document.createElement("tr"); cells.forEach((cc, i) => { const el = document.createElement("td"); el.textContent = cc; if (i) { el.className = "num"; el.style.whiteSpace = "normal"; el.style.overflowWrap = "anywhere"; } tr.append(el); }); return tr; };
+  // ----- the lattice picture
+  const S = 300, H = 290, Lm = 34, Bm = 30, R = 232, box = $("gafig"); box.replaceChildren();
+  const rt = Math.sqrt(Number(n)), X = a => Lm + R * Number(a) / rt, Y = b => H - Bm - R * Number(b) / rt;
+  const svg = svgEl("svg", { viewBox: "0 0 " + S + " " + H, width: S, height: H, role: "img", "aria-label": "A quarter of the circle of radius the square root of " + n + ", with " + (list.length ? list.length + " lattice point" + (list.length > 1 ? "s" : "") + " on it" : "no lattice point shown on it") + "." });
+  svg.append(svgEl("line", { x1: Lm, y1: H - Bm, x2: S - 6, y2: H - Bm, stroke: "var(--axis)" }), svgEl("line", { x1: Lm, y1: H - Bm, x2: Lm, y2: 8, stroke: "var(--axis)" }));
+  svg.append(svgEl("path", { d: "M " + (Lm + R) + " " + (H - Bm) + " A " + R + " " + R + " 0 0 0 " + Lm + " " + (H - Bm - R), fill: "none", stroke: "var(--ink2)", "stroke-width": 1.4 }));
+  const lab = (x, y, str, anchor = "middle") => { const tx = svgEl("text", { x, y, "text-anchor": anchor }); tx.textContent = str; svg.append(tx); };
+  const shown = list.slice(0, 60);
+  for (const u of shown) svg.append(svgEl("line", { x1: Lm, y1: H - Bm, x2: X(u[0]), y2: Y(u[1]), stroke: "var(--accent)", "stroke-width": 1, opacity: 0.45 }));
+  for (const u of shown) { const c = svgEl("circle", { cx: X(u[0]), cy: Y(u[1]), r: 4.6, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 2 }); const tt = svgEl("title", {}); tt.textContent = gstr(u) + ": " + fmt(u[0]) + "² + " + fmt(u[1]) + "²"; c.append(tt); svg.append(c); }
+  if (shown.length <= 4) for (const u of shown) { const str = gstr(u); if (str.length <= 20) { const right = X(u[0]) < S - 90; lab(X(u[0]) + (right ? 8 : -8), Y(u[1]) - 8, str, right ? "start" : "end"); } }
+  lab(Lm + R / 2, H - 8, "a (odd) →"); lab(Lm + 6, 12, "↑ b (even)", "start"); lab(Lm + R, H - Bm + 14, "√n");
+  const fig = document.createElement("figure"); fig.append(svg); box.append(fig);
+  $("gatitle").textContent = fmt(n) + " as lattice points";
+  // ----- the table
+  const tb = $("gatable"); tb.replaceChildren();
+  const facStr = fac.map(([q, k]) => { if ((q & 3n) === 3n) return fmt(q) + (k > 1 ? sup(k) : ""); const pi = gprim(twoSquares(q)); return "(" + gstr(pi) + ")" + (k > 1 ? sup(k) : "") + "(" + gstr([pi[0], -pi[1]]) + ")" + (k > 1 ? sup(k) : ""); }).join(" · ")
+    + (f.complete ? "" : (fac.length ? " · " : "") + "(a factor of " + String(f.out[f.out.length - 1][0]).length + " digits that was not split)");
+  tb.append(mk(["n mod 4", one ? "1: on the road 1 mod 4, class 3, house " + fmt((n - 1n) >> 2n) : "3: not on the road 1 mod 4"]));
+  tb.append(mk(["n in the Gaussian integers", facStr.length <= 160 ? facStr : facStr.slice(0, 157) + "…"]));
+  let cap = "", cap2 = "";
+  if (res.unknown) { tb.append(mk(["lattice points", "not computed: the number was not fully factored here"])); cap = "The lattice points of a number come from its Gaussian factors, and this number has a large factor that was not split in the browser."; }
+  else if (res.tooMany) { tb.append(mk(["lattice points", "more than 2,048; not listed"])); cap = "This number has more than 2,048 lattice points; they are not drawn."; }
+  else if (!list.length) {
+    tb.append(mk(["lattice points", "none"]));
+    cap = (one ? "No lattice point: " : fmt(n) + " is 3 mod 4, and a² + b² with a odd and b even is always 1 mod 4. In terms of factors: ") + "the prime " + fmt(res.blocker) + " is 3 mod 4, stays prime in the Gaussian integers, and divides " + fmt(n) + " an odd number of times. A sum of two squares must contain such a prime an even number of times (Fermat, Euler).";
+  } else {
+    const ways = res.split.reduce((acc, q) => acc * (q[1] + 1), 1), sq = list[0][1] === 0n;
+    const sums = list.slice(0, 6).map(u => fmt(u[0]) + "² + " + fmt(u[1]) + "²").join(" = "), more = list.length > 6 ? " = … (" + (list.length - 6) + " more)" : "";
+    tb.append(mk(["lattice points: n = a² + b²", list.length + ": " + sums + more]));
+    const hs = list.slice(0, 6).map(u => { const k = (u[0] - 1n) >> 1n, m = u[1] >> 1n; return fmt(k) + "·" + fmt(k + 1n) + " + " + fmt(m) + "²"; }).join(" = ");
+    tb.append(mk(["house " + fmt((n - 1n) >> 2n) + " = k(k + 1) + m²", hs + (list.length > 6 ? " = …" : "")]));
+    tb.append(mk(["the count, from the factors", "(" + res.split.map(q => "(" + q[1] + " + 1)").join("") + (res.split.length ? "" : "1") + (sq ? " + 1" : " + 0") + ") ÷ 2 = " + ((ways + (sq ? 1 : 0)) / 2)]));
+    const u0 = list[0], g0 = gcdB(u0[0], u0[1]);
+    if (list.length === 1) {
+      tb.append(mk(["what the single point says", u0[1] > 0n && g0 === 1n ? "prime: one point, off the axis, a and b share no factor" : (u0[1] === 0n ? "not prime: the point is on the axis, so n is a square" : "not prime: a and b share the factor " + fmt(g0))]));
+    } else {
+      const g = ggcd(list[0], list[1]), N = gnorm(g);
+      tb.append(mk(["Euler's method", "the first two points share the Gaussian factor " + gstr(gprim(g) || g) + ", of size² " + fmt(N) + ": " + fmt(n) + " = " + fmt(N) + " × " + fmt(n / N)]));
+    }
+    cap = (list.length === 1 ? "One lattice point" : list.length + " lattice points" + (list.length > 60 ? " (the first 60 are drawn)" : "")) + " on the quarter circle a² + b² = " + fmt(n) + ", with a odd. Each point is one way to split " + fmt(n) + " into two Gaussian factors that mirror each other, a + bi and a − bi.";
+    if (prime) {
+      const pi = gprim(u0), b = absB(pi[1]), vb = v2(b), vp = v2(n - 1n), x4 = modpow(2n, (n - 1n) >> 2n, n), idx = vp + vb - 3;
+      const dir = Math.atan2(ratio(u0[1], u0[0] + u0[1]), ratio(u0[0], u0[0] + u0[1])) * 180 / Math.PI;
+      tb.append(mk(["the factor that is 1 mod 2 + 2i", gstr(pi)]));
+      tb.append(mk(["direction of the point (a, b)", dir.toFixed(3) + "°, folded: " + foldDeg(u0).toFixed(3) + "°"]));
+      tb.append(mk(["times 2 divides b", String(vb)]));
+      tb.append(mk(["is 2 a fourth power mod " + fmt(n) + "?", x4 === 1n ? "yes: 8 divides b = " + fmt(b) : (x4 === n - 1n ? "no, only a square: b = " + fmt(b) + " is 4 mod 8" : "no, not even a square: b = " + fmt(b) + " is 2 mod 4")]));
+      tb.append(mk(["products of powers of the two factors fill", idx === 0 ? "the whole sheet" : "1 part in " + fmt(2n ** B(idx)) + " of the sheet"]));
+      cap2 = "The road of " + fmt(n) + " is its residue modulo powers of 2. The point (a, b) holds two things that are on no road: its direction, and how often 2 divides b. Whether 2 is a fourth power mod p is read from b alone (Gauss), and the answer in the table was also computed directly as 2 to the power (p − 1)/4. The ordinary orbit of " + fmt(n) + " cannot see either: it is a function of n, and these are independent of every binary digit of n. The sheet is the set of Gaussian residues that are 1 mod 2 + 2i; the share filled is 2 to the power (times 2 divides p − 1) + (times 2 divides b) − 3, here " + vp + " + " + vb + " − 3.";
+    } else cap2 = list.length > 1 ? "The count of lattice points is (e₁ + 1)(e₂ + 1)…, over the primes 1 mod 4 with their exponents, plus 1 if n is a square, halved. Two different points can only exist if n is composite, and Euclid's algorithm on the two Gaussian numbers gives a factor. That is Euler's method, for when two points are known. On this page the points are found from the factors, so it is shown as a check." : "A single lattice point means a prime only if it is off the axis and a and b share no factor. Here it fails that test.";
+  }
+  if (!cap2) cap2 = "For the 3n + 1 map on whole numbers the Gaussian factors add one fact: a prime splits exactly when it is on the road 1 mod 4, the road that drops at once.";
+  $("gacap").textContent = cap; $("gacap2").textContent = cap2;
+  // ----- hand a start to the turned map
+  const pt = list.find(u => u[1] > 0n);
+  const st = pt || [n, ad.dest];
+  $("tre").value = String(st[0]); $("tim").value = String(st[1]);
+  turned(pt ? "Filled in from your number: its lattice point " + gstr(pt) + (prime ? ", a Gaussian factor of " + fmt(n) : "") + ". Type any other start." : "Your number has no lattice point off the axis, so the start is " + gstr(st) + ": the number and its landing place as one Gaussian integer, which is the pair the 2024 paper squares. Type any other start.");
+}
+
+// ---------- the turned map (note S16) ----------
+const TCYC = [
+  { name: "the two factors of 5", els: [[-1n, -2n], [-1n, 2n]] },
+  { name: "the two factors of 29", els: [[-5n, -2n], [-5n, 2n]] },
+  { name: "a cycle of five", els: [[19n, -6n], [19n, 10n], [7n, 22n], [11n, -22n], [25n, -8n]] },
+  { name: "the mirror image of the cycle of five", els: [[19n, 6n], [19n, -10n], [7n, -22n], [11n, 22n], [25n, 8n]] },
+  { name: "the number 1", els: [[1n, 0n]] }];
+const TKEY = new Map(); TCYC.forEach((c, i) => c.els.forEach(u => TKEY.set(u[0] + "," + u[1], i)));
+function turnedStep(z) { const [o, v] = lamOdd([3n * z[0] + 1n, 3n * z[1]]); return [gprim(o), v]; }    // z is 1 mod 2 + 2i
+function log10B(N) { const t = N.toString(); return t.length <= 15 ? Math.log10(Number(t)) : t.length - 15 + Math.log10(Number(t.slice(0, 15))); }
+function parseInt36(str) { const t = str.replace(/[\s,_]/g, "").replace("−", "-"); return /^-?\d{1,36}$/.test(t) ? B(t) : null; }
+function turned(note) {
+  const x = parseInt36($("tre").value), y = parseInt36($("tim").value);
+  if (x === null || y === null) { $("terr").textContent = "Type two whole numbers of at most 36 digits. A minus sign is allowed."; return; }
+  if (x === 0n && y === 0n) { $("terr").textContent = "Zero stays at zero. Type another start."; return; }
+  $("terr").textContent = ""; $("tfill").textContent = typeof note === "string" ? note : "";
+  const z0 = [x, y], [odd, v0] = lamOdd(z0), start = gprim(odd);
+  const orbit = [start], sizes = [log10B(gnorm(start)) / 2], vs = []; let z = start, end = -1, own = null; const seen = new Map();
+  for (let i = 0; i < 20000; i++) {
+    const key = z[0] + "," + z[1];
+    if (TKEY.has(key)) { end = TKEY.get(key); break; }
+    if (gnorm(z) < 1000000n) { if (seen.has(key)) { own = orbit.slice(seen.get(key), i); break; } seen.set(key, i); }
+    const [w, v] = turnedStep(z); z = w; vs.push(v); orbit.push(z); sizes.push(log10B(gnorm(z)) / 2);
+  }
+  const steps = orbit.length - 1;
+  // ----- the size against the steps
+  const S = 320, H = 220, Lm = 36, Bm = 28, box = $("tfig"); box.replaceChildren();
+  const top = Math.max(1, ...sizes) * 1.08, nx = Math.max(steps, 1), X = i => Lm + (S - Lm - 12) * i / nx, Y = v => H - Bm - (H - Bm - 14) * v / top;
+  const svg = svgEl("svg", { viewBox: "0 0 " + S + " " + H, width: S, height: H, role: "img", "aria-label": "The size of the number against the number of steps of the turned map, from the start " + gstr(start) + " down to a cycle in " + steps + " steps." });
+  const ticks = top > 8 ? Math.ceil(top / 5 / 5) * 5 : (top > 4 ? 2 : 1);
+  for (let g = 0; g <= top; g += ticks) { svg.append(svgEl("line", { x1: Lm, y1: Y(g), x2: S - 8, y2: Y(g), stroke: g ? "var(--line)" : "var(--axis)" })); const tx = svgEl("text", { x: Lm - 6, y: Y(g) + 4, "text-anchor": "end" }); tx.textContent = String(g); svg.append(tx); }
+  svg.append(svgEl("polyline", { points: sizes.map((v, i) => X(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" "), fill: "none", stroke: "var(--accent)", "stroke-width": 2, "stroke-linejoin": "round" }));
+  svg.append(svgEl("circle", { cx: X(steps), cy: Y(sizes[steps]), r: 4.6, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 2 }));
+  const lab = (px, py, str, anchor) => { const tx = svgEl("text", { x: px, y: py, "text-anchor": anchor }); tx.textContent = str; svg.append(tx); };
+  lab(S - 8, H - 8, "steps: " + steps + " →", "end"); lab(Lm - 28, 10, "↑ digits of |z|", "start");
+  const fig = document.createElement("figure"); fig.append(svg); box.append(fig);
+  const head = orbit.slice(0, 7).map(gstr).join(" → ");
+  $("tcap").style.overflowWrap = "anywhere";
+  $("tcap").textContent = "The path: " + (head.length <= 230 ? head + (orbit.length > 7 ? " → …" : "") : gstr(start) + " → … (" + steps + " steps)") + ". Each step multiplies the size by 3 and divides it by √2 once for every division by 1 + i: three divisions at least, four on average. So the size falls by a quarter per step on average, as for 3n + 1. A slow climb of several steps in a row is the number running along a line beside an axis: among the numbers X + 2i every other step has exactly three divisions, the next has three with an even chance, and the size grows by 9/8 per two steps while that lasts.";
+  // ----- the table
+  const tb = $("ttable"); tb.replaceChildren();
+  const mk = cells => { const tr = document.createElement("tr"); cells.forEach((cc, i) => { const el = document.createElement("td"); el.textContent = cc; if (i) { el.className = "num"; el.style.whiteSpace = "normal"; el.style.overflowWrap = "anywhere"; } tr.append(el); }); return tr; };
+  const fd = foldDeg(start), big = gnorm(start) > 1000000n;
+  const zone = fd === 0 ? "the number 1" : (fd >= 19.6 ? "the factors of 5 or the factors of 29" : (fd >= 16.5 && fd <= 19.15 ? "the factors of 5 or a cycle of five" : "the factors of 5 only"));
+  tb.append(mk(["start", gstr(z0)]));
+  tb.append(mk(["made ready: divided by 1 + i " + v0 + " time" + (v0 === 1 ? "" : "s") + ", turned to be 1 mod 2 + 2i", gstr(start)]));
+  tb.append(mk(["direction, folded into 0° to 22.5°", fd.toFixed(3) + "°"]));
+  tb.append(mk(["from that direction a large start can end at", zone]));
+  if (vs.length) tb.append(mk(["divisions by 1 + i in the first step", String(vs[0])]));
+  tb.append(mk(["steps to the cycle", String(steps)]));
+  tb.append(mk(["ends at", end >= 0 ? TCYC[end].name + ": " + TCYC[end].els.map(gstr).join(" → ") : (own ? "a cycle that is not on the list: " + own.map(gstr).join(" → ") : "no cycle within 20,000 steps")]));
+  $("tcap2").textContent = "A division by 1 + i turns the number by 45°, and the choice of unit turns it by a multiple of 90°. Only the + 1 turns it by anything else, and by less than 20°/|z|. So the direction, folded, is kept until the number is small" + (big ? "" : " (this start is small already, so its direction can still move)") + ". The cycles sit at fixed directions: the number 1 at 0°, the factors of 5 at 18.4°, the cycles of five near 17.5°, the factors of 29 at 21.8°. Among 80,000 twelve-digit starts the factors of 29 were reached only from 19.6° to 22.5° and the cycles of five only from 16.5° to 19.1°. On whole numbers this map is 3n + 1 for n that is 1 mod 4 and 3n − 1 for n that is 3 mod 4, then halving, and it always goes down to 1. That every start ends in one of the five cycles is an observation, not a theorem.";
+}
+
+// ---------- multiplying ----------
+function multiply() {
+  const a = parseOdd($("ma").value, $("merr")); if (a === null) return;
+  const b = parseOdd($("mb").value, $("merr")); if (b === null) return;
+  const D = 16, mask = (1n << B(D)) - 1n, tb = $("mtable"); tb.replaceChildren();
+  const mk = (cells, th) => { const tr = document.createElement("tr"); cells.forEach((c, i) => { const el = document.createElement(th ? "th" : "td"); el.textContent = c; if (i) el.className = "num"; tr.append(el); }); return tr; };
+  tb.append(mk(["", "number", "sign", "λ mod 2¹⁶", "district", "class"], true));
+  const rows = [["first", a], ["second", b], ["product", a * b]].map(([name, n]) => { const lg = log5(n, D), ad = address(n); tb.append(mk([name, fmt(n), lg.sign === 1 ? "+" : "−", String(lg.lam), String(ad.district), String(ad.klass)])); return { lg, ad }; });
+  const sum = (rows[0].lg.lam + rows[1].lg.lam) & mask, ok = sum === rows[2].lg.lam && rows[0].lg.sign * rows[1].lg.sign === rows[2].lg.sign;
+  let rule;
+  const sa = rows[0].lg.sign, sb = rows[1].lg.sign;
+  if (sa === sb) rule = "Both factors are on the same sheet (both 1 mod 4, or both 3 mod 4), so the product is 1 mod 4 and has class 3 whatever the factors' classes are.";
+  else { const p = sa === -1 ? a : b, q = sa === -1 ? b : a, va = v2(p + 1n), vb = v2(q - 1n);
+    rule = "One factor is 3 mod 4 and the other is 1 mod 4. 2 divides " + fmt(p) + " + 1 exactly " + va + " time" + (va > 1 ? "s" : "") + " and " + fmt(q) + " − 1 exactly " + vb + " time" + (vb > 1 ? "s" : "") + ". "
+      + (va !== vb ? "These differ, so the district of the product is the smaller one, " + Math.min(va, vb) + "." : "These are equal, so the district of the product is larger than " + va + ": it is " + rows[2].ad.district + "."); }
+  $("mcap").textContent = "λ adds: " + rows[0].lg.lam + " + " + rows[1].lg.lam + " = " + sum + " mod 2¹⁶" + (ok ? ", which is the λ of the product. " : " (mismatch). ") + rule;
+}
+
+// ---------- wiring ----------
+for (const v of ["27", "311", "703", "104723", "311291", "5348744187"]) { const b = document.createElement("button"); b.type = "button"; b.textContent = v; b.addEventListener("click", () => { $("num").value = v; lookup(); }); $("quick").append(b); }
+$("go").addEventListener("click", lookup);
+$("num").addEventListener("keydown", e => { if (e.key === "Enter") lookup(); });
+$("mgo").addEventListener("click", multiply);
+$("tgo").addEventListener("click", () => turned());
+for (const id of ["tre", "tim"]) $(id).addEventListener("keydown", e => { if (e.key === "Enter") turned(); });
+for (const id of ["ma", "mb"]) $(id).addEventListener("keydown", e => { if (e.key === "Enter") multiply(); });
+for (const id of ["smax", "order"]) $(id).addEventListener("change", setupGrid);
+$("mark3").addEventListener("change", drawGrid);
+const cv = $("grid");
+cv.addEventListener("mousemove", showTip);
+cv.addEventListener("mouseleave", () => { $("tip").style.display = "none"; });
+cv.addEventListener("click", ev => { const c = cellAt(ev); if (!c) return; const R = roads[c.j], n = R.r + 2 ** R.e * c.t; if (n >= 3) { $("num").value = String(n); lookup(); showTip(ev); } });
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawGrid, 120); });
+new MutationObserver(drawGrid).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawGrid);
+
+const _sel0 = address(311n); sel = _sel0;
+setupGrid(); lookup(); multiply();
+</script>
+</body>
+</html>

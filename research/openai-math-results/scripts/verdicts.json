@@ -2265,7 +2265,7 @@
   "id": 383,
   "verdict": "bears",
   "area": "Diophantine geometry",
-  "reason": "Applied to 3^s + d = 2^k, the stated explicit abc bound would give |2^k − 3^s| > C·2^((1−ε)k), weaker than Rhin but fitting the repo's Lean abc hypothesis."
+  "reason": "Applied to 3^s + d = 2^k, the stated explicit abc bound would give |2^k − 3^s| > C·2^((1−ε)k); it fits the repo's Lean abc hypothesis and never says more than the better of Rhin's bound and the trivial bound."
  },
  {
   "id": 384,

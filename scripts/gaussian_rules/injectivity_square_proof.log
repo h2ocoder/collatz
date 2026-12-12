@@ -1,0 +1,334 @@
+# injectivity_square_proof.py (2026-10-03 11:24)
+
+=== PART A: A = B + 1, p = (t+1) + t i, q = 2t^2 + 2t + 1 -- the 'if' direction ===
+  q = 2*t**2 + 2*t + 1,  T_X = pbar^2 real part = 2*t + 1 > 0,  T_Y = -2*t**2 - 2*t = -(q - 1)  =>  Y-strip = ((q-1)/2 - 1, (q-1)/2]: the single integer Y0 = (q-1)/2 = t**2 + t = A B = t**2 + t
+  y = B i: X = t**2 = B^2, Y = t**2 + t = AB  (lattice point on the thin strip);  Im(p pbar) = 0 so all others are y + m p with X = B^2 + m q
+  |X| < q/2 for m = 0: q/2 - B^2 = t + 1/2 > 0 for all t;  m = 1: B^2 + q - q/2 = 2*t**2 + t + 1/2 > 0 (outside);  m = -1: -t - 1/2 < 0 (outside)  => y = B i is the ONLY candidate
+  y + pbar = A:  X(A) = A^2 = t**2 + 2*t + 1;  X(A) - q/2 = t + 1/2 > 0 for all t >= 0  =>  A not in pH  =>  no collision
+  => K = 0 for every t >= 1 (prime or not).  PROVED (thin-strip argument).
+  brute force exact_K((t+1, t)) == 0 for all 1 <= t <= 3000 (prime q or not): yes
+
+=== PART B: B = 1, p = 2t + i, q = 4t^2 + 1 -- K = 2 for t >= 2 ===
+  q = 4*t**2 + 1, T_X = 4*t**2 - 1 > 0, T_Y = -4*t;  X-strip = [-2*t**2, 1 - 2*t**2] (2 integers), Y-strip = [-2*t**2 + 4*t, 2*t**2] (4*t**2 - 4*t + 1 = (A-1)^2 integers)
+  y = -t: X = -2*t**2, Y = t;  X - loX = 0, hiX - X = 1 (in the X-strip);  Y - loY = 2*t**2 - 3*t, hiY - Y = 2*t**2 - t: both >= 0 iff t > 1.500
+  y = -t + i: X = 1 - 2*t**2, Y = 3*t;  X - loX = 1, hiX - X = 0 (in the X-strip);  Y - loY = 2*t**2 - t, hiY - Y = 2*t**2 - 3*t: both >= 0 iff t > 1.500
+  (uniqueness: the lattice points over X = -2t^2 are y = -t + m(-1 + 2t i) with Y = t + m q, only m = 0 in the Y-window; same for X = -2t^2 + 1)
+  => K = 2 for all t >= 2 (q = 4t^2 + 1 >= 17), K = 0 at t = 1 (q = 5).  PROVED.
+  brute force exact_K((2t, 1)) == 2 for all 2 <= t <= 3000: yes;  exact_K((2, 1)) = 0
+
+=== PART C: machine proof per residue class on the rungs ===
+
+--- family A-B = 1: p(t) = (t + 1, t), q(t) = 2*t**2 + 2*t + 1, thin strip = Y ---
+  thin strip [t**2 + t, t**2 + t]: 1 integers;  other strip [-t**2 - t, t**2 - t - 1]
+  modulus M = 1:
+    t = 0 mod 1: eventual K = 0, lattice+window identities OK = True, all sign conditions settled for t > 1.00
+       x = t**2 + t: partner = t**2; lattice True, window True, inside False; margins ('t*(2*t + 1)', '-t - 1')
+  eventual K over classes: [0];  symbolic threshold t* = 1.00;  brute force on all admissible t <= 400: last t with K != eventual K is None (0 exceptions: [])
+
+--- family A-B = 3: p(t) = (t + 3, t), q(t) = 2*t**2 + 6*t + 9, thin strip = Y ---
+  thin strip [t**2 + 3*t - 4, t**2 + 3*t + 4]: 9 integers;  other strip [-t**2 - 3*t - 4, t**2 - 3*t - 5]
+  M = 1: some class not polynomial -- trying a larger modulus
+  M = 2: some class not polynomial -- trying a larger modulus
+  modulus M = 3:
+    t = 0 mod 3: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 1 mod 3: eventual K = 6, lattice+window identities OK = True, all sign conditions settled for t > 6.82
+       x = t**2 + 3*t - 4: partner = -t**2/3 - 20*t/3 - 10; lattice True, window True, inside True; margins ('(2*t**2 - 11*t - 18)/3', '(4*t**2 + 11*t + 15)/3')
+       x = t**2 + 3*t - 3: partner = t**2 - 2*t - 3; lattice True, window True, inside False; margins ('2*t**2 + t + 1', '-t - 2')
+       x = t**2 + 3*t - 2: partner = t**2/3 - 10*t/3 - 5; lattice True, window True, inside True; margins ('(t - 1)*(4*t + 3)/3', 't*(2*t + 1)/3')
+    t = 2 mod 3: eventual K = 6, lattice+window identities OK = True, all sign conditions settled for t > 4.76
+       x = t**2 + 3*t - 4: partner = t**2/3 - 14*t/3 - 7; lattice True, window True, inside True; margins ('(t + 1)*(4*t - 9)/3', '(2*t**2 + 5*t + 6)/3')
+       x = t**2 + 3*t - 3: partner = t**2 - 2*t - 3; lattice True, window True, inside False; margins ('2*t**2 + t + 1', '-t - 2')
+       x = t**2 + 3*t - 2: partner = -t**2/3 - 16*t/3 - 8; lattice True, window True, inside True; margins ('(2*t**2 - 7*t - 12)/3', '(4*t**2 + 7*t + 9)/3')
+  eventual K over classes: [6];  symbolic threshold t* = 6.82;  brute force on all admissible t <= 400: last t with K != eventual K is 4 (1 exceptions: [(4, 4)])
+
+--- family A-B = 5: p(t) = (t + 5, t), q(t) = 2*t**2 + 10*t + 25, thin strip = Y ---
+  thin strip [t**2 + 5*t - 12, t**2 + 5*t + 12]: 25 integers;  other strip [-t**2 - 5*t - 12, t**2 - 5*t - 13]
+  M = 1: some class not polynomial -- trying a larger modulus
+  M = 2: some class not polynomial -- trying a larger modulus
+  modulus M = 5:
+    t = 0 mod 5: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 1 mod 5: eventual K = 20, lattice+window identities OK = True, all sign conditions settled for t > 20.79
+       x = t**2 + 5*t - 12: partner = -t**2/5 - 54*t/5 - 27; lattice True, window True, inside True; margins ('(4*t**2 - 29*t - 75)/5', '(6*t**2 + 29*t + 70)/5')
+       x = t**2 + 5*t - 11: partner = -3*t**2/5 - 62*t/5 - 31; lattice True, window True, inside True; margins ('(2*t**2 - 37*t - 95)/5', '(8*t**2 + 37*t + 90)/5')
+       x = t**2 + 5*t - 10: partner = t**2 - 4*t - 10; lattice True, window True, inside False; margins ('2*t**2 + t + 2', '-t - 3')
+    t = 2 mod 5: eventual K = 20, lattice+window identities OK = True, all sign conditions settled for t > 21.79
+       x = t**2 + 5*t - 12: partner = -3*t**2/5 - 64*t/5 - 32; lattice True, window True, inside True; margins ('(2*t**2 - 39*t - 100)/5', '(8*t**2 + 39*t + 95)/5')
+       x = t**2 + 5*t - 11: partner = t**2/5 - 42*t/5 - 21; lattice True, window True, inside True; margins ('(2*t - 9)*(3*t + 5)/5', '(4*t**2 + 17*t + 40)/5')
+       x = t**2 + 5*t - 10: partner = t**2 - 4*t - 10; lattice True, window True, inside False; margins ('2*t**2 + t + 2', '-t - 3')
+    t = 3 mod 5: eventual K = 20, lattice+window identities OK = True, all sign conditions settled for t > 17.75
+       x = t**2 + 5*t - 12: partner = 3*t**2/5 - 34*t/5 - 17; lattice True, window True, inside True; margins ('(8*t**2 - 9*t - 25)/5', '(2*t**2 + 9*t + 20)/5')
+       x = t**2 + 5*t - 11: partner = -t**2/5 - 52*t/5 - 26; lattice True, window True, inside True; margins ('(t + 2)*(4*t - 35)/5', '(6*t**2 + 27*t + 65)/5')
+       x = t**2 + 5*t - 10: partner = t**2 - 4*t - 10; lattice True, window True, inside False; margins ('2*t**2 + t + 2', '-t - 3')
+    t = 4 mod 5: eventual K = 20, lattice+window identities OK = True, all sign conditions settled for t > 18.76
+       x = t**2 + 5*t - 12: partner = t**2/5 - 44*t/5 - 22; lattice True, window True, inside True; margins ('(6*t**2 - 19*t - 50)/5', '(4*t**2 + 19*t + 45)/5')
+       x = t**2 + 5*t - 11: partner = 3*t**2/5 - 32*t/5 - 16; lattice True, window True, inside True; margins ('(8*t**2 - 7*t - 20)/5', '(2*t**2 + 7*t + 15)/5')
+       x = t**2 + 5*t - 10: partner = t**2 - 4*t - 10; lattice True, window True, inside False; margins ('2*t**2 + t + 2', '-t - 3')
+  eventual K over classes: [20];  symbolic threshold t* = 21.79;  brute force on all admissible t <= 400: last t with K != eventual K is 17 (10 exceptions: [(6, 10), (7, 12), (8, 14), (9, 16), (11, 16), (12, 16), (13, 18), (14, 18)]...)
+
+--- family A-B = 7: p(t) = (t + 7, t), q(t) = 2*t**2 + 14*t + 49, thin strip = Y ---
+  thin strip [t**2 + 7*t - 24, t**2 + 7*t + 24]: 49 integers;  other strip [-t**2 - 7*t - 24, t**2 - 7*t - 25]
+  M = 1: some class not polynomial -- trying a larger modulus
+  M = 2: some class not polynomial -- trying a larger modulus
+  modulus M = 7:
+    t = 0 mod 7: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 1 mod 7: eventual K = 42, lattice+window identities OK = True, all sign conditions settled for t > 42.77
+       x = t**2 + 7*t - 24: partner = -t**2/7 - 104*t/7 - 52; lattice True, window True, inside True; margins ('(6*t**2 - 55*t - 196)/7', '(8*t**2 + 55*t + 189)/7')
+       x = t**2 + 7*t - 23: partner = -3*t**2/7 - 116*t/7 - 58; lattice True, window True, inside True; margins ('(4*t**2 - 67*t - 238)/7', '(10*t**2 + 67*t + 231)/7')
+       x = t**2 + 7*t - 22: partner = -5*t**2/7 - 128*t/7 - 64; lattice True, window True, inside True; margins ('(2*t**2 - 79*t - 280)/7', '(12*t**2 + 79*t + 273)/7')
+    t = 2 mod 7: eventual K = 42, lattice+window identities OK = True, all sign conditions settled for t > 43.78
+       x = t**2 + 7*t - 24: partner = 3*t**2/7 - 76*t/7 - 38; lattice True, window True, inside True; margins ('(10*t**2 - 27*t - 98)/7', '(4*t**2 + 27*t + 91)/7')
+       x = t**2 + 7*t - 23: partner = -5*t**2/7 - 130*t/7 - 65; lattice True, window True, inside True; margins ('(2*t**2 - 81*t - 287)/7', '(12*t**2 + 81*t + 280)/7')
+       x = t**2 + 7*t - 22: partner = t**2/7 - 86*t/7 - 43; lattice True, window True, inside True; margins ('(t - 7)*(8*t + 19)/7', '(6*t**2 + 37*t + 126)/7')
+    t = 3 mod 7: eventual K = 42, lattice+window identities OK = True, all sign conditions settled for t > 44.78
+       x = t**2 + 7*t - 24: partner = -5*t**2/7 - 132*t/7 - 66; lattice True, window True, inside True; margins ('(2*t**2 - 83*t - 294)/7', '(12*t**2 + 83*t + 287)/7')
+       x = t**2 + 7*t - 23: partner = -t**2/7 - 102*t/7 - 51; lattice True, window True, inside True; margins ('(6*t**2 - 53*t - 189)/7', '(8*t**2 + 53*t + 182)/7')
+       x = t**2 + 7*t - 22: partner = 3*t**2/7 - 72*t/7 - 36; lattice True, window True, inside True; margins ('(10*t**2 - 23*t - 84)/7', '(4*t**2 + 23*t + 77)/7')
+    t = 4 mod 7: eventual K = 42, lattice+window identities OK = True, all sign conditions settled for t > 38.75
+       x = t**2 + 7*t - 24: partner = 5*t**2/7 - 62*t/7 - 31; lattice True, window True, inside True; margins ('(12*t**2 - 13*t - 49)/7', '(2*t**2 + 13*t + 42)/7')
+       x = t**2 + 7*t - 23: partner = t**2/7 - 88*t/7 - 44; lattice True, window True, inside True; margins ('(8*t**2 - 39*t - 140)/7', '(6*t**2 + 39*t + 133)/7')
+       x = t**2 + 7*t - 22: partner = -3*t**2/7 - 114*t/7 - 57; lattice True, window True, inside True; margins ('(t + 3)*(4*t - 77)/7', '(10*t**2 + 65*t + 224)/7')
+    t = 5 mod 7: eventual K = 42, lattice+window identities OK = True, all sign conditions settled for t > 39.76
+       x = t**2 + 7*t - 24: partner = -3*t**2/7 - 118*t/7 - 59; lattice True, window True, inside True; margins ('(4*t**2 - 69*t - 245)/7', '(10*t**2 + 69*t + 238)/7')
+       x = t**2 + 7*t - 23: partner = 5*t**2/7 - 60*t/7 - 30; lattice True, window True, inside True; margins ('(12*t**2 - 11*t - 42)/7', '(2*t**2 + 11*t + 35)/7')
+       x = t**2 + 7*t - 22: partner = -t**2/7 - 100*t/7 - 50; lattice True, window True, inside True; margins ('(6*t**2 - 51*t - 182)/7', '(8*t**2 + 51*t + 175)/7')
+    t = 6 mod 7: eventual K = 42, lattice+window identities OK = True, all sign conditions settled for t > 40.76
+       x = t**2 + 7*t - 24: partner = t**2/7 - 90*t/7 - 45; lattice True, window True, inside True; margins ('(8*t**2 - 41*t - 147)/7', '(6*t**2 + 41*t + 140)/7')
+       x = t**2 + 7*t - 23: partner = 3*t**2/7 - 74*t/7 - 37; lattice True, window True, inside True; margins ('(10*t**2 - 25*t - 91)/7', '(4*t**2 + 25*t + 84)/7')
+       x = t**2 + 7*t - 22: partner = 5*t**2/7 - 58*t/7 - 29; lattice True, window True, inside True; margins ('(12*t**2 - 9*t - 35)/7', '(2*t**2 + 9*t + 28)/7')
+  eventual K over classes: [42];  symbolic threshold t* = 44.78;  brute force on all admissible t <= 400: last t with K != eventual K is 38 (27 exceptions: [(8, 20), (9, 24), (10, 24), (11, 28), (12, 28), (13, 30), (15, 30), (16, 32)]...)
+
+--- family A-B = 9: p(t) = (t + 9, t), q(t) = 2*t**2 + 18*t + 81, thin strip = Y ---
+  thin strip [t**2 + 9*t - 40, t**2 + 9*t + 40]: 81 integers;  other strip [-t**2 - 9*t - 40, t**2 - 9*t - 41]
+  M = 1: some class not polynomial -- trying a larger modulus
+  M = 2: some class not polynomial -- trying a larger modulus
+  modulus M = 9:
+    t = 0 mod 9: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 1 mod 9: eventual K = 72, lattice+window identities OK = True, all sign conditions settled for t > 72.77
+       x = t**2 + 9*t - 40: partner = -t**2/9 - 170*t/9 - 85; lattice True, window True, inside True; margins ('(8*t**2 - 89*t - 405)/9', '(10*t**2 + 89*t + 396)/9')
+       x = t**2 + 9*t - 39: partner = -t**2/3 - 62*t/3 - 93; lattice True, window True, inside True; margins ('(2*t**2 - 35*t - 159)/3', '(4*t**2 + 35*t + 156)/3')
+       x = t**2 + 9*t - 38: partner = -5*t**2/9 - 202*t/9 - 101; lattice True, window True, inside True; margins ('(4*t**2 - 121*t - 549)/9', '(14*t**2 + 121*t + 540)/9')
+    t = 2 mod 9: eventual K = 72, lattice+window identities OK = True, all sign conditions settled for t > 73.77
+       x = t**2 + 9*t - 40: partner = -5*t**2/9 - 206*t/9 - 103; lattice True, window True, inside True; margins ('(4*t**2 - 125*t - 567)/9', '(14*t**2 + 125*t + 558)/9')
+       x = t**2 + 9*t - 39: partner = t**2/3 - 44*t/3 - 66; lattice True, window True, inside True; margins ('(4*t**2 - 17*t - 78)/3', '(2*t**2 + 17*t + 75)/3')
+       x = t**2 + 9*t - 38: partner = -7*t**2/9 - 220*t/9 - 110; lattice True, window True, inside True; margins ('(2*t**2 - 139*t - 630)/9', '(16*t**2 + 139*t + 621)/9')
+    t = 3 mod 9: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 4 mod 9: eventual K = 72, lattice+window identities OK = True, all sign conditions settled for t > 75.78
+       x = t**2 + 9*t - 40: partner = -7*t**2/9 - 224*t/9 - 112; lattice True, window True, inside True; margins ('(2*t**2 - 143*t - 648)/9', '(16*t**2 + 143*t + 639)/9')
+       x = t**2 + 9*t - 39: partner = -t**2/3 - 62*t/3 - 93; lattice True, window True, inside True; margins ('(2*t**2 - 35*t - 159)/3', '(4*t**2 + 35*t + 156)/3')
+       x = t**2 + 9*t - 38: partner = t**2/9 - 148*t/9 - 74; lattice True, window True, inside True; margins ('(10*t**2 - 67*t - 306)/9', '(8*t**2 + 67*t + 297)/9')
+    t = 5 mod 9: eventual K = 72, lattice+window identities OK = True, all sign conditions settled for t > 67.75
+       x = t**2 + 9*t - 40: partner = 7*t**2/9 - 98*t/9 - 49; lattice True, window True, inside True; margins ('(16*t**2 - 17*t - 81)/9', '(2*t**2 + 17*t + 72)/9')
+       x = t**2 + 9*t - 39: partner = t**2/3 - 44*t/3 - 66; lattice True, window True, inside True; margins ('(4*t**2 - 17*t - 78)/3', '(2*t**2 + 17*t + 75)/3')
+       x = t**2 + 9*t - 38: partner = -t**2/9 - 166*t/9 - 83; lattice True, window True, inside True; margins ('(8*t**2 - 85*t - 387)/9', '(10*t**2 + 85*t + 378)/9')
+    t = 6 mod 9: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 7 mod 9: eventual K = 72, lattice+window identities OK = True, all sign conditions settled for t > 69.76
+       x = t**2 + 9*t - 40: partner = 5*t**2/9 - 116*t/9 - 58; lattice True, window True, inside True; margins ('(14*t**2 - 35*t - 162)/9', '(4*t**2 + 35*t + 153)/9')
+       x = t**2 + 9*t - 39: partner = -t**2/3 - 62*t/3 - 93; lattice True, window True, inside True; margins ('(2*t**2 - 35*t - 159)/3', '(4*t**2 + 35*t + 156)/3')
+       x = t**2 + 9*t - 38: partner = 7*t**2/9 - 94*t/9 - 47; lattice True, window True, inside True; margins ('(16*t**2 - 13*t - 63)/9', '(2*t**2 + 13*t + 54)/9')
+    t = 8 mod 9: eventual K = 72, lattice+window identities OK = True, all sign conditions settled for t > 70.76
+       x = t**2 + 9*t - 40: partner = t**2/9 - 152*t/9 - 76; lattice True, window True, inside True; margins ('(10*t**2 - 71*t - 324)/9', '(8*t**2 + 71*t + 315)/9')
+       x = t**2 + 9*t - 39: partner = t**2/3 - 44*t/3 - 66; lattice True, window True, inside True; margins ('(4*t**2 - 17*t - 78)/3', '(2*t**2 + 17*t + 75)/3')
+       x = t**2 + 9*t - 38: partner = 5*t**2/9 - 112*t/9 - 56; lattice True, window True, inside True; margins ('(2*t - 9)*(7*t + 16)/9', '(4*t**2 + 31*t + 135)/9')
+  eventual K over classes: [72];  symbolic threshold t* = 75.78;  brute force on all admissible t <= 400: last t with K != eventual K is 67 (39 exceptions: [(10, 34), (11, 38), (13, 42), (14, 44), (16, 48), (17, 50), (19, 50), (20, 52)]...)
+
+--- family A-B = 11: p(t) = (t + 11, t), q(t) = 2*t**2 + 22*t + 121, thin strip = Y ---
+  thin strip [t**2 + 11*t - 60, t**2 + 11*t + 60]: 121 integers;  other strip [-t**2 - 11*t - 60, t**2 - 11*t - 61]
+  M = 1: some class not polynomial -- trying a larger modulus
+  M = 2: some class not polynomial -- trying a larger modulus
+  modulus M = 11:
+    t = 0 mod 11: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 1 mod 11: eventual K = 110, lattice+window identities OK = True, all sign conditions settled for t > 110.76
+       x = t**2 + 11*t - 60: partner = -t**2/11 - 252*t/11 - 126; lattice True, window True, inside True; margins ('(10*t**2 - 131*t - 726)/11', '(12*t**2 + 131*t + 715)/11')
+       x = t**2 + 11*t - 59: partner = -3*t**2/11 - 272*t/11 - 136; lattice True, window True, inside True; margins ('(8*t**2 - 151*t - 836)/11', '(14*t**2 + 151*t + 825)/11')
+       x = t**2 + 11*t - 58: partner = -5*t**2/11 - 292*t/11 - 146; lattice True, window True, inside True; margins ('(6*t**2 - 171*t - 946)/11', '(16*t**2 + 171*t + 935)/11')
+    t = 2 mod 11: eventual K = 110, lattice+window identities OK = True, all sign conditions settled for t > 111.77
+       x = t**2 + 11*t - 60: partner = 5*t**2/11 - 186*t/11 - 93; lattice True, window True, inside True; margins ('(16*t**2 - 65*t - 363)/11', '(6*t**2 + 65*t + 352)/11')
+       x = t**2 + 11*t - 59: partner = -7*t**2/11 - 316*t/11 - 158; lattice True, window True, inside True; margins ('(4*t**2 - 195*t - 1078)/11', '(18*t**2 + 195*t + 1067)/11')
+       x = t**2 + 11*t - 58: partner = 3*t**2/11 - 204*t/11 - 102; lattice True, window True, inside True; margins ('(2*t + 7)*(7*t - 66)/11', '(8*t**2 + 83*t + 451)/11')
+    t = 3 mod 11: eventual K = 110, lattice+window identities OK = True, all sign conditions settled for t > 112.77
+       x = t**2 + 11*t - 60: partner = 7*t**2/11 - 164*t/11 - 82; lattice True, window True, inside True; margins ('(18*t**2 - 43*t - 242)/11', '(4*t**2 + 43*t + 231)/11')
+       x = t**2 + 11*t - 59: partner = -t**2/11 - 250*t/11 - 125; lattice True, window True, inside True; margins ('(10*t**2 - 129*t - 715)/11', '(12*t**2 + 129*t + 704)/11')
+       x = t**2 + 11*t - 58: partner = -9*t**2/11 - 336*t/11 - 168; lattice True, window True, inside True; margins ('(2*t**2 - 215*t - 1188)/11', '(20*t**2 + 215*t + 1177)/11')
+    t = 4 mod 11: eventual K = 110, lattice+window identities OK = True, all sign conditions settled for t > 113.77
+       x = t**2 + 11*t - 60: partner = -3*t**2/11 - 274*t/11 - 137; lattice True, window True, inside True; margins ('(8*t**2 - 153*t - 847)/11', '(14*t**2 + 153*t + 836)/11')
+       x = t**2 + 11*t - 59: partner = -9*t**2/11 - 338*t/11 - 169; lattice True, window True, inside True; margins ('(2*t**2 - 217*t - 1199)/11', '(20*t**2 + 217*t + 1188)/11')
+       x = t**2 + 11*t - 58: partner = 7*t**2/11 - 160*t/11 - 80; lattice True, window True, inside True; margins ('(18*t**2 - 39*t - 220)/11', '(4*t**2 + 39*t + 209)/11')
+    t = 5 mod 11: eventual K = 110, lattice+window identities OK = True, all sign conditions settled for t > 114.77
+       x = t**2 + 11*t - 60: partner = -9*t**2/11 - 340*t/11 - 170; lattice True, window True, inside True; margins ('(2*t**2 - 219*t - 1210)/11', '(20*t**2 + 219*t + 1199)/11')
+       x = t**2 + 11*t - 59: partner = -5*t**2/11 - 294*t/11 - 147; lattice True, window True, inside True; margins ('(6*t**2 - 173*t - 957)/11', '(16*t**2 + 173*t + 946)/11')
+       x = t**2 + 11*t - 58: partner = -t**2/11 - 248*t/11 - 124; lattice True, window True, inside True; margins ('(10*t**2 - 127*t - 704)/11', '(12*t**2 + 127*t + 693)/11')
+    t = 6 mod 11: eventual K = 110, lattice+window identities OK = True, all sign conditions settled for t > 104.75
+       x = t**2 + 11*t - 60: partner = 9*t**2/11 - 142*t/11 - 71; lattice True, window True, inside True; margins ('(20*t**2 - 21*t - 121)/11', '(2*t**2 + 21*t + 110)/11')
+       x = t**2 + 11*t - 59: partner = 5*t**2/11 - 184*t/11 - 92; lattice True, window True, inside True; margins ('(16*t**2 - 63*t - 352)/11', '(6*t**2 + 63*t + 341)/11')
+       x = t**2 + 11*t - 58: partner = t**2/11 - 226*t/11 - 113; lattice True, window True, inside True; margins ('(12*t**2 - 105*t - 583)/11', '(10*t**2 + 105*t + 572)/11')
+    t = 7 mod 11: eventual K = 110, lattice+window identities OK = True, all sign conditions settled for t > 105.75
+       x = t**2 + 11*t - 60: partner = 3*t**2/11 - 208*t/11 - 104; lattice True, window True, inside True; margins ('(14*t**2 - 87*t - 484)/11', '(8*t**2 + 87*t + 473)/11')
+       x = t**2 + 11*t - 59: partner = 9*t**2/11 - 140*t/11 - 70; lattice True, window True, inside True; margins ('(20*t**2 - 19*t - 110)/11', '(2*t**2 + 19*t + 99)/11')
+       x = t**2 + 11*t - 58: partner = -7*t**2/11 - 314*t/11 - 157; lattice True, window True, inside True; margins ('(4*t**2 - 193*t - 1067)/11', '(18*t**2 + 193*t + 1056)/11')
+    t = 8 mod 11: eventual K = 110, lattice+window identities OK = True, all sign conditions settled for t > 106.76
+       x = t**2 + 11*t - 60: partner = -7*t**2/11 - 318*t/11 - 159; lattice True, window True, inside True; margins ('(4*t**2 - 197*t - 1089)/11', '(18*t**2 + 197*t + 1078)/11')
+       x = t**2 + 11*t - 59: partner = t**2/11 - 228*t/11 - 114; lattice True, window True, inside True; margins ('(12*t**2 - 107*t - 594)/11', '(10*t**2 + 107*t + 583)/11')
+       x = t**2 + 11*t - 58: partner = 9*t**2/11 - 138*t/11 - 69; lattice True, window True, inside True; margins ('(20*t**2 - 17*t - 99)/11', '(2*t**2 + 17*t + 88)/11')
+    t = 9 mod 11: eventual K = 110, lattice+window identities OK = True, all sign conditions settled for t > 107.76
+       x = t**2 + 11*t - 60: partner = -5*t**2/11 - 296*t/11 - 148; lattice True, window True, inside True; margins ('(6*t**2 - 175*t - 968)/11', '(16*t**2 + 175*t + 957)/11')
+       x = t**2 + 11*t - 59: partner = 7*t**2/11 - 162*t/11 - 81; lattice True, window True, inside True; margins ('(18*t**2 - 41*t - 231)/11', '(4*t**2 + 41*t + 220)/11')
+       x = t**2 + 11*t - 58: partner = -3*t**2/11 - 270*t/11 - 135; lattice True, window True, inside True; margins ('(8*t**2 - 149*t - 825)/11', '(14*t**2 + 149*t + 814)/11')
+    t = 10 mod 11: eventual K = 110, lattice+window identities OK = True, all sign conditions settled for t > 108.76
+       x = t**2 + 11*t - 60: partner = t**2/11 - 230*t/11 - 115; lattice True, window True, inside True; margins ('(12*t**2 - 109*t - 605)/11', '(10*t**2 + 109*t + 594)/11')
+       x = t**2 + 11*t - 59: partner = 3*t**2/11 - 206*t/11 - 103; lattice True, window True, inside True; margins ('(14*t**2 - 85*t - 473)/11', '(8*t**2 + 85*t + 462)/11')
+       x = t**2 + 11*t - 58: partner = 5*t**2/11 - 182*t/11 - 91; lattice True, window True, inside True; margins ('(16*t**2 - 61*t - 341)/11', '(6*t**2 + 61*t + 330)/11')
+  eventual K over classes: [110];  symbolic threshold t* = 114.77;  brute force on all admissible t <= 400: last t with K != eventual K is 104 (85 exceptions: [(12, 50), (13, 56), (14, 58), (15, 60), (16, 62), (17, 66), (18, 68), (19, 68)]...)
+
+--- family B = 1: p(t) = (t, 1), q(t) = t**2 + 1, thin strip = X ---
+  thin strip [-t**2/2, 1 - t**2/2]: 2 integers;  other strip [-t**2/2 + 2*t, t**2/2]
+  M = 1: some class not polynomial -- trying a larger modulus
+  modulus M = 2:
+    t = 0 mod 2: eventual K = 2, lattice+window identities OK = True, all sign conditions settled for t > 3.00
+       x = -t**2/2: partner = t/2; lattice True, window True, inside True; margins ('t*(t - 3)/2', 't*(t - 1)/2')
+       x = 1 - t**2/2: partner = 3*t/2; lattice True, window True, inside True; margins ('t*(t - 1)/2', 't*(t - 3)/2')
+    t = 1 mod 2: skipped (no admissible t (gcd(A,B) > 1 or q even))
+  eventual K over classes: [2];  symbolic threshold t* = 3.00;  brute force on all admissible t <= 400: last t with K != eventual K is None (0 exceptions: [])
+
+--- family B = 2: p(t) = (t, 2), q(t) = t**2 + 4, thin strip = X ---
+  thin strip [-t**2/2 - 3/2, 11/2 - t**2/2]: 8 integers;  other strip [-t**2/2 + 4*t - 3/2, t**2/2 + 3/2]
+  M = 1: some class not polynomial -- trying a larger modulus
+  M = 2: some class not polynomial -- trying a larger modulus
+  M = 2: some class not polynomial -- trying a larger modulus
+  modulus M = 4:
+    t = 0 mod 4: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 1 mod 4: eventual K = 8, lattice+window identities OK = True, all sign conditions settled for t > 16.00
+       x = -t**2/2 - 3/2: partner = -t**2/4 + t/4 - 1; lattice True, window True, inside True; margins ('(t**2 - 15*t + 2)/4', '(3*t**2 - t + 10)/4')
+       x = -t**2/2 - 1/2: partner = t**2/4 + 3*t/4 + 1; lattice True, window True, inside True; margins ('(t - 1)*(3*t - 10)/4', '(t - 2)*(t - 1)/4')
+       x = 1/2 - t**2/2: partner = -t**2/4 + 5*t/4 - 1; lattice True, window True, inside True; margins ('(t**2 - 11*t + 2)/4', '(3*t**2 - 5*t + 10)/4')
+    t = 2 mod 4: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 3 mod 4: eventual K = 8, lattice+window identities OK = True, all sign conditions settled for t > 14.00
+       x = -t**2/2 - 3/2: partner = t**2/4 + t/4 + 1; lattice True, window True, inside True; margins ('(3*t**2 - 15*t + 10)/4', '(t**2 - t + 2)/4')
+       x = -t**2/2 - 1/2: partner = -t**2/4 + 3*t/4 - 1; lattice True, window True, inside True; margins ('(t**2 - 13*t + 2)/4', '(3*t**2 - 3*t + 10)/4')
+       x = 1/2 - t**2/2: partner = t**2/4 + 5*t/4 + 1; lattice True, window True, inside True; margins ('(t - 2)*(3*t - 5)/4', '(t**2 - 5*t + 2)/4')
+  eventual K over classes: [8];  symbolic threshold t* = 16.00;  brute force on all admissible t <= 400: last t with K != eventual K is 13 (4 exceptions: [(7, 4), (9, 4), (11, 6), (13, 6)])
+
+--- family B = 3: p(t) = (t, 3), q(t) = t**2 + 9, thin strip = X ---
+  thin strip [-t**2/2 - 4, 13 - t**2/2]: 18 integers;  other strip [-t**2/2 + 6*t - 4, t**2/2 + 4]
+  M = 1: some class not polynomial -- trying a larger modulus
+  M = 2: some class not polynomial -- trying a larger modulus
+  M = 3: some class not polynomial -- trying a larger modulus
+  modulus M = 6:
+    t = 0 mod 6: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 1 mod 6: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 2 mod 6: eventual K = 18, lattice+window identities OK = True, all sign conditions settled for t > 37.00
+       x = -t**2/2 - 4: partner = -t**2/3 + t/6 - 3; lattice True, window True, inside True; margins ('(t**2 - 35*t + 6)/6', '(5*t**2 - t + 42)/6')
+       x = -t**2/2 - 3: partner = t/2; lattice True, window True, inside True; margins ('(t**2 - 11*t + 8)/2', '(t**2 - t + 8)/2')
+       x = -t**2/2 - 2: partner = t**2/3 + 5*t/6 + 3; lattice True, window True, inside True; margins ('(t - 2)*(5*t - 21)/6', '(t - 3)*(t - 2)/6')
+    t = 3 mod 6: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 4 mod 6: eventual K = 18, lattice+window identities OK = True, all sign conditions settled for t > 33.00
+       x = -t**2/2 - 4: partner = t**2/3 + t/6 + 3; lattice True, window True, inside True; margins ('(5*t**2 - 35*t + 42)/6', '(t**2 - t + 6)/6')
+       x = -t**2/2 - 3: partner = t/2; lattice True, window True, inside True; margins ('(t**2 - 11*t + 8)/2', '(t**2 - t + 8)/2')
+       x = -t**2/2 - 2: partner = -t**2/3 + 5*t/6 - 3; lattice True, window True, inside True; margins ('(t**2 - 31*t + 6)/6', '(5*t**2 - 5*t + 42)/6')
+    t = 5 mod 6: skipped (no admissible t (gcd(A,B) > 1 or q even))
+  eventual K over classes: [18];  symbolic threshold t* = 37.00;  brute force on all admissible t <= 400: last t with K != eventual K is 32 (9 exceptions: [(8, 6), (10, 8), (14, 10), (16, 12), (20, 12), (22, 14), (26, 14), (28, 16)]...)
+
+--- family B = 4: p(t) = (t, 4), q(t) = t**2 + 16, thin strip = X ---
+  thin strip [-t**2/2 - 15/2, 47/2 - t**2/2]: 32 integers;  other strip [-t**2/2 + 8*t - 15/2, t**2/2 + 15/2]
+  M = 1: some class not polynomial -- trying a larger modulus
+  M = 2: some class not polynomial -- trying a larger modulus
+  M = 4: some class not polynomial -- trying a larger modulus
+  modulus M = 8:
+    t = 0 mod 8: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 1 mod 8: eventual K = 32, lattice+window identities OK = True, all sign conditions settled for t > 64.00
+       x = -t**2/2 - 15/2: partner = -t**2/8 + t/8 - 2; lattice True, window True, inside True; margins ('(3*t**2 - 63*t + 44)/8', '(5*t**2 - t + 76)/8')
+       x = -t**2/2 - 13/2: partner = -3*t**2/8 + 3*t/8 - 6; lattice True, window True, inside True; margins ('(t**2 - 61*t + 12)/8', '(7*t**2 - 3*t + 108)/8')
+       x = -t**2/2 - 11/2: partner = 3*t**2/8 + 5*t/8 + 6; lattice True, window True, inside True; margins ('(7*t**2 - 59*t + 108)/8', '(t**2 - 5*t + 12)/8')
+    t = 2 mod 8: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 3 mod 8: eventual K = 32, lattice+window identities OK = True, all sign conditions settled for t > 66.00
+       x = -t**2/2 - 15/2: partner = -3*t**2/8 + t/8 - 6; lattice True, window True, inside True; margins ('(t**2 - 63*t + 12)/8', '(7*t**2 - t + 108)/8')
+       x = -t**2/2 - 13/2: partner = -t**2/8 + 3*t/8 - 2; lattice True, window True, inside True; margins ('(3*t**2 - 61*t + 44)/8', '(5*t**2 - 3*t + 76)/8')
+       x = -t**2/2 - 11/2: partner = t**2/8 + 5*t/8 + 2; lattice True, window True, inside True; margins ('(5*t**2 - 59*t + 76)/8', '(3*t**2 - 5*t + 44)/8')
+    t = 4 mod 8: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 5 mod 8: eventual K = 32, lattice+window identities OK = True, all sign conditions settled for t > 60.00
+       x = -t**2/2 - 15/2: partner = 3*t**2/8 + t/8 + 6; lattice True, window True, inside True; margins ('(7*t**2 - 63*t + 108)/8', '(t**2 - t + 12)/8')
+       x = -t**2/2 - 13/2: partner = t**2/8 + 3*t/8 + 2; lattice True, window True, inside True; margins ('(5*t**2 - 61*t + 76)/8', '(3*t**2 - 3*t + 44)/8')
+       x = -t**2/2 - 11/2: partner = -t**2/8 + 5*t/8 - 2; lattice True, window True, inside True; margins ('(3*t**2 - 59*t + 44)/8', '(5*t**2 - 5*t + 76)/8')
+    t = 6 mod 8: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 7 mod 8: eventual K = 32, lattice+window identities OK = True, all sign conditions settled for t > 62.00
+       x = -t**2/2 - 15/2: partner = t**2/8 + t/8 + 2; lattice True, window True, inside True; margins ('(5*t**2 - 63*t + 76)/8', '(3*t**2 - t + 44)/8')
+       x = -t**2/2 - 13/2: partner = 3*t**2/8 + 3*t/8 + 6; lattice True, window True, inside True; margins ('(7*t**2 - 61*t + 108)/8', '(t**2 - 3*t + 12)/8')
+       x = -t**2/2 - 11/2: partner = -3*t**2/8 + 5*t/8 - 6; lattice True, window True, inside True; margins ('(t**2 - 59*t + 12)/8', '(7*t**2 - 5*t + 108)/8')
+  eventual K over classes: [32];  symbolic threshold t* = 66.00;  brute force on all admissible t <= 400: last t with K != eventual K is 59 (25 exceptions: [(11, 12), (13, 14), (15, 16), (17, 16), (19, 18), (21, 22), (23, 22), (25, 22)]...)
+
+--- family B = 5: p(t) = (t, 5), q(t) = t**2 + 25, thin strip = X ---
+  thin strip [-t**2/2 - 12, 37 - t**2/2]: 50 integers;  other strip [-t**2/2 + 10*t - 12, t**2/2 + 12]
+  M = 1: some class not polynomial -- trying a larger modulus
+  M = 2: some class not polynomial -- trying a larger modulus
+  M = 5: some class not polynomial -- trying a larger modulus
+  modulus M = 10:
+    t = 0 mod 10: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 1 mod 10: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 2 mod 10: eventual K = 50, lattice+window identities OK = True, all sign conditions settled for t > 101.00
+       x = -t**2/2 - 12: partner = t**2/5 + t/10 + 5; lattice True, window True, inside True; margins ('(t - 2)*(7*t - 85)/10', '(3*t**2 - t + 70)/10')
+       x = -t**2/2 - 11: partner = -2*t**2/5 + 3*t/10 - 10; lattice True, window True, inside True; margins ('(t**2 - 97*t + 20)/10', '(9*t**2 - 3*t + 220)/10')
+       x = -t**2/2 - 10: partner = t/2; lattice True, window True, inside True; margins ('(t**2 - 19*t + 24)/2', '(t**2 - t + 24)/2')
+    t = 3 mod 10: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 4 mod 10: eventual K = 50, lattice+window identities OK = True, all sign conditions settled for t > 103.00
+       x = -t**2/2 - 12: partner = -2*t**2/5 + t/10 - 10; lattice True, window True, inside True; margins ('(t**2 - 99*t + 20)/10', '(9*t**2 - t + 220)/10')
+       x = -t**2/2 - 11: partner = -t**2/5 + 3*t/10 - 5; lattice True, window True, inside True; margins ('(3*t**2 - 97*t + 70)/10', '(7*t**2 - 3*t + 170)/10')
+       x = -t**2/2 - 10: partner = t/2; lattice True, window True, inside True; margins ('(t**2 - 19*t + 24)/2', '(t**2 - t + 24)/2')
+    t = 5 mod 10: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 6 mod 10: eventual K = 50, lattice+window identities OK = True, all sign conditions settled for t > 95.00
+       x = -t**2/2 - 12: partner = 2*t**2/5 + t/10 + 10; lattice True, window True, inside True; margins ('(9*t**2 - 99*t + 220)/10', '(t**2 - t + 20)/10')
+       x = -t**2/2 - 11: partner = t**2/5 + 3*t/10 + 5; lattice True, window True, inside True; margins ('(7*t**2 - 97*t + 170)/10', '(3*t**2 - 3*t + 70)/10')
+       x = -t**2/2 - 10: partner = t/2; lattice True, window True, inside True; margins ('(t**2 - 19*t + 24)/2', '(t**2 - t + 24)/2')
+    t = 7 mod 10: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 8 mod 10: eventual K = 50, lattice+window identities OK = True, all sign conditions settled for t > 97.00
+       x = -t**2/2 - 12: partner = -t**2/5 + t/10 - 5; lattice True, window True, inside True; margins ('(3*t**2 - 99*t + 70)/10', '(7*t**2 - t + 170)/10')
+       x = -t**2/2 - 11: partner = 2*t**2/5 + 3*t/10 + 10; lattice True, window True, inside True; margins ('(9*t**2 - 97*t + 220)/10', '(t**2 - 3*t + 20)/10')
+       x = -t**2/2 - 10: partner = t/2; lattice True, window True, inside True; margins ('(t**2 - 19*t + 24)/2', '(t**2 - t + 24)/2')
+    t = 9 mod 10: skipped (no admissible t (gcd(A,B) > 1 or q even))
+  eventual K over classes: [50];  symbolic threshold t* = 103.00;  brute force on all admissible t <= 400: last t with K != eventual K is 94 (34 exceptions: [(12, 14), (14, 18), (16, 22), (18, 24), (22, 28), (24, 28), (26, 32), (28, 32)]...)
+
+--- family B = 6: p(t) = (t, 6), q(t) = t**2 + 36, thin strip = X ---
+  thin strip [-t**2/2 - 35/2, 107/2 - t**2/2]: 72 integers;  other strip [-t**2/2 + 12*t - 35/2, t**2/2 + 35/2]
+  M = 1: some class not polynomial -- trying a larger modulus
+  M = 2: some class not polynomial -- trying a larger modulus
+  M = 6: some class not polynomial -- trying a larger modulus
+  modulus M = 12:
+    t = 0 mod 12: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 1 mod 12: eventual K = 72, lattice+window identities OK = True, all sign conditions settled for t > 144.00
+       x = -t**2/2 - 35/2: partner = -t**2/12 + t/12 - 3; lattice True, window True, inside True; margins ('(5*t**2 - 143*t + 174)/12', '(7*t**2 - t + 246)/12')
+       x = -t**2/2 - 33/2: partner = -t**2/4 + t/4 - 9; lattice True, window True, inside True; margins ('(t**2 - 47*t + 34)/4', '(3*t**2 - t + 106)/4')
+       x = -t**2/2 - 31/2: partner = -5*t**2/12 + 5*t/12 - 15; lattice True, window True, inside True; margins ('(t**2 - 139*t + 30)/12', '(11*t**2 - 5*t + 390)/12')
+    t = 2 mod 12: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 3 mod 12: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 4 mod 12: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 5 mod 12: eventual K = 72, lattice+window identities OK = True, all sign conditions settled for t > 148.00
+       x = -t**2/2 - 35/2: partner = -5*t**2/12 + t/12 - 15; lattice True, window True, inside True; margins ('(t**2 - 143*t + 30)/12', '(11*t**2 - t + 390)/12')
+       x = -t**2/2 - 33/2: partner = -t**2/4 + t/4 - 9; lattice True, window True, inside True; margins ('(t**2 - 47*t + 34)/4', '(3*t**2 - t + 106)/4')
+       x = -t**2/2 - 31/2: partner = -t**2/12 + 5*t/12 - 3; lattice True, window True, inside True; margins ('(5*t**2 - 139*t + 174)/12', '(7*t**2 - 5*t + 246)/12')
+    t = 6 mod 12: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 7 mod 12: eventual K = 72, lattice+window identities OK = True, all sign conditions settled for t > 138.00
+       x = -t**2/2 - 35/2: partner = 5*t**2/12 + t/12 + 15; lattice True, window True, inside True; margins ('(11*t**2 - 143*t + 390)/12', '(t**2 - t + 30)/12')
+       x = -t**2/2 - 33/2: partner = t**2/4 + t/4 + 9; lattice True, window True, inside True; margins ('(3*t**2 - 47*t + 106)/4', '(t**2 - t + 34)/4')
+       x = -t**2/2 - 31/2: partner = t**2/12 + 5*t/12 + 3; lattice True, window True, inside True; margins ('(7*t**2 - 139*t + 246)/12', '(5*t**2 - 5*t + 174)/12')
+    t = 8 mod 12: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 9 mod 12: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 10 mod 12: skipped (no admissible t (gcd(A,B) > 1 or q even))
+    t = 11 mod 12: eventual K = 72, lattice+window identities OK = True, all sign conditions settled for t > 142.00
+       x = -t**2/2 - 35/2: partner = t**2/12 + t/12 + 3; lattice True, window True, inside True; margins ('(7*t**2 - 143*t + 246)/12', '(5*t**2 - t + 174)/12')
+       x = -t**2/2 - 33/2: partner = t**2/4 + t/4 + 9; lattice True, window True, inside True; margins ('(3*t**2 - 47*t + 106)/4', '(t**2 - t + 34)/4')
+       x = -t**2/2 - 31/2: partner = 5*t**2/12 + 5*t/12 + 15; lattice True, window True, inside True; margins ('(11*t**2 - 139*t + 390)/12', '(t**2 - 5*t + 30)/12')
+  eventual K over classes: [72];  symbolic threshold t* = 148.00;  brute force on all admissible t <= 400: last t with K != eventual K is 137 (41 exceptions: [(17, 26), (19, 32), (23, 38), (25, 38), (29, 42), (31, 46), (35, 48), (37, 48)]...)
+
+=== summary ===
+   A-B = 1: eventual K = [0] (formula s(s-1) = 0: match), modulus 1, symbolic threshold t* = 1.0, last brute-force exception t = None, checked 399 admissible t
+   A-B = 3: eventual K = [6] (formula s(s-1) = 6: match), modulus 3, symbolic threshold t* = 6.8197051490249265, last brute-force exception t = 4, checked 265 admissible t
+   A-B = 5: eventual K = [20] (formula s(s-1) = 20: match), modulus 5, symbolic threshold t* = 21.794189470445904, last brute-force exception t = 17, checked 316 admissible t
+   A-B = 7: eventual K = [42] (formula s(s-1) = 42: match), modulus 7, symbolic threshold t* = 44.78253003743052, last brute-force exception t = 38, checked 337 admissible t
+   A-B = 9: eventual K = [72] (formula s(s-1) = 72: match), modulus 9, symbolic threshold t* = 75.77577294694008, last brute-force exception t = 67, checked 261 admissible t
+  A-B = 11: eventual K = [110] (formula s(s-1) = 110: match), modulus 11, symbolic threshold t* = 114.77135036801488, last brute-force exception t = 104, checked 354 admissible t
+     B = 1: eventual K = [2] (formula 2b^2 = 2: match), modulus 2, symbolic threshold t* = 3.0, last brute-force exception t = None, checked 199 admissible t
+     B = 2: eventual K = [8] (formula 2b^2 = 8: match), modulus 4, symbolic threshold t* = 16.0, last brute-force exception t = 13, checked 197 admissible t
+     B = 3: eventual K = [18] (formula 2b^2 = 18: match), modulus 6, symbolic threshold t* = 37.0, last brute-force exception t = 32, checked 132 admissible t
+     B = 4: eventual K = [32] (formula 2b^2 = 32: match), modulus 8, symbolic threshold t* = 66.0, last brute-force exception t = 59, checked 195 admissible t
+     B = 5: eventual K = [50] (formula 2b^2 = 50: match), modulus 10, symbolic threshold t* = 103.0, last brute-force exception t = 94, checked 156 admissible t
+     B = 6: eventual K = [72] (formula 2b^2 = 72: match), modulus 12, symbolic threshold t* = 148.0, last brute-force exception t = 137, checked 128 admissible t
+
+wrote injectivity_square_proof.{log,json} (71.0s)

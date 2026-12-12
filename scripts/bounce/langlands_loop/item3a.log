@@ -1,0 +1,126 @@
+== model check ==
+  vectorised vs scalar model_count: max |diff| = 0.000e+00 over 210 angles
+== grids ==
+  G=4096 grid vs scripts/bounce/hex_model_grid.npz: max |diff| = 0.000e+00
+  old cache chat = fft/G without the half-cell phase; |chat| identical, max | |chat|-|c_m| | = 1.421e-14
+  c range on grid: [50.74, 4334.84], max at theta6 = 0.00012 ; c_0 = 181.7552 (4096) 181.7560 (65536)
+  max |Im c_m|: 2.72e-14 (4096), 2.44e-14 (65536); |c_{2048}| = 0.00e+00 (Nyquist, should vanish for an even function on the half-offset grid)
+  trig interpolant (|m|<=2047) at grid points: max |err| = 9.09e-13
+  c_m (4096) vs c_m (65536), m<=2000: max |diff| = 1.344e-03, max rel diff = 2.039e+02
+  grid 4096: total variation = 19082.7, max |slope| = 3.913e+05 (c_max - c_min = 4284.1)
+  grid 65536: total variation = 19095.0, max |slope| = 3.914e+05 (c_max - c_min = 4285.0)
+== |c_m| decay ==
+  |c_m| m=0..12: 181.76 67.09 88.66 75.45 91.11 62.88 93.57 55.27 81.21 61.56 72.10 44.29 83.99
+  dyadic bins (G=4096): [lo,hi] mean median max min
+    [   1,   1]   67.090   67.090   67.090  67.0896
+    [   2,   3]   82.056   82.056   88.661  75.4512
+    [   4,   7]   75.708   76.994   93.572  55.2717
+    [   8,  15]   61.653   59.911   83.989  39.8130
+    [  16,  31]   36.608   34.482   61.597  13.8459
+    [  32,  63]   12.147   10.652   35.012   0.5453
+    [  64, 127]    1.655    0.889    9.632   0.0610
+    [ 128, 255]    0.216    0.155    0.969   0.0031
+    [ 256, 511]    0.025    0.018    0.114   0.0011
+    [ 512,1023]    0.006    0.005    0.020   0.0000
+    [1024,2000]    0.002    0.002    0.005   0.0000
+  dyadic bins (G=65536): [lo,hi] mean median max min
+    [    1,    1]  67.0904  67.0904  67.0904 67.09036
+    [    2,    3]  82.0569  82.0569  88.6618 75.45197
+    [    4,    7]  75.7087  76.9949  93.5725 55.27247
+    [    8,   15]  61.6541  59.9113  83.9900 39.81364
+    [   16,   31]  36.6083  34.4824  61.5979 13.84609
+    [   32,   63]  12.1463  10.6514  35.0118  0.54466
+    [   64,  127]   1.6544   0.8883   9.6309  0.06172
+    [  128,  255]   0.2155   0.1545   0.9682  0.00272
+    [  256,  511]   0.0243   0.0171   0.1136  0.00120
+    [  512, 1023]   0.0052   0.0045   0.0195  0.00001
+    [ 1024, 2047]   0.0013   0.0011   0.0039  0.00000
+    [ 2048, 4095]   0.0003   0.0003   0.0010  0.00000
+    [ 4096, 8191]   0.0001   0.0001   0.0002  0.00000
+    [ 8192,16383]   0.0000   0.0000   0.0001  0.00000
+    [16384,32767]   0.0000   0.0000   0.0000  0.00000
+  log-log slope of |c_m|, grid 4096, m in [20,2000]: pointwise -2.190 ; dyadic mean -2.584 ; dyadic median -2.485 ; dyadic max -2.683
+  log-log slope of |c_m|, grid 65536, m in [20,2000]: pointwise -2.412 ; dyadic mean -2.685 ; dyadic median -2.625 ; dyadic max -2.732
+  log-log slope of |c_m|, grid 65536, m in [200,2000]: pointwise -2.160 ; dyadic mean -2.118 ; dyadic median -1.948 ; dyadic max -2.450
+  log-log slope of |c_m|, grid 65536, m in [2000,32767]: pointwise -2.363 ; dyadic mean -2.161 ; dyadic median -2.255 ; dyadic max -2.040
+  log-log slope of |c_m|, grid 65536, m in [8000,32767]: pointwise -2.730 ; dyadic mean -2.441 ; dyadic median -2.712 ; dyadic max -2.147
+== spike structure ==
+  top 25 |c_m| for m in [100,2000]:
+    m=  120 |c_m|=   2.647  {2: 3, 3: 1, 5: 1}
+    m=  105 |c_m|=   2.104  {3: 1, 5: 1, 7: 1}
+    m=  108 |c_m|=   2.013  {2: 2, 3: 3}
+    m=  100 |c_m|=   1.699  {2: 2, 5: 2}
+    m=  112 |c_m|=   1.596  {2: 4, 7: 1}
+    m=  126 |c_m|=   1.168  {2: 1, 3: 2, 7: 1}
+    m=  106 |c_m|=   1.140  {2: 1, 53: 1}
+    m=  118 |c_m|=   1.102  {2: 1, 59: 1}
+    m=  122 |c_m|=   1.074  {2: 1, 61: 1}
+    m=  134 |c_m|=   0.969  {2: 1, 67: 1}
+    m=  104 |c_m|=   0.948  {2: 3, 13: 1}
+    m=  144 |c_m|=   0.947  {2: 4, 3: 2}
+    m=  110 |c_m|=   0.917  {2: 1, 5: 1, 11: 1}
+    m=  142 |c_m|=   0.883  {2: 1, 71: 1}
+    m=  146 |c_m|=   0.836  {2: 1, 73: 1}
+    m=  140 |c_m|=   0.813  {2: 2, 5: 1, 7: 1}
+    m=  148 |c_m|=   0.755  {2: 2, 37: 1}
+    m=  124 |c_m|=   0.722  {2: 2, 31: 1}
+    m=  158 |c_m|=   0.684  {2: 1, 79: 1}
+    m=  117 |c_m|=   0.676  {3: 2, 13: 1}
+    m=  135 |c_m|=   0.643  {3: 3, 5: 1}
+    m=  164 |c_m|=   0.633  {2: 2, 41: 1}
+    m=  116 |c_m|=   0.620  {2: 2, 29: 1}
+    m=  138 |c_m|=   0.620  {2: 1, 3: 1, 23: 1}
+    m=  166 |c_m|=   0.578  {2: 1, 83: 1}
+  corr(log |c_m|, log d(m)) over m in [100,2000] = -0.072
+  mean |c_m| (q= 2 | m) / mean |c_m| (q not | m), m in [100,2000]: 1.808
+  mean |c_m| (q= 3 | m) / mean |c_m| (q not | m), m in [100,2000]: 1.258
+  mean |c_m| (q= 4 | m) / mean |c_m| (q not | m), m in [100,2000]: 1.645
+  mean |c_m| (q= 5 | m) / mean |c_m| (q not | m), m in [100,2000]: 1.277
+  mean |c_m| (q= 6 | m) / mean |c_m| (q not | m), m in [100,2000]: 1.536
+  mean |c_m| (q=12 | m) / mean |c_m| (q not | m), m in [100,2000]: 1.874
+  mean |c_m|: gcd(m,6)=1 -> 0.020 ; 6|m -> 0.046
+  mean |c_m| over m in [100,2000]: prime m 0.0248 (n=278) ; m=2p 0.0614 (n=153) ; 7-smooth m 0.1336 (n=142) ; all 0.0327
+  model with E= 100 vs E=3000 on the 4096 grid: max |diff| = 5.080e+00 (rms 4.291e+00)
+  model with E= 300 vs E=3000 on the 4096 grid: max |diff| = 1.245e+00 (rms 1.120e+00)
+  model with E=1000 vs E=3000 on the 4096 grid: max |diff| = 1.679e-01 (rms 1.539e-01)
+  4096-grid c_m aliasing: first m with rel err > 10% vs 65536 grid: 145 ; fraction of m<=2000 with rel err > 10%: 0.649 ; rel err <= 1% for all m <= 66
+== partial sums of |c_m| ==
+  S(   10) = sum_{1<=m<=M}|c_m| =    748.90 (4096)     748.90 (65536)
+  S(   50) = sum_{1<=m<=M}|c_m| =   1918.80 (4096)    1918.82 (65536)
+  S(  200) = sum_{1<=m<=M}|c_m| =   2129.11 (4096)    2129.09 (65536)
+  S( 1000) = sum_{1<=m<=M}|c_m| =   2144.42 (4096)    2144.02 (65536)
+  S( 2000) = sum_{1<=m<=M}|c_m| =   2146.43 (4096)    2145.33 (65536)
+  S( 4000) =   2146.00 (65536)
+  S( 8000) =   2146.33 (65536)
+  S(16000) =   2146.49 (65536)
+  S(32767) =   2146.55 (65536)
+  dyadic increments S(2M)-S(M) (65536):
+    M    16 ->    32 :  555.897
+    M    32 ->    64 :  364.785
+    M    64 ->   128 :   99.688
+    M   128 ->   256 :   27.578
+    M   256 ->   512 :    6.200
+    M   512 ->  1024 :    2.658
+    M  1024 ->  2048 :    1.322
+    M  2048 ->  4096 :    0.649
+    M  4096 ->  8192 :    0.322
+    M  8192 -> 16384 :    0.154
+  fit S(M) = a + b log M on [200,32767]: a=2138.64 b=0.805 (b>0 constant increments per e-fold would mean 1/m decay)
+== pointwise error at the 141,448 cached prime angles ==
+  cached T vs recomputed from (A,B): max |diff| = 6.66e-16 ; norm check max |A^2-AB+B^2-P| = 0 ; 141448 primes, max 3999949
+  min theta6 = 0.00083 at p = 3978031 ; min theta6*sqrt(p) = 0.9549
+  model_count at prime angles: 20.7 s
+  c(theta6(p)) over primes: mean 179.761 (c_0 = 181.755), max 4321.6 at p=3984769, min 50.73
+  S_  10 c(theta6(p)) - c(theta6(p)): rms  305.770  max 2642.341 (p=3984769)  mean +1.6198
+  S_  50 c(theta6(p)) - c(theta6(p)): rms   49.460  max  310.098 (p=3984769)  mean +0.2889
+  S_ 200 c(theta6(p)) - c(theta6(p)): rms    1.609  max   20.435 (p=60763)  mean +0.0038
+  S_1000 c(theta6(p)) - c(theta6(p)): rms    0.082  max    3.216 (p=505537)  mean -0.0008
+  S_2047 c(theta6(p)) - c(theta6(p)): rms    0.056  max    1.924 (p=962779)  mean -0.0009
+  linear interpolation on the 4096 grid (hecke_bias.py's c_of): rms 0.070 max 0.909 mean -0.0004
+  on the 65536 grid (8192 sample points): sup |S_   50 c - c| =  316.362 (at theta6=0.0000), rms 49.858
+  on the 65536 grid (8192 sample points): sup |S_  200 c - c| =   20.473 (at theta6=0.9933), rms 1.604
+  on the 65536 grid (8192 sample points): sup |S_ 1000 c - c| =    3.906 (at theta6=0.9933), rms 0.082
+  on the 65536 grid (8192 sample points): sup |S_ 2000 c - c| =    1.850 (at theta6=0.9933), rms 0.035
+  on the 65536 grid (8192 sample points): sup |S_ 8000 c - c| =    0.293 (at theta6=0.9933), rms 0.004
+  on the 65536 grid (8192 sample points): sup |S_32767 c - c| =    0.000 (at theta6=0.9950), rms 0.000
+wrote item3a_results.json

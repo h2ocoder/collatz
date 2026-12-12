@@ -1,0 +1,155 @@
+Z[w] (hex) resonance cycle polygons -- R = 60, maxlen = 60000; point group D6 (6 units x conjugation)
+
+-- p7 = 3+1w, N = 7, angle -38.2 deg/step (theta' = -0.1061), kappa = 0.350; tie residues 0/49, equivariance violations 0/18600;
+   pure digitised rotation: round(rhobar round(rho z)) = z for 14640/14640 window points, 0 image collisions (0 = injective on the window);
+   37 cycles, div 0.0%, conj-closed vertex sets 37/37
+       e   eq    h     w  {e/|w|} shape               n   r(med) rms/r med ks_e/r md  n_refl  n_isog
+       6    1   -w    -1    {6/1} convex              1      1.0     0.000     0.857       1       1
+       9    3   w2    -1    {9/1} convex              6      5.4     0.036     0.193       6       0
+      12    2   -w    -1   {12/1} convex              1      1.9     0.072     0.650       1       0
+      28   14   -1    -3   {28/3} crossed             3     19.2     0.023     0.097       3       0
+      48    8  -w2    -5   {48/5} crossed             2      7.5     0.042     0.330       2       0
+      66   11   -w    -7   {66/7} crossed            20     63.2     0.006     0.047      10       0
+      66   22   w2    -7   {66/7} crossed             2     74.9     0.008     0.038       2       0
+     132   44    w   -14 {132/14} crossed             2     68.1     0.016     0.059       2       0
+   symmetry classes by ord(h): ord 2: extra symmetry = 3; ord 3: extra symmetry = 10; ord 6: extra symmetry = 13; ord 6: h-symmetric only = 10; ord 6: regular = 1
+   checks: w_geo == w_fit == round(e theta'): True; selection rule w = m (mod ord h): 37/37; C6-stab == <h>: 37/37; centre = 0 for h != 1: 37/37
+
+-- p13 = 4+1w, N = 13, angle -27.8 deg/step (theta' = -0.0772), kappa = 0.377; tie residues 0/169, equivariance violations 0/18600;
+   pure digitised rotation: round(rhobar round(rho z)) = z for 14640/14640 window points, 0 image collisions (0 = injective on the window);
+   121 cycles, div 0.0%, conj-closed vertex sets 119/121
+       e   eq    h     w  {e/|w|} shape               n   r(med) rms/r med ks_e/r md  n_refl  n_isog
+       1    1    1     0    {1/0} point               6      0.0     0.000     0.000       6       6
+      12    2   -w    -1   {12/1} convex             12      6.2     0.019     0.214       8       2
+      13   13    1    -1   {13/1} convex             70     49.0     0.007     0.028      58       0
+      15    5   w2    -1   {15/1} convex              2      4.4     0.051     0.334       2       0
+      26   26    1    -2   {26/2} crossed             6     42.1     0.014     0.046       6       0
+      26   26    1    -2   {26/2} degenerate          6     19.9     0.030     0.096       6       0
+      27    9    w    -2   {27/2} degenerate          2      7.9     0.030     0.248       2       0
+      66   11  -w2    -5   {66/5} crossed             2     15.0     0.026     0.206       2       0
+      90   15   -w    -7   {90/7} crossed             4     24.5     0.017     0.149       4       0
+     168   28   -w   -13 {168/13} crossed             6     56.4     0.009     0.087       6       0
+     168   56   w2   -13 {168/13} crossed             2     56.3     0.018     0.087       2       0
+     246   41   -w   -19 {246/19} crossed             1     91.2     0.011     0.065       1       0
+     324   54   -w   -25 {324/25} crossed             2     92.7     0.012     0.074       2       0
+   symmetry classes by ord(h): ord 1: asymmetric = 12; ord 1: extra symmetry = 70; ord 1: point = 6; ord 3: extra symmetry = 6; ord 6: extra symmetry = 23; ord 6: h-symmetric only = 4
+   checks: w_geo == w_fit == round(e theta'): True; selection rule w = m (mod ord h): 121/121; C6-stab == <h>: 121/121; centre = 0 for h != 1: 33/33
+
+-- p19 = 5+2w, N = 19, angle -46.8 deg/step (theta' = -0.1301), kappa = 0.365; tie residues 0/361, equivariance violations 0/18600;
+   pure digitised rotation: round(rhobar round(rho z)) = z for 14640/14640 window points, 0 image collisions (0 = injective on the window);
+   106 cycles, div 0.0%, conj-closed vertex sets 106/106
+       e   eq    h     w  {e/|w|} shape               n   r(med) rms/r med ks_e/r md  n_refl  n_isog
+       6    1   -w    -1    {6/1} convex              3      1.7     0.000     0.516       3       3
+       8    4   -1    -1    {8/1} convex              9      6.8     0.034     0.152       9       0
+       9    3   w2    -1    {9/1} convex              2      2.8     0.062     0.396       2       0
+      15    5    w    -2   {15/2} crossed             6      6.1     0.046     0.231       6       0
+      23   23    1    -3   {23/3} crossed            30     39.2     0.014     0.045      30       0
+      38   19   -1    -5   {38/5} crossed             3     16.5     0.020     0.136       3       0
+      54    9   -w    -7   {54/7} crossed            20     41.4     0.007     0.065      14       0
+      54   18   w2    -7   {54/7} crossed             6     17.8     0.032     0.151       6       0
+      54   27   -1    -7   {54/7} crossed             6     29.8     0.026     0.104       6       0
+      84   14  -w2   -11  {84/11} crossed             3     24.8     0.020     0.135       3       0
+     108   36    w   -14 {108/14} crossed             2     25.8     0.029     0.147       2       0
+     123   41   w2   -16 {123/16} crossed             8     53.6     0.013     0.075       8       0
+     192   32   -w   -25 {192/25} crossed             5     80.5     0.007     0.063       5       0
+     246   82    w   -32 {246/32} crossed             2     87.2     0.011     0.066       2       0
+     684  114  -w2   -89 {684/89} crossed             1     68.8     0.017     0.139       1       0
+   symmetry classes by ord(h): ord 1: extra symmetry = 30; ord 2: extra symmetry = 18; ord 3: extra symmetry = 26; ord 6: extra symmetry = 23; ord 6: h-symmetric only = 6; ord 6: regular = 3
+   checks: w_geo == w_fit == round(e theta'): True; selection rule w = m (mod ord h): 106/106; C6-stab == <h>: 106/106; centre = 0 for h != 1: 76/76
+
+-- p31 = 6+1w, N = 31, angle -17.9 deg/step (theta' = -0.0497), kappa = 0.371; tie residues 0/961, equivariance violations 0/18600;
+   pure digitised rotation: round(rhobar round(rho z)) = z for 14640/14640 window points, 0 image collisions (0 = injective on the window);
+   216 cycles, div 0.0%, conj-closed vertex sets 215/216
+       e   eq    h     w  {e/|w|} shape               n   r(med) rms/r med ks_e/r md  n_refl  n_isog
+       1    1    1     0    {1/0} point               6      0.0     0.000     0.000       6       6
+      12    2   -w    -1   {12/1} convex              1      1.9     0.072     0.688       1       0
+      18    3   -w    -1   {18/1} convex              4      6.1     0.027     0.264       4       0
+      20   10   -1    -1   {20/1} convex            148     45.3     0.007     0.037      82       0
+      20   20    1    -1   {20/1} convex              6     74.0     0.008     0.022       6       0
+      21    7   w2    -1   {21/1} convex              2      6.3     0.036     0.272       2       0
+      24    4   -w    -1   {24/1} convex              2      4.1     0.053     0.451       2       0
+      40   40    1    -2   {40/2} crossed             6     30.9     0.032     0.076       6       0
+      60   30   -1    -3   {60/3} crossed             3     40.6     0.016     0.071       3       0
+      81   27   w2    -4   {81/4} crossed             8     47.8     0.013     0.076       8       0
+     102   17  -w2    -5  {102/5} crossed             2     15.3     0.024     0.249       2       0
+     138   23   -w    -7  {138/7} crossed             1     21.8     0.014     0.200       1       0
+     141   47   w2    -7  {141/7} crossed            10     70.6     0.011     0.062      10       0
+     201   67   w2   -10 {201/10} crossed             2    103.3     0.006     0.051       2       0
+     222   37  -w2   -11 {222/11} crossed             4     67.1     0.009     0.087       4       0
+     261   87   w2   -13 {261/13} crossed             2     93.9     0.007     0.064       2       0
+     282   94    w   -14 {282/14} crossed             4     82.5     0.015     0.079       4       0
+     342  114    w   -17 {342/17} crossed             2     86.0     0.009     0.080       2       0
+     504   84   -w   -25 {504/25} crossed             3     47.3     0.024     0.176       3       0
+   symmetry classes by ord(h): ord 1: extra symmetry = 12; ord 1: point = 6; ord 2: extra symmetry = 85; ord 2: h-symmetric only = 66; ord 3: extra symmetry = 30; ord 6: extra symmetry = 17
+   checks: w_geo == w_fit == round(e theta'): True; selection rule w = m (mod ord h): 216/216; C6-stab == <h>: 216/216; centre = 0 for h != 1: 198/198
+
+-- p61 = 9+4w, N = 61, angle -52.7 deg/step (theta' = -0.1463), kappa = 0.370; tie residues 0/3721, equivariance violations 0/18600;
+   pure digitised rotation: round(rhobar round(rho z)) = z for 14640/14640 window points, 0 image collisions (0 = injective on the window);
+   246 cycles, div 0.0%, conj-closed vertex sets 246/246
+       e   eq    h     w  {e/|w|} shape               n   r(med) rms/r med ks_e/r md  n_refl  n_isog
+       6    1   -w    -1    {6/1} convex             10      2.8     0.000     0.323       6      10
+       7    7    1    -1    {7/1} convex             18     11.9     0.017     0.082      18       0
+      15    5    w    -2   {15/2} crossed             2      4.6     0.053     0.313       2       0
+      27    9   w2    -4   {27/4} crossed            10     10.6     0.040     0.182      10       0
+      34   17   -1    -5   {34/5} crossed            21     22.8     0.015     0.095      21       0
+      36    6  -w2    -5   {36/5} crossed             1      5.5     0.051     0.405       1       0
+      41   41    1    -6   {41/6} crossed            36     79.6     0.007     0.030      36       0
+      48    8   -w    -7   {48/7} crossed            46     45.7     0.007     0.056      24       0
+      48   16   w2    -7   {48/7} crossed             2     19.3     0.028     0.133       2       0
+      48   48    1    -7   {48/7} crossed            30     33.0     0.031     0.078      30       0
+      75   25    w   -11  {75/11} crossed            16     42.7     0.011     0.075      16       0
+      82   82    1   -12  {82/12} crossed             6     44.6     0.014     0.075       6       0
+      90   15   -w   -13  {90/13} crossed             1     13.0     0.023     0.270       1       0
+     116   58   -1   -17 {116/17} crossed             3     56.5     0.015     0.071       3       0
+     171   57   w2   -25 {171/25} crossed            14     74.9     0.010     0.065      14       0
+     198   33  -w2   -29 {198/29} crossed            10     70.2     0.008     0.074       8       0
+     198   99   -1   -29 {198/29} crossed             3     63.2     0.019     0.082       3       0
+     212  106   -1   -31 {212/31} crossed             3     68.5     0.013     0.079       3       0
+     219   73    w   -32 {219/32} crossed             2     93.3     0.011     0.059       2       0
+     294   49   -w   -43 {294/43} crossed             9     54.6     0.020     0.116       9       0
+     444   74  -w2   -65 {444/65} crossed             1     48.9     0.018     0.160       1       0
+     540   90   -w   -79 {540/79} crossed             2     91.0     0.008     0.095       2       0
+   symmetry classes by ord(h): ord 1: extra symmetry = 90; ord 2: extra symmetry = 30; ord 3: extra symmetry = 46; ord 6: extra symmetry = 46; ord 6: h-symmetric only = 24; ord 6: regular = 10
+   checks: w_geo == w_fit == round(e theta'): True; selection rule w = m (mod ord h): 246/246; C6-stab == <h>: 246/246; centre = 0 for h != 1: 156/156
+
+-- p67 = 9+2w, N = 67, angle -24.4 deg/step (theta' = -0.0679), kappa = 0.373; tie residues 0/4489, equivariance violations 0/18600;
+   pure digitised rotation: round(rhobar round(rho z)) = z for 13328/14640 window points, 1300 image collisions (0 = injective on the window);
+   102 cycles, div 0.0%, conj-closed vertex sets 69/102
+       e   eq    h     w  {e/|w|} shape               n   r(med) rms/r med ks_e/r md  n_refl  n_isog
+       1    1    1     0    {1/0} point               6      0.0     0.000     0.000       6       6
+      12    2   -w    -1   {12/1} convex              2      2.7     0.046     0.525       2       1
+      14    7   -1    -1   {14/1} convex              3      7.8     0.034     0.179       3       0
+      15    5   w2    -1   {15/1} convex             62     22.8     0.010     0.063      38       0
+      18    3   -w    -1   {18/1} convex              1      2.8     0.062     0.572       1       0
+      44   22   -1    -3   {44/3} crossed             6     51.1     0.008     0.055       3       0
+      72   12  -w2    -5   {72/5} crossed             1     13.5     0.031     0.234       0       0
+     102   17   -w    -7  {102/7} crossed             2     23.5     0.019     0.163       1       0
+     147   49   w2   -10 {147/10} crossed             2     41.1     0.013     0.110       2       0
+     162   27  -w2   -11 {162/11} crossed            14     78.3     0.007     0.061       5       0
+     162   54    w   -11 {162/11} crossed             2     89.5     0.008     0.053       0       0
+     192   32   -w   -13 {192/13} crossed             1     83.5     0.006     0.062       0       0
+   symmetry classes by ord(h): ord 1: point = 6; ord 2: extra symmetry = 6; ord 2: h-symmetric only = 3; ord 3: extra symmetry = 40; ord 3: h-symmetric only = 26; ord 6: extra symmetry = 9; ord 6: h-symmetric only = 12
+   checks: w_geo == w_fit == round(e theta'): True; selection rule w = m (mod ord h): 102/102; C6-stab == <h>: 102/102; centre = 0 for h != 1: 96/96
+
+== totals over 6 primes (828 cycles) ==
+   ord(h) = 1: {'extra symmetry': 202, 'asymmetric': 12, 'point': 18}
+   ord(h) = 2: {'extra symmetry': 142, 'h-symmetric only': 69}
+   ord(h) = 3: {'extra symmetry': 158, 'h-symmetric only': 26}
+   ord(h) = 6: {'extra symmetry': 131, 'regular': 14, 'h-symmetric only': 56}
+   (a) e_q = 1 cycles: 32; by (h, e, shape, regular): [(('-w', 6, 'convex', True), 14), (('1', 1, 'point', True), 18)]
+       -> regular hexagons (ord 6), triangles (ord 3), digons, points only, as equivariance forces; no e_q = 1 class can be anything else.
+   isogonal polygons: 35 (e: [(1, 18), (6, 14), (12, 3)]); isogonal AND isotoxal: 32 (e: [(1, 18), (6, 14)])
+     isogonal irregular example q=13 e=12 h=-w shape=convex stab=1,w,w2,-1,-w,-w2,1*,w*,w2*,-1*,-w*,-w2* pts=[[-3, -2], [-3, -1], [-2, 1], [-1, 2], [1, 3], [2, 3], [3, 2], [3, 1], [2, -1], [1, -2], [-1, -3], [-2, -3]]
+     isogonal irregular example q=13 e=12 h=-w shape=convex stab=1,w,w2,-1,-w,-w2,1*,w*,w2*,-1*,-w*,-w2* pts=[[-11, -8], [-11, -3], [-8, 3], [-3, 8], [3, 11], [8, 11], [11, 8], [11, 3], [8, -3], [3, -8], [-3, -11], [-8, -11]]
+     isogonal irregular example q=67 e=12 h=-w shape=convex stab=1,w,w2,-1,-w,-w2,1*,w*,w2*,-1*,-w*,-w2* pts=[[-4, -3], [-4, -1], [-3, 1], [-1, 3], [1, 4], [3, 4], [4, 3], [4, 1], [3, -1], [1, -3], [-1, -4], [-3, -4]]
+   vertex SET a single orbit of its D6-stabiliser ('noble' in the 2D sense asked for): 35 (by (e, h): [((1, '1'), 18), ((6, '-w'), 14), ((12, '-w'), 3)])
+   shapes: [((1, 'point'), 18), ((6, 'convex'), 14), (('>6', 'convex'), 351), (('>6', 'crossed'), 437), (('>6', 'degenerate'), 8)]
+   (e) e = 4 cycles: 0; (h, shape): []; bow-ties: 0
+   crossed (self-intersecting) polygons: 437 of 828; star types: [('{48/7}', 78), ('{41/6}', 36), ('{54/7}', 32), ('{23/3}', 30), ('{66/7}', 22), ('{34/5}', 21), ('{75/11}', 16), ('{162/11}', 16), ('{171/25}', 14), ('{198/29}', 13), ('{141/7}', 10), ('{27/4}', 10)]
+   (c) compounds: #polygons = 6/ord(h) in 828/828; C6-orbits of the compound vertex set = e_q in 828/828 (C6-vertex-transitive iff e_q = 1)
+   fit residual scaling (e >= 7, n = 796): log rms = -2.267 + 0.374 log e (prediction 1/2); rms/(kappa sqrt e) median 0.178 IQR [0.139, 0.239]
+   mode identity max error 9.3e-14; kick rms on cycles / kappa median 1.023; actual rms / flat-kick-spectrum prediction median 0.685 IQR [0.493, 0.876]
+   per prime (q, n, slope of log rms vs log e): [(7, 36, 0.494), (13, 115, 0.349), (19, 103, 0.314), (31, 210, 0.349), (61, 236, 0.339), (67, 96, 0.421)]
+   WITHIN-prime slopes (prime fixed effects): log rms vs log e 0.357; flat-kick prediction 0.561; log(actual/white) vs log e -0.204
+
+wrote C:\repos\collatz\scripts\noble\hex_polygons.log, C:\repos\collatz\scripts\noble\hex_polygons.json, hex_polygons_gallery.png, hex_compounds.png (26.2 s)

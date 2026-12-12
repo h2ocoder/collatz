@@ -1,0 +1,136 @@
+================================================================================================
+verify_module-6d_1: shells of Z^6 vs Hill vertex orbits (independent, exact in Q(phi))
+================================================================================================
+|I_h| from closure of Hill's *532 reflections (exact Q(phi)): 120
+cyclic(0,+-1,+-phi) (the 6 axes and negatives) is I_h-invariant: True
+D(g) signed permutations: 120 distinct; homomorphism D(gh) = D(g)D(h): True (checked 120 x 40)
+chamber normals n1 n2 n3 (unit, exact), pairwise dots [0.0, -0.809017, -0.5] (= cos of pi/2, 4pi/5, 2pi/3: dihedral angles pi/2, pi/5, pi/3)
+Hill Table 10 rows parsed from hill2026_noble.txt: 24: ['rC-1', 'rD-1', 'rD-2', 'rD-3', 'rD-4', 'rD-5', 'rD-6', 'rD-7', 'rD-8', 'rD-F', 'tC-1', 'tD-1', 'tD-2', 'tD-3', 'tD-4', 'tI-1', 'tI-2', 'tI-3', 'tI-4', 'tI-5', 'tI-6', 'tI-7', 'tI-F', 'tO-1']
+x<->y swap S conjugates sigma(I_h) onto Hill's I_h (S sigma(g) S^-1 in I_h for all 120 g): True
+alternative frame map R_z(90deg) also conjugates sigma(I_h) onto I_h: True
+
+|v|^2 = 1: 12 vectors, 1 I_h-orbits, sizes [12]
+  size  12 rep [-1, 0, 0, 0, 0, 0]  r_par 0.7071 r_perp 0.7071 r^2 sum 1.0000 inj True
+      E_par : I(0dof:V(0,1,0)) -> ['I']
+      E_perp: I(0dof:V(0,1,0)) -> ['I']   (alt frame map R_z90: I(0dof:V(0,1,0)) -> ['I'])
+
+|v|^2 = 2: 60 vectors, 2 I_h-orbits, sizes [30, 30]
+  size  30 rep [-1, 0, 0, 0, 0, 1]  r_par 0.7435 r_perp 1.2030 r^2 sum 2.0000 inj True
+      E_par : ID(0dof:V(0,0,1)) -> ['ID']
+      E_perp: ID(0dof:V(0,0,1)) -> ['ID']   (alt frame map R_z90: ID(0dof:V(0,0,1)) -> ['ID'])
+  size  30 rep [-1, -1, 0, 0, 0, 0]  r_par 1.2030 r_perp 0.7435 r^2 sum 2.0000 inj True
+      E_par : ID(0dof:V(0,0,1)) -> ['ID']
+      E_perp: ID(0dof:V(0,0,1)) -> ['ID']   (alt frame map R_z90: ID(0dof:V(0,0,1)) -> ['ID'])
+
+|v|^2 = 3: 160 vectors, 4 I_h-orbits, sizes [20, 20, 60, 60]
+  size  20 rep [-1, 0, 0, 1, 1, 0]  r_par 0.3979 r_perp 1.6857 r^2 sum 3.0000 inj True
+      E_par : D(0dof:V(1,0,0)) -> ['D']
+      E_perp: D(0dof:V(1,0,0)) -> ['D']   (alt frame map R_z90: D(0dof:V(1,0,0)) -> ['D'])
+  size  20 rep [-1, -1, -1, 0, 0, 0]  r_par 1.6857 r_perp 0.3979 r^2 sum 3.0000 inj True
+      E_par : D(0dof:V(1,0,0)) -> ['D']
+      E_perp: D(0dof:V(1,0,0)) -> ['D']   (alt frame map R_z90: D(0dof:V(1,0,0)) -> ['D'])
+  size  60 rep [-1, -1, 0, 1, 0, 0]  r_par 1.0261 r_perp 1.3954 r^2 sum 3.0000 inj True
+      E_par : rD(a=(1+0phi)~1.000000) -> ['rD-5']
+      E_perp: tI(a=(0+1phi)~1.618034) -> ['tI-5']   (alt frame map R_z90: tI(a=(0+1phi)~1.618034) -> ['tI-5'])
+  size  60 rep [-1, -1, 0, 0, -1, 0]  r_par 1.3954 r_perp 1.0261 r^2 sum 3.0000 inj True
+      E_par : tI(a=(0+1phi)~1.618034) -> ['tI-5']
+      E_perp: rD(a=(1+0phi)~1.000000) -> ['rD-5']   (alt frame map R_z90: rD(a=(1+0phi)~1.000000) -> ['rD-5'])
+
+|v|^2 = 4: 252 vectors, 6 I_h-orbits, sizes [12, 30, 30, 60, 60, 60]
+  size  12 rep [-2, 0, 0, 0, 0, 0]  r_par 1.4142 r_perp 1.4142 r^2 sum 4.0000 inj True
+      E_par : I(0dof:V(0,1,0)) -> ['I']
+      E_perp: I(0dof:V(0,1,0)) -> ['I']   (alt frame map R_z90: I(0dof:V(0,1,0)) -> ['I'])
+  size  30 rep [-1, -1, 1, 1, 0, 0]  r_par 0.4595 r_perp 1.9465 r^2 sum 4.0000 inj True
+      E_par : ID(0dof:V(0,0,1)) -> ['ID']
+      E_perp: ID(0dof:V(0,0,1)) -> ['ID']   (alt frame map R_z90: ID(0dof:V(0,0,1)) -> ['ID'])
+  size  30 rep [-1, -1, -1, -1, 0, 0]  r_par 1.9465 r_perp 0.4595 r^2 sum 4.0000 inj True
+      E_par : ID(0dof:V(0,0,1)) -> ['ID']
+      E_perp: ID(0dof:V(0,0,1)) -> ['ID']   (alt frame map R_z90: ID(0dof:V(0,0,1)) -> ['ID'])
+  size  60 rep [-1, -1, 0, 1, 0, -1]  r_par 1.0515 r_perp 1.7013 r^2 sum 4.0000 inj True
+      E_par : rD(a=(2+-1phi)~0.381966) -> NOT in Table 10
+      E_perp: rD(a=(2+-1phi)~0.381966) -> NOT in Table 10   (alt frame map R_z90: rD(a=(2+-1phi)~0.381966) -> NOT in Table 10)
+  size  60 rep [-1, -1, 0, 0, -1, 1]  r_par 1.4142 r_perp 1.4142 r^2 sum 4.0000 inj True
+      E_par : rD(a=(0+1phi)~1.618034) -> NOT in Table 10
+      E_perp: rD(a=(0+1phi)~1.618034) -> NOT in Table 10   (alt frame map R_z90: rD(a=(0+1phi)~1.618034) -> NOT in Table 10)
+  size  60 rep [-1, -1, -1, 0, 0, -1]  r_par 1.7013 r_perp 1.0515 r^2 sum 4.0000 inj True
+      E_par : rD(a=(2+-1phi)~0.381966) -> NOT in Table 10
+      E_perp: rD(a=(2+-1phi)~0.381966) -> NOT in Table 10   (alt frame map R_z90: rD(a=(2+-1phi)~0.381966) -> NOT in Table 10)
+
+|v|^2 = 5: 312 vectors, 6 I_h-orbits, sizes [12, 60, 60, 60, 60, 60]
+  size  12 rep [-1, -1, 0, 1, -1, 1]  r_par 1.5811 r_perp 1.5811 r^2 sum 5.0000 inj True
+      E_par : I(0dof:V(0,1,0)) -> ['I']
+      E_perp: I(0dof:V(0,1,0)) -> ['I']   (alt frame map R_z90: I(0dof:V(0,1,0)) -> ['I'])
+  size  60 rep [-1, -1, 0, 1, 1, -1]  r_par 0.8433 r_perp 2.0710 r^2 sum 5.0000 inj True
+      E_par : tD(a=(1+0phi)~1.000000) -> ['tD-2']
+      E_perp: rD(a=(-1+1phi)~0.618034) -> ['rD-2']   (alt frame map R_z90: rD(a=(-1+1phi)~0.618034) -> ['rD-2'])
+  size  60 rep [-2, 0, 0, 0, 0, 1]  r_par 1.2671 r_perp 1.8424 r^2 sum 5.0000 inj True
+      E_par : rD(a=(1+1phi)~2.618034) -> NOT in Table 10
+      E_perp: tI(a=(1+0phi)~1.000000) -> NOT in Table 10   (alt frame map R_z90: tI(a=(1+0phi)~1.000000) -> NOT in Table 10)
+  size  60 rep [-1, -1, -1, 0, 1, -1]  r_par 1.5811 r_perp 1.5811 r^2 sum 5.0000 inj True
+      E_par : tD(a=(2+-1phi)~0.381966) -> NOT in Table 10
+      E_perp: tD(a=(2+-1phi)~0.381966) -> NOT in Table 10   (alt frame map R_z90: tD(a=(2+-1phi)~0.381966) -> NOT in Table 10)
+  size  60 rep [-2, -1, 0, 0, 0, 0]  r_par 1.8424 r_perp 1.2671 r^2 sum 5.0000 inj True
+      E_par : tI(a=(1+0phi)~1.000000) -> NOT in Table 10
+      E_perp: rD(a=(1+1phi)~2.618034) -> NOT in Table 10   (alt frame map R_z90: rD(a=(1+1phi)~2.618034) -> NOT in Table 10)
+  size  60 rep [-1, -1, -1, -1, -1, 0]  r_par 2.0710 r_perp 0.8433 r^2 sum 5.0000 inj True
+      E_par : rD(a=(-1+1phi)~0.618034) -> ['rD-2']
+      E_perp: tD(a=(1+0phi)~1.000000) -> ['tD-2']   (alt frame map R_z90: tD(a=(1+0phi)~1.000000) -> ['tD-2'])
+
+secondary cross-check: numerical set equality with item1_facetings.build_orbit(type, a_refined)
+  |v|^2=3 rep [-1, -1, 0, 1, 0, 0] par : rD-5  Hausdorff err 2.54e-16, bijection True
+  |v|^2=3 rep [-1, -1, 0, 1, 0, 0] perp: tI-5  Hausdorff err 4.78e-16, bijection True
+  |v|^2=3 rep [-1, -1, 0, 0, -1, 0] par : tI-5  Hausdorff err 3.72e-16, bijection True
+  |v|^2=3 rep [-1, -1, 0, 0, -1, 0] perp: rD-5  Hausdorff err 2.50e-16, bijection True
+  |v|^2=5 rep [-1, -1, 0, 1, 1, -1] par : tD-2  Hausdorff err 2.62e-16, bijection True
+  |v|^2=5 rep [-1, -1, 0, 1, 1, -1] perp: rD-2  Hausdorff err 4.98e-16, bijection True
+  |v|^2=5 rep [-1, -1, -1, -1, -1, 0] par : rD-2  Hausdorff err 3.55e-16, bijection True
+  |v|^2=5 rep [-1, -1, -1, -1, -1, 0] perp: tD-2  Hausdorff err 3.36e-16, bijection True
+
+Galois-swapping signed permutations T of Z^6 (UPAR T UPERP^T orthogonal & UPERP T UPAR^T orthogonal):
+  count: 120
+  T maps orbits (norm, rep) -> (norm, rep):
+    (2, [-1, 0, 0, 0, 0, 1]) -> (2, [-1, -1, 0, 0, 0, 0])
+    (2, [-1, -1, 0, 0, 0, 0]) -> (2, [-1, 0, 0, 0, 0, 1])
+    (3, [-1, 0, 0, 1, 1, 0]) -> (3, [-1, -1, -1, 0, 0, 0])
+    (3, [-1, -1, -1, 0, 0, 0]) -> (3, [-1, 0, 0, 1, 1, 0])
+    (3, [-1, -1, 0, 1, 0, 0]) -> (3, [-1, -1, 0, 0, -1, 0])
+    (3, [-1, -1, 0, 0, -1, 0]) -> (3, [-1, -1, 0, 1, 0, 0])
+    (5, [-1, -1, 0, 1, -1, 1]) -> (5, [-1, -1, 0, 1, -1, 1])
+    (5, [-1, -1, 0, 1, 1, -1]) -> (5, [-1, -1, -1, -1, -1, 0])
+    (5, [-2, 0, 0, 0, 0, 1]) -> (5, [-2, -1, 0, 0, 0, 0])
+    (5, [-1, -1, -1, 0, 1, -1]) -> (5, [-1, -1, -1, 0, 1, -1])
+    (5, [-2, -1, 0, 0, 0, 0]) -> (5, [-2, 0, 0, 0, 0, 1])
+    (5, [-1, -1, -1, -1, -1, 0]) -> (5, [-1, -1, 0, 1, 1, -1])
+
+Hill tI/tD/rD orbits with minimal polynomial of degree <= 2: ['rD-2', 'rD-3', 'rD-5', 'rD-8', 'tD-2', 'tD-4', 'tI-3', 'tI-5', 'tI-6']
+  reached as E_par images within |v|^2 <= 5: ['D', 'I', 'ID', 'rD-2', 'rD-5', 'tD-2', 'tI-5']
+
+Archimedean check (exact, textbook coordinates, cyclic permutations with all sign changes):
+  textbook sizes: {'rhombicosidodecahedron': 60, 'truncated dodecahedron': 60, 'truncated icosahedron': 60, 'rhombicosidodecahedron [x<->y frame]': 60, 'truncated dodecahedron [x<->y frame]': 60, 'truncated icosahedron [x<->y frame]': 60}
+  |v|^2=3 rep [-1, -1, 0, 1, 0, 0] par : Archimedean set? rhombicosidodecahedron [x<->y frame]; nearest neighbours per vertex at min distance: 4
+  |v|^2=3 rep [-1, -1, 0, 1, 0, 0] perp: Archimedean set? no; nearest neighbours per vertex at min distance: 2
+  |v|^2=3 rep [-1, -1, 0, 0, -1, 0] par : Archimedean set? no; nearest neighbours per vertex at min distance: 2
+  |v|^2=3 rep [-1, -1, 0, 0, -1, 0] perp: Archimedean set? rhombicosidodecahedron [x<->y frame]; nearest neighbours per vertex at min distance: 4
+  |v|^2=4 rep [-1, -1, 0, 1, 0, -1] par : Archimedean set? no; nearest neighbours per vertex at min distance: 2
+  |v|^2=4 rep [-1, -1, 0, 1, 0, -1] perp: Archimedean set? no; nearest neighbours per vertex at min distance: 2
+  |v|^2=4 rep [-1, -1, 0, 0, -1, 1] par : Archimedean set? no; nearest neighbours per vertex at min distance: 2
+  |v|^2=4 rep [-1, -1, 0, 0, -1, 1] perp: Archimedean set? no; nearest neighbours per vertex at min distance: 2
+  |v|^2=4 rep [-1, -1, -1, 0, 0, -1] par : Archimedean set? no; nearest neighbours per vertex at min distance: 2
+  |v|^2=4 rep [-1, -1, -1, 0, 0, -1] perp: Archimedean set? no; nearest neighbours per vertex at min distance: 2
+  |v|^2=5 rep [-1, -1, 0, 1, 1, -1] par : Archimedean set? truncated dodecahedron [x<->y frame]; nearest neighbours per vertex at min distance: 3
+  |v|^2=5 rep [-1, -1, 0, 1, 1, -1] perp: Archimedean set? no; nearest neighbours per vertex at min distance: 2
+  |v|^2=5 rep [-2, 0, 0, 0, 0, 1] par : Archimedean set? no; nearest neighbours per vertex at min distance: 2
+  |v|^2=5 rep [-2, 0, 0, 0, 0, 1] perp: Archimedean set? truncated icosahedron; nearest neighbours per vertex at min distance: 3
+  |v|^2=5 rep [-1, -1, -1, 0, 1, -1] par : Archimedean set? no; nearest neighbours per vertex at min distance: 1
+  |v|^2=5 rep [-1, -1, -1, 0, 1, -1] perp: Archimedean set? no; nearest neighbours per vertex at min distance: 1
+  |v|^2=5 rep [-2, -1, 0, 0, 0, 0] par : Archimedean set? truncated icosahedron; nearest neighbours per vertex at min distance: 3
+  |v|^2=5 rep [-2, -1, 0, 0, 0, 0] perp: Archimedean set? no; nearest neighbours per vertex at min distance: 2
+  |v|^2=5 rep [-1, -1, -1, -1, -1, 0] par : Archimedean set? no; nearest neighbours per vertex at min distance: 2
+  |v|^2=5 rep [-1, -1, -1, -1, -1, 0] perp: Archimedean set? truncated dodecahedron [x<->y frame]; nearest neighbours per vertex at min distance: 3
+
+uniform star polyhedra check (exact, Wikipedia coordinates, even = cyclic permutations, all signs, both frames):
+  sizes: {'nonconvex great rhombicosidodecahedron U67': 60, 'great stellated truncated dodecahedron U66': 60, 'nonconvex great rhombicosidodecahedron U67 [x<->y frame]': 60, 'great stellated truncated dodecahedron U66 [x<->y frame]': 60}
+  |v|^2=3 rep [-1, -1, 0, 1, 0, 0] perp: = vertex set of nonconvex great rhombicosidodecahedron U67 [x<->y frame]
+  |v|^2=3 rep [-1, -1, 0, 0, -1, 0] par : = vertex set of nonconvex great rhombicosidodecahedron U67 [x<->y frame]
+  |v|^2=5 rep [-1, -1, 0, 1, 1, -1] perp: = vertex set of great stellated truncated dodecahedron U66
+  |v|^2=5 rep [-1, -1, -1, -1, -1, 0] par : = vertex set of great stellated truncated dodecahedron U66

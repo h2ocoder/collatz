@@ -1,0 +1,41 @@
+  computing first 500 Riemann zeros...
+  computing first 500 Riemann zeros...
+saved C:\repos\collatz\tools\zeta_spectrum\output\level_spacing_L_ifs.png
+
+=== K-S distance to GUE / GOE / Poisson [L_ifs] ===
+   B          energy      n       GUE       GOE   Poisson
+  computing first 500 Riemann zeros...
+ rie          (zero)    499    0.0514    0.1185    0.3369
+   8     log|lambda|     20    0.2125    0.1577    0.1602
+   8     arg(lambda)     25    0.1657    0.1458    0.2470
+  10     log|lambda|     81    0.5102    0.4481    0.2288
+  10     arg(lambda)    131    0.3271    0.2661    0.0772
+  12     log|lambda|    375    0.4753    0.4204    0.2124
+  12     arg(lambda)    729    0.2825    0.2147    0.0395
+  14     log|lambda|   1458    0.5164    0.4543    0.2382
+  14     arg(lambda)   2877    0.2743    0.2132    0.0212
+  computing first 500 Riemann zeros...
+== K-S distance to GUE / GOE / Poisson [P_col] ===
+   B          energy      n       GUE       GOE   Poisson
+  computing first 500 Riemann zeros...
+ rie          (zero)    499    0.0514    0.1185    0.3369
+   8     log|lambda|     21    0.3878    0.3391    0.1679
+   8     arg(lambda)     25    0.2346    0.2022    0.2652
+  10     log|lambda|     83    0.4861    0.4273    0.2195
+  10     arg(lambda)    137    0.3205    0.2524    0.0820
+  12     log|lambda|    386    0.5184    0.4537    0.2339
+  12     arg(lambda)    743    0.2833    0.2152    0.0314
+  computing first 500 Riemann zeros...
+  computing first 500 Riemann zeros...
+saved C:\repos\collatz\tools\zeta_spectrum\output\level_spacing_P_row.png
+
+=== K-S distance to GUE / GOE / Poisson [P_row] ===
+   B          energy      n       GUE       GOE   Poisson
+  computing first 500 Riemann zeros...
+ rie          (zero)    499    0.0514    0.1185    0.3369
+   8     log|lambda|     21    0.3831    0.3452    0.1827
+   8     arg(lambda)     29    0.2384    0.1912    0.1949
+  10     log|lambda|     80    0.4401    0.3798    0.1745
+  10     arg(lambda)    137    0.3304    0.2729    0.0597
+  12     log|lambda|    385    0.5469    0.4803    0.2613
+  12     arg(lambda)    747    0.2680    0.2019    0.0439

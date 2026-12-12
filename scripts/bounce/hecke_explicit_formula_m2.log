@@ -1,0 +1,25 @@
+m=2: 21 zeros, eps=+1, (L'/L)(0,chi)=-0.634488
+  psi_2(X)/sqrt X = 0.7376 ; parts/sqrtX: split -0.2150, split powers -0.0659, inert 1.0113, ramified 0.0071
+  [1e3..4e6] k= 1: corr 0.7670  FVE 0.5883  (incl. mean 0.5880)  rms resid 0.4248
+  [1e3..4e6] k= 2: corr 0.8224  FVE 0.6762  (incl. mean 0.6762)  rms resid 0.3766
+  [1e3..4e6] k= 5: corr 0.8750  FVE 0.7656  (incl. mean 0.7656)  rms resid 0.3205
+  [1e3..4e6] k=10: corr 0.9097  FVE 0.8275  (incl. mean 0.8275)  rms resid 0.2749
+  [1e3..4e6] k=21: corr 0.9348  FVE 0.8738  (incl. mean 0.8738)  rms resid 0.2351
+  [1e3..4e6] var(y) = 0.4381 ; GRH budget: found 0.3801 + tail 0.0544 ; predicted FVE by k: ['1:0.580', '2:0.669', '5:0.767', '10:0.825', '21:0.875']
+  [1e3..4e6] Rayleigh resolution dgamma = 0.758 ; top periodogram peaks (Hann): ['2.77->2.77(-0.00)', '7.15->7.15(-0.00)', '9.82->9.82(-0.00)', '12.58->12.60(-0.02)', '14.86->14.85(+0.01)', '16.41->16.39(+0.02)', '24.87->24.36(+0.51)', '21.95->21.97(-0.02)']
+  [1e3..4e6] top-8 peaks within +-0.379 of a zero: 7/8 (chance coverage of the axis 0.35)
+  [10..4e6] k= 1: corr 0.7640  FVE 0.5837  (incl. mean 0.5836)  rms resid 0.4203
+  [10..4e6] k= 2: corr 0.8242  FVE 0.6792  (incl. mean 0.6792)  rms resid 0.3689
+  [10..4e6] k= 5: corr 0.8825  FVE 0.7789  (incl. mean 0.7789)  rms resid 0.3063
+  [10..4e6] k=10: corr 0.9161  FVE 0.8393  (incl. mean 0.8393)  rms resid 0.2611
+  [10..4e6] k=21: corr 0.9423  FVE 0.8879  (incl. mean 0.8879)  rms resid 0.2181
+  [10..4e6] var(y) = 0.4242 ; GRH budget: found 0.3801 + tail 0.0544 ; predicted FVE by k: ['1:0.580', '2:0.669', '5:0.767', '10:0.825', '21:0.875']
+  [10..4e6] Rayleigh resolution dgamma = 0.487 ; top periodogram peaks (Hann): ['2.77->2.77(-0.00)', '7.15->7.15(-0.00)', '9.83->9.82(+0.01)', '12.60->12.60(-0.00)', '14.84->14.85(-0.01)', '16.39->16.39(+0.00)', '19.24->19.26(-0.02)', '20.20->20.18(+0.02)']
+  [10..4e6] top-8 peaks within +-0.244 of a zero: 8/8 (chance coverage of the axis 0.23)
+  smoothed sigma=0.10: rms(lhs) 2.2003, rms err 3.49e-04, max |err| 8.43e-04 (at x=1031528); x>1e3: rms 3.90e-04 max 8.43e-04 ; corr 1.000000 ; e^{-s^2 g_max^2/2} = 4.6e-04
+  smoothed sigma=0.20: rms(lhs) 1.3477, rms err 3.57e-12, max |err| 8.61e-12 (at x=432786); x>1e3: rms 4.08e-12 max 8.61e-12 ; corr 1.000000 ; e^{-s^2 g_max^2/2} = 4.3e-14
+  README W_1 at x=1e+04 (N=611): sum cos obs -10.3, explicit-formula pred -10.8 (partial-summation check on data -10.3); sqrtN|W| obs 0.426, Re part obs -0.417 pred -0.436, Im part obs 0.085
+  README W_1 at x=1e+05 (N=4784): sum cos obs -23.9, explicit-formula pred -30.4 (partial-summation check on data -23.0); sqrtN|W| obs 0.400, Re part obs -0.345 pred -0.439, Im part obs -0.203
+  README W_1 at x=1e+06 (N=39231): sum cos obs -17.7, explicit-formula pred -34.0 (partial-summation check on data -19.0); sqrtN|W| obs 0.098, Re part obs -0.089 pred -0.172, Im part obs -0.041
+  README W_1 at x=4e+06 (N=141448): sum cos obs -27.4, explicit-formula pred -13.5 (partial-summation check on data -27.4); sqrtN|W| obs 0.087, Re part obs -0.073 pred -0.036, Im part obs 0.048
+saved hecke_explicit_formula_m2.{json,png,_periodogram.png}

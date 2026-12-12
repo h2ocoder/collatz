@@ -1,0 +1,142 @@
+{
+ "two_sided": {
+  "auto_ok": true,
+  "box": 6497,
+  "mismatches": 0,
+  "norm_parity_mismatch": 0
+ },
+ "mod_P_classes": [
+  [
+   "1",
+   "-1",
+   "i",
+   "-i",
+   "j",
+   "-j",
+   "k",
+   "-k"
+  ],
+  [
+   "(+1+i+j+k)/2",
+   "(+1+i-j-k)/2",
+   "(+1-i+j-k)/2",
+   "(+1-i-j+k)/2",
+   "(-1+i+j-k)/2",
+   "(-1+i-j+k)/2",
+   "(-1-i+j+k)/2",
+   "(-1-i-j-k)/2"
+  ],
+  [
+   "(+1+i+j-k)/2",
+   "(+1+i-j+k)/2",
+   "(+1-i+j+k)/2",
+   "(+1-i-j-k)/2",
+   "(-1+i+j+k)/2",
+   "(-1+i-j-k)/2",
+   "(-1-i+j-k)/2",
+   "(-1-i-j+k)/2"
+  ]
+ ],
+ "mod2H_pairs_u_minus_u": true,
+ "table": [
+  {
+   "k": 1,
+   "residues": 4,
+   "coprime": 3,
+   "unit_residues": 3,
+   "sizes": {
+    "8": 3
+   },
+   "units_equal_coprime_as_sets": true,
+   "bijection_units_to_coprime": false
+  },
+  {
+   "k": 2,
+   "residues": 16,
+   "coprime": 12,
+   "unit_residues": 12,
+   "sizes": {
+    "2": 12
+   },
+   "units_equal_coprime_as_sets": true,
+   "bijection_units_to_coprime": false
+  },
+  {
+   "k": 3,
+   "residues": 64,
+   "coprime": 48,
+   "unit_residues": 24,
+   "sizes": {
+    "1": 24
+   },
+   "units_equal_coprime_as_sets": false,
+   "bijection_units_to_coprime": false
+  },
+  {
+   "k": 4,
+   "residues": 256,
+   "coprime": 192,
+   "unit_residues": 24,
+   "sizes": {
+    "1": 24
+   },
+   "units_equal_coprime_as_sets": false,
+   "bijection_units_to_coprime": false
+  },
+  {
+   "k": 5,
+   "residues": 1024,
+   "coprime": 768,
+   "unit_residues": 24,
+   "sizes": {
+    "1": 24
+   },
+   "units_equal_coprime_as_sets": false,
+   "bijection_units_to_coprime": false
+  }
+ ],
+ "kernel": [
+  "1",
+  "-1",
+  "i",
+  "-i",
+  "j",
+  "-j",
+  "k",
+  "-k"
+ ],
+ "n_image_w": 8,
+ "n_image_w2": 8,
+ "F4": {
+  "ww": "w2",
+  "ww2": "1",
+  "one_plus_w": "w2",
+  "one_plus_one": "0",
+  "w_plus_w2": "1",
+  "w_cubed": "1"
+ },
+ "group_k2": {
+  "order": 12,
+  "element_orders": {
+   "1": 1,
+   "2": 3,
+   "3": 8
+  },
+  "centre": 1,
+  "unit_image": 12,
+  "central_involutions_outside": 0
+ },
+ "group_k3": {
+  "order": 48,
+  "element_orders": {
+   "1": 1,
+   "2": 3,
+   "3": 8,
+   "4": 12,
+   "6": 24
+  },
+  "centre": 4,
+  "unit_image": 24,
+  "central_involutions_outside": 2
+ }
+}

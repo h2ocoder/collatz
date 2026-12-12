@@ -1,0 +1,9 @@
+Computing spectra for B = [14]
+
+=== B = 14  (N = 8192 odd residues) ===
+  [      forward Syracuse]  N=  8192  diag   3.4s  |l1|=1.00000  |l2|=0.00000  |l3|=0.00000  rank>1e-10=1  trace=1.0000
+  [         inverse IFS L]  N=  8192  diag  11.6s  |l1|=0.33684  |l2|=0.32178  |l3|=0.32178  rank>1e-10=3225  trace=0.3209
+  [    IFS col-normalized]  N=  8192  diag  11.7s  |l1|=0.75029  |l2|=0.66806  |l3|=0.62057  rank>1e-10=3225  trace=0.9502
+  [    IFS row-normalized]  N=  8192  diag  12.4s  |l1|=0.84084  |l2|=0.74268  |l3|=0.74268  rank>1e-10=3202  trace=0.6922
+  -> saved C:\repos\collatz\tools\zeta_spectrum\output\spectrum_B14.npz
+

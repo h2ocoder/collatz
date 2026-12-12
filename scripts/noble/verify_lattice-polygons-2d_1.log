@@ -1,0 +1,98 @@
+Verification of the lattice-polygons-2d winding claim (independent re-implementation)
+
+0. algebra: with Z_k = (1/e) sum_j z_j omega^{-kj}, the DFT of z_{j+1} is omega^k Z_k, so E_k = (omega^k - rho) Z_k holds for ANY
+   periodic sequence (eps_j := z_{j+1} - rho z_j); its numerical check (1e-13) only checks FFT conventions, not the dynamics.
+   If z_{j+e_q} = h z_j then omega^{k e_q} Z_k = h Z_k, so Z_k = 0 unless h = exp(2 pi i k e_q / e) = exp(2 pi i k / ord h):
+   k = m (mod ord h).  k = 0 is allowed only if m = 0, i.e. h = 1, so the centroid is 0 whenever h != 1.  (proof, 2 lines)
+
+1. Z[i] census, same window as the build (R = 60, split q <= 900): 74 primes
+  [census] Z[i], R = 60, 74 primes (q in [5, 881]); 11065 cycles; divergent starts 0; rounding ties 0; strips per step on cycles {0: 401276}  (4.2 s)
+      cycles                                       11065
+      e==1                                         724
+      w_geo==w_fit                                 11065
+      w_geo==round(e theta')                       11065
+      w_geo==round(e thetaU')                      724
+      w_geo==round(e thetaU') & e>1                0
+      selection rule (all modes, rel 1e-9)         11065
+      h!=1                                         7217
+      centre==0 among h!=1 (abs<1e-9)              7217
+      dominance margin > 1 (diagnostic)            10341
+      winding = w_fit CERTIFIED (dominance)        10341
+      gcd(e, w) > 1 (multiply-covered star)        233
+      dominance margin |Z_k*| / sum_{other k != 0} |Z_k|: min 3.375, median 48.945; cycles with margin <= 1: 0 of 10341
+      ||e theta'|| over e > 1 cycles: max 0.3472; cycles with ||e theta'|| > 0.4: 0, > 0.45: 0 (near-ties of the rounding)
+      failures (w_geo != round(e theta') or selection or centre): 0
+
+2. Z[i] extension: split q in (900, 1400], R = 60
+  [ext-primes] Z[i], R = 60, 35 primes (q in [929, 1381]); 5938 cycles; divergent starts 0; rounding ties 0; strips per step on cycles {0: 225080}  (2.1 s)
+      cycles                                       5938
+      e==1                                         636
+      w_geo==w_fit                                 5938
+      w_geo==round(e theta')                       5938
+      w_geo==round(e thetaU')                      636
+      w_geo==round(e thetaU') & e>1                0
+      selection rule (all modes, rel 1e-9)         5938
+      h!=1                                         4378
+      centre==0 among h!=1 (abs<1e-9)              4378
+      dominance margin > 1 (diagnostic)            5302
+      winding = w_fit CERTIFIED (dominance)        5302
+      gcd(e, w) > 1 (multiply-covered star)        63
+      dominance margin |Z_k*| / sum_{other k != 0} |Z_k|: min 4.286, median 49.415; cycles with margin <= 1: 0 of 5302
+      ||e theta'|| over e > 1 cycles: max 0.3510; cycles with ||e theta'|| > 0.4: 0, > 0.45: 0 (near-ties of the rounding)
+      failures (w_geo != round(e theta') or selection or centre): 0
+
+3. Z[i] extension: larger window R = 140 on q in {5, 13, 17, 29, 41, 241}
+  [ext-window] Z[i], R = 140, 6 primes (q in [5, 241]); 3595 cycles; divergent starts 0; rounding ties 0; strips per step on cycles {0: 68616}  (1.5 s)
+      cycles                                       3595
+      e==1                                         8
+      w_geo==w_fit                                 3595
+      w_geo==round(e theta')                       3595
+      w_geo==round(e thetaU')                      8
+      w_geo==round(e thetaU') & e>1                0
+      selection rule (all modes, rel 1e-9)         3595
+      h!=1                                         3519
+      centre==0 among h!=1 (abs<1e-9)              3519
+      dominance margin > 1 (diagnostic)            3587
+      winding = w_fit CERTIFIED (dominance)        3587
+      gcd(e, w) > 1 (multiply-covered star)        16
+      dominance margin |Z_k*| / sum_{other k != 0} |Z_k|: min 3.375, median 444.869; cycles with margin <= 1: 0 of 3587
+      ||e theta'|| over e > 1 cycles: max 0.2513; cycles with ||e theta'|| > 0.4: 0, > 0.45: 0 (near-ties of the rounding)
+      failures (w_geo != round(e theta') or selection or centre): 0
+
+4. Z[w] census as the build (R = 60, p7 p13 p19 p31 p61 p67); arg-convention primes found: [(7, (3, 1)), (13, (4, 1)), (19, (5, 2)), (31, (6, 1)), (37, (7, 3)), (43, (7, 1)), (61, (9, 4)), (67, (9, 2))]
+  [census] Z[w], R = 60, 6 primes (q in [7, 67]); 828 cycles; divergent starts 0; rounding ties 0; strips per step on cycles {0: 47124}  (1.5 s)
+      cycles                                       828
+      e==1                                         18
+      w_geo==w_fit                                 828
+      w_geo==round(e theta')                       828
+      w_geo==round(e thetaU')                      18
+      w_geo==round(e thetaU') & e>1                0
+      selection rule (all modes, rel 1e-9)         828
+      h!=1                                         596
+      centre==0 among h!=1 (abs<1e-9)              596
+      dominance margin > 1 (diagnostic)            810
+      winding = w_fit CERTIFIED (dominance)        810
+      gcd(e, w) > 1 (multiply-covered star)        37
+      dominance margin |Z_k*| / sum_{other k != 0} |Z_k|: min 7.044, median 34.119; cycles with margin <= 1: 0 of 810
+      ||e theta'|| over e > 1 cycles: max 0.4034; cycles with ||e theta'|| > 0.4: 1, > 0.45: 0 (near-ties of the rounding)
+      failures (w_geo != round(e theta') or selection or centre): 0
+
+5. Z[w] extension: all split q in (67, 500] with arg p in (0, 30 deg), R = 60
+  [ext-primes] Z[w], R = 60, 37 primes (q in [73, 499]); 13793 cycles; divergent starts 0; rounding ties 0; strips per step on cycles {0: 614480}  (12.7 s)
+      cycles                                       13793
+      e==1                                         720
+      w_geo==w_fit                                 13793
+      w_geo==round(e theta')                       13793
+      w_geo==round(e thetaU')                      720
+      w_geo==round(e thetaU') & e>1                0
+      selection rule (all modes, rel 1e-9)         13793
+      h!=1                                         11417
+      centre==0 among h!=1 (abs<1e-9)              11417
+      dominance margin > 1 (diagnostic)            13073
+      winding = w_fit CERTIFIED (dominance)        13073
+      gcd(e, w) > 1 (multiply-covered star)        453
+      dominance margin |Z_k*| / sum_{other k != 0} |Z_k|: min 5.200, median 75.346; cycles with margin <= 1: 0 of 13073
+      ||e theta'|| over e > 1 cycles: max 0.4902; cycles with ||e theta'|| > 0.4: 13, > 0.45: 3 (near-ties of the rounding)
+      failures (w_geo != round(e theta') or selection or centre): 0
+
+wrote C:\repos\collatz\scripts\noble\verify_lattice-polygons-2d_1.log, C:\repos\collatz\scripts\noble\verify_lattice-polygons-2d_1.json (22.1 s)

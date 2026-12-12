@@ -1,0 +1,229 @@
+[   0.0s] Collatz arrays to 1e8
+[ 103.0s] done (pointer depth 6); max tot 949 at 63728127 (expect 949 at 63728127)
+[ 103.1s] sieve + von Mangoldt
+[ 111.6s] probe-style tot_res fit on [1e4,1e7): tot ~ -2.05 + 10.406 ln n  (probe: -2.05 + 10.406)
+[ 113.0s] === REPRODUCE probe: W=1e+04, [1e+04,1e+07) -> 999 windows ===
+  prime deviations: sd(dpi_li) = 13.72 (detr 13.72), sd(dpsi) = 208.5 (detr 208.5);  Montgomery-Soundararajan prediction: sd(dpi) = 13.89, sd(dpsi) = 212.2;  Poisson sd(pi) = 25.77
+  mean dpi_li = -0.323, mean dpsi = -1.48  (trend-free: li-pi grows ~sqrt(x)/ln x)
+  lag-1..5 autocorrelation of detrended series:
+    mean_tot             -0.150 -0.137 -0.024 +0.026 -0.005  <-- autocorrelated
+    mean_st              -0.035 -0.020 +0.001 -0.016 +0.062
+    max_exc_ratio        +0.002 -0.080 -0.028 -0.036 -0.006
+    mean_log_exc         -0.109 -0.157 -0.140 +0.003 +0.029  <-- autocorrelated
+    frac_tot_gt_p95      +0.243 +0.073 +0.196 +0.201 +0.085  <-- autocorrelated
+    mean_tot_res         -0.150 -0.137 -0.024 +0.026 -0.005  <-- autocorrelated
+    frac_totres_gt_p95   +0.205 +0.062 +0.197 +0.168 +0.048  <-- autocorrelated
+    dpi_ln               -0.170 -0.050 +0.027 -0.054 -0.035  <-- autocorrelated
+    dpi_li               -0.172 -0.051 +0.026 -0.055 -0.037  <-- autocorrelated
+    dpsi                 -0.168 -0.055 +0.030 -0.055 -0.034  <-- autocorrelated
+  pairs (detrended Pearson; iid band +-0.062; shift-null preserves autocorrelation):
+    pair                                       r      Fisher 95% CI     rho shift sd shift p
+    mean_tot~dpi_ln                       -0.016 [-0.078,+0.046]  -0.029    0.031   0.627  probe -0.016 OK
+    mean_tot~dpi_li                       -0.016 [-0.078,+0.046]  -0.029    0.032   0.643  probe -0.016 OK
+    mean_tot~dpsi                         -0.015 [-0.077,+0.047]  -0.027    0.032   0.670  probe -0.015 OK
+    mean_st~dpi_ln                        -0.037 [-0.099,+0.025]  -0.034    0.032   0.269  probe -0.037 OK
+    mean_st~dpi_li                        -0.038 [-0.100,+0.024]  -0.035    0.033   0.245  probe -0.038 OK
+    mean_st~dpsi                          -0.041 [-0.103,+0.021]  -0.037    0.033   0.217  probe -0.041 OK
+    max_exc_ratio~dpi_ln                  -0.028 [-0.090,+0.034]  -0.012    0.032   0.382  probe -0.028 OK
+    max_exc_ratio~dpi_li                  -0.027 [-0.089,+0.035]  -0.011    0.032   0.391  probe -0.027 OK
+    max_exc_ratio~dpsi                    -0.027 [-0.089,+0.035]  -0.010    0.031   0.404  probe -0.027 OK
+    mean_log_exc~dpi_ln                   -0.012 [-0.074,+0.050]  -0.008    0.032   0.717  probe -0.012 OK
+    mean_log_exc~dpi_li                   -0.012 [-0.074,+0.050]  -0.008    0.033   0.712  probe -0.012 OK
+    mean_log_exc~dpsi                     -0.013 [-0.075,+0.049]  -0.007    0.033   0.712  probe -0.013 OK
+    frac_tot_gt_p95~dpi_ln                -0.069 [-0.131,-0.007]  -0.062    0.029   0.015 * (shift p<.05)  probe -0.069 OK
+    frac_tot_gt_p95~dpi_li                -0.068 [-0.130,-0.006]  -0.062    0.029   0.018 * (shift p<.05)  probe -0.068 OK
+    frac_tot_gt_p95~dpsi                  -0.070 [-0.131,-0.008]  -0.061    0.029   0.016 * (shift p<.05)  probe -0.070 OK
+    mean_tot_res~dpi_ln                   -0.016 [-0.078,+0.046]  -0.029    0.031   0.625  probe -0.016 OK
+    mean_tot_res~dpi_li                   -0.016 [-0.078,+0.046]  -0.029    0.032   0.628  probe -0.016 OK
+    mean_tot_res~dpsi                     -0.015 [-0.077,+0.047]  -0.027    0.032   0.658  probe -0.015 OK
+    frac_totres_gt_p95~dpi_ln             -0.051 [-0.113,+0.011]  -0.033    0.030   0.091  probe -0.051 OK
+    frac_totres_gt_p95~dpi_li             -0.051 [-0.113,+0.011]  -0.034    0.030   0.080  probe -0.051 OK
+    frac_totres_gt_p95~dpsi               -0.053 [-0.115,+0.009]  -0.033    0.030   0.076  probe -0.053 OK
+  effective # independent tests: Collatz stats 6.49 (Nyholt) / 4.37 (participation); prime stats 1.67 / 1.00; product (Nyholt) 10.8 of 21 nominal
+  tail |dpi| top-10% (100 windows) minus all, mean_tot_res        : -1.2887 (-0.20 sd), shift p = 0.034
+  tail |dpi| top-10% (100 windows) minus all, mean_st             : -0.0009 (-0.02 sd), shift p = 0.854
+  tail |dpi| top-10% (100 windows) minus all, frac_totres_gt_p95  : -0.0001 (-0.00 sd), shift p = 0.966
+  tail |dpi| top-10% (100 windows) minus all, frac_tot_gt_p95     : -0.0027 (-0.11 sd), shift p = 0.202
+  probe-match: 21/21 detrended Pearson values agree to 5e-4; mismatches: []
+[ 115.8s] === REPRODUCE probe: W=1e+05, [1e+05,1e+07) -> 99 windows ===
+  prime deviations: sd(dpi_li) = 32.12 (detr 32.02), sd(dpsi) = 492.8 (detr 491.7);  Montgomery-Soundararajan prediction: sd(dpi) = 30.71, sd(dpsi) = 474.7;  Poisson sd(pi) = 81.34
+  mean dpi_li = -3.047, mean dpsi = -15.27  (trend-free: li-pi grows ~sqrt(x)/ln x)
+  lag-1..5 autocorrelation of detrended series:
+    mean_tot             -0.217 -0.395 -0.012 +0.092 +0.117
+    mean_st              -0.131 -0.018 +0.021 +0.006 +0.048
+    max_exc_ratio        -0.144 -0.044 -0.010 -0.064 -0.004
+    mean_log_exc         -0.433 -0.055 +0.029 -0.056 +0.073  <-- autocorrelated
+    frac_tot_gt_p95      +0.316 -0.047 -0.043 +0.005 -0.036  <-- autocorrelated
+    mean_tot_res         -0.217 -0.395 -0.012 +0.092 +0.117
+    frac_totres_gt_p95   +0.171 -0.075 -0.043 -0.030 -0.064
+    dpi_ln               -0.266 -0.039 -0.078 +0.123 -0.170
+    dpi_li               -0.291 -0.040 -0.084 +0.123 -0.185
+    dpsi                 -0.286 -0.033 -0.088 +0.124 -0.188
+  pairs (detrended Pearson; iid band +-0.197; shift-null preserves autocorrelation):
+    pair                                       r      Fisher 95% CI     rho shift sd shift p
+    mean_tot~dpi_ln                       +0.093 [-0.106,+0.285]  +0.079    0.104   0.398  probe +0.093 OK
+    mean_tot~dpi_li                       +0.096 [-0.104,+0.288]  +0.099    0.105   0.382  probe +0.096 OK
+    mean_tot~dpsi                         +0.097 [-0.102,+0.289]  +0.102    0.104   0.375  probe +0.097 OK
+    mean_st~dpi_ln                        -0.072 [-0.266,+0.127]  -0.035    0.101   0.443  probe -0.072 OK
+    mean_st~dpi_li                        -0.100 [-0.292,+0.100]  -0.057    0.103   0.303  probe -0.100 OK
+    mean_st~dpsi                          -0.101 [-0.293,+0.098]  -0.061    0.101   0.301  probe -0.101 OK
+    max_exc_ratio~dpi_ln                  -0.070 [-0.264,+0.129]  +0.055    0.105   0.499  probe -0.070 OK
+    max_exc_ratio~dpi_li                  -0.067 [-0.261,+0.132]  +0.057    0.107   0.494  probe -0.067 OK
+    max_exc_ratio~dpsi                    -0.072 [-0.266,+0.127]  +0.053    0.108   0.494  probe -0.072 OK
+    mean_log_exc~dpi_ln                   -0.083 [-0.276,+0.116]  -0.094    0.124   0.529  probe -0.083 OK
+    mean_log_exc~dpi_li                   -0.078 [-0.271,+0.122]  -0.094    0.128   0.606  probe -0.078 OK
+    mean_log_exc~dpsi                     -0.077 [-0.271,+0.122]  -0.105    0.129   0.590  probe -0.077 OK
+    frac_tot_gt_p95~dpi_ln                -0.157 [-0.344,+0.041]  -0.124    0.090   0.099  probe -0.157 OK
+    frac_tot_gt_p95~dpi_li                -0.149 [-0.336,+0.050]  -0.112    0.089   0.090  probe -0.149 OK
+    frac_tot_gt_p95~dpsi                  -0.158 [-0.345,+0.040]  -0.122    0.092   0.069  probe -0.158 OK
+    mean_tot_res~dpi_ln                   +0.093 [-0.107,+0.285]  +0.079    0.103   0.412  probe +0.093 OK
+    mean_tot_res~dpi_li                   +0.096 [-0.104,+0.288]  +0.099    0.104   0.380  probe +0.096 OK
+    mean_tot_res~dpsi                     +0.097 [-0.102,+0.289]  +0.102    0.102   0.378  probe +0.097 OK
+    frac_totres_gt_p95~dpi_ln             -0.200 [-0.382,-0.003]  -0.125    0.092   0.046 * (shift p<.05)  probe -0.200 OK
+    frac_totres_gt_p95~dpi_li             -0.206 [-0.387,-0.009]  -0.119    0.091   0.029 * (shift p<.05)  probe -0.206 OK
+    frac_totres_gt_p95~dpsi               -0.217 [-0.397,-0.020]  -0.136    0.093   0.036 * (shift p<.05)  probe -0.217 OK
+  effective # independent tests: Collatz stats 6.45 (Nyholt) / 4.28 (participation); prime stats 1.68 / 1.01; product (Nyholt) 10.8 of 21 nominal
+  tail |dpi| top-10% (10 windows) minus all, mean_tot_res        : -0.1285 (-0.08 sd), shift p = 0.783
+  tail |dpi| top-10% (10 windows) minus all, mean_st             : -0.0058 (-0.48 sd), shift p = 0.043
+  tail |dpi| top-10% (10 windows) minus all, frac_totres_gt_p95  : +0.0013 (+0.13 sd), shift p = 0.642
+  tail |dpi| top-10% (10 windows) minus all, frac_tot_gt_p95     : +0.0012 (+0.11 sd), shift p = 0.760
+  probe-match: 21/21 detrended Pearson values agree to 5e-4; mismatches: []
+[ 125.2s] replication tot_res fit on [1e7,1e8): tot ~ -3.65 + 10.497 ln n
+[ 130.0s] === REPLICATE out-of-sample: W=1e+04, [1e+07,1e+08) -> 9000 windows ===
+  prime deviations: sd(dpi_li) = 15.28 (detr 15.28), sd(dpsi) = 270.6 (detr 270.6);  Montgomery-Soundararajan prediction: sd(dpi) = 15.00, sd(dpsi) = 265.5;  Poisson sd(pi) = 23.80
+  mean dpi_li = -0.046, mean dpsi = -0.03  (trend-free: li-pi grows ~sqrt(x)/ln x)
+  lag-1..5 autocorrelation of detrended series:
+    mean_tot             +0.455 +0.203 +0.079 +0.002 -0.052  <-- autocorrelated
+    mean_st              +0.005 -0.015 +0.001 -0.014 -0.016
+    max_exc_ratio        -0.012 -0.018 +0.008 +0.012 +0.016
+    mean_log_exc         -0.082 -0.019 -0.009 -0.023 -0.013  <-- autocorrelated
+    frac_tot_gt_p95      +0.478 +0.256 +0.168 +0.131 +0.108  <-- autocorrelated
+    mean_tot_res         +0.455 +0.203 +0.079 +0.002 -0.052  <-- autocorrelated
+    frac_totres_gt_p95   +0.456 +0.226 +0.139 +0.103 +0.088  <-- autocorrelated
+    dpi_ln               -0.096 -0.041 -0.028 -0.028 -0.005  <-- autocorrelated
+    dpi_li               -0.096 -0.041 -0.028 -0.028 -0.005  <-- autocorrelated
+    dpsi                 -0.096 -0.041 -0.028 -0.027 -0.005  <-- autocorrelated
+  pairs (detrended Pearson; iid band +-0.021; shift-null preserves autocorrelation):
+    pair                                       r      Fisher 95% CI     rho shift sd shift p
+    mean_tot~dpi_ln                       -0.005 [-0.026,+0.016]  -0.005    0.010   0.639
+    mean_tot~dpi_li                       -0.005 [-0.026,+0.016]  -0.005    0.010   0.604
+    mean_tot~dpsi                         -0.005 [-0.026,+0.016]  -0.005    0.010   0.621
+    mean_st~dpi_ln                        +0.011 [-0.010,+0.032]  +0.012    0.010   0.291
+    mean_st~dpi_li                        +0.011 [-0.010,+0.032]  +0.012    0.010   0.308
+    mean_st~dpsi                          +0.011 [-0.010,+0.031]  +0.012    0.010   0.319
+    max_exc_ratio~dpi_ln                  -0.003 [-0.023,+0.018]  +0.000    0.011   0.820
+    max_exc_ratio~dpi_li                  -0.003 [-0.023,+0.018]  +0.000    0.010   0.809
+    max_exc_ratio~dpsi                    -0.003 [-0.023,+0.018]  -0.000    0.011   0.806
+    mean_log_exc~dpi_ln                   -0.001 [-0.022,+0.019]  +0.005    0.010   0.906
+    mean_log_exc~dpi_li                   -0.001 [-0.022,+0.019]  +0.005    0.011   0.906
+    mean_log_exc~dpsi                     -0.002 [-0.022,+0.019]  +0.005    0.011   0.868
+    frac_tot_gt_p95~dpi_ln                -0.001 [-0.022,+0.020]  +0.002    0.010   0.929
+    frac_tot_gt_p95~dpi_li                -0.001 [-0.022,+0.020]  +0.002    0.010   0.925
+    frac_tot_gt_p95~dpsi                  -0.001 [-0.022,+0.020]  +0.002    0.010   0.914
+    mean_tot_res~dpi_ln                   -0.005 [-0.026,+0.016]  -0.005    0.010   0.607
+    mean_tot_res~dpi_li                   -0.005 [-0.026,+0.016]  -0.005    0.010   0.597
+    mean_tot_res~dpsi                     -0.005 [-0.026,+0.016]  -0.005    0.010   0.607
+    frac_totres_gt_p95~dpi_ln             -0.006 [-0.026,+0.015]  -0.000    0.010   0.607
+    frac_totres_gt_p95~dpi_li             -0.006 [-0.026,+0.015]  -0.000    0.010   0.578
+    frac_totres_gt_p95~dpsi               -0.005 [-0.026,+0.015]  -0.000    0.010   0.588
+  effective # independent tests: Collatz stats 6.47 (Nyholt) / 4.33 (participation); prime stats 1.67 / 1.00; product (Nyholt) 10.8 of 21 nominal
+  tail |dpi| top-10% (900 windows) minus all, mean_tot_res        : -0.6152 (-0.05 sd), shift p = 0.121
+  tail |dpi| top-10% (900 windows) minus all, mean_st             : +0.0023 (+0.05 sd), shift p = 0.087
+  tail |dpi| top-10% (900 windows) minus all, frac_totres_gt_p95  : +0.0006 (+0.02 sd), shift p = 0.563
+  tail |dpi| top-10% (900 windows) minus all, frac_tot_gt_p95     : +0.0005 (+0.02 sd), shift p = 0.629
+[ 136.5s] === REPLICATE out-of-sample: W=1e+05, [1e+07,1e+08) -> 900 windows ===
+  prime deviations: sd(dpi_li) = 39.67 (detr 39.67), sd(dpsi) = 704.2 (detr 704.1);  Montgomery-Soundararajan prediction: sd(dpi) = 38.88, sd(dpsi) = 689.1;  Poisson sd(pi) = 75.25
+  mean dpi_li = -0.461, mean dpsi = -0.33  (trend-free: li-pi grows ~sqrt(x)/ln x)
+  lag-1..5 autocorrelation of detrended series:
+    mean_tot             -0.196 -0.134 -0.018 +0.036 -0.022  <-- autocorrelated
+    mean_st              -0.172 +0.033 -0.141 +0.111 -0.041  <-- autocorrelated
+    max_exc_ratio        -0.096 -0.101 -0.028 -0.044 +0.013
+    mean_log_exc         -0.165 -0.131 -0.121 -0.001 +0.025  <-- autocorrelated
+    frac_tot_gt_p95      +0.258 +0.104 +0.224 +0.226 +0.100  <-- autocorrelated
+    mean_tot_res         -0.196 -0.134 -0.018 +0.036 -0.022  <-- autocorrelated
+    frac_totres_gt_p95   +0.215 +0.074 +0.174 +0.171 +0.072  <-- autocorrelated
+    dpi_ln               -0.171 -0.041 -0.066 -0.026 +0.016  <-- autocorrelated
+    dpi_li               -0.171 -0.041 -0.066 -0.026 +0.016  <-- autocorrelated
+    dpsi                 -0.170 -0.039 -0.068 -0.025 +0.012  <-- autocorrelated
+  pairs (detrended Pearson; iid band +-0.065; shift-null preserves autocorrelation):
+    pair                                       r      Fisher 95% CI     rho shift sd shift p
+    mean_tot~dpi_ln                       -0.048 [-0.113,+0.017]  -0.047    0.034   0.158
+    mean_tot~dpi_li                       -0.048 [-0.113,+0.017]  -0.047    0.034   0.164
+    mean_tot~dpsi                         -0.050 [-0.115,+0.015]  -0.048    0.035   0.148
+    mean_st~dpi_ln                        -0.036 [-0.101,+0.030]  -0.037    0.037   0.309
+    mean_st~dpi_li                        -0.036 [-0.101,+0.030]  -0.037    0.035   0.295
+    mean_st~dpsi                          -0.034 [-0.099,+0.031]  -0.035    0.036   0.308
+    max_exc_ratio~dpi_ln                  -0.056 [-0.120,+0.010]  -0.055    0.035   0.111
+    max_exc_ratio~dpi_li                  -0.056 [-0.120,+0.010]  -0.055    0.035   0.119
+    max_exc_ratio~dpsi                    -0.055 [-0.119,+0.011]  -0.054    0.034   0.117
+    mean_log_exc~dpi_ln                   -0.011 [-0.076,+0.055]  +0.001    0.036   0.740
+    mean_log_exc~dpi_li                   -0.011 [-0.076,+0.055]  +0.001    0.035   0.734
+    mean_log_exc~dpsi                     -0.013 [-0.079,+0.052]  +0.001    0.036   0.706
+    frac_tot_gt_p95~dpi_ln                -0.032 [-0.098,+0.033]  -0.009    0.030   0.283
+    frac_tot_gt_p95~dpi_li                -0.032 [-0.098,+0.033]  -0.009    0.030   0.275
+    frac_tot_gt_p95~dpsi                  -0.033 [-0.099,+0.032]  -0.010    0.030   0.252
+    mean_tot_res~dpi_ln                   -0.048 [-0.113,+0.017]  -0.047    0.034   0.166
+    mean_tot_res~dpi_li                   -0.048 [-0.113,+0.017]  -0.047    0.034   0.158
+    mean_tot_res~dpsi                     -0.050 [-0.115,+0.015]  -0.048    0.034   0.143
+    frac_totres_gt_p95~dpi_ln             -0.021 [-0.086,+0.044]  +0.002    0.031   0.500
+    frac_totres_gt_p95~dpi_li             -0.021 [-0.086,+0.044]  +0.002    0.031   0.496
+    frac_totres_gt_p95~dpsi               -0.022 [-0.087,+0.044]  +0.001    0.031   0.485
+  effective # independent tests: Collatz stats 6.52 (Nyholt) / 4.49 (participation); prime stats 1.67 / 1.00; product (Nyholt) 10.9 of 21 nominal
+  tail |dpi| top-10% (90 windows) minus all, mean_tot_res        : +0.5701 (+0.10 sd), shift p = 0.330
+  tail |dpi| top-10% (90 windows) minus all, mean_st             : +0.0001 (+0.01 sd), shift p = 0.961
+  tail |dpi| top-10% (90 windows) minus all, frac_totres_gt_p95  : +0.0018 (+0.10 sd), shift p = 0.304
+  tail |dpi| top-10% (90 windows) minus all, frac_tot_gt_p95     : +0.0002 (+0.01 sd), shift p = 0.932
+[ 143.3s] === REPLICATE out-of-sample: W=1e+06, [1e+07,1e+08) -> 90 windows ===
+  prime deviations: sd(dpi_li) = 94.81 (detr 94.54), sd(dpsi) = 1696.1 (detr 1690.8);  Montgomery-Soundararajan prediction: sd(dpi) = 87.89, sd(dpsi) = 1564.0;  Poisson sd(pi) = 237.97
+  mean dpi_li = -4.611, mean dpsi = -3.30  (trend-free: li-pi grows ~sqrt(x)/ln x)
+  lag-1..5 autocorrelation of detrended series:
+    mean_tot             -0.303 -0.299 +0.009 +0.036 +0.120
+    mean_st              -0.187 -0.094 +0.127 -0.025 +0.076
+    max_exc_ratio        -0.132 -0.011 -0.010 -0.201 -0.031
+    mean_log_exc         -0.415 +0.026 -0.032 -0.014 -0.077  <-- autocorrelated
+    frac_tot_gt_p95      +0.303 -0.010 -0.105 -0.046 -0.081
+    mean_tot_res         -0.303 -0.299 +0.009 +0.036 +0.120
+    frac_totres_gt_p95   +0.219 -0.040 -0.150 -0.042 -0.095
+    dpi_ln               -0.204 -0.137 -0.040 -0.201 -0.029
+    dpi_li               -0.204 -0.137 -0.040 -0.200 -0.028
+    dpsi                 -0.207 -0.137 -0.038 -0.200 -0.027
+  pairs (detrended Pearson; iid band +-0.207; shift-null preserves autocorrelation):
+    pair                                       r      Fisher 95% CI     rho shift sd shift p
+    mean_tot~dpi_ln                       -0.235 [-0.422,-0.030]  -0.184    0.107   0.043 * (shift p<.05)
+    mean_tot~dpi_li                       -0.235 [-0.422,-0.030]  -0.185    0.104   0.040 * (shift p<.05)
+    mean_tot~dpsi                         -0.241 [-0.427,-0.036]  -0.189    0.103   0.033 * (shift p<.05)
+    mean_st~dpi_ln                        -0.045 [-0.250,+0.163]  -0.065    0.118   0.715
+    mean_st~dpi_li                        -0.045 [-0.250,+0.163]  -0.064    0.119   0.733
+    mean_st~dpsi                          -0.047 [-0.252,+0.161]  -0.063    0.119   0.714
+    max_exc_ratio~dpi_ln                  +0.029 [-0.179,+0.235]  -0.038    0.110   0.770
+    max_exc_ratio~dpi_li                  +0.029 [-0.179,+0.234]  -0.038    0.108   0.756
+    max_exc_ratio~dpsi                    +0.031 [-0.177,+0.237]  -0.029    0.111   0.764
+    mean_log_exc~dpi_ln                   +0.024 [-0.184,+0.230]  +0.110    0.123   0.850
+    mean_log_exc~dpi_li                   +0.024 [-0.184,+0.230]  +0.111    0.124   0.853
+    mean_log_exc~dpsi                     +0.022 [-0.186,+0.228]  +0.111    0.121   0.871
+    frac_tot_gt_p95~dpi_ln                +0.043 [-0.166,+0.248]  -0.013    0.099   0.468
+    frac_tot_gt_p95~dpi_li                +0.043 [-0.166,+0.247]  -0.014    0.101   0.467
+    frac_tot_gt_p95~dpsi                  +0.041 [-0.167,+0.246]  -0.011    0.102   0.552
+    mean_tot_res~dpi_ln                   -0.235 [-0.422,-0.030]  -0.184    0.103   0.037 * (shift p<.05)
+    mean_tot_res~dpi_li                   -0.235 [-0.422,-0.030]  -0.185    0.104   0.038 * (shift p<.05)
+    mean_tot_res~dpsi                     -0.241 [-0.427,-0.036]  -0.189    0.105   0.039 * (shift p<.05)
+    frac_totres_gt_p95~dpi_ln             +0.136 [-0.073,+0.334]  +0.127    0.100   0.203
+    frac_totres_gt_p95~dpi_li             +0.136 [-0.073,+0.334]  +0.126    0.101   0.207
+    frac_totres_gt_p95~dpsi               +0.133 [-0.076,+0.331]  +0.122    0.100   0.200
+  effective # independent tests: Collatz stats 6.44 (Nyholt) / 4.23 (participation); prime stats 1.67 / 1.00; product (Nyholt) 10.7 of 21 nominal
+  tail |dpi| top-10% (9 windows) minus all, mean_tot_res        : -0.0421 (-0.03 sd), shift p = 0.915
+  tail |dpi| top-10% (9 windows) minus all, mean_st             : +0.0000 (+0.01 sd), shift p = 0.989
+  tail |dpi| top-10% (9 windows) minus all, frac_totres_gt_p95  : -0.0012 (-0.14 sd), shift p = 0.719
+  tail |dpi| top-10% (9 windows) minus all, frac_tot_gt_p95     : +0.0025 (+0.25 sd), shift p = 0.428
+[ 144.5s] === the two CI-excluding-0 hits, in-sample vs out-of-sample ===
+  W1e4 frac_tot_gt_p95~dpi_li        in-sample r=-0.068 [-0.130,-0.006] shift p=0.018   ->   out-of-sample r=-0.001 [-0.022,+0.020] shift p=0.925  (n=9000)
+  W1e4 frac_totres_gt_p95~dpi_li     in-sample r=-0.051 [-0.113,+0.011] shift p=0.080   ->   out-of-sample r=-0.006 [-0.026,+0.015] shift p=0.578  (n=9000)
+  W1e5 frac_totres_gt_p95~dpi_li     in-sample r=-0.206 [-0.387,-0.009] shift p=0.029   ->   out-of-sample r=-0.021 [-0.086,+0.044] shift p=0.496  (n=900)
+  W1e5 mean_tot_res~dpi_li           in-sample r=+0.096 [-0.104,+0.288] shift p=0.380   ->   out-of-sample r=-0.048 [-0.113,+0.017] shift p=0.158  (n=900)
+  W1e4 mean_tot_res~dpi_li           in-sample r=-0.016 [-0.078,+0.046] shift p=0.628   ->   out-of-sample r=-0.005 [-0.026,+0.016] shift p=0.597  (n=9000)
+  W1e4 mean_st~dpi_li                in-sample r=-0.038 [-0.100,+0.024] shift p=0.245   ->   out-of-sample r=+0.011 [-0.010,+0.032] shift p=0.308  (n=9000)
+  headline out-of-sample (W=1e4, n=9000): mean_tot_res~dpi_li r=-0.0050, Fisher CI [-0.0257,+0.0156] => |r| >= 0.026 excluded at 95%
+[ 144.5s] figure
+[ 145.5s] saved C:\repos\collatz\scripts\bounce\verify_prime_locality.png
+[ 145.5s] saved verify_prime_locality_results.json
+EXIT 0

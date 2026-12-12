@@ -1,0 +1,141 @@
+{
+ "A_metadata": {
+  "arxiv_header": "arXiv:2607.28711v1 [math.CO] 30 Jul 2026",
+  "n_pages": 34,
+  "pdf_date_line": "August 3, 2026"
+ },
+ "B_phrase_pages": {
+  "Def2.1_head": [
+   2
+  ],
+  "Def2.1_bounded_rank3": [
+   2
+  ],
+  "Def2.1_diamond": [
+   2
+  ],
+  "Def2.1_connected": [
+   2
+  ],
+  "vertex_figure_is_polygon": [
+   2
+  ],
+  "Def2.2_realization": [
+   3
+  ],
+  "Def2.3_finite": [
+   3
+  ],
+  "Def2.3_faithful": [
+   3
+  ],
+  "Def2.3_planar": [
+   3
+  ],
+  "Def2.3_no_coplanar_adjacent": [
+   3
+  ],
+  "nondegenerate_assumed": [
+   3
+  ],
+  "symmetry_def": [
+   3
+  ],
+  "Def2.4_noble": [
+   3
+  ],
+  "Vfaced_excluded": [
+   3
+  ],
+  "wreath_excluded": [
+   3
+  ],
+  "wreath_to_stephanoid": [
+   3
+  ],
+  "compound_def": [
+   3
+  ],
+  "Thm1.2_similarity": [
+   2
+  ],
+  "Sec5.2_similarity": [
+   21
+  ],
+  "selfintersection_intro": [
+   1
+  ],
+  "stephanoid_selfintersecting_faces": [
+   15
+  ],
+  "Sec5.3_head": [
+   21
+  ],
+  "Sec5.3_infinite": [
+   21
+  ],
+  "Sec5.3_nonfaithful": [
+   22
+  ],
+  "Sec5.3_skew": [
+   22
+  ],
+  "Sec5.3_coplanar": [
+   22
+  ],
+  "Sec5.3_abstract": [
+   22
+  ],
+  "Sec5.3_compounds": [
+   22
+  ],
+  "Sec5.3_other_ranks": [
+   22
+  ]
+ },
+ "B_all_found": true,
+ "B_hollow_mentions_in_hill": [
+  23
+ ],
+ "C_ref10": "Branko Gr\u00a8 unbaum. \u201cPolyhedra with hollow faces\u201d. In:POLYTOPES: Abstract, Convex and Computational. Ed. by T. Bisztriczky et al. Vol. 440. Kluwer Academic Publishers, 1993, pp. 43\u2013 70.",
+ "D_gruenbaum": {
+  "epipedal_default": true,
+  "hollow_faced_named": true,
+  "faces_need_not_be_planar_in_general": true,
+  "edge_in_positive_even_number_of_faces": true,
+  "vertex_can_be_revisited": true,
+  "coincidences_allowed": true,
+  "edges_length_0_allowed": true,
+  "noble_defined": true,
+  "wreath_from_crown": true
+ },
+ "E_PC631_diamond": {
+  "[min,edge]": [
+   4
+  ],
+  "[vertex,face]": [
+   4
+  ],
+  "[edge,max]": [
+   4
+  ]
+ },
+ "E_toy_revisit_diamond": {
+  "[min,edge]": [
+   4
+  ],
+  "[vertex,face]": [
+   4,
+   6
+  ],
+  "[edge,max]": [
+   4
+  ]
+ },
+ "verdict_notes": [
+  "Defs 2.1-2.4, symmetry def, nondegeneracy assumption, V-faced and wreath exclusions, 'up to similarity', Sec 5.3 list: all located verbatim on the stated pages.",
+  "Gloss of the diamond condition omits the [vertex, face] case; that case is what excludes faces revisiting vertices (V-faced polyhedra).",
+  "'No skew faces' is not a difference from Gruenbaum 1994 hollow-faced polyhedra, which are epipedal (planar faces) by default; genuine extra strictness in Hill: injective realisation, no vertex revisits, every edge in exactly two faces (Gruenbaum: a positive even number), no coplanar adjacent faces, no two faces with the same vertex set.",
+  "Hill cites [10] as 1993 (Kluwer volume 440); the project cites it as 1994."
+ ]
+}

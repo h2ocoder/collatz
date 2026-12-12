@@ -1,0 +1,281 @@
+{
+ "A_index": {
+  "2": 4,
+  "3": 9,
+  "5": 25,
+  "7": 49
+ },
+ "B_thm3_vs_pred": {
+  "3": {
+   "N(d)": 9,
+   "kionke_mu_bound": 3.441608071319631,
+   "kionke_Nmu_bound": 11.84466611657243,
+   "repo_pred": 11.844666116572432,
+   "equal": true,
+   "rational_mu_covered_by_Thm3": [
+    1,
+    2
+   ]
+  },
+  "7": {
+   "N(d)": 49,
+   "kionke_mu_bound": 7.289609250483686,
+   "kionke_Nmu_bound": 53.13840302473732,
+   "repo_pred": 53.13840302473734,
+   "equal": true,
+   "rational_mu_covered_by_Thm3": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "11": {
+   "N(d)": 121,
+   "kionke_mu_bound": 11.222017911181895,
+   "kionke_Nmu_bound": 125.93368599888727,
+   "repo_pred": 125.93368599888731,
+   "equal": true,
+   "rational_mu_covered_by_Thm3": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ },
+ "C_scalar_power": {
+  "lam=1+i": {
+   "k": 2,
+   "kind": "unit*rational",
+   "value": [
+    -2,
+    0
+   ]
+  },
+  "2+i": {
+   "k": null,
+   "kind": "none up to k=12",
+   "value": null
+  },
+  "3+2i": {
+   "k": null,
+   "kind": "none up to k=12",
+   "value": null
+  },
+  "4+i": {
+   "k": null,
+   "kind": "none up to k=12",
+   "value": null
+  },
+  "5+2i": {
+   "k": null,
+   "kind": "none up to k=12",
+   "value": null
+  }
+ },
+ "D_stopping": {
+  "2+0i": {
+   "N(mu)": 4,
+   "below_repo_threshold": true,
+   "rational_mu": true,
+   "kionke_thm3_applies": true,
+   "n": 1680,
+   "stop_frac": 0.9952380952380953,
+   "diverge_frac": 0.0,
+   "undecided_frac": 0.004761904761904762,
+   "secs": 0.02
+  },
+  "4+0i": {
+   "N(mu)": 16,
+   "below_repo_threshold": false,
+   "rational_mu": true,
+   "kionke_thm3_applies": false,
+   "n": 1680,
+   "stop_frac": 0.49047619047619045,
+   "diverge_frac": 0.4714285714285714,
+   "undecided_frac": 0.0380952380952381,
+   "secs": 0.27
+  },
+  "5+0i": {
+   "N(mu)": 25,
+   "below_repo_threshold": false,
+   "rational_mu": true,
+   "kionke_thm3_applies": false,
+   "n": 1680,
+   "stop_frac": 0.32857142857142857,
+   "diverge_frac": 0.6571428571428571,
+   "undecided_frac": 0.014285714285714285,
+   "secs": 0.13
+  },
+  "3+1i": {
+   "N(mu)": 10,
+   "below_repo_threshold": true,
+   "rational_mu": false,
+   "kionke_thm3_applies": false,
+   "n": 1680,
+   "stop_frac": 0.9952380952380953,
+   "diverge_frac": 0.0,
+   "undecided_frac": 0.004761904761904762,
+   "secs": 0.05
+  },
+  "3+2i": {
+   "N(mu)": 13,
+   "below_repo_threshold": false,
+   "rational_mu": false,
+   "kionke_thm3_applies": false,
+   "n": 1680,
+   "stop_frac": 0.6571428571428571,
+   "diverge_frac": 0.3357142857142857,
+   "undecided_frac": 0.007142857142857143,
+   "secs": 0.24
+  }
+ },
+ "E_arxiv": {
+  "1511.05893": {
+   "geometric approach to divergent points": true,
+   "Monatsh. Math. 182 (2017), 851-863": true,
+   "Kionke": true
+  },
+  "2609.33018": {
+   "Almost-Boundedness": true,
+   "Hydra": true,
+   "Dimension Constraint": true,
+   "Siegel": true,
+   "O'Dwyer": true,
+   "Tao": true
+  },
+  "2601.17030": {
+   "Hydra Map and Numen": true,
+   "global field": true,
+   "Siegel": true
+  },
+  "2111.07882": {
+   "Withdrawn": true,
+   "quotient of a ring of algebraic integers modulo an ideal": true,
+   "Functional Equations": true
+  }
+ },
+ "F_acute": {
+  "3|mu=2+0i": {
+   "coprime_residues": 72,
+   "antisymmetric": 72,
+   "not_antisymmetric": 0,
+   "distinct_nonzero_shifts": 8,
+   "shifts_with_antipode": 8,
+   "acute": false
+  },
+  "3|mu=3+1i": {
+   "coprime_residues": 72,
+   "antisymmetric": 72,
+   "not_antisymmetric": 0,
+   "distinct_nonzero_shifts": 8,
+   "shifts_with_antipode": 8,
+   "acute": false
+  },
+  "3|mu=-6-1i": {
+   "coprime_residues": 72,
+   "antisymmetric": 72,
+   "not_antisymmetric": 0,
+   "distinct_nonzero_shifts": 8,
+   "shifts_with_antipode": 8,
+   "acute": false
+  },
+  "7|mu=2+0i": {
+   "coprime_residues": 2352,
+   "antisymmetric": 2352,
+   "not_antisymmetric": 0,
+   "distinct_nonzero_shifts": 48,
+   "shifts_with_antipode": 48,
+   "acute": false
+  },
+  "7|mu=3+1i": {
+   "coprime_residues": 2352,
+   "antisymmetric": 2352,
+   "not_antisymmetric": 0,
+   "distinct_nonzero_shifts": 48,
+   "shifts_with_antipode": 48,
+   "acute": false
+  },
+  "7|mu=-6-1i": {
+   "coprime_residues": 2352,
+   "antisymmetric": 2352,
+   "not_antisymmetric": 0,
+   "distinct_nonzero_shifts": 48,
+   "shifts_with_antipode": 48,
+   "acute": false
+  },
+  "lam|mu=-6-1i": {
+   "coprime_residues": 2,
+   "antisymmetric": 0,
+   "not_antisymmetric": 2,
+   "distinct_nonzero_shifts": 1,
+   "shifts_with_antipode": 0,
+   "acute": true
+  },
+  "p5|mu=2+0i": {
+   "coprime_residues": 20,
+   "antisymmetric": 20,
+   "not_antisymmetric": 0,
+   "distinct_nonzero_shifts": 4,
+   "shifts_with_antipode": 4,
+   "acute": false
+  },
+  "p5|mu=3+1i": {
+   "coprime_residues": 20,
+   "antisymmetric": 20,
+   "not_antisymmetric": 0,
+   "distinct_nonzero_shifts": 4,
+   "shifts_with_antipode": 4,
+   "acute": false
+  },
+  "p5|mu=-6-1i": {
+   "coprime_residues": 20,
+   "antisymmetric": 20,
+   "not_antisymmetric": 0,
+   "distinct_nonzero_shifts": 4,
+   "shifts_with_antipode": 4,
+   "acute": false
+  },
+  "p13|mu=2+0i": {
+   "coprime_residues": 156,
+   "antisymmetric": 156,
+   "not_antisymmetric": 0,
+   "distinct_nonzero_shifts": 12,
+   "shifts_with_antipode": 12,
+   "acute": false
+  },
+  "p13|mu=3+1i": {
+   "coprime_residues": 156,
+   "antisymmetric": 156,
+   "not_antisymmetric": 0,
+   "distinct_nonzero_shifts": 12,
+   "shifts_with_antipode": 12,
+   "acute": false
+  },
+  "p13|mu=-6-1i": {
+   "coprime_residues": 156,
+   "antisymmetric": 156,
+   "not_antisymmetric": 0,
+   "distinct_nonzero_shifts": 12,
+   "shifts_with_antipode": 12,
+   "acute": false
+  },
+  "lam*3|mu=-6-1i": {
+   "coprime_residues": 144,
+   "antisymmetric": 72,
+   "not_antisymmetric": 72,
+   "distinct_nonzero_shifts": 8,
+   "shifts_with_antipode": 4,
+   "acute": false
+  }
+ }
+}

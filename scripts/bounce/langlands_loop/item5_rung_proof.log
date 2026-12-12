@@ -1,0 +1,180 @@
+
+=== family twin a^2-a+1 (D^2 = 3): p(t) = (t, 1), q(t) = t**2 - t + 1 ===
+  t = 0 mod 3: thin strip k0 = 0, width D^2 = 3, T signs [1, -1, -1]; J_k = ([-t**2 + t - 1, 3*(t - 1), -3*t], [-(t - 2)*(t + 1), t**2 - t + 1, t**2 - t + 1])
+     x_0 = -t**2 + t:  partner X_1 = t**2;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = (t - 2)*(t - 1),   hi - 1 - X = -t
+         strip 2: X - lo - 1 = 2*t - 1,   hi - 1 - X = t**2
+     x_1 = -t**2 + t + 1:  partner X_1 = 3*t**2 - t + 1;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = 3*t**2 - 4*t + 3,   hi - 1 - X = -2*t**2 - 1
+         strip 2: X - lo - 1 = -2*t**2 + 3*t - 3,   hi - 1 - X = 3*t**2 - t + 2
+  --> eventual K on this class = 0
+  t = 1 mod 3: thin strip k0 = 0, width D^2 = 3, T signs [1, -1, -1]; J_k = ([-t**2 + t - 1, 3*(t - 1), -3*t], [-(t - 2)*(t + 1), t**2 - t + 1, t**2 - t + 1])
+     x_0 = -t**2 + t:  partner X_1 = 3*t**2 - 2*t + 2;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = 3*t**2 - 5*t + 4,   hi - 1 - X = -2*t**2 + t - 2
+         strip 2: X - lo - 1 = -2*t**2 + 4*t - 3,   hi - 1 - X = 3*t**2 - 2*t + 2
+     x_1 = -t**2 + t + 1:  partner X_1 = t**2 + t - 1;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = (t - 1)**2,   hi - 1 - X = 1 - 2*t
+         strip 2: X - lo - 1 = t - 1,   hi - 1 - X = t*(t + 1)
+  --> eventual K on this class = 0
+  t = 2 mod 3: no admissible members (3 | q or gcd failure) -- skipped
+
+=== family 3s^2+1 (D^2 = 4): p(t) = (2*t, t - 1), q(t) = 3*t**2 + 1 ===
+  t = 0 mod 6: thin strip k0 = 1, width D^2 = 4, T signs [1, -1, 1]; J_k = ([-3*t**2 - 1, 3*(t - 1)*(t + 1), -3*t**2 - 1], [-2*(3*t - 1), 3*t**2 + 1, 2*(3*t + 1)])
+     x_0 = 3*t**2 - 2:  partner X_0 = -3*t**2/2 - 9*t/2 + 1;  lattice congruences as polynomial identities: True;  inside for large t: True
+         strip 0: X - lo - 1 = (3*t**2 - 9*t + 2)/2,   hi - 1 - X = 3*t*(t - 1)/2
+         strip 2: X - lo - 1 = (3*t**2 + 9*t + 2)/2,   hi - 1 - X = 3*t*(t + 1)/2
+     x_1 = 3*t**2 - 1:  partner X_0 = 3*t**2 - 3*t + 2;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 0: X - lo - 1 = 6*t**2 - 3*t + 2,   hi - 1 - X = -3*t**2 - 3*t - 1
+         strip 2: X - lo - 1 = -3*t**2 + 3*t - 1,   hi - 1 - X = 6*t**2 + 3*t + 2
+     x_2 = 3*t**2:  partner X_0 = -3*t**2/2 - 3*t/2;  lattice congruences as polynomial identities: True;  inside for large t: True
+         strip 0: X - lo - 1 = 3*t*(t - 1)/2,   hi - 1 - X = (3*t**2 - 9*t + 2)/2
+         strip 2: X - lo - 1 = 3*t*(t + 1)/2,   hi - 1 - X = (3*t**2 + 9*t + 2)/2
+  --> eventual K on this class = 2
+  t = 1 mod 6: no admissible members (3 | q or gcd failure) -- skipped
+  t = 2 mod 6: thin strip k0 = 1, width D^2 = 4, T signs [1, -1, 1]; J_k = ([-3*t**2 - 1, 3*(t - 1)*(t + 1), -3*t**2 - 1], [-2*(3*t - 1), 3*t**2 + 1, 2*(3*t + 1)])
+     x_0 = 3*t**2 - 2:  partner X_0 = -3*t**2/2 - 9*t/2 + 1;  lattice congruences as polynomial identities: True;  inside for large t: True
+         strip 0: X - lo - 1 = (3*t**2 - 9*t + 2)/2,   hi - 1 - X = 3*t*(t - 1)/2
+         strip 2: X - lo - 1 = (3*t**2 + 9*t + 2)/2,   hi - 1 - X = 3*t*(t + 1)/2
+     x_1 = 3*t**2 - 1:  partner X_0 = 3*t**2 - 3*t + 2;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 0: X - lo - 1 = 6*t**2 - 3*t + 2,   hi - 1 - X = -3*t**2 - 3*t - 1
+         strip 2: X - lo - 1 = -3*t**2 + 3*t - 1,   hi - 1 - X = 6*t**2 + 3*t + 2
+     x_2 = 3*t**2:  partner X_0 = -3*t**2/2 - 3*t/2;  lattice congruences as polynomial identities: True;  inside for large t: True
+         strip 0: X - lo - 1 = 3*t*(t - 1)/2,   hi - 1 - X = (3*t**2 - 9*t + 2)/2
+         strip 2: X - lo - 1 = 3*t*(t + 1)/2,   hi - 1 - X = (3*t**2 + 9*t + 2)/2
+  --> eventual K on this class = 2
+  t = 3 mod 6: no admissible members (3 | q or gcd failure) -- skipped
+  t = 4 mod 6: thin strip k0 = 1, width D^2 = 4, T signs [1, -1, 1]; J_k = ([-3*t**2 - 1, 3*(t - 1)*(t + 1), -3*t**2 - 1], [-2*(3*t - 1), 3*t**2 + 1, 2*(3*t + 1)])
+     x_0 = 3*t**2 - 2:  partner X_0 = -3*t**2/2 - 9*t/2 + 1;  lattice congruences as polynomial identities: True;  inside for large t: True
+         strip 0: X - lo - 1 = (3*t**2 - 9*t + 2)/2,   hi - 1 - X = 3*t*(t - 1)/2
+         strip 2: X - lo - 1 = (3*t**2 + 9*t + 2)/2,   hi - 1 - X = 3*t*(t + 1)/2
+     x_1 = 3*t**2 - 1:  partner X_0 = 3*t**2 - 3*t + 2;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 0: X - lo - 1 = 6*t**2 - 3*t + 2,   hi - 1 - X = -3*t**2 - 3*t - 1
+         strip 2: X - lo - 1 = -3*t**2 + 3*t - 1,   hi - 1 - X = 6*t**2 + 3*t + 2
+     x_2 = 3*t**2:  partner X_0 = -3*t**2/2 - 3*t/2;  lattice congruences as polynomial identities: True;  inside for large t: True
+         strip 0: X - lo - 1 = 3*t*(t - 1)/2,   hi - 1 - X = (3*t**2 - 9*t + 2)/2
+         strip 2: X - lo - 1 = 3*t*(t + 1)/2,   hi - 1 - X = (3*t**2 + 9*t + 2)/2
+  --> eventual K on this class = 2
+  t = 5 mod 6: no admissible members (3 | q or gcd failure) -- skipped
+
+=== family a^2-2a+4 (D^2 = 12): p(t) = (t, 2), q(t) = t**2 - 2*t + 4 ===
+  t = 0 mod 12: no admissible members (3 | q or gcd failure) -- skipped
+  t = 1 mod 12: no admissible members (3 | q or gcd failure) -- skipped
+  t = 2 mod 12: no admissible members (3 | q or gcd failure) -- skipped
+  t = 3 mod 12: thin strip k0 = 0, width D^2 = 12, T signs [1, -1, -1]; J_k = ([-t**2 + 2*t - 4, 6*(t - 2), -6*t], [-(t - 4)*(t + 2), t**2 - 2*t + 4, t**2 - 2*t + 4])
+     x_0 = -t**2 + 2*t - 3:  partner X_1 = 5*t**2/2 - 9*t/2 + 9;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = (5*t**2 - 21*t + 40)/2,   hi - 1 - X = -(3*t**2 - 5*t + 12)/2
+         strip 2: X - lo - 1 = -(t - 1)*(3*t - 14)/2,   hi - 1 - X = (5*t**2 - 9*t + 18)/2
+     x_1 = -t**2 + 2*t - 2:  partner X_1 = 3*t**2 - 5*t + 10;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = 3*t**2 - 11*t + 21,   hi - 1 - X = -2*t**2 + 3*t - 7
+         strip 2: X - lo - 1 = -(t - 3)*(2*t - 3),   hi - 1 - X = 3*t**2 - 5*t + 11
+     x_2 = -t**2 + 2*t - 1:  partner X_1 = t**2/2 + t/2 - 1;  lattice congruences as polynomial identities: True;  inside for large t: True
+         strip 1: X - lo - 1 = (t**2 - 11*t + 20)/2,   hi - 1 - X = (t**2 - 5*t + 8)/2
+         strip 2: X - lo - 1 = (t**2 + 7*t + 2)/2,   hi - 1 - X = (t**2 + t + 2)/2
+     x_3 = -t**2 + 2*t:  partner X_1 = t**2;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = t**2 - 6*t + 11,   hi - 1 - X = 3 - 2*t
+         strip 2: X - lo - 1 = 4*t - 1,   hi - 1 - X = t**2 + 3
+     x_4 = -t**2 + 2*t + 1:  partner X_1 = 3*t**2/2 - t/2 + 1;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = (3*t**2 - 13*t + 24)/2,   hi - 1 - X = -(t - 1)*(t + 4)/2
+         strip 2: X - lo - 1 = -(t**2 - 9*t + 6)/2,   hi - 1 - X = (3*t**2 - t + 10)/2
+     x_5 = -t**2 + 2*t + 2:  partner X_1 = 2*t**2 - t + 2;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = 2*t**2 - 7*t + 13,   hi - 1 - X = -t**2 - t + 1
+         strip 2: X - lo - 1 = -t**2 + 5*t - 5,   hi - 1 - X = 2*t**2 - t + 7
+     x_6 = -t**2 + 2*t + 3:  partner X_1 = 5*t**2/2 - 3*t/2 + 3;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = (5*t**2 - 15*t + 28)/2,   hi - 1 - X = -t*(3*t + 1)/2
+         strip 2: X - lo - 1 = -(3*t**2 - 11*t + 14)/2,   hi - 1 - X = (5*t**2 - 3*t + 18)/2
+     x_7 = -t**2 + 2*t + 4:  partner X_1 = 3*t**2 - 2*t + 4;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = 3*t**2 - 8*t + 15,   hi - 1 - X = -2*t**2 - 1
+         strip 2: X - lo - 1 = -2*t**2 + 6*t - 9,   hi - 1 - X = 3*t**2 - 2*t + 11
+     x_8 = -t**2 + 2*t + 5:  partner X_1 = t**2/2 + 7*t/2 - 7;  lattice congruences as polynomial identities: True;  inside for large t: True
+         strip 1: X - lo - 1 = (t**2 - 5*t + 8)/2,   hi - 1 - X = (t**2 - 11*t + 20)/2
+         strip 2: X - lo - 1 = (t**2 + t + 2)/2,   hi - 1 - X = (t**2 + 7*t + 2)/2
+     x_9 = -t**2 + 2*t + 6:  partner X_1 = t**2 + 3*t - 6;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = t**2 - 3*t + 5,   hi - 1 - X = 9 - 5*t
+         strip 2: X - lo - 1 = t - 1,   hi - 1 - X = t**2 + 3*t + 3
+     x_10 = -t**2 + 2*t + 7:  partner X_1 = 3*t**2/2 + 5*t/2 - 5;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = (3*t**2 - 7*t + 12)/2,   hi - 1 - X = -(t**2 + 9*t - 16)/2
+         strip 2: X - lo - 1 = -(t**2 - 3*t + 6)/2,   hi - 1 - X = (3*t**2 + 5*t + 10)/2
+  --> eventual K on this class = 2
+  t = 4 mod 12: no admissible members (3 | q or gcd failure) -- skipped
+  t = 5 mod 12: thin-strip index not constant on the samples {0, 1} -- skipped
+  t = 6 mod 12: no admissible members (3 | q or gcd failure) -- skipped
+  t = 7 mod 12: no admissible members (3 | q or gcd failure) -- skipped
+  t = 8 mod 12: no admissible members (3 | q or gcd failure) -- skipped
+  t = 9 mod 12: thin strip k0 = 0, width D^2 = 12, T signs [1, -1, -1]; J_k = ([-t**2 + 2*t - 4, 6*(t - 2), -6*t], [-(t - 4)*(t + 2), t**2 - 2*t + 4, t**2 - 2*t + 4])
+     x_0 = -t**2 + 2*t - 3:  partner X_1 = 5*t**2/2 - 9*t/2 + 9;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = (5*t**2 - 21*t + 40)/2,   hi - 1 - X = -(3*t**2 - 5*t + 12)/2
+         strip 2: X - lo - 1 = -(t - 1)*(3*t - 14)/2,   hi - 1 - X = (5*t**2 - 9*t + 18)/2
+     x_1 = -t**2 + 2*t - 2:  partner X_1 = 3*t**2 - 5*t + 10;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = 3*t**2 - 11*t + 21,   hi - 1 - X = -2*t**2 + 3*t - 7
+         strip 2: X - lo - 1 = -(t - 3)*(2*t - 3),   hi - 1 - X = 3*t**2 - 5*t + 11
+     x_2 = -t**2 + 2*t - 1:  partner X_1 = t**2/2 + t/2 - 1;  lattice congruences as polynomial identities: True;  inside for large t: True
+         strip 1: X - lo - 1 = (t**2 - 11*t + 20)/2,   hi - 1 - X = (t**2 - 5*t + 8)/2
+         strip 2: X - lo - 1 = (t**2 + 7*t + 2)/2,   hi - 1 - X = (t**2 + t + 2)/2
+     x_3 = -t**2 + 2*t:  partner X_1 = t**2;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = t**2 - 6*t + 11,   hi - 1 - X = 3 - 2*t
+         strip 2: X - lo - 1 = 4*t - 1,   hi - 1 - X = t**2 + 3
+     x_4 = -t**2 + 2*t + 1:  partner X_1 = 3*t**2/2 - t/2 + 1;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = (3*t**2 - 13*t + 24)/2,   hi - 1 - X = -(t - 1)*(t + 4)/2
+         strip 2: X - lo - 1 = -(t**2 - 9*t + 6)/2,   hi - 1 - X = (3*t**2 - t + 10)/2
+     x_5 = -t**2 + 2*t + 2:  partner X_1 = 2*t**2 - t + 2;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = 2*t**2 - 7*t + 13,   hi - 1 - X = -t**2 - t + 1
+         strip 2: X - lo - 1 = -t**2 + 5*t - 5,   hi - 1 - X = 2*t**2 - t + 7
+     x_6 = -t**2 + 2*t + 3:  partner X_1 = 5*t**2/2 - 3*t/2 + 3;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = (5*t**2 - 15*t + 28)/2,   hi - 1 - X = -t*(3*t + 1)/2
+         strip 2: X - lo - 1 = -(3*t**2 - 11*t + 14)/2,   hi - 1 - X = (5*t**2 - 3*t + 18)/2
+     x_7 = -t**2 + 2*t + 4:  partner X_1 = 3*t**2 - 2*t + 4;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = 3*t**2 - 8*t + 15,   hi - 1 - X = -2*t**2 - 1
+         strip 2: X - lo - 1 = -2*t**2 + 6*t - 9,   hi - 1 - X = 3*t**2 - 2*t + 11
+     x_8 = -t**2 + 2*t + 5:  partner X_1 = t**2/2 + 7*t/2 - 7;  lattice congruences as polynomial identities: True;  inside for large t: True
+         strip 1: X - lo - 1 = (t**2 - 5*t + 8)/2,   hi - 1 - X = (t**2 - 11*t + 20)/2
+         strip 2: X - lo - 1 = (t**2 + t + 2)/2,   hi - 1 - X = (t**2 + 7*t + 2)/2
+     x_9 = -t**2 + 2*t + 6:  partner X_1 = t**2 + 3*t - 6;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = t**2 - 3*t + 5,   hi - 1 - X = 9 - 5*t
+         strip 2: X - lo - 1 = t - 1,   hi - 1 - X = t**2 + 3*t + 3
+     x_10 = -t**2 + 2*t + 7:  partner X_1 = 3*t**2/2 + 5*t/2 - 5;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = (3*t**2 - 7*t + 12)/2,   hi - 1 - X = -(t**2 + 9*t - 16)/2
+         strip 2: X - lo - 1 = -(t**2 - 3*t + 6)/2,   hi - 1 - X = (3*t**2 + 5*t + 10)/2
+  --> eventual K on this class = 2
+  t = 10 mod 12: no admissible members (3 | q or gcd failure) -- skipped
+  t = 11 mod 12: thin strip k0 = 0, width D^2 = 12, T signs [1, -1, -1]; J_k = ([-t**2 + 2*t - 4, 6*(t - 2), -6*t], [-(t - 4)*(t + 2), t**2 - 2*t + 4, t**2 - 2*t + 4])
+     x_0 = -t**2 + 2*t - 3:  partner X_1 = 3*t**2/2 - 5*t/2 + 5;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = (3*t**2 - 17*t + 32)/2,   hi - 1 - X = -(t**2 - t + 4)/2
+         strip 2: X - lo - 1 = -(t**2 - 13*t + 6)/2,   hi - 1 - X = (3*t**2 - 5*t + 10)/2
+     x_1 = -t**2 + 2*t - 2:  partner X_1 = t**2 - t + 2;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = t**2 - 7*t + 13,   hi - 1 - X = 1 - t
+         strip 2: X - lo - 1 = 5*t - 1,   hi - 1 - X = t**2 - t + 3
+     x_2 = -t**2 + 2*t - 1:  partner X_1 = t**2/2 + t/2 - 1;  lattice congruences as polynomial identities: True;  inside for large t: True
+         strip 1: X - lo - 1 = (t**2 - 11*t + 20)/2,   hi - 1 - X = (t**2 - 5*t + 8)/2
+         strip 2: X - lo - 1 = (t**2 + 7*t + 2)/2,   hi - 1 - X = (t**2 + t + 2)/2
+     x_3 = -t**2 + 2*t:  partner X_1 = 3*t**2 - 4*t + 8;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = 3*t**2 - 10*t + 19,   hi - 1 - X = -2*t**2 + 2*t - 5
+         strip 2: X - lo - 1 = -2*t**2 + 8*t - 9,   hi - 1 - X = 3*t**2 - 4*t + 11
+     x_4 = -t**2 + 2*t + 1:  partner X_1 = 5*t**2/2 - 5*t/2 + 5;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = (5*t**2 - 17*t + 32)/2,   hi - 1 - X = -(3*t**2 - t + 4)/2
+         strip 2: X - lo - 1 = -(t - 2)*(3*t - 7)/2,   hi - 1 - X = (5*t**2 - 5*t + 18)/2
+     x_5 = -t**2 + 2*t + 2:  partner X_1 = 2*t**2 - t + 2;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = 2*t**2 - 7*t + 13,   hi - 1 - X = -t**2 - t + 1
+         strip 2: X - lo - 1 = -t**2 + 5*t - 5,   hi - 1 - X = 2*t**2 - t + 7
+     x_6 = -t**2 + 2*t + 3:  partner X_1 = 3*t**2/2 + t/2 - 1;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = (3*t**2 - 11*t + 20)/2,   hi - 1 - X = -(t**2 + 5*t - 8)/2
+         strip 2: X - lo - 1 = -(t - 6)*(t - 1)/2,   hi - 1 - X = (3*t**2 + t + 10)/2
+     x_7 = -t**2 + 2*t + 4:  partner X_1 = t**2 + 2*t - 4;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = t**2 - 4*t + 7,   hi - 1 - X = 7 - 4*t
+         strip 2: X - lo - 1 = 2*t - 1,   hi - 1 - X = t**2 + 2*t + 3
+     x_8 = -t**2 + 2*t + 5:  partner X_1 = t**2/2 + 7*t/2 - 7;  lattice congruences as polynomial identities: True;  inside for large t: True
+         strip 1: X - lo - 1 = (t**2 - 5*t + 8)/2,   hi - 1 - X = (t**2 - 11*t + 20)/2
+         strip 2: X - lo - 1 = (t**2 + t + 2)/2,   hi - 1 - X = (t**2 + 7*t + 2)/2
+     x_9 = -t**2 + 2*t + 6:  partner X_1 = 3*t**2 - t + 2;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = 3*t**2 - 7*t + 13,   hi - 1 - X = -(t + 1)*(2*t - 1)
+         strip 2: X - lo - 1 = -2*t**2 + 5*t - 9,   hi - 1 - X = 3*t**2 - t + 11
+     x_10 = -t**2 + 2*t + 7:  partner X_1 = 5*t**2/2 + t/2 - 1;  lattice congruences as polynomial identities: True;  inside for large t: False
+         strip 1: X - lo - 1 = (5*t**2 - 11*t + 20)/2,   hi - 1 - X = -(t - 1)*(3*t + 8)/2
+         strip 2: X - lo - 1 = -(3*t**2 - 7*t + 14)/2,   hi - 1 - X = (5*t**2 + t + 18)/2
+  --> eventual K on this class = 2
+
+=== cross-check against exact_count on family primes (t <= 3000) ===
+  twin: mismatches between exact K and the eventual K of the class: none
+  rung4: mismatches between exact K and the eventual K of the class: none
+  rung12: mismatches between exact K and the eventual K of the class: [(3, 7, 0, 2)]
+
+Summary: twin rung eventual K per class: {0: 0, 1: 0} | rung4: {0: 2, 2: 2, 4: 2} | rung12: {3: 2, 9: 2, 11: 2}

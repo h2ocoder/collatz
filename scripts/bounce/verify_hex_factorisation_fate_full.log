@@ -1,0 +1,40 @@
+
+=== A1_R400_full: mu=(2, 0) rho=(1, 0), R=400, dihedral classes, 80600 classes, 1 cycles, 0 divergent points, T max 41  (sweep 4s) ===
+  probe controls poly3(logN) + mod27 x v_pi: joint gain 3.379e-05 perm95 7.703e-05 p 0.50
+     isprime     r=+0.0046 CI [-0.0030, +0.0116] z=+1.30
+     omega       r=-0.0049 CI [-0.0110, +0.0021] z=-1.38
+     omega3      r=-0.0049 CI [-0.0126, +0.0023] z=-1.38
+     Omega       r=-0.0064 CI [-0.0129, -0.0002] z=-1.83
+     Omega3      r=-0.0064 CI [-0.0143, +0.0006] z=-1.83
+     Omega_odd3  r=-0.0035 CI [-0.0105, +0.0029] z=-0.99
+     lpf         r=+0.0068 CI [-0.0007, +0.0136] z=+1.94
+     lc_excess   r=-0.0003 CI [-0.0072, +0.0063] z=-0.08
+     v2_placebo  r=-0.0054 CI [-0.0128, +0.0024] z=-1.52
+  fine controls (+40 norm bins, 1-deg angle bins, 10 d_ray bins; 80 columns): joint gain 1.721e-05 perm95 5.963e-05 p 0.75
+     isprime     r=+0.0044 CI [-0.0021, +0.0109] z=+1.24
+     omega       r=-0.0040 CI [-0.0102, +0.0029] z=-1.14
+     omega3      r=-0.0040 CI [-0.0111, +0.0032] z=-1.14
+     Omega       r=-0.0031 CI [-0.0097, +0.0039] z=-0.88
+     Omega3      r=-0.0031 CI [-0.0102, +0.0039] z=-0.88
+     Omega_odd3  r=-0.0038 CI [-0.0104, +0.0031] z=-1.08
+     lpf         r=+0.0034 CI [-0.0035, +0.0100] z=+0.96
+     lc_excess   r=+0.0035 CI [-0.0033, +0.0102] z=+1.00
+     v2_placebo  r=-0.0000 CI [-0.0074, +0.0074] z=-0.00
+  lattice autocorrelation (shell means):  N(delta):        1      3      4      7      9     12     13     16     19     21
+     T residual (poly3 + mod27 x v_pi):               +0.553 +0.476 +0.362 +0.302 +0.311 +0.279 +0.230 +0.208 +0.188 +0.202
+     lc_excess:                                      +0.782 +0.650 +0.694 +0.543 +0.538 +0.497 +0.450 +0.479 +0.366 +0.358
+     isprime:                                        -0.066 +0.041 -0.012 -0.045 +0.044 +0.152 -0.058 -0.012 -0.060 +0.086
+     Bartlett inflation sum rho_T rho_x: lc_excess 18.6 -> CI half-width 0.0297 (iid 0.0069); isprime 1.10 -> 0.0072
+  grid-shuffle null (100 shuffles, 6138 strata = 341 norm bins x mod2 x mod3; 32s):
+     lc_excess | probe controls: obs -0.0003 | null mean +0.0010 sd 0.0167 [-0.0306, +0.0279] -> z -0.08, p 0.990
+     lc_excess | fine controls : obs +0.0035 | null mean +0.0018 sd 0.0169 [-0.0262, +0.0311] -> z +0.10, p 0.850
+     isprime   | probe controls: obs +0.0046 | null mean +0.0005 sd 0.0036 [-0.0060, +0.0065] -> z +1.12, p 0.250
+     lc_excess in N[0,2000)        (n    640): obs +0.2467 | null sd 0.0827 -> z +2.47, p 0.010
+     lc_excess in N[2000,8000)     (n   1850): obs -0.1050 | null sd 0.0764 -> z -1.25, p 0.170
+     lc_excess in N[8000,16875)    (n   2708): obs -0.1650 | null sd 0.0766 -> z -2.19, p 0.030
+     lc_excess in N[16875,60000)   (n  13129): obs +0.0942 | null sd 0.0345 -> z +2.57, p 0.000
+     lc_excess in N[60000,1000000000) (n  62273): obs -0.0125 | null sd 0.0206 -> z -0.62, p 0.570
+  probe reported: isprime +0.0046 omega -0.0049 omega3 -0.0049 Omega -0.0064 Omega3 -0.0064 Omega_odd3 -0.0035 lpf +0.0068 lc_excess -0.0003 v2_placebo -0.0054 | joint gain 3.379e-05 perm95 7.482e-05 p 0.46
+
+wrote C:\repos\collatz\scripts\bounce\verify_hex_factorisation_fate.json
+exit 0

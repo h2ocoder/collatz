@@ -1,0 +1,50 @@
+
+================ A: Family A (mod 3, mu=2, rho=1), R = 400: 3-adic vs 3-free factorisation, placebo, out of sample ================
+  80600 symmetry classes; max v_pi 11 (classes with v_pi >= 6: 119), max v_2 8; corr(Omega, v_pi) = 0.617, corr(Omega, v_2) = 0.465, corr(Omega3, lpf) = -0.801
+  partial corr(v_pi, T resid | poly3 logN + mod27) = -0.0171 CI [-0.0227, -0.0117]  (leak of 3-adic information past mod 27)
+  controls poly3(logN)+mod27 (729 classes): joint gain of 9 factorisation vars 0.000173, perm 95% 0.000084, p 0.00
+     isprime     r=+0.0046 CI [-0.0018, +0.0121] z=+1.30
+     omega       r=-0.0047 CI [-0.0119, +0.0015] z=-1.32
+     omega3      r=-0.0047 CI [-0.0117, +0.0025] z=-1.32
+     Omega       r=-0.0069 CI [-0.0133, +0.0013] z=-1.96
+     Omega3      r=-0.0063 CI [-0.0138, +0.0011] z=-1.79
+     Omega_odd3  r=-0.0033 CI [-0.0102, +0.0049] z=-0.93
+     lpf         r=+0.0070 CI [+0.0008, +0.0143] z=+1.99
+     lc_excess   r=-0.0003 CI [-0.0068, +0.0072] z=-0.09
+     v2_placebo  r=-0.0054 CI [-0.0121, +0.0020] z=-1.53
+  controls poly3(logN)+mod27+v_pi (734 classes): joint gain of 9 factorisation vars 0.000034, perm 95% 0.000075, p 0.46
+     isprime     r=+0.0046 CI [-0.0018, +0.0121] z=+1.30
+     omega       r=-0.0049 CI [-0.0121, +0.0013] z=-1.38
+     omega3      r=-0.0049 CI [-0.0119, +0.0023] z=-1.38
+     Omega       r=-0.0064 CI [-0.0129, +0.0017] z=-1.83
+     Omega3      r=-0.0064 CI [-0.0139, +0.0010] z=-1.83
+     Omega_odd3  r=-0.0035 CI [-0.0104, +0.0046] z=-0.99
+     lpf         r=+0.0068 CI [+0.0006, +0.0141] z=+1.94
+     lc_excess   r=-0.0003 CI [-0.0068, +0.0073] z=-0.08
+     v2_placebo  r=-0.0054 CI [-0.0119, +0.0020] z=-1.52
+  diagnostic, full window: coarse 30-bin lc_excess (main run's definition): partial r -0.0006 CI [-0.0077, +0.0065]
+  subset inner_disc_N<=16875 (n 5199), controls poly3+mod27+v_pi: joint gain 0.004733 perm95 0.000660 p 0.00
+     isprime                                  r=-0.0158 CI [-0.0440, +0.0119] z=-1.14
+     omega                                    r=-0.0074 CI [-0.0357, +0.0200] z=-0.53
+     omega3                                   r=-0.0074 CI [-0.0360, +0.0218] z=-0.53
+     Omega                                    r=-0.0130 CI [-0.0416, +0.0171] z=-0.94
+     Omega3                                   r=-0.0130 CI [-0.0397, +0.0127] z=-0.94
+     Omega_odd3                               r=+0.0097 CI [-0.0175, +0.0390] z=+0.70
+     lpf                                      r=+0.0035 CI [-0.0211, +0.0305] z=+0.25
+     lc_excess                                r=-0.1053 CI [-0.1342, -0.0805] z=-7.60
+     v2_placebo                               r=-0.0264 CI [-0.0507, -0.0011] z=-1.91
+     lc_excess_FULLWINDOW_COARSE_BINS_artifact r=-0.0924 CI [-0.1187, -0.0659] z=-6.66
+  subset outer_N>16875 (n 75401), controls poly3+mod27+v_pi: joint gain 0.000047 perm95 0.000096 p 0.43
+     isprime                                  r=+0.0055 CI [-0.0022, +0.0123] z=+1.52
+     omega                                    r=-0.0047 CI [-0.0114, +0.0024] z=-1.28
+     omega3                                   r=-0.0047 CI [-0.0116, +0.0019] z=-1.28
+     Omega                                    r=-0.0059 CI [-0.0133, +0.0008] z=-1.63
+     Omega3                                   r=-0.0059 CI [-0.0125, +0.0012] z=-1.63
+     Omega_odd3                               r=-0.0040 CI [-0.0100, +0.0029] z=-1.11
+     lpf                                      r=+0.0068 CI [-0.0010, +0.0132] z=+1.86
+     lc_excess                                r=+0.0044 CI [-0.0018, +0.0116] z=+1.21
+     v2_placebo                               r=-0.0039 CI [-0.0114, +0.0045] z=-1.08
+     lc_excess_FULLWINDOW_COARSE_BINS_artifact r=+0.0055 CI [-0.0027, +0.0129] z=+1.52
+  part A 23s
+wrote C:\repos\collatz\scripts\bounce\hex_factorisation_fate_followup.json
+exit 0

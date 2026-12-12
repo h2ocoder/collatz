@@ -1,0 +1,18 @@
+pool 1209190 S23 points; sum q = 142884 ; N4 = 141448
+
+(1) bin phi6 < 0.002: primes 483 ; CR expectation sum q = 576.5 over 4874 pool points ; pool points by norm: <2.3e5: 161
+    direct Bernoulli draws of the bin count: mean 575.1, sd 24.4 (200 reps)
+    line            primes  CR sum q  pool pts        BH
+    pi-line k=0          0      86.4       666       0.0
+    pi-line k=1        201     208.7      1758     209.9
+    pi-line k=2         73      69.3       604      69.6
+    pi-line k=4          4       5.7        52       5.8
+    unit-line b=1      185     180.9      1564     181.9
+    unit-line b=2       20      25.5       230      25.8
+    total              483     576.5      4874     492.9
+    [4e5 set] bin phi6 < 0.005: primes 151 ; CR sum q = 177.7 ; draws mean 177.5
+
+(2) CR de-duplicated (first 16892 points): duplicate fraction 0.060 ; frac(s < 0.1): primes 0.0053, CR-dedup [0.0672, 0.0725]
+    number variance L=  5: primes 3.98 ; CR-dedup 4.71 [4.55, 4.84]
+    number variance L= 20: primes 15.65 ; CR-dedup 19.80 [18.47, 21.11]
+    number variance L=100: primes 60.09 ; CR-dedup 88.89 [77.84, 99.13]

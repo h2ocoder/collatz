@@ -1,0 +1,59 @@
+
+=== source: hill2026_noble_pypdf.txt  (100918 chars)
+  contains 'exactly 146 noble polyhedra in addition': True
+  contains 'there are exactly 146 noble polyhedra up to similarity': True
+  contains 'the only noble polyhedra with a prismatic': True
+  contains 'arXiv:2607.28711v1': True
+  contains 'August 3, 2026': True
+  rows parsed on pp.24-27: 146; distinct symbols: 146; duplicates: []
+  rows matching same regex on pp.28-39 (should be fissary/other tables only): 0 []
+  Sec 5.2 sentence counts (parsed): {'T': 1, 'O': 1, 'C': 1, 'tO': 1, 'tC': 1, 'rC': 1, 'I': 4, 'ID': 6, 'D': 7, 'tI': 17, 'tD': 6, 'rD': 19, 'sC': 7, 'gC': 3, 'sD': 33, 'gD': 38}  sum=146
+  Sec 5.2 'none in': ['CO', 'tT', 'rT', 'rP', 'sT', 'gT', 'gP']
+  table tally: {'T': 1, 'O': 1, 'C': 1, 'I': 4, 'ID': 6, 'D': 7, 'tO': 1, 'tC': 1, 'rC': 1, 'tI': 17, 'tD': 6, 'rD': 19, 'sC': 7, 'gC': 3, 'sD': 33, 'gD': 38} sum=146
+  table tally == Sec 5.2 sentence: True
+  types in 'none' list present in tables: []
+  numbering gaps (x or y not 1..max): {}
+  rows violating 2E=qV=pF: [('D-2', 9, 3, 20, 90, 60), ('D-7', 5, 3, 20, 90, 60), ('rD-5.2', 8, 4, 60, 180, 60)]
+  duals not among the rows: [('D-4', 'D-F1'), ('D-5', 'D-F2'), ('gD-19.1', 'tI-F'), ('gD-28.1', 'rD-F')]
+  dual-pairing problems: [('VEF-mismatch', 'ID-5', (4, 8, 30, 120, 60), 'rD-5.2', (8, 4, 60, 180, 60)), ('VEF-mismatch', 'D-2', (9, 3, 20, 90, 60), 'rD-5.1', (9, 3, 60, 90, 20)), ('VEF-mismatch', 'D-7', (5, 3, 20, 90, 60), 'tI-5.7', (9, 3, 60, 90, 20)), ('VEF-mismatch', 'tI-5.6', (5, 5, 60, 150, 60), 'rD-5.7', (6, 6, 60, 180, 60)), ('VEF-mismatch', 'tI-5.7', (9, 3, 60, 90, 20), 'D-7', (5, 3, 20, 90, 60)), ('VEF-mismatch', 'rD-5.1', (9, 3, 60, 90, 20), 'D-2', (9, 3, 20, 90, 60)), ('VEF-mismatch', 'rD-5.2', (8, 4, 60, 180, 60), 'ID-5', (4, 8, 30, 120, 60)), ('VEF-mismatch', 'rD-5.7', (6, 6, 60, 180, 60), 'tI-5.6', (5, 5, 60, 150, 60))]
+  symmetry groups: {'*332': 1, '*432': 8, '*532': 82, '532': 48, '432': 7}
+
+=== source: hill2026_noble.txt  (123646 chars)
+  contains 'exactly 146 noble polyhedra in addition': True
+  contains 'there are exactly 146 noble polyhedra up to similarity': True
+  contains 'the only noble polyhedra with a prismatic': True
+  contains 'arXiv:2607.28711v1': True
+  contains 'August 3, 2026': True
+  rows parsed on pp.24-27: 0; distinct symbols: 0; duplicates: []
+  rows matching same regex on pp.28-39 (should be fissary/other tables only): 0 []
+  Sec 5.2 sentence counts (parsed): {'T': 1, 'O': 1, 'C': 1, 'tO': 1, 'tC': 1, 'rC': 1, 'I': 4, 'ID': 6, 'D': 7, 'tI': 17, 'tD': 6, 'rD': 19, 'sC': 7, 'gC': 3, 'sD': 33, 'gD': 38}  sum=146
+  Sec 5.2 'none in': ['CO', 'tT', 'rT', 'rP', 'sT', 'gT', 'gP']
+  table tally: {} sum=0
+  table tally == Sec 5.2 sentence: False
+  types in 'none' list present in tables: []
+  numbering gaps (x or y not 1..max): {}
+  rows violating 2E=qV=pF: []
+  duals not among the rows: []
+  dual-pairing problems: []
+  symmetry groups: {}
+
+=== item1_results.json top-level keys: ['source', 'n_rows', 'rows', 'tally_by_orbit_type', 'hill_text_counts_sec5_2', 'tally_by_symmetry_orbifold', 'tally_by_family', 'tally_by_face_p', 'tally_by_valence_q', 'tally_by_schlaefli', 'tally_by_vertex_count', 'tally_by_symmetry_and_vertex_count', 'tally_by_symmetry_and_face_p', 'tally_by_dof', 'self_dual', 'rows_with_fissary_dual', 'chiral_count', 'appendix_A_inconsistencies', 'forced_corrections', 'tally_by_face_p_corrected', 'tally_by_schlaefli_corrected', 'lattice', 'stephanoids_n_le_12', 'stephanoids_on_lattice_orbit_types', 'PC_6_3_1_integer_realisation', 'two_dimensional']
+  builder list 'rows': 146 entries; same symbol set as mine: True; sym-diff: []
+
+=== second extraction hill2026_noble.txt (layout mode)
+  matching rows: 143; distinct: 143; fissary-symbol rows: []
+  tally (non-fissary rows): {'T': 1, 'O': 1, 'C': 1, 'I': 4, 'ID': 5, 'D': 7, 'tO': 1, 'tC': 1, 'rC': 1, 'tI': 16, 'tD': 6, 'rD': 19, 'sC': 7, 'gC': 3, 'sD': 33, 'gD': 37} sum=143
+  same symbol set as pypdf extraction: False; sym-diff: ['ID-2', 'gD-19.1', 'tI-5.7']
+  rows whose (p,q,V,E,F,dual) differ between extractions: [('ID-3', (4, 8, 30, 120, 60, 'tI-3.1'), (4, 8, 30, 120, 120, 'tI-3.1')), ('ID-4', (3, 12, 30, 180, 120, 'gD-23.1'), (3, 12, 30, 180, 60, 'gD-23.1')), ('ID-5', (4, 8, 30, 120, 60, 'rD-5.2'), (4, 8, 30, 120, 120, 'rD-5.2')), ('ID-6', (3, 12, 30, 180, 120, 'gD-22.1'), (3, 12, 30, 180, 60, 'gD-22.1')), ('D-1', (5, 3, 20, 30, 12, 'I-1'), (5, 3, 20, 30, 120, 'I-1')), ('D-2', (9, 3, 20, 90, 60, 'rD-5.1'), (9, 3, 20, 90, 12, 'rD-5.1')), ('D-3', (6, 6, 20, 60, 20, 'D-3'), (6, 6, 20, 60, 60, 'D-3')), ('D-4', (4, 12, 20, 120, 60, 'D-F1'), (4, 12, 20, 120, 20, 'D-F1')), ('D-6', (5, 3, 20, 30, 12, 'I-4'), (5, 3, 20, 30, 60, 'I-4')), ('D-7', (5, 3, 20, 90, 60, 'tI-5.7'), (5, 3, 20, 90, 12, 'tI-5.7')), ('tI-6.1', (5, 5, 60, 150, 60, 'tD-4.1'), (5, 5, 60, 150, 60, 'D-7')), ('tI-7.1', (5, 5, 60, 150, 60, 'rD-7.2'), (5, 5, 60, 150, 60, 'tD-4.1')), ('tD-1.1', (6, 6, 60, 180, 60, 'tD-1.1'), (6, 6, 60, 180, 60, 'rD-7.2')), ('tD-1.2', (6, 6, 60, 180, 60, 'tI-4.1'), (6, 6, 60, 180, 60, 'tD-1.1')), ('tD-2.1', (6, 6, 60, 180, 60, 'rD-2.1'), (6, 6, 60, 180, 60, 'tI-4.1')), ('tD-3.1', (6, 6, 60, 180, 60, 'rD-4.1'), (6, 6, 60, 180, 60, 'rD-2.1')), ('tD-3.2', (6, 6, 60, 180, 60, 'tI-2.1'), (6, 6, 60, 180, 60, 'rD-4.1')), ('gD-20.1', (5, 5, 120, 300, 120, 'gD-7.1'), (5, 5, 120, 300, 120, 'tI-F')), ('gD-21.1', (5, 5, 120, 300, 120, 'gD-12.1'), (5, 5, 120, 300, 120, 'gD-7.1')), ('gD-22.1', (12, 3, 120, 180, 30, 'ID-6'), (12, 3, 120, 180, 30, 'gD-12.1')), ('gD-23.1', (12, 3, 120, 180, 30, 'ID-4'), (12, 3, 120, 180, 30, 'ID-6')), ('gD-24.1', (5, 5, 120, 300, 120, 'gD-11.1'), (5, 5, 120, 300, 120, 'ID-4')), ('gD-25.1', (5, 5, 120, 300, 120, 'gD-1.1'), (5, 5, 120, 300, 120, 'gD-11.1')), ('gD-26.1', (5, 5, 120, 300, 120, 'gD-34.1'), (5, 5, 120, 300, 120, 'gD-1.1')), ('gD-27.1', (12, 3, 120, 180, 30, 'ID-2'), (12, 3, 120, 180, 30, 'gD-34.1')), ('gD-28.1', (5, 5, 120, 300, 120, 'rD-F'), (5, 5, 120, 300, 120, 'ID-2')), ('gD-29.1', (5, 5, 120, 300, 120, 'gD-6.1'), (5, 5, 120, 300, 120, 'rD-F')), ('gD-30.1', (5, 5, 120, 300, 120, 'gD-13.1'), (5, 5, 120, 300, 120, 'gD-6.1')), ('gD-31.1', (5, 5, 120, 300, 120, 'gD-10.1'), (5, 5, 120, 300, 120, 'gD-13.1')), ('gD-32.1', (5, 5, 120, 300, 120, 'gD-37.1'), (5, 5, 120, 300, 120, 'gD-10.1')), ('gD-33.1', (5, 5, 120, 300, 120, 'gD-9.1'), (5, 5, 120, 300, 120, 'gD-37.1'))]
+
+=== Part 3a: Appendix-B rows with printed approximation off its printed polynomial
+  sD-3: printed (a,b)=(0.18996264849311, 1.27703280443828) -> [];  refined root (0.189962648493, 0.17390637642568602) -> [(5, 5, 60, 150, 60, '532', 0.281610621)]
+  sD-16: printed (a,b)=(0.86370652781919, 0.8677722510778) -> [];  refined root (0.863706527819, 0.7808300032764294) -> [(5, 5, 60, 150, 60, '532', 0.336915702)]
+  gD-15: printed (a,b)=(0.3923457922999, 0.65986808957912) -> [];  refined root (0.554636316564, 0.6598680895791187) -> [(5, 5, 120, 300, 120, '*532', 0.717168984)]
+  note: in the pypdf text gD-15 and gD-16 carry the SAME a-polynomial and the refined 'gD-15' a equals the
+  printed gD-16 a (0.55463631656377): the pypdf pairing of approximations with polynomials is scrambled in
+  places; the layout extraction (hill2026_noble.txt) is column-misaligned too.  Not resolvable from text.
+
+=== Part 3b: pairwise non-similarity of the reproduced polyhedra
+  polyhedra: 146; distinct similarity signatures: 146; collisions: []
+  UNMATCHED to a Hill row (after builder's D-2/D-7/rD-5.2 corrections): [('tI-5', 'UNMATCHED')]

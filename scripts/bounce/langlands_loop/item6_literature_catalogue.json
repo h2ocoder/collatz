@@ -1,0 +1,170 @@
+{
+  "item": "ITEM 6 -- Langlands literature, classified (Langlands loop, 2026-10-03)",
+  "method": "Primary texts downloaded from publications.ias.edu (and the Princeton mirror for Sarnak), text-extracted with pdftotext and read; page numbers refer to the IAS typeset PDFs, not the original journal pagination. Sato-Tate / Hecke / dihedral / quadratic / equidistribution occurrences were located by grep over the full extracted text. Secondary literature via WebSearch + arXiv PDFs. No computation; the only computational statements quoted are from items 4 and 6a (sato_tate_cm.py, verify_item6_satake.py) already in this directory.",
+  "our_objects": {
+    "field": "K = Q(sqrt-3), ring Z[w], six units",
+    "characters": "chi_m((alpha)) = (alpha/|alpha|)^{6m}; conductor (1); chi_m(q) = 1 at inert q; chi_m((1-w)) = (-1)^m",
+    "identity_from_item6a": "e^{2 pi i theta6(p)} = conj(chi_2(p)) = conj(chi_1(p))^2 exactly (verify_item6_satake.py, all 141,448 primes); theta6 is (minus) the Satake angle of the chi_2 CM newform LMFDB 3.13.b.a and twice that of 3.7.b.a (mod 1); Weyl sums W_m of theta6 = conj of Hecke sums S_{2m}",
+    "cm_forms": "AI(chi_1) = LMFDB 3.7.b.a (weight 7, level 3, nebentypus chi_{-3}); AI(chi_2) = 3.13.b.a (item 4)"
+  },
+  "texts": [
+    {
+      "id": "Langlands1970",
+      "citation": "R. P. Langlands, Problems in the theory of automorphic forms (to Salomon Bochner in gratitude), Lectures in Modern Analysis and Applications III, Springer LNM 170 (1970) 18-61; IAS typeset version, 22 pp.",
+      "url": "https://publications.ias.edu/sites/default/files/problems-in-the-theory-of-automorphic-forms.pdf",
+      "touches": [
+        "p. 1: Hecke's L-functions for GL(1) (Groessencharaktere) and GL(2) are the starting point: 'If G is GL(1) then to each such pi one, following Hecke, associates an L-function. If G is GL(2) then Hecke has also introduced ... some L-functions.'",
+        "pp. 16-17, Questions 4 and 5 (local/global functoriality for a map of L-groups). pp. 17-18, worked example: G' = multiplicative group of a separable quadratic extension K of F (i.e. Res_{K/F} GL(1)), G = GL(2); L-group of G' = (C* x C*) x| Gal(K/F) with the explicit map (t1,t2) -> diag(t1,t2), sigma -> antidiag(1,1); 'An affirmative answer to the fifth question can be given by means of the Hecke theory [6] and by other means [15]' -- [6] = Jacquet-Langlands, Automorphic forms on GL(2) (then in preparation), [15] = Shalika-Tanaka, IAS notes 1968 (Weil representation). This is the automorphic induction of Hecke characters of quadratic fields to GL(2), the first non-abelian example of functoriality in the paper.",
+        "pp. 19-20, Questions 6-7 (Weil-group parameters): 'Both questions have affirmative answers if G is abelian [10]'; for GL(2) 'the Hecke theory can be used to give an affirmative answer ... if it is assumed that certain of the generalized Artin L-functions have the expected analytic properties.'",
+        "pp. 20-21, section 8: Ramanujan conjecture phrased as 'the conjugacy class in G_F associated to pi_p meets U_F' (Satake parameter on the compact torus). No statement about the distribution of these classes (no Sato-Tate; grep: 0 hits for 'Sato', 'equidistrib')."
+      ]
+    },
+    {
+      "id": "Langlands1971",
+      "citation": "R. P. Langlands, Euler Products, Yale Mathematical Monographs 1, Yale Univ. Press 1971 (Whittemore Lectures); IAS typeset version, 37 pp.",
+      "url": "https://publications.ias.edu/sites/default/files/euler-products_rpl_6.pdf",
+      "touches": [
+        "Ch. 2, pp. 6-7: to each homomorphism of the local Hecke algebra H_p into C is attached 'an orbit of the Weyl group in cT_C or, as I prefer, a semisimple conjugacy class in cG_C' {g_p} (the Satake parameter), and L(s, sigma, pi) = prod_p det(1 - sigma(g_p) p^{-s})^{-1}; 'I do not know in general what the analytic properties of the function L(s, sigma, pi) are.' Chs. 5-6 prove meromorphy for the representations arising from maximal parabolics via Eisenstein series.",
+        "Hecke characters, quadratic fields, induction to GL(2), Sato-Tate: not present (grep of the full text: 0 hits for 'quadratic', 'Groessen', 'Sato', 'equidistrib', 'distribution')."
+      ]
+    },
+    {
+      "id": "JacquetLanglands1970",
+      "citation": "H. Jacquet and R. P. Langlands, Automorphic forms on GL(2), Springer LNM 114 (1970); IAS typeset version, 283 pp.",
+      "url": "https://publications.ias.edu/sites/default/files/Automorphic-forms-on-GL2.pdf",
+      "touches": [
+        "Introduction p. 1: 'Two of the best known of Hecke's achievements are his theory of L-functions with groessencharakter ... Since a groessencharakter is an automorphic form on GL(1) one is tempted to ask if the Euler products associated to automorphic forms on GL(2) play a role ... similar'; 'The evidence is presented in section 12.'",
+        "Section 12 'Some extraordinary representations', pp. 195-197. Proposition 12.1 (p. 197): F global, K/F separable quadratic, omega a quasi-character of C_K, sigma = Ind(W_{K/F}, W_{K/K}, omega); if omega does not factor through N_{K/F} then pi(sigma) = (x)_v pi(sigma_v) is a constituent of A_0 (cuspidal). Proof: L(s, sigma (x) chi) = L(s, omega chi_{K/F}) is a Hecke L-function, entire and bounded in vertical strips, so the converse theorem 11.3 applies. Theorem 12.2 (p. 197): the same for any two-dimensional Weil-group representation whose twisted L-functions are entire and bounded in vertical strips.",
+        "This is the theorem that makes AI(chi_m) a GL(2) cusp form; item 4's identification chi_1 -> 3.7.b.a is Prop. 12.1 with K = Q(sqrt-3), omega = chi_1 (which does not factor through the norm since chi_1(pbar) = conj chi_1(p))."
+      ]
+    },
+    {
+      "id": "Langlands2000",
+      "citation": "R. P. Langlands, Endoscopy and beyond, notes for a lecture at IAS, March 30, 2000 (compiled 2020), 26 pp.",
+      "url": "https://publications.ias.edu/sites/default/files/Endoscopy-and-beyond-rpl.pdf",
+      "touches": [
+        "p. 2, problem (II): 'If r is a representation of LG then the multiplicity of the trivial representation of H_pi in the restriction of r to H_pi is the order of the pole of L(s, pi, r) at s = 1.'",
+        "p. 16: m(pi, r) = residue of -L'/L; 'Ignoring for the moment exceptional pi, thus those that do not satisfy the general Ramanujan-Petersson conjecture, we can expect that m(pi, r) = lim_N sum_{p<N} tr(r(A(p))) / sum_{p<N} 1' with A(p) 'the Hecke or Satake parameter'. The pertinent subgroups J for GL(2)/PGL(2) are 'abelian, dihedral, tetrahedral, octahedral and icosahedral' and 'We can assume that we understand well those pi such that H_pi is abelian or dihedral' (p. 17).",
+        "pp. 22-23: geometric side = 'double sum, the outer sum being over quadratic extensions of Q, or better over fundamental discriminants'; dihedral representations 'associated to a finite number of quadratic extensions'.",
+        "Sato-Tate by name: 0 hits (grep). The distribution statement is only implicit in the prime-average formula for m(pi, r)."
+      ]
+    },
+    {
+      "id": "Langlands2004",
+      "citation": "R. P. Langlands, Beyond endoscopy, in Contributions to Automorphic Forms, Geometry, and Number Theory (Shalika volume), Johns Hopkins Univ. Press 2004, 611-697; IAS typeset version, 81 pp.",
+      "url": "https://publications.ias.edu/sites/default/files/beyond-endoscopy_rpl_6.pdf",
+      "touches": [
+        "sec. 0.1 p. 2, (II): m_H(rho) = order of pole of L(s, pi, rho) at s = 1. sec. 0.2 touchstones: (T1) symmetric powers of GL(2) ('A positive solution of the first problem has as consequence the Ramanujan-Petersson conjecture and the Selberg conjecture'), (T2) two-dimensional Galois representations.",
+        "sec. 1.3 pp. 6-7: explicit multiplicities m_H(sigma_m) for H abelian ('the number N of integers in {m, m-2, ..., -m} divisible by l') and dihedral ('dihedral with center of order 3 then m_H(sigma_m) is N/2 if m is odd and (N+1)/2 if m = 0 (mod 4) and (N-1)/2 if m = 2 (mod 4)'); footnote: treat 'dihedral H_pi as subgroups of the L-group of the group defined by the elements of norm 1 in a quadratic extension'. For a CM form these counts are the number of Hecke-character factors of Sym^m that are trivial, i.e. the bookkeeping behind which Fourier modes of a test function of theta6 carry a pole.",
+        "sec. 1.5 p. 9, formulas (8)-(9): 'Since it is expected that for pi of Ramanujan type the eigenvalues of rho(A(p)) all have absolute value equal to 1, it is therefore not unreasonable ... to replace (6) and (7) by m(pi, rho) = lim_X sum_{p<X} ln(p) tr rho(A(p)) / X' (log-weighted prime average of a class function of the Satake parameter). sec. 1.6 p. 10: the trace formula computes sum_pi m(pi, rho) tr pi(f) via f_p with tr pi_p(f_p) = tr rho(A(p)).",
+        "sec. 2.1(a) p. 14: elliptic torus = imaginary quadratic E; 'I assume, for simplicity, that it is neither Q(sqrt-2) nor Q(sqrt-3)' -- our field is explicitly set aside (extra units) in the measure normalisation.",
+        "sec. 4.2 pp. 49-50 'Transfer from elliptic tori': with rho = sigma_2 'we can expect to single out in the limit those cuspidal representations pi that are transfers from elliptic tori' (= dihedral/CM forms from Hecke characters), central character = chi_E; 'Since every quadratic extension of Q is ramified somewhere, there are no unramified representations arising from elliptic tori. Thus the limit (12') should be 0 for rho = sigma_m, m = 2.'",
+        "Sato-Tate by name: 0 hits in the 81 pages (grep). The item brief's 'Sato-Tate for GL(2) discussed via functoriality' is present only implicitly, through (8)-(9) and (II)."
+      ]
+    },
+    {
+      "id": "Langlands2007",
+      "citation": "R. P. Langlands, Reflexions on receiving the Shaw Prize, Clay Math. Proc. 13 (conference in honour of F. Shahidi, Purdue, July 2007); IAS typeset version, 13 pp.",
+      "url": "https://publications.ias.edu/sites/default/files/shaw-reflexions_rpl_3.pdf",
+      "touches": [
+        "p. 2: L(s, pi, r) = prod_v det(I - r(A(pi_v)) Nm p_v^{-s})^{-1}; 'the L-functions introduced by Hecke, and more generally by H. Maass, for GL(2) were the source of the impulse to search for such general L-functions.'",
+        "pp. 4-5: second conjecture of functoriality: pi is 'thick' if m(pi, r) always equals the multiplicity of the trivial representation of LH in r; every pi_G is a transfer of a thick pi_H; 'For a thick pi the distribution of the conjugacy classes {A_v(pi)} would, basically by definition, be given by the usual Weyl distribution on conjugacy classes of LH. So functoriality contains a very general form of the Sato-Tate conjecture. Here, in contrast to any work on the Artin conjecture, the Sato-Tate conjecture was formulated before functoriality.' Footnote 1: Sarnak's remark on Cogdell-Piatetski-Shapiro-Sarnak (ternary quadratic forms).",
+        "pp. 9-10: 'for motives of CM-type the correspondence can be established thanks to the Taniyama group and its properties' (the CM case of reciprocity is the solved case).",
+        "pp. 10-11: Taylor's deduction of Sato-Tate 'startling, initially even somewhat disturbing'; 'the Sato-Tate conjecture, even in its general form ..., may turn out to be only a weak consequence of functoriality'; 'like that of the Tchebotarev theorem to the Artin conjecture.'"
+      ]
+    },
+    {
+      "id": "Arthur2017",
+      "citation": "J. Arthur, Problems beyond endoscopy, in Representation Theory, Number Theory, and Invariant Theory (Howe volume), Progr. Math. 323, Birkhaeuser 2017, 23-45; Toronto preprint 23 pp.",
+      "url": "https://www.math.toronto.edu/arthur/pdf/Arthur.pdf",
+      "touches": [
+        "sec. 2 pp. 10-11: the coefficient in the primitive decomposition is a product of a 'dimension datum' m_{G'}(r) = multiplicity of the trivial representation of LG' in r o rho-tilde, times a factor independent of r.",
+        "pp. 13-14: Frobenius-Hecke conjugacy classes c(pi_w) (FH-classes), L^V(s, pi, r) = prod_{w not in V} det(1 - r(c(pi_w)) q_w^{-s})^{-1}; 'Using a Tauberian theorem, one can then show that the order of the pole of L^V(s, pi, r) at s = 1 equals' the limit of the prime average.",
+        "pp. 15-16: 'It was pointed out by Sarnak [Sa] that this would actually lead to intractible estimates on the geometric side. The problem is the irregular nature of the volumes (1.3). He suggested replacing the residues m(r) of logarithmic derivatives simply by the residues res_{s=1} L(s, pi, r)' -- adopted in FLN and Langlands' later papers and in Altug's thesis.",
+        "Hecke characters of quadratic fields appear only through base-change references ([KL] Herman, Quadratic base change ...; Langlands, Base change for GL(2)); Sato-Tate by name: 0 hits."
+      ]
+    },
+    {
+      "id": "Sarnak2001",
+      "citation": "P. Sarnak, Comments on Robert Langlands' lecture 'Endoscopy and Beyond' (letter to Langlands, April 2001, with a 2004 addendum), 15 pp.",
+      "url": "https://web.math.princeton.edu/sarnak/SarnakLectureNotes-1.pdf",
+      "note": "publications.ias.edu/sarnak/paper/487 sits behind a Cloudflare challenge (not bypassed); Princeton mirror used.",
+      "touches": [
+        "pp. 2-3: GL2/Q, everywhere-unramified Maass forms; lambda_{pi,sym^k}(p) = lambda(p^k); m(pi, sym^k) = order of pole of L(s, pi, sym^k) at s = 1, expected 0 for k >= 1; limit formula (7) -m(pi, sym^k) = lim (1/M) sum_{p<=M} log p lambda(p^k): 'While (7) is structurally simple, being a limit of a sum over primes it is quite difficult to handle unconditionally'; 'We recognize that (7) is equivalent to the non-vanishing of L(s, pi, sym^k) for Re(s) = 1. That is, (7) is a statement which is at the level of the prime number theorem'; a power saving (9) 'is essentially equivalent to a quasi-Riemann Hypothesis' (10) L(s, pi, sym^k) != 0 for Re s > 1 - delta.",
+        "pp. 9-10: for k = 2 the Kuznetsov analysis 'will pick up the desired dihedral representations when it is supposed to (ie through m(c) explicitly not having cancellations under certain circumstances)' -- the Hecke-character (CM) forms are exactly the poles of Sym^2; 'Added in 2004: This and much more is proven in the 2002 Princeton thesis of A. Venkatesh.' For k >= 3 the sums (46) are too short relative to the modulus; Weyl-sum cancellation (48) 'by itself is of little help'."
+      ]
+    },
+    {
+      "id": "Sarnak2007Mazur",
+      "citation": "P. Sarnak, Letter to Barry Mazur on 'Chebyshev's bias' for tau(p), November 2007 (posted May 2008), 7 pp.",
+      "url": "https://web.math.princeton.edu/sarnak/MazurLtrMay08.PDF",
+      "touches": [
+        "pp. 2-4: lambda(p) = 2 cos theta_p; -L'/L(s, pi, sym^n) = sum_p log p U_n(theta_p) p^{-s} + sum_p log p U_n(2 theta_p) p^{-2s} + ...; for any smooth V on [0, pi], sum_{p<=x} log p V(theta_p) = sum_n <V, U_n> sum_{p<=x} log p U_n(theta_p) with U_n orthonormal for the Sato-Tate measure; the normalised sum S_V(x) = (log x / sqrt x) sum_{p<=x} V(theta_p) has (under GRH + LI for the Sym^n zeros) a limiting distribution with mean E(S_V) = sum_n A_n (-2 M_n(1/2) + (-1)^{n+1}) -- bias from central zeros of the Sym^n L-functions and from prime squares -- and variance sum_n sum_j |A_n|^2 / (1/4 + gamma_{j,n}^2).",
+        "pp. 6-7: a ROUGH test function, the sign function H(theta) (Heaviside at pi/2): treated via smooth truncations V_N -> H; the mean converges to (41) ~ 1 + (2/pi) int x^2/(1+x^4) dx, 'agrees quite well' with Mazur's Figure 1.6; but 'as N -> infinity there is a new feature with the variance': #{0 <= gamma_{j,n} <= 100} >= c_1 n so V(S_N) >> log N and 'V(S) = infinity'.",
+        "This is the closest treatment found of a prime average of a non-smooth function of a Satake angle, with each Fourier (Chebyshev) mode tied to one L-function; our c(theta6) = c_0 + 2 Re sum_m c_m conj W_m with W_m <-> L(s, chi_{2m}) is the same construction on U(1) instead of SU(2)."
+      ]
+    },
+    {
+      "id": "Serre1968",
+      "citation": "J.-P. Serre, Abelian l-adic representations and elliptic curves (McGill 1968), Ch. I, Appendix: Equidistribution and L-functions.",
+      "url": "https://www.math.mcgill.ca/darmon/courses/18-19/gs/serre-mcgill.pdf",
+      "touches": [
+        "A.1 Prop. 1 (p. I-19/20): if (x_n) is mu-equidistributed and U has mu-null boundary then n_U / n -> mu(U) -- equidistribution extends to indicator functions of Jordan-measurable sets, hence to every Riemann-integrable test function. Prop. 2 and Cor. 2 (p. I-20/21): Weyl's criterion via irreducible characters.",
+        "A.2 Thm. 2 and Corollary (p. I-23): Haar-equidistribution of the x_v iff the L-functions of the nontrivial irreducible characters are holomorphic and nonzero at s = 1. Example 2 (p. I-24): a continuous homomorphism of the idele class group into a compact abelian Lie group G -- 'the elements x_v are uniformly distributed in G with respect to the normalized Haar measure. This follows from theorem 1 and the fact that the L-functions relative to the irreducible characters chi of G are Hecke L-functions with Groessencharaktere; these L-functions are holomorphic and non-zero for R(s) >= 1 if chi != 1'; 'This example (essentially due to Hecke)'. Example 3 (p. I-25): Sato-Tate for non-CM elliptic curves conditional on Tate's conjecture for the L_m.",
+        "Our theta6: G = S^1, the homomorphism alpha -> (alpha/|alpha|)^{12} (or ^6); Serre's Example 2 is exactly our (B)."
+      ]
+    },
+    {
+      "id": "Hecke1918_1920",
+      "citation": "E. Hecke, Eine neue Art von Zetafunktionen und ihre Beziehungen zur Verteilung der Primzahlen, I: Math. Z. 1 (1918) 357-376; II: Math. Z. 6 (1920) 11-51.",
+      "url": "https://eudml.org/doc/167556",
+      "note": "Not read in the original; cited through Serre 1968 (Example 2, 'essentially due to Hecke') and Huang-Liu-Rudnick 2019 ('Hecke [6] proved that the angles theta_p are equidistributed').",
+      "touches": ["Groessencharaktere, analytic continuation and functional equation of their L-functions, and the equidistribution of angles of prime ideals of imaginary quadratic fields -- the theorem behind (B)."]
+    },
+    {
+      "id": "SectorLiterature",
+      "citation": "Kubilius 1950-51; Ankeny 1952; Maknys 1977; Coleman 1990; Harman-Lewis, Gaussian primes in narrow sectors, Mathematika 48 (2001); Huang-Liu-Rudnick, Gaussian primes in almost all narrow sectors, arXiv:1903.04005 (2019); Rudnick-Waxman, Angles of Gaussian primes, Israel J. Math. 232 (2019); Chen-Kim-Lichtman-Miller-Shubina-Sweitzer-Waxman-Winsor-Yang, A refined conjecture for the variance of Gaussian primes across sectors, arXiv:1901.07386; Devin, Discrepancies in the distribution of Gaussian primes, Math. Z. (2025), arXiv/Univ. Littoral preprint.",
+      "url": "https://arxiv.org/abs/1903.04005",
+      "touches": [
+        "Huang-Liu-Rudnick p. 1: Hecke equidistribution (1.1) for Z[i]; Ricci: valid for sectors of length |I| > X^{-3/10+eps}; under GRH for |I| > X^{-1/2+eps}; 'one cannot do better because of the existence of forbidden regions, for instance the interval (0, 1/sqrt X) does not contain any prime angle of norm less than X (in fact angles for any such integer ideals)' -- the Z[i] statement of our exclusion zone theta6 >= 3/(pi sqrt p); Theorem 1: almost all sectors of length X^{-delta}, 0 <= delta < 3/5, contain the expected number of primes (unconditional).",
+        "Rudnick-Waxman 2019 / Chen et al. 2021: number variance of prime angles in sectors (RMT conjecture; Ratios-Conjecture refinement with a second bifurcation point) -- the prior art already cited in the README for our sub-Poisson sector variance.",
+        "Devin 2025 (abstract, Conjectures 1.1-1.2): sign-type indicator functions of the Gaussian-prime angle (|a| > |2b| vs <, and a mod 4), studied as prime number races 'through analytic properties of infinitely many L-functions' (Hecke characters); bias conjectures with Omega(sqrt x / log x) oscillation, data to 5e9. The closest existing study of a rough test function of Hecke angles with Chebyshev-type bias.",
+        "Chen-Park-Swaminathan, Linnik's theorem for Sato-Tate laws on CM elliptic curves, arXiv:1506.09170: Theorem 1.1 -- least prime with theta_p in a given interval [alpha, beta] is << (N_E / (beta - alpha))^A, via zero-free regions and zero-density estimates for Hecke L-functions of Groessencharaktere (sec. 2). Hoey-Iskander-Jin-Trejos Suarez, arXiv:2108.03520: explicit Sato-Tate error 58.1 log((k-1) N log x)/sqrt(log x) -- for NON-CM newforms only (CM excluded by hypothesis). Murty, Oscillations of Fourier coefficients of modular forms, Math. Ann. 262 (1983) 431-446 (sign changes of a(p) via symmetric power L-functions; content from citation metadata only, paywalled)."
+      ]
+    },
+    {
+      "id": "DynamicsSearches",
+      "citation": "WebSearch queries: 'Langlands Collatz'; 'Langlands program dynamical systems discretised rotations circle map'; 'Langlands discretized rotation / round-off / Vivaldi'; 'Collatz modular forms Hecke operators automorphic'; 'analytic Langlands Etingof-Frenkel-Kazhdan'.",
+      "touches": [
+        "No document links Langlands' writings or the Langlands program to discretised rotations, round-off dynamics, circle maps or Collatz. Vivaldi, The arithmetic of discretized rotations (QMUL preprint) is p-adic / minimal-module dynamics and cites no automorphic theory.",
+        "False positive: arXiv:2008.13643 'The Collatz function as an automorphic Cayley colour graph' uses 'automorphic' in the graph-automorphism sense; unrelated to automorphic forms.",
+        "The 2021-24 'analytic Langlands correspondence' (Etingof-Frenkel-Kazhdan, Duke Math. J. 172 (2023); Pure Appl. Math. Q. 20 (2024); after Teschner) treats Hecke operators as integral operators on bundles over curves over local fields and the quantised Hitchin system -- 'dynamics' only in the integrable-systems sense; unrelated to our discretised rotation. Sarnak's 2026 'Relative Langlands' lectures: unrelated."
+      ]
+    }
+  ],
+  "classification": {
+    "A_theta6_is_Satake_angle": {
+      "verdict": "INSTANTIATES",
+      "statement": "theta6 is the Satake angle (mod sign) of the CM newform AI(chi_2) = 3.13.b.a and twice that of AI(chi_1) = 3.7.b.a; the Satake class of AI(omega) at a split p is diag(omega(P), omega(Pbar)) (Langlands 1970 pp. 17-18 L-group map; Jacquet-Langlands 1970 Prop. 12.1; Euler Products Ch. 2 for the Satake class). Established, classical (Hecke 1920 / Jacquet-Langlands 1970); verified numerically in verify_item6_satake.py and sato_tate_cm.py."
+    },
+    "B_equidistribution": {
+      "verdict": "INSTANTIATES",
+      "statement": "theta6 equidistribution on split primes = Hecke 1920 = Serre 1968 I.A.2 Example 2 (idele-class character into S^1) = Sato-Tate for CM forms (uniform on [0, pi] on split primes, point mass at pi/2 on inert primes). Langlands' own texts cover it only as the general principle 'functoriality contains a very general form of the Sato-Tate conjecture' (Shaw 2007 pp. 4-5: thick pi have Weyl-distributed A_v(pi); for a dihedral pi the group is the normaliser of a torus); he never discusses the CM/dihedral case as a distribution statement."
+    },
+    "C_cycle_count_as_function_of_Satake_parameter": {
+      "verdict": "ANALOGOUS (limit statement INSTANTIATES; rate statements OPEN/vacuous)",
+      "statement": "(i) The limit mean_p c(theta6(p)) -> int c follows for every Riemann-integrable c from Serre 1968 Prop. 1 + Example 2 -- instantiates, nothing Langlands-specific. (ii) The decomposition mean c = c_0 + 2 Re sum_m c_m conj W_m with W_m <-> L(s, chi_{2m}) is the U(1) version of Langlands' m(pi, rho) = lim prime average of tr rho(A(p)) (Endoscopy and Beyond 2000 p. 16; Beyond Endoscopy 2004 (8)-(9) p. 9), in which for a dihedral pi the Sym^m L-functions factor into Hecke L-functions of chi^j (the counts in Beyond Endoscopy sec. 1.3 pp. 6-7), and of Sarnak's Chebyshev-basis expansion for test functions of theta_p (Mazur letter pp. 2-7) -- analogous: same mechanism, SU(2) replaced by U(1). (iii) Functions as rough as c(theta6): the literature treats indicator functions of sectors (Kubilius ... Harman-Lewis, Huang-Liu-Rudnick), sign functions (Sarnak-Mazur for tau(p); Devin for Gaussian primes) and least-prime-in-an-interval (Chen-Park-Swaminathan, CM case); c(theta6) is continuous (Lipschitz 3.9e5, variation ~1.9e4 per item 4) so it is smoother than these, and the only general rate tools (Koksma, Erdos-Turan, GRH explicit formula) were shown vacuous at our N in item 4. Sharp-tongue / saturating test functions as such: not treated anywhere found (expected; the function is ours) -- no new method is needed, so no novelty is claimed. (iv) Sarnak's mechanism predicts a Chebyshev-type bias of (sqrt x / log x)-scale in sum log p c(theta6(p)) from central zeros of L(s, chi_{2m}) (root numbers) and from prime squares: whether it is visible against the lattice-geometry bias is open (not computed here)."
+    },
+    "D_discretised_rotation_and_Collatz": {
+      "verdict": "UNRELATED",
+      "statement": "No text by Langlands, Arthur or Sarnak, and no exposition found, mentions discretised rotations, round-off maps, circle-map tongues or Collatz. The only overlaps are that Satake parameters live on the unit circle and that the geometric side of the GL(2) trace formula is a sum over quadratic orders -- neither is dynamical. Beyond Endoscopy sec. 2.1(a) explicitly sets Q(sqrt-3) aside for simplicity. Expect-nothing confirmed."
+    },
+    "RH_and_Collatz": "Nothing here bears on the Riemann Hypothesis or on convergence of Collatz. Sarnak 2001 p. 3 is the relevant caution: a prime-average limit of a function of the Satake parameter is a PNT-level statement, and a power saving in it is equivalent to a quasi-RH -- so our measured sub-random Weyl sums are the downstream shadow of zero-free regions, never evidence for them (consistent with README correction 2)."
+  },
+  "caveats": [
+    "WebFetch could not parse the PDFs; texts were downloaded with curl and extracted with pdftotext (OCR noise in the Serre scan). Page numbers are those of the IAS typeset PDFs / preprints, not the original journal pages.",
+    "publications.ias.edu/sarnak pages and the IAS copy of the Mazur letter are behind a Cloudflare challenge, which was not bypassed; the Princeton mirrors were used instead.",
+    "Hecke 1918/1920 (German originals), Murty 1983 (paywalled) and the Murty-Murty Sato-Tate survey (link redirected) were not read; they are cited from secondary sources / metadata.",
+    "'Langlands' 2022-24 Langlands-program-and-dynamics expositions' in the brief could not be identified as a specific text; the nearest matches (analytic Langlands correspondence, Etingof-Frenkel-Kazhdan 2021-24) are integrable-systems 'dynamics' and were classified accordingly."
+  ]
+}

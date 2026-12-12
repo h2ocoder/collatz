@@ -1,0 +1,36 @@
+table: 80600 symmetry classes (641600 points), 3s
+primes 11622 (14.4%), composites coprime to pi 41979, on-ray (d_ray < 1.5) 2191
+[1] primes vs coprime composites over 6 coprime classes mod 3^1: chi2 1.4 (dof 5) p = 0.921, Cramer V 0.0052
+[1] primes vs coprime composites over 54 coprime classes mod 3^2: chi2 26.1 (dof 53) p = 0.999, Cramer V 0.0221
+[1] primes vs coprime composites over 486 coprime classes mod 3^3: chi2 289.9 (dof 485) p = 1.000, Cramer V 0.0735
+[1] primes vs coprime composites over 4374 coprime classes mod 3^4: chi2 3542.5 (dof 4373) p = 1.000, Cramer V 0.2571
+
+== A1 mu=2 rho=1: cycle length 18, sweep 1s, T range 0..41, non-converged 0
+   R2 of T: norm 0.276 | +mod3 0.362 | +mod9 0.442 | +mod27 0.523 | +mod81 0.623 (adj 0.590) | +mod27 x v_pi 0.523
+   partial corr(isprime, resid) = +0.0046 CI [-0.0030, +0.0116]
+   [2] primes              full +0.005 [-0.012,+0.023]  inner_N<=16875 -0.116 [-0.180,-0.052]  outer_N>16875 +0.012 [-0.006,+0.029]  N[2000,16875) -0.163 [-0.229,-0.092]  N[16875,60000) +0.042 [+0.003,+0.085]  N[60000,150000) +0.032 [+0.001,+0.064]  N[150000,500000) -0.015 [-0.039,+0.012]
+   [2] composites_coprime  full -0.001 [-0.010,+0.009]  inner_N<=16875 -0.112 [-0.150,-0.071]  outer_N>16875 +0.004 [-0.006,+0.014]  N[2000,16875) -0.143 [-0.185,-0.101]  N[16875,60000) +0.090 [+0.068,+0.114]  N[60000,150000) -0.007 [-0.022,+0.008]  N[150000,500000) -0.016 [-0.030,-0.002]
+   [2] all                 full -0.000 [-0.007,+0.007]  inner_N<=16875 -0.110 [-0.136,-0.081]  outer_N>16875 +0.005 [-0.003,+0.011]  N[2000,16875) -0.142 [-0.173,-0.108]  N[16875,60000) +0.094 [+0.078,+0.111]  N[60000,150000) +0.003 [-0.008,+0.015]  N[150000,500000) -0.024 [-0.035,-0.015]
+   [2b] within-bin raw-count corr, primes              N[2000,16875) -0.174 [-0.240,-0.106]  N[16875,60000) +0.059 [+0.016,+0.102]  N[60000,150000) +0.030 [-0.001,+0.062]  N[150000,500000) -0.023 [-0.052,+0.006]
+   [2b] within-bin raw-count corr, composites_coprime  N[2000,16875) -0.149 [-0.190,-0.108]  N[16875,60000) +0.096 [+0.072,+0.120]  N[60000,150000) -0.008 [-0.024,+0.009]  N[150000,500000) -0.019 [-0.034,-0.005]
+   [3] matched 12 norm bins                     diff -0.0157 CI [-0.1015, +0.0622] (n 53601)
+   [3] matched 12 norm bins, d_ray >= 1.5 only  diff +0.0057 CI [-0.0731, +0.0922] (n 52272)
+   [3] matched 12 norm bins x 3 d_ray bins      diff -0.0024 CI [-0.0900, +0.0729] (n 53601)
+   [3] ray: 2191 classes with d_ray < 1.5, prime frac on/off ray 0.145 / 0.144, mean resid on/off ray -2.98 / +0.08; resid diff p-c all +0.0486, off-ray +0.0540
+   equivalence margin: +-0.082 steps = 0.31% of mean T 26.4 = 0.023 residual sd; KS 5% critical D 0.0143
+
+== A2 mu=2-w rho=-w2: cycle length 18, sweep 2s, T range 0..101, non-converged 0
+   R2 of T: norm 0.130 | +mod3 0.189 | +mod9 0.245 | +mod27 0.303 | +mod81 0.396 (adj 0.343) | +mod27 x v_pi 0.303
+   partial corr(isprime, resid) = +0.0044 CI [-0.0030, +0.0115]
+   [2] primes              full -0.014 [-0.031,+0.004]  inner_N<=16875 -0.048 [-0.112,+0.024]  outer_N>16875 -0.012 [-0.032,+0.005]  N[2000,16875) -0.056 [-0.126,+0.004]  N[16875,60000) -0.033 [-0.073,+0.013]  N[60000,150000) -0.011 [-0.042,+0.017]  N[150000,500000) -0.005 [-0.033,+0.024]
+   [2] composites_coprime  full +0.006 [-0.003,+0.014]  inner_N<=16875 -0.023 [-0.063,+0.018]  outer_N>16875 +0.007 [-0.002,+0.017]  N[2000,16875) -0.041 [-0.084,+0.007]  N[16875,60000) -0.016 [-0.043,+0.007]  N[60000,150000) -0.003 [-0.020,+0.013]  N[150000,500000) +0.022 [+0.009,+0.037]
+   [2] all                 full -0.002 [-0.008,+0.005]  inner_N<=16875 -0.053 [-0.083,-0.028]  outer_N>16875 +0.001 [-0.006,+0.008]  N[2000,16875) -0.066 [-0.098,-0.039]  N[16875,60000) -0.012 [-0.029,+0.004]  N[60000,150000) -0.014 [-0.026,-0.003]  N[150000,500000) +0.016 [+0.005,+0.028]
+   [2b] within-bin raw-count corr, primes              N[2000,16875) -0.046 [-0.114,+0.023]  N[16875,60000) -0.028 [-0.072,+0.015]  N[60000,150000) -0.017 [-0.049,+0.014]  N[150000,500000) +0.001 [-0.028,+0.030]
+   [2b] within-bin raw-count corr, composites_coprime  N[2000,16875) -0.050 [-0.092,-0.008]  N[16875,60000) -0.009 [-0.034,+0.015]  N[60000,150000) -0.005 [-0.021,+0.012]  N[150000,500000) +0.013 [-0.002,+0.027]
+   [3] matched 12 norm bins                     diff +0.0180 CI [-0.2276, +0.2982] (n 53601)
+   [3] matched 12 norm bins, d_ray >= 1.5 only  diff +0.0831 CI [-0.1893, +0.3402] (n 52272)
+   [3] matched 12 norm bins x 3 d_ray bins      diff +0.0315 CI [-0.2140, +0.3151] (n 53601)
+   [3] ray: 2191 classes with d_ray < 1.5, prime frac on/off ray 0.145 / 0.144, mean resid on/off ray +0.21 / -0.01; resid diff p-c all +0.1397, off-ray +0.1754
+   equivalence margin: +-0.263 steps = 0.58% of mean T 45.7 = 0.024 residual sd; KS 5% critical D 0.0143
+
+wrote verify_hex_fate_framing.json / .png  (total 18s)

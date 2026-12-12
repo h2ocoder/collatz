@@ -1,0 +1,114 @@
+constants: 3/pi = 0.95493 ; 3 sqrt3/pi = 1.65399 ; lattice covolume sqrt3/2 = 0.86603 ; |pi| = sqrt3 ; line spacings 1/2 and sqrt3/2
+split primes <= 4e6: 141448 ; c0 (uniform mean of the model) = 181.755 ; observed mean c = 179.761
+
+=== A. exclusion zone from first principles on the lattice (sector 0 <= arg < 60 deg) ===
+  lattice points: 2478851 ; on rays: 3193
+  identity phi6 = (6/pi)*asin(d_min/sqrt N): max abs error over 2475658 non-ray points = 7.49e-16
+  distinct perpendicular distances to the pi-ray (non-ray points), smallest four: [0.5 1.  1.5 2. ]  (spacing 1/2)
+  distinct perpendicular distances to the unit rays, smallest four: [0.866  1.7321 2.5981 3.4641]  (spacing sqrt3/2 = 0.8660)
+  decade          | lattice: min phi6*sqrtN  at (a,b), N, d_pi | primes: n   min phi6*sqrt p  at p   cuban?  (6/pi)asin(1/(2 sqrt p))  #cuban  #unit-line  min over primes off both lines
+  [      7,    100) |  0.9554  at (11,6) N=91 d_pi=0.50 |     11   0.9556  at      61   True   0.9556     4     5   3.333
+  [    100,   1000) |  0.9550  at (35,18) N=919 d_pi=0.50 |     69   0.9550  at     919   True   0.9550     7     8   1.910
+  [   1000,  10000) |  0.9549  at (115,58) N=9919 d_pi=0.50 |    531   0.9549  at    9241   True   0.9549    17    18   1.910
+  [  10000, 100000) |  0.9549  at (365,182) N=99919 d_pi=0.50 |   4173   0.9549  at   96661   True   0.9549    36    44   1.910
+  [ 100000,1000000) |  0.9549  at (1153,576) N=997057 d_pi=0.50 |  34447   0.9549  at  997057   True   0.9549   109   113   1.910
+  [1000000,4000001) |  0.9549  at (2309,1154) N=3998611 d_pi=0.50 | 102217   0.9549  at 3984769   True   0.9549   117   156   1.910
+  primes violating phi6 >= (6/pi) asin(1/(2 sqrt p)): 0 of 141448 ; violating phi6 >= 3/(pi sqrt p): 0
+  fraction of primes with phi6 < k*eps(p): k=1: 0.0000, k=1.5: 0.0021, k=1.74: 0.0045, k=2: 0.0045, k=3: 0.0055, k=4: 0.0068, k=8: 0.0157   (uniform would give 2*k*mean(eps) = 0.0021, 0.0032, 0.0037, 0.0042, 0.0063, 0.0084, 0.0168)
+
+=== B. tongue-model numbers (hecke_bias.model_count, R = 60, kappa = 0.372, with exclusion) ===
+  c(0) = 4335.8 ; c at the pi-boundary 0.955/sqrt p: p=1000: 219, p=10000: 1658, p=100000: 3818, p=1e+06: 4280, p=4e+06: 4322
+  c at the unit-boundary 1.654/sqrt p: p=1000: 101, p=10000: 650, p=100000: 3010, p=1e+06: 4171, p=4e+06: 4294
+  uniform-mean c0 = 181.76 ; saturation value pi^2 R^2/(36 kappa^2) without the exclusion cap = 7132 (the cap is why c(0) = 4336)
+  half-maximum of c at theta6 = 0.0077 ; c falls to c0 at theta6 = 0.0339 ; int_0^0.5 (c - c0) = -0.008 (should be ~0: -0.008)
+
+=== C. running mean of c over the first N split primes: observed vs three deterministic models ===
+  LAT (sieved: coprime to 6, off rays): pool points 1238758 ; points per smoothing window median 57213 min 56 ; band bookkeeping check max|sum - b_lat| = 3.17e-02
+  LATu (unsieved, off rays): pool points 2475658 ; points per smoothing window median 114329 min 102 ; band bookkeeping check max|sum - b_lat| = 3.17e-02
+
+  running-mean bias (mean c - c0) at N:
+        N        x | observed |      GAP  GAPunit |      LAT     LATu     LATw |  CR(log) | ratio GAP/LAT  GAP/obs
+       59      691 |    -55.2 |    -78.6    -72.7 |    -73.2    -80.2    -67.6 |    -77.7 |   1.07    1.43
+      200     2803 |    -66.2 |    -76.8    -77.8 |    -70.7    -74.7    -74.8 |    -71.9 |   1.09    1.16
+      500     8089 |    -50.8 |    -70.4    -76.6 |    -55.8    -65.5    -62.7 |    -56.4 |   1.26    1.39
+     1000    17539 |    -46.6 |    -62.3    -72.6 |    -42.5    -55.4    -53.1 |    -42.5 |   1.47    1.34
+     2000    38011 |    -31.7 |    -52.1    -65.8 |    -29.1    -44.1    -40.6 |    -29.3 |   1.79    1.65
+     4000    82183 |    -22.8 |    -41.5    -56.4 |    -19.0    -33.4    -33.5 |    -19.4 |   2.18    1.82
+     8000   176779 |    -12.8 |    -31.6    -45.9 |    -12.4    -24.4    -27.6 |    -13.3 |   2.55    2.47
+    16892   399979 |     -7.6 |    -22.8    -34.9 |     -8.1    -17.0    -22.5 |     -8.6 |   2.83    3.02
+    32000   802159 |     -5.0 |    -16.9    -26.8 |     -5.7    -12.3    -19.2 |     -5.8 |   2.98    3.39
+    64000  1699237 |     -3.2 |    -12.1    -19.6 |     -3.9     -8.6    -15.0 |     -4.1 |   3.11    3.81
+   141448  3999949 |     -2.0 |     -8.1    -13.4 |     -2.5     -5.7    -11.6 |     -2.7 |   3.22    4.06
+
+  band decomposition of LAT (sieved) running-mean bias: contribution of each band = lattice mass - uniform mass, weighted by (c - c0)
+        N |  [0,eps) gap |   [eps,2eps) |  [2eps,4eps) |  [4eps,8eps) |   [8eps,1/2] |    total
+       59 |        -67.2 |        -14.9 |         +8.6 |         +5.9 |         -5.5 |    -73.1
+      200 |        -70.8 |         -1.2 |         +5.9 |         +0.0 |         -4.6 |    -70.7
+      500 |        -66.9 |        +10.2 |         +3.3 |         -0.3 |         -2.1 |    -55.8
+     1000 |        -60.1 |        +17.9 |         +1.3 |         -0.0 |         -1.6 |    -42.4
+     2000 |        -50.8 |        +23.1 |         -0.9 |         +0.4 |         -0.9 |    -29.1
+     4000 |        -40.7 |        +24.6 |         -3.5 |         +1.0 |         -0.5 |    -19.0
+     8000 |        -31.2 |        +23.1 |         -5.8 |         +1.7 |         -0.2 |    -12.4
+    16892 |        -22.6 |        +19.3 |         -7.3 |         +2.3 |         +0.2 |     -8.0
+    32000 |        -16.8 |        +15.6 |         -7.4 |         +2.4 |         +0.5 |     -5.7
+    64000 |        -12.0 |        +11.9 |         -6.6 |         +2.2 |         +0.7 |     -3.9
+   141448 |         -8.1 |         +8.4 |         -5.3 |         +1.7 |         +0.8 |     -2.5
+  same for LATu (unsieved):
+       59 |        -67.2 |         -6.4 |         -2.9 |         -0.6 |         -3.1 |    -80.2
+      200 |        -70.8 |         -0.8 |         -0.5 |         +0.1 |         -2.8 |    -74.7
+      500 |        -66.9 |         +3.3 |         +0.2 |         +0.4 |         -2.4 |    -65.5
+     1000 |        -60.1 |         +5.7 |         +0.3 |         +0.5 |         -1.9 |    -55.4
+     2000 |        -50.8 |         +7.3 |         +0.3 |         +0.5 |         -1.4 |    -44.1
+     4000 |        -40.7 |         +7.7 |         -0.0 |         +0.4 |         -0.8 |    -33.4
+     8000 |        -31.2 |         +7.2 |         -0.4 |         +0.3 |         -0.3 |    -24.4
+    16892 |        -22.6 |         +6.1 |         -0.8 |         +0.1 |         +0.2 |    -17.0
+    32000 |        -16.8 |         +4.9 |         -0.9 |         -0.2 |         +0.6 |    -12.3
+    64000 |        -12.0 |         +3.8 |         -0.8 |         -0.5 |         +1.0 |     -8.6
+   141448 |         -8.1 |         +2.7 |         -0.7 |         -0.7 |         +1.1 |     -5.7
+  sieved pool points with phi6 in [eps, 2eps): 5032 ; of these on the pi-line d=1/2 (3t^2+3t+1): 2336 ; on the unit-line d=sqrt3/2 (a^2-a+1): 2698 ; the rest: 0
+
+  per-prime expected bias (c - c0) by norm decade: mean over primes in the decade
+  decade               |  observed  (s.e.)       GAP       LAT      LATu      LATw |   EM leading | LAT/GAP
+  EM leading = -(eps_pi + eps_u)/2 * (c(0) - c0): the right-endpoint Riemann-sum (Euler-Maclaurin) value of the unsieved thin-shell lattice expectation
+  [      7,    100)   |    -88.20   19.54    -72.35    -69.90    -85.94   -105.37 |      -966.76 | 0.97
+  [    100,   1000)   |    -59.38   17.23    -79.81    -76.42    -79.47    -66.92 |      -269.21 | 0.96
+  [   1000,  10000)   |    -48.89    8.34    -66.74    -48.38    -60.13    -58.48 |       -84.04 | 0.72
+  [  10000, 100000)   |    -17.34    5.85    -34.48    -11.94    -26.25    -29.11 |       -26.46 | 0.35
+  [ 100000,1000000)   |     -1.58    2.43    -12.10     -3.42     -8.37    -15.38 |        -8.36 | 0.28
+  [1000000,4000001)   |     -1.22    1.42     -5.31     -1.53     -3.63     -9.32 |        -3.63 | 0.29
+
+=== D. what 'non-stationary' amounts to: tail mass of c per decade ===
+  %-20s | P(c > 1000): observed   LAT   uniform | P(c > 3000): observed   LAT   uniform | max observed c   max possible c(eps)
+  [      7,    100)   |   0.0000   0.0000   0.0262 |   0.0000   0.0000   0.0106 |      243        62
+  [    100,   1000)   |   0.0000   0.0000   0.0262 |   0.0000   0.0000   0.0106 |      971       219
+  [   1000,  10000)   |   0.0169   0.0170   0.0262 |   0.0000   0.0000   0.0106 |     1567      1658
+  [  10000, 100000)   |   0.0273   0.0292   0.0262 |   0.0053   0.0058   0.0106 |     3801      3818
+  [ 100000,1000000)   |   0.0304   0.0300   0.0262 |   0.0098   0.0098   0.0106 |     4279      4280
+  [1000000,4000001)   |   0.0311   0.0306   0.0262 |   0.0101   0.0101   0.0106 |     4321      4322
+
+=== E. the 59 resonance primes on the two innermost lines (observed cycle-class counts) ===
+  median ncls over 59 primes: 114 ; c0 (model mean) = 182
+      p  theta6 phi6*sqp      line    ncls   model c  rank by ncls (1 = largest)
+      7  0.3631    0.961     cuban      30        71  59
+     13  0.5367    1.670      unit      45        60  58
+     19  0.2196    0.957     cuban      56        61  56
+     31  0.7017    1.661      unit      86        65  40
+     37  0.1572    0.956     cuban      87        54  39
+     43  0.7470    1.659      unit     263       217  9
+     61  0.1223    0.956     cuban     128        74  27
+     73  0.8061    1.657      unit     124        69  28
+    127  0.0848    0.955     cuban     174        73  20
+    157  0.1321    1.655      unit     155        57  22
+    211  0.1139    1.655      unit     152        65  24
+    241  0.1066    1.655      unit     155        60  23
+    271  0.9420    0.955     cuban     201        91  16
+    307  0.0944    1.655      unit     147        62  25
+    331  0.9475    0.955     cuban     196       100  18
+    397  0.9521    0.955     cuban     211       111  13
+    421  0.0806    1.654      unit     172        69  21
+    463  0.0769    1.654      unit     201        81  17
+    547  0.9592    0.955     cuban     224       137  12
+    601  0.0675    1.654      unit     202        81  15
+    631  0.9620    0.955     cuban     247       152  11
+
+wrote verify_exclusion_zone_framing.png / .json / .log  (17 s)

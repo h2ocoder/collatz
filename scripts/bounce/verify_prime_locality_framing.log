@@ -1,0 +1,41 @@
+[   0.0s] Collatz arrays
+[   8.9s] sanity ok; max tot below 1e7 = 685 at n = 8400511 (expect 685 at 8400511)
+[   8.9s] sieve
+C:\repos\collatz\scripts\bounce\verify_prime_locality_framing.py:99: RuntimeWarning: divide by zero encountered in remainder
+  m = ok & (r > 1) & (r % pp == 0)
+  pi(1e7) = 664579 (expect 664579)
+  psi(1e6) = 999586.6, psi(1e7) = 9998539.4
+[  15.0s] tot ~ -2.05 + 10.406 ln n  (probe reported -2.05 + 10.406 ln n)
+[  16.0s] windows built: primes/window -0.3 dev mean, sd 13.7
+[  16.2s] HEADLINE detrended r(mean_tot_res, dpi_li) = -0.0159  boot95 [-0.078, +0.048]  shuffle band [-0.062, +0.063]  perm p = 0.621   (probe: -0.016 [-0.076,+0.043], p=0.613)
+  all detrended Pearson r (rows Collatz, cols prime):
+                        dpi_li    dpi_ln      dpsi
+             mean_st    -0.038    -0.037    -0.041
+            mean_tot    -0.016    -0.016    -0.015
+        mean_tot_res    -0.016    -0.016    -0.015
+     frac_totres>p95    -0.051    -0.051    -0.053
+        frac_tot>p95    -0.068    -0.069    -0.070
+[  16.2s] correlation matrix among detrended Collatz window stats:
+             mean_st  +1.000  +0.049  +0.050  +0.004  -0.015
+            mean_tot  +0.049  +1.000  +1.000  +0.284  +0.315
+        mean_tot_res  +0.050  +1.000  +1.000  +0.284  +0.315
+     frac_totres>p95  +0.004  +0.284  +0.284  +1.000  +0.816
+        frac_tot>p95  -0.015  +0.315  +0.315  +0.816  +1.000
+[  16.2s] correlation matrix among detrended prime window stats:
+              dpi_li  +1.000  +1.000  +0.998
+              dpi_ln  +1.000  +1.000  +0.998
+                dpsi  +0.998  +0.998  +1.000
+  Nyholt M_eff: Collatz side 4.35 of 5; prime side 1.67 of 3; product 7.3 effective tests per W (probe assumed ~7 per W, 14 total)
+  n_windows=999: 95% null half-width 0.062; |r| detectable at 80% power = 0.089
+  n_windows=99: 95% null half-width 0.197; |r| detectable at 80% power = 0.278
+  sd of window mean_st 0.0436 vs iid-sampling sd 0.1061 (ratio 0.41); mean_tot_res 6.585 vs iid 0.609 (ratio 10.81)
+  lag-1 autocorrelation of tot_res at the INTEGER level: +0.384 ; st: -0.160
+  window ACF          mean_st: lags1-5 -0.03 -0.02 +0.00 -0.02 +0.06   sum|rho| lags1-30 = 1.24
+  window ACF         mean_tot: lags1-5 -0.15 -0.14 -0.02 +0.03 -0.01   sum|rho| lags1-30 = 0.93
+  window ACF     mean_tot_res: lags1-5 -0.15 -0.14 -0.02 +0.03 -0.01   sum|rho| lags1-30 = 0.93
+  window ACF  frac_totres>p95: lags1-5 +0.20 +0.06 +0.20 +0.17 +0.05   sum|rho| lags1-30 = 1.27
+  window ACF     frac_tot>p95: lags1-5 +0.24 +0.07 +0.20 +0.20 +0.09   sum|rho| lags1-30 = 1.62
+  window ACF           dpi_li: lags1-5 -0.17 -0.05 +0.03 -0.05 -0.04   sum|rho| lags1-30 = 0.93
+      mean_tot_res ~ dpi_li: r0 = -0.016; Bartlett VIF = 1.05 -> null sd 0.032 (iid 0.032); circular-shift null band [-0.060, +0.063] over 959 shifts, p_shift = 0.641
+   frac_totres>p95 ~ dpi_li: r0 = -0.051; Bartlett VIF = 0.91 -> null sd 0.030 (iid 0.032); circular-shift null band [-0.057, +0.063] over 959 shifts, p_shift = 0.082
+[  18.0s] done

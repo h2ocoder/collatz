@@ -1,0 +1,525 @@
+==============================================================================================================
+(a) ARITHMETIC OF Z[zeta5]
+==============================================================================================================
+Minkowski Gram matrix of the power basis 1, zeta, zeta^2, zeta^3 (|s1|^2 + |s2|^2):
+    2.000  -0.500  -0.500  -0.500
+   -0.500   2.000  -0.500  -0.500
+   -0.500  -0.500   2.000  -0.500
+   -0.500  -0.500  -0.500   2.000
+   det = 7.812500 = 125/16 = 7.812500;  covolume sqrt(det) = 2.795085 = sqrt(125)/4
+   (2/5) Gram = (5I - J)/5 ; its inverse =
+      2.00   1.00   1.00   1.00
+      1.00   2.00   1.00   1.00
+      1.00   1.00   2.00   1.00
+      1.00   1.00   1.00   2.00
+   inverse is integral, even (diag 2), det 5.0000: an even positive lattice of det 5 in dim 4 -> A4 (checked below by its 20 roots);
+   #vectors of norm 2 in the inverse-Gram lattice = 20 (A4 has 20 roots)  =>  (O, (2/5)|.|_M^2) = A4*  (dual of A4)
+   minimal vectors of O (Tr(z zbar) = 4, |z|_M^2 = 2): 10; all roots of unity: True
+   => the 10 'directions' are the 10 minimal vectors of A4* (kissing number 2(n+1) = 10), as the 4 / 6 units are the
+      minimal vectors of Z^2 / A2.  Identification: z <-> P(a0, a1, a2, a3, 0), Tr(z zbar) = 5 |P c|^2.
+
+roots of unity (name, order, angle pair in turns (sigma1, sigma2)):
+   z^0   ord  1  (0.0, 0.0)  = G10^0
+   -z^3  ord 10  (0.1, 0.7)  = G10^1
+   z^1   ord  5  (0.2, 0.4)  = G10^2
+   -z^4  ord 10  (0.3, 0.1)  = G10^3
+   z^2   ord  5  (0.4, 0.8)  = G10^4
+   -z^0  ord  2  (0.5, 0.5)  = G10^5
+   z^3   ord  5  (0.6, 0.2)  = G10^6
+   -z^1  ord 10  (0.7, 0.9)  = G10^7
+   z^4   ord  5  (0.8, 0.6)  = G10^8
+   -z^2  ord 10  (0.9, 0.3)  = G10^9
+   G10 = -zeta^3 = e^{i pi/5} in sigma1, acts as (1/10, 7/10): the unit shifts form L = Z^2 + Z(1/10, 7/10), index 10 over Z^2
+phi = -(zeta^2+zeta^3): sigma1 = 1.618033988750, sigma2 = -0.618033988750, field norm 1, phi^-1 = (-1,0,-1,-1) (s1 0.618034); phi^2 = phi + 1: True
+
+split primes q = 1 mod 5, q <= 1000: 40.  generator p (smallest trace norm), |s1 p|/|s2 p|, balanced associate phi^-k p, rotation angles a_i (turns), exact per-plane kick rms kappa_i over the q residues:
+   q=11   p=(-2,-2,-1,-1)    |s1 p|/|s2 p| = 1.3924 (balanced k=+0: 1.3924)  rho p == pbar exactly  a = (0.654068, 0.724368)  kappa = (0.4437, 0.6178)
+   q=31   p=(-3,-2,-2,-2)    |s1 p|/|s2 p| = 0.6760 (balanced k=+0: 0.6760)  rho p == pbar exactly  a = (0.563081, 0.865659)  kappa = (0.5855, 0.3958)
+   q=41   p=(-3,-2,-2,-1)    |s1 p|/|s2 p| = 1.1897 (balanced k=+0: 1.1897)  rho p == pbar exactly  a = (0.642017, 0.969147)  kappa = (0.4939, 0.4939)
+   q=61   p=(-3,-3,-3,-2)    |s1 p|/|s2 p| = 1.5178 (balanced k=+0: 1.5178)  rho p == pbar exactly  a = (0.489085, 0.883430)  kappa = (0.5138, 0.5020)
+   q=71   p=(-3,-3,-1,-2)    |s1 p|/|s2 p| = 0.8761 (balanced k=+0: 0.8761)  rho p == pbar exactly  a = (0.686167, 0.660696)  kappa = (0.5125, 0.5168)
+   q=101  p=(-3,-1,-1,1)     |s1 p|/|s2 p| = 1.5395 (balanced k=+0: 1.5395)  rho p == pbar exactly  a = (0.818178, 0.171993)  kappa = (0.5210, 0.4862)
+   q=131  p=(-3,0,-1,1)      |s1 p|/|s2 p| = 0.9071 (balanced k=+0: 0.9071)  rho p == pbar exactly  a = (0.881122, 0.179868)  kappa = (0.5397, 0.4756)
+   q=151  p=(-3,-2,1,-2)     |s1 p|/|s2 p| = 0.6437 (balanced k=+0: 0.6437)  rho p == pbar exactly  a = (0.984289, 0.626496)  kappa = (0.5296, 0.4981)
+   q=181  p=(-3,1,0,1)       |s1 p|/|s2 p| = 0.9203 (balanced k=+0: 0.9203)  rho p == pbar exactly  a = (0.032920, 0.131853)  kappa = (0.5012, 0.5133)
+   q=191  p=(-3,1,1,-1)      |s1 p|/|s2 p| = 0.8512 (balanced k=+0: 0.8512)  rho p == pbar exactly  a = (0.212881, 0.894237)  kappa = (0.4787, 0.5372)
+   q=211  p=(-3,0,0,2)       |s1 p|/|s2 p| = 1.5633 (balanced k=+0: 1.5633)  rho p == pbar exactly  a = (0.920656, 0.214495)  kappa = (0.4995, 0.5173)
+   q=241  p=(-3,-3,1,-2)     |s1 p|/|s2 p| = 0.7028 (balanced k=+0: 0.7028)  rho p == pbar exactly  a = (0.892969, 0.560088)  kappa = (0.5056, 0.5106)
+   q=251  p=(-3,-3,1,-1)     |s1 p|/|s2 p| = 1.1511 (balanced k=+0: 1.1511)  rho p == pbar exactly  a = (0.871490, 0.549356)  kappa = (0.4882, 0.5324)
+   q=271  p=(-3,-1,2,-1)     |s1 p|/|s2 p| = 1.0702 (balanced k=+0: 1.0702)  rho p == pbar exactly  a = (0.061992, 0.659309)  kappa = (0.4942, 0.5238)
+   q=281  p=(-3,1,1,2)       |s1 p|/|s2 p| = 1.5705 (balanced k=+0: 1.5705)  rho p == pbar exactly  a = (0.022555, 0.156112)  kappa = (0.4891, 0.5262)
+   q=311  p=(-3,-1,2,-2)     |s1 p|/|s2 p| = 0.7320 (balanced k=+0: 0.7320)  rho p == pbar exactly  a = (0.127410, 0.647292)  kappa = (0.4815, 0.5230)
+   q=331  p=(-3,-1,-2,2)     |s1 p|/|s2 p| = 1.2012 (balanced k=+0: 1.2012)  rho p == pbar exactly  a = (0.750328, 0.309656)  kappa = (0.5338, 0.4870)
+   q=401  p=(-3,2,2,1)       |s1 p|/|s2 p| = 1.4645 (balanced k=+0: 1.4645)  rho p == pbar exactly  a = (0.152073, 0.019338)  kappa = (0.5174, 0.5020)
+   q=421  p=(-3,2,0,2)       |s1 p|/|s2 p| = 0.8055 (balanced k=+0: 0.8055)  rho p == pbar exactly  a = (0.057193, 0.208752)  kappa = (0.5069, 0.5084)
+   q=431  p=(-3,2,1,-2)      |s1 p|/|s2 p| = 0.7663 (balanced k=+0: 0.7663)  rho p == pbar exactly  a = (0.370970, 0.895539)  kappa = (0.5113, 0.5050)
+   q=461  p=(-5,-5,-4,-4)    |s1 p|/|s2 p| = 1.0534 (balanced k=+0: 1.0534)  rho p == pbar exactly  a = (0.504883, 0.774359)  kappa = (0.5170, 0.5014)
+   q=491  p=(-3,-3,2,-2)     |s1 p|/|s2 p| = 0.7073 (balanced k=+0: 0.7073)  rho p == pbar exactly  a = (0.959527, 0.532642)  kappa = (0.5082, 0.5114)
+   q=521  p=(-5,-5,-5,-4)    |s1 p|/|s2 p| = 1.2745 (balanced k=+0: 1.2745)  rho p == pbar exactly  a = (0.456424, 0.844354)  kappa = (0.5078, 0.5105)
+   q=541  p=(-3,0,-1,3)      |s1 p|/|s2 p| = 1.1545 (balanced k=+0: 1.1545)  rho p == pbar exactly  a = (0.850102, 0.321932)  kappa = (0.4959, 0.5200)
+   q=571  p=(-3,-1,3,-1)     |s1 p|/|s2 p| = 1.0979 (balanced k=+0: 1.0979)  rho p == pbar exactly  a = (0.088129, 0.609469)  kappa = (0.5035, 0.5123)
+   q=601  p=(-3,-2,3,0)      |s1 p|/|s2 p| = 1.4914 (balanced k=+0: 1.4914)  rho p == pbar exactly  a = (0.992695, 0.535791)  kappa = (0.5173, 0.5011)
+   q=631  p=(-5,-1,-1,1)     |s1 p|/|s2 p| = 1.3021 (balanced k=+0: 1.3021)  rho p == pbar exactly  a = (0.878725, 0.096733)  kappa = (0.5131, 0.5052)
+   q=641  p=(-3,1,2,-3)      |s1 p|/|s2 p| = 0.7376 (balanced k=+0: 0.7376)  rho p == pbar exactly  a = (0.356569, 0.748100)  kappa = (0.5066, 0.5124)
+   q=661  p=(-3,1,-2,3)      |s1 p|/|s2 p| = 0.6302 (balanced k=+0: 0.6302)  rho p == pbar exactly  a = (0.835584, 0.315406)  kappa = (0.5247, 0.4978)
+   q=691  p=(-3,0,-2,3)      |s1 p|/|s2 p| = 0.8805 (balanced k=+0: 0.8805)  rho p == pbar exactly  a = (0.790818, 0.336082)  kappa = (0.5175, 0.5010)
+   q=701  p=(-3,-2,3,-1)     |s1 p|/|s2 p| = 1.0431 (balanced k=+0: 1.0431)  rho p == pbar exactly  a = (0.027231, 0.548453)  kappa = (0.5070, 0.5120)
+   q=751  p=(-3,-2,3,-2)     |s1 p|/|s2 p| = 0.7544 (balanced k=+0: 0.7544)  rho p == pbar exactly  a = (0.073228, 0.556969)  kappa = (0.5065, 0.5122)
+   q=761  p=(-5,-3,1,-1)     |s1 p|/|s2 p| = 1.3755 (balanced k=+0: 1.3755)  rho p == pbar exactly  a = (0.912202, 0.694815)  kappa = (0.5051, 0.5128)
+   q=811  p=(-3,1,3,-2)      |s1 p|/|s2 p| = 0.9615 (balanced k=+0: 0.9615)  rho p == pbar exactly  a = (0.266782, 0.722359)  kappa = (0.5088, 0.5106)
+   q=821  p=(-5,-1,-3,1)     |s1 p|/|s2 p| = 0.8560 (balanced k=+0: 0.8560)  rho p == pbar exactly  a = (0.767678, 0.187644)  kappa = (0.5092, 0.5083)
+   q=881  p=(-5,1,-1,1)      |s1 p|/|s2 p| = 0.7431 (balanced k=+0: 0.7431)  rho p == pbar exactly  a = (0.984777, 0.128896)  kappa = (0.5084, 0.5096)
+   q=911  p=(-5,-1,2,0)      |s1 p|/|s2 p| = 1.5915 (balanced k=+0: 1.5915)  rho p == pbar exactly  a = (0.010313, 0.806268)  kappa = (0.4996, 0.5193)
+   q=941  p=(-5,1,1,-1)      |s1 p|/|s2 p| = 0.8648 (balanced k=+0: 0.8648)  rho p == pbar exactly  a = (0.135483, 0.929173)  kappa = (0.5043, 0.5150)
+   q=971  p=(-5,-4,1,-1)     |s1 p|/|s2 p| = 1.4697 (balanced k=+0: 1.4697)  rho p == pbar exactly  a = (0.873019, 0.625139)  kappa = (0.5003, 0.5178)
+   q=991  p=(-5,1,0,1)       |s1 p|/|s2 p| = 0.9651 (balanced k=+0: 0.9651)  rho p == pbar exactly  a = (0.020994, 0.086839)  kappa = (0.5104, 0.5078)
+
+-- exact A4* rounding vs float brute force (+-2 box in the power basis around coordinate rounding) --
+   q=11 p=(-2,-2,-1,-1): 1500/1500 agree (+-2), 0/150 disagree (+-3, |a| <= 200); exact ties 0; min float margin 9.09e-02
+   q=31 p=(-3,-2,-2,-2): 1500/1500 agree (+-2), 0/150 disagree (+-3, |a| <= 200); exact ties 0; min float margin 1.29e-01
+   q=41 p=(-3,-2,-2,-1): 1500/1500 agree (+-2), 0/150 disagree (+-3, |a| <= 200); exact ties 0; min float margin 1.95e-01
+
+-- kick statistics: kick = T(z) - rho z per plane, z uniform in a large box (residues mod the lattice equidistributed) --
+   q=11   kappa1 0.4435  kappa2 0.6175  max |kick|_M 0.7977  mean kick1 4.0e-03
+   q=31   kappa1 0.5857  kappa2 0.3965  max |kick|_M 0.8614  mean kick1 6.2e-03
+   q=61   kappa1 0.5135  kappa2 0.5018  max |kick|_M 0.9233  mean kick1 8.9e-04
+   q=101  kappa1 0.5201  kappa2 0.4861  max |kick|_M 0.8325  mean kick1 2.1e-03
+   second-moment check: if G(A4*) = 0.078543 (Conway-Sloane SPLAG table; quoted, not recomputed), per-plane kappa^2 = 2 G covol^(1/2) = 0.2626 -> kappa = 0.5125
+
+==============================================================================================================
+(b0) SYMMETRIES OF T: units, Galois, phi, and the Collatz form
+==============================================================================================================
+q=11  p=(-2,-2,-1,-1)  T(uz)=uT(z): 0 failures / 65610;  T_{tau p} = tau T tau^-1: 0/6561 fail;  T_{pbar} = conj T conj: 0/6561 fail;  T_{u rho} = u T: 0 fail;  T(phi z) != phi T(z): 5964/6561 (90.9%), phi^-1: 5964/6561
+q=31  p=(-3,-2,-2,-2)  T(uz)=uT(z): 0 failures / 65610;  T_{tau p} = tau T tau^-1: 0/6561 fail;  T_{pbar} = conj T conj: 0/6561 fail;  T_{u rho} = u T: 0 fail;  T(phi z) != phi T(z): 2102/6561 (32.0%), phi^-1: 2120/6561
+q=61  p=(-3,-3,-3,-2)  T(uz)=uT(z): 0 failures / 65610;  T_{tau p} = tau T tau^-1: 0/6561 fail;  T_{pbar} = conj T conj: 0/6561 fail;  T_{u rho} = u T: 0 fail;  T(phi z) != phi T(z): 3226/6561 (49.2%), phi^-1: 3224/6561
+  -> unit equivariance and Galois conjugacy hold exactly (isometries of the Minkowski metric preserving O);
+     the four primes over q give conjugate maps: one map per rational prime q, up to conjugacy.
+  -> phi is NOT a Minkowski isometry (scales sigma1 by phi, sigma2 by 1/phi): T is not phi-equivariant.
+
+  conjugacy: phi^-1 T(phi z) = nearest point of O to rho z in the metric phi^2|x1|^2 + phi^-2|x2|^2 (substitution w = phi v).
+  So phi^Z acts on the 1-parameter family of diagonal rounding metrics t|x1|^2 + |x2|^2 by t -> t phi^{4k};
+  inequivalent digitised double rotations <-> t in R_+/phi^{4Z} (a circle of rounding conventions); T is t = 1.
+
+  Collatz form (modulus p, mu = pbar): z -> pbar z + c(z) [nearest point of pO to pbar z, Minkowski], then /p.
+  The field norm N(c) = |s1 c|^2 |s2 c|^2 is not a metric here (every unit phi^k has N = 1), so 'smallest representative'
+  needs the Minkowski (trace) form; dividing by p turns it into rounding of rho z with weights |sigma_i p|^2.
+   q=11  generator p        (-2,-2,-1,-1)      weight ratio |s1 p|^2/|s2 p|^2 =   1.9387 : composite == weighted rounding on 358/358; min-rep ties 0
+   q=11  generator phi p    (-1,-2,-1,1)       weight ratio |s1 p|^2/|s2 p|^2 =  13.2884 : composite == weighted rounding on 362/362; min-rep ties 0
+   q=11  generator balanced (-2,-2,-1,-1)      weight ratio |s1 p|^2/|s2 p|^2 =   1.9387 : composite == weighted rounding on 373/373; min-rep ties 0
+   q=11  E_{phi p}(z) == phi^-1 E_p(phi z): 5964/5964 coprime window points
+   q=11  T (t = 1) vs balanced Collatz form (t = 1.939): differ on 0/6561 window points
+   q=31  generator p        (-3,-2,-2,-2)      weight ratio |s1 p|^2/|s2 p|^2 =   0.4570 : composite == weighted rounding on 385/385; min-rep ties 0
+   q=31  generator phi p    (0,-2,-1,1)        weight ratio |s1 p|^2/|s2 p|^2 =   3.1324 : composite == weighted rounding on 387/387; min-rep ties 0
+   q=31  generator balanced (-3,-2,-2,-2)      weight ratio |s1 p|^2/|s2 p|^2 =   0.4570 : composite == weighted rounding on 384/384; min-rep ties 0
+   q=31  E_{phi p}(z) == phi^-1 E_p(phi z): 6354/6354 coprime window points
+   q=31  T (t = 1) vs balanced Collatz form (t = 0.457): differ on 0/6561 window points
+
+-- exact identity test: T = Collatz form with generator phi^k p ?  (composite map on coprime z) --
+   T(z) = (pbar z + c)/p with c minimising |s2 p|^2 |s1 c|^2 + |s1 p|^2 |s2 c|^2 over the coset of -pbar z mod p (metric ratio t_T = |s2 p|^2/|s1 p|^2);
+   the Collatz form with generator phi^k p minimises the same coset under ratio t_k = phi^{4k}.  The maps coincide iff the q coset minima agree.
+   q=11   t_T =  0.5158  log_phi^4 t_T = -0.344  classes differing from T for k = -2..2: [10, 10, 0, 10, 10]   T == Collatz form for k in [0]; ties 0
+   q=31   t_T =  2.1882  log_phi^4 t_T = +0.407  classes differing from T for k = -2..2: [20, 10, 0, 10, 20]   T == Collatz form for k in [0]; ties 0
+   q=41   t_T =  0.7065  log_phi^4 t_T = -0.181  classes differing from T for k = -2..2: [30, 20, 0, 20, 30]   T == Collatz form for k in [0]; ties 0
+   q=61   t_T =  0.4341  log_phi^4 t_T = -0.434  classes differing from T for k = -2..2: [37, 16, 15, 40, 50]   T == Collatz form for k in []; ties 0
+   q=71   t_T =  1.3029  log_phi^4 t_T = +0.137  classes differing from T for k = -2..2: [50, 30, 3, 27, 47]   T == Collatz form for k in []; ties 0
+   q=101  t_T =  0.4219  log_phi^4 t_T = -0.448  classes differing from T for k = -2..2: [67, 24, 26, 60, 80]   T == Collatz form for k in []; ties 0
+   q=131  t_T =  1.2154  log_phi^4 t_T = +0.101  classes differing from T for k = -2..2: [100, 66, 8, 58, 100]   T == Collatz form for k in []; ties 0
+   q=151  t_T =  2.4135  log_phi^4 t_T = +0.458  classes differing from T for k = -2..2: [120, 100, 30, 50, 100]   T == Collatz form for k in []; ties 0
+   q=181  t_T =  1.1806  log_phi^4 t_T = +0.086  classes differing from T for k = -2..2: [130, 84, 5, 73, 130]   T == Collatz form for k in []; ties 0
+   q=191  t_T =  1.3802  log_phi^4 t_T = +0.167  classes differing from T for k = -2..2: [148, 105, 33, 57, 120]   T == Collatz form for k in []; ties 0
+   q=211  t_T =  0.4092  log_phi^4 t_T = -0.464  classes differing from T for k = -2..2: [120, 50, 30, 110, 170]   T == Collatz form for k in []; ties 0
+   q=241  t_T =  2.0248  log_phi^4 t_T = +0.367  classes differing from T for k = -2..2: [190, 130, 40, 90, 160]   T == Collatz form for k in []; ties 0
+   q=251  t_T =  0.7548  log_phi^4 t_T = -0.146  classes differing from T for k = -2..2: [170, 110, 6, 117, 177]   T == Collatz form for k in []; ties 0
+   q=271  t_T =  0.8731  log_phi^4 t_T = -0.071  classes differing from T for k = -2..2: [198, 124, 15, 150, 220]   T == Collatz form for k in []; ties 0
+   q=281  t_T =  0.4054  log_phi^4 t_T = -0.469  classes differing from T for k = -2..2: [171, 82, 53, 168, 232]   T == Collatz form for k in []; ties 0
+   -> T is exactly a Collatz-form rule (some generator phi^k p) for 3 of 15 primes; the generator is the 'balanced' one where |s1|,|s2| of the modulus are closest.
+
+==============================================================================================================
+(b) RESONANCE RULE T(z) = round(rho z), rho = pbar/p, on Z[zeta5]: sweeps
+==============================================================================================================
+windows: coefficient box |a_k| <= 6 (28561 points, task window)  and polydisc |s1|,|s2| <= 10 (35461 points; invariant under mu_10, Galois and complex conjugation; pi^2 R^4/covol = 35311)
+
+q     p                a1      a2      10a1    10a2    | box: ncyc ncls  t(s)     | polydisc: ncyc ncls t(s) | ties und
+11    (-2,-2,-1,-1)    0.6541  0.7244  0.5407  0.2437 |    670   264     5.6        |    331   132     2.0        | 0 0/0
+31    (-3,-2,-2,-2)    0.5631  0.8657  0.6308  0.6566 |    699   313     5.8        |    330   162     1.7        | 0 0/0
+41    (-3,-2,-2,-1)    0.6420  0.9691  0.4202  0.6915 |    708   284     5.4        |    360   139     2.2        | 0 0/0
+61    (-3,-3,-3,-2)    0.4891  0.8834  0.8909  0.8343 |    216   138     1.1        |    143    71     0.6        | 0 0/0
+71    (-3,-3,-1,-2)    0.6862  0.6607  0.8617  0.6070 |    770   182     1.2        |    545   109     0.5        | 0 0/0
+101   (-3,-1,-1,1)     0.8182  0.1720  0.1818  0.7199 |    748   200     1.3        |    511   122     0.8        | 0 0/0
+131   (-3,0,-1,1)      0.8811  0.1799  0.8112  0.7987 |    218   165     1.0        |    135    95     0.7        | 0 0/0
+151   (-3,-2,1,-2)     0.9843  0.6265  0.8429  0.2650 |    227    92     1.0        |    158    58     0.6        | 0 0/0
+181   (-3,1,0,1)       0.0329  0.1319  0.3292  0.3185 |    504   199     1.8        |    278   104     0.8        | 0 0/0
+191   (-3,1,1,-1)      0.2129  0.8942  0.1288  0.9424 |    829   404     1.1        |    546   265     0.6        | 0 0/0
+211   (-3,0,0,2)       0.9207  0.2145  0.2066  0.1449 |    247   128     1.1        |    164    91     0.6        | 0 0/0
+241   (-3,-3,1,-2)     0.8930  0.5601  0.9297  0.6009 |    384   169     3.4        |    252    98     1.8        | 0 0/0
+251   (-3,-3,1,-1)     0.8715  0.5494  0.7149  0.4936 |    364   168     1.7        |    213    92     0.8        | 0 0/0
+271   (-3,-1,2,-1)     0.0620  0.6593  0.6199  0.5931 |    399   185     1.6        |    239   111     0.8        | 0 0/0
+281   (-3,1,1,2)       0.0226  0.1561  0.2256  0.5611 |    328   164     0.9        |    166    77     0.5        | 0 0/0
+311   (-3,-1,2,-2)     0.1274  0.6473  0.2741  0.4729 |    449   188     3.1        |    294   118     2.0        | 0 0/0
+331   (-3,-1,-2,2)     0.7503  0.3097  0.5033  0.0966 |    412   136     1.2        |    244    72     0.7        | 0 0/0
+401   (-3,2,2,1)       0.1521  0.0193  0.5207  0.1934 |    359   200     1.0        |    221    99     0.5        | 0 0/0
+421   (-3,2,0,2)       0.0572  0.2088  0.5719  0.0875 |    150    85     0.9        |     88    50     0.5        | 0 0/0
+431   (-3,2,1,-2)      0.3710  0.8955  0.7097  0.9554 |    637   516     1.2        |    382   302     0.6        | 0 0/0
+461   (-5,-5,-4,-4)    0.5049  0.7744  0.0488  0.7436 |    368   102     1.0        |    261    56     0.5        | 0 0/0
+491   (-3,-3,2,-2)     0.9595  0.5326  0.5953  0.3264 |    374   185     1.0        |    176    82     0.6        | 0 0/0
+521   (-5,-5,-5,-4)    0.4564  0.8444  0.5642  0.4435 |    251   113     1.5        |    164    74     0.9        | 0 0/0
+541   (-3,0,-1,3)      0.8501  0.3219  0.5010  0.2193 |    404   221     1.4        |    257   138     0.8        | 0 0/0
+571   (-3,-1,3,-1)     0.0881  0.6095  0.8813  0.0947 |    385   189     1.2        |    265   126     0.7        | 0 0/0
+601   (-3,-2,3,0)      0.9927  0.5358  0.9269  0.3579 |    418   112     1.0        |    351    68     0.5        | 0 0/0
+631   (-5,-1,-1,1)     0.8787  0.0967  0.7872  0.9673 |    341   122     1.0        |    222    72     0.5        | 0 0/0
+641   (-3,1,2,-3)      0.3566  0.7481  0.5657  0.4810 |    352   129     1.6        |    226    75     0.8        | 0 0/0
+661   (-3,1,-2,3)      0.8356  0.3154  0.3558  0.1541 |    250   120     0.9        |    170    94     0.5        | 0 0/0
+691   (-3,0,-2,3)      0.7908  0.3361  0.9082  0.3608 |    218    89     1.0        |    145    54     0.5        | 0 0/0
+701   (-3,-2,3,-1)     0.0272  0.5485  0.2723  0.4845 |    263   158     0.9        |    178   105     0.6        | 0 0/0
+751   (-3,-2,3,-2)     0.0732  0.5570  0.7323  0.5697 |    187    99     1.0        |    128    67     0.5        | 0 0/0
+761   (-5,-3,1,-1)     0.9122  0.6948  0.1220  0.9481 |    581   178     1.0        |    430   117     0.6        | 0 0/0
+811   (-3,1,3,-2)      0.2668  0.7224  0.6678  0.2236 |    201    81     1.0        |    112    42     0.5        | 0 0/0
+821   (-5,-1,-3,1)     0.7677  0.1876  0.6768  0.8764 |    227   120     0.9        |    140    71     0.6        | 0 0/0
+881   (-5,1,-1,1)      0.9848  0.1289  0.8478  0.2890 |    344   119     1.3        |    273    78     0.7        | 0 0/0
+911   (-5,-1,2,0)      0.0103  0.8063  0.1031  0.0627 |    979   151     1.3        |    837   109     0.6        | 0 0/0
+941   (-5,1,1,-1)      0.1355  0.9292  0.3548  0.2917 |   2966  1474     1.7        |   1347   675     0.8        | 0 0/0
+971   (-5,-4,1,-1)     0.8730  0.6251  0.7302  0.2514 |   2060   642     1.1        |   1428   304     0.7        | 0 0/0
+991   (-5,1,0,1)       0.0210  0.0868  0.2099  0.8684 |    377   100     1.3        |    335    75     0.7        | 0 0/0
+
+-- structural checks over all classes, per window --
+   window box: 8684 classes
+     holonomy in mu_10 found                          8684 / 8684
+     e == e_q ord(h)                                  8684 / 8684
+     ncyc per class == 10/ord(h)                      8058 / 8684
+     h == unit minimising mean |(rho^eq - h) z|_M     8447 / 8684
+     w_geo1 == w_fit1                                 8418 / 8684
+     w_geo2 == w_fit2                                 8500 / 8684
+     w_geo1 == round(e a1')                           7161 / 8684
+     w_geo2 == round(e a2')                           7301 / 8684
+     both windings == round(e a_i')                   5974 / 8684
+     centre 0 (both planes) when h != 1               8684 / 8684
+     no p-divisible point on the cycle                7858 / 8684
+   window pd: 4849 classes
+     holonomy in mu_10 found                          4849 / 4849
+     e == e_q ord(h)                                  4849 / 4849
+     ncyc per class == 10/ord(h)                      4849 / 4849
+     h == unit minimising mean |(rho^eq - h) z|_M     4702 / 4849
+     w_geo1 == w_fit1                                 4712 / 4849
+     w_geo2 == w_fit2                                 4754 / 4849
+     w_geo1 == round(e a1')                           3937 / 4849
+     w_geo2 == round(e a2')                           4008 / 4849
+     both windings == round(e a_i')                   3231 / 4849
+     centre 0 (both planes) when h != 1               4849 / 4849
+     no p-divisible point on the cycle                4464 / 4849
+   (the box window is not unit-invariant, so some unit images of a cycle are not reached from it: ncyc < 10/ord(h) there)
+   holonomy orders over classes (both windows): {1: 978, 2: 1908, 5: 5908, 10: 4739}
+
+   winding law: w_i = e a_i' + slip_i exactly (slip = sum of kick-induced angle increments, turns); round(e a_i') holds iff |slip_i| < 1/2.
+   |slip| vs drift statistic s_i = sqrt(e) kappa_i / r_i (per plane, all classes with e >= 2, both windows):
+     s in [ 0.0,  0.1): n   313  |slip| < 1/2:  92.7%   median |slip| 0.015  rms 0.269
+     s in [ 0.1,  0.2): n  3581  |slip| < 1/2:  98.3%   median |slip| 0.032  rms 0.271
+     s in [ 0.2,  0.4): n  7573  |slip| < 1/2:  98.4%   median |slip| 0.062  rms 0.591
+     s in [ 0.4,  0.8): n  6562  |slip| < 1/2:  95.2%   median |slip| 0.129  rms 1.331
+     s in [ 0.8,  1.6): n  4570  |slip| < 1/2:  71.2%   median |slip| 0.308  rms 2.551
+     s in [ 1.6,  3.2): n  2712  |slip| < 1/2:  41.2%   median |slip| 0.613  rms 4.625
+     s in [ 3.2,  inf): n  1403  |slip| < 1/2:  12.3%   median |slip| 1.948  rms 8.388
+     corr(log s, log |slip|) = 0.690
+   e_q = 1 classes (exact regular polygons, {h^j z}): {('-z^3', 10): 320, ('-z^1', 10): 92, ('z^0', 1): 176, ('z^3', 5): 64, ('-z^0', 2): 45, ('z^2', 5): 99, ('z^4', 5): 112, ('-z^2', 10): 424, ('-z^4', 10): 40, ('z^1', 5): 6}
+   e_q = 1 star types (ord h, plane 1, plane 2): {(10, '{10/1}', '{10/3}'): 744, (10, '{10/3}', '{10/1}'): 132, (1, '{1}', '{1}'): 176, (5, '{5/2}', '{5/1}'): 163, (2, '{2}', '{2}'): 45, (5, '{5/1}', '{5/2}'): 118}
+   max Fourier residual rms/r over e_q = 1 classes with e >= 3 (both planes): 0.00e+00  (float round-off: exact regular polygons)
+   torus filling: classes with e >= 20 (polydisc): n = 2431, log e vs log(r1 r2) slope 0.48, corr 0.47; max e/(r1 r2) = 65.4; max e/max(r1, r2) = 579.2  (in 2D a cycle at radius r lies in an annulus of O(r) points, so s = sqrt(e) kappa/r = O(r^-1/2): the Z[i] / Z[w] winding law (11065/11065, 828/828) sits in the small-s regime; stored Z[i] cycles of lattice_polygons.json have s <= 0.82, median 0.05)
+
+-- quotient periods vs simultaneous Diophantine approximation of (a1, a2) on R^2/L, L = Z^2 + Z(1/10, 7/10) --
+   D_L(e) = min_j max_i ||e a_i - j g_i||  (g = (1/10, 7/10));  D_10(e) = max_i ||10 e a_i|| (the task's theta = 10 a mod 1)
+   records = best simultaneous approximation denominators (record lows of D up to Emax = max(max e_q, 20000))
+q       #eq    max | rec_L     mult  base   | rec_10    base   | hol sup/w    | records_L (first 12)
+11      142    983 |    9   6%   78    1.2% |    3   2%   0.5% |  279/396   341 | [1, 2, 4, 6, 19, 29, 48, 54, 102, 185, 603, 788]
+31      134   1194 |    6   4%   76    0.8% |    6   4%   0.7% |  326/475   375 | [1, 2, 27, 90, 117, 119, 236, 355, 501, 856, 1357]
+41      129    997 |    4   3%   34    0.6% |    6   5%   0.9% |  315/423   365 | [1, 8, 11, 19, 143, 162, 1021, 12595, 13616]
+61       19    547 |    4  21%    5    0.9% |    1   5%   0.7% |  169/209   207 | [1, 5, 6, 37, 211, 3784, 16904]
+71       23    520 |    5  22%   12    1.5% |    4  17%   1.9% |  262/291   289 | [1, 3, 4, 7, 64, 196, 267, 463, 2183, 2646, 4829, 14220]
+101      29    632 |    5  17%    8    1.1% |    5  17%   1.3% |  284/322   322 | [1, 3, 13, 40, 43, 182, 407, 7773]
+131      19    114 |    3  16%    8    3.5% |    2  11%   1.8% |  237/260   260 | [1, 5, 6, 79, 164, 1833, 1997, 5578, 5742, 7739, 15314]
+151      24    102 |    5  21%   14    4.9% |    4  17%   3.9% |  114/150   148 | [1, 2, 9, 10, 19, 4914, 5582, 10496]
+181      51    325 |    7  14%   26    2.2% |    2   4%   0.9% |  266/303   297 | [1, 3, 5, 8, 17, 22, 91, 3378, 3469]
+191      23     83 |    3  13%   10    3.6% |    2   9%   3.6% |  626/669   665 | [1, 2, 15, 349, 381, 730, 745, 1475]
+211      22     83 |    6  27%    8    7.2% |    2   9%   3.6% |  193/219   215 | [1, 3, 4, 40, 43, 83, 213, 256, 552, 11004, 11556]
+241      58   1465 |    4   7%   14    0.5% |    3   5%   0.4% |  195/267   246 | [1, 4, 33, 42, 113, 456, 1180, 1636, 5021]
+251      56    184 |    5   9%   19    2.7% |    4   7%   3.3% |  199/260   243 | [1, 5, 13, 18, 67, 470, 4346, 11561, 15907]
+271      57    117 |    3   5%    4    2.6% |    6  11%   6.0% |  211/296   276 | [1, 13, 71, 155, 821, 892, 1939, 8422, 10361]
+281      15     35 |    4  27%    3   11.4% |    5  33%  14.3% |  224/241   239 | [1, 3, 4, 9, 572, 5063, 5072, 10135]
+311      58   4706 |    4   7%   13    0.2% |    7  12%   0.2% |  232/306   281 | [1, 5, 32, 70, 135, 237, 372, 1423, 2032, 5115, 7147, 15954]
+331      25    234 |    7  28%    9    3.8% |    3  12%   1.7% |  191/208   208 | [1, 2, 4, 5, 16, 23, 34, 50, 123, 280, 767, 1377]
+401      21     65 |    3  14%    8    4.6% |    3  14%   7.7% |  264/299   293 | [1, 2, 21, 553, 1329, 3232]
+421      17     95 |    6  35%    8    6.3% |    3  18%   6.3% |  104/135   135 | [1, 2, 3, 5, 16, 21, 276, 297, 355, 1028, 1383, 1759]
+431      14     64 |    2  14%    0    3.1% |    2  14%   7.8% |  776/818   809 | [1, 3, 114, 358, 472, 830, 2487, 2959, 8405, 11364]
+461      25    120 |    6  24%    7    5.8% |    4  16%   6.7% |   88/158   146 | [1, 4, 6, 10, 17, 38, 66, 121, 308, 737, 5858, 6287]
+491      17    299 |    5  29%    8    2.7% |    3  18%   2.7% |  249/267   267 | [1, 2, 3, 5, 17, 22, 119, 141, 625, 766, 4776, 5542]
+521      32    248 |    3   9%    3    2.0% |    4  12%   2.0% |  147/187   181 | [1, 14, 117, 131, 248, 1044, 1292, 2701]
+541      33    147 |    2   6%    3    2.0% |    4  12%   4.1% |  317/359   351 | [1, 8, 78, 415, 994]
+571      22     96 |    3  14%    3    3.1% |    1   5%   2.1% |  287/315   309 | [1, 7, 8, 127, 539, 2957, 5787, 6326, 9283]
+601      23     79 |    6  26%    6    7.6% |    5  22%   6.3% |  125/180   175 | [1, 2, 8, 31, 39, 70, 109, 2847, 5982, 8720, 14702]
+631      21     90 |    7  33%    5    8.9% |    3  14%   5.6% |  134/194   190 | [1, 3, 7, 15, 22, 34, 56, 90, 277, 644, 2632, 2999]
+641      38    143 |    5  13%    3    3.5% |    3   8%   3.5% |  165/204   193 | [1, 17, 27, 44, 71, 214, 472, 4605]
+661      23     86 |    5  22%    2    5.8% |    4  17%   7.0% |  202/214   208 | [1, 10, 17, 28, 45, 208, 253, 6517, 6978, 13495]
+691      24     96 |    5  21%   12    6.2% |    5  21%   6.2% |   95/143   138 | [1, 3, 4, 14, 41, 55, 175, 230, 391, 446, 621, 1067]
+701      15     97 |    5  33%    5    5.2% |    3  20%   5.2% |  242/263   261 | [1, 2, 3, 5, 8, 165, 584, 2747, 7822, 10569]
+751      21     77 |    5  24%    7    6.5% |    4  19%   6.5% |  139/166   163 | [1, 3, 5, 40, 67, 179, 609, 1285, 2073, 3358, 5431, 12756]
+761      31    232 |    4  13%   18    2.6% |    2   6%   1.7% |  201/295   289 | [1, 2, 5, 12, 23, 58, 598, 1254, 11687]
+811      24    293 |    5  21%    9    2.4% |    4  17%   1.4% |   87/123   123 | [1, 2, 19, 21, 40, 90, 241, 331, 1695, 2026]
+821      24    195 |    5  21%    7    3.1% |    4  17%   3.1% |  135/191   189 | [1, 2, 4, 10, 49, 161, 591, 6491]
+881      32    289 |    4  12%   11    2.4% |    3   9%   1.7% |  152/197   194 | [1, 2, 10, 25, 72, 132, 204, 841, 3869, 4710]
+911      21    470 |    4  19%    7    1.1% |    1   5%   0.9% |  198/260   258 | [1, 2, 5, 12, 49, 989]
+941       5     14 |    3  60%    1   21.4% |    3  60%  21.4% | 2142/2149 2149 | [1, 2, 3, 158, 727, 730, 2187]
+971      19     40 |    2  11%    6    5.0% |    3  16%   7.5% |  934/946   944 | [1, 4, 1249]
+991      27    333 |    4  15%    1    2.1% |    4  15%   2.1% |  152/175   171 | [1, 8, 12, 13, 67, 100, 167, 881, 2029, 2196, 7469, 16967]
+   pooled: 1413 distinct quotient periods; 183 (13.0%) are L-records (baseline 2.7%), 481 (34.0%) more are multiples of a record > 1 (baseline 38.9%);
+           140 (9.9%) are records of the task's D_10 (baseline 2.7%)
+   holonomy = unit nearest rho^{e_q}: sup-norm angle distance 11658/13533, radius-weighted chord 13113/13533
+
+-- two-plane tongue model vs observed class counts (polydisc window R = 10, kappa = 0.5081) --
+   n_{e,j} = prod_i (1 - exp(-R^2 d_i^2/(e kappa^2)))/d_i^2 / (10 e), d_i = 2 sin(pi ||e a_i - j g_i||), summed over j and e <= 3000;
+   exclusion: periods filled in increasing order, each class uses 10 e window points (pool pi^2 R^4/covol).
+   kappa_i per prime = exact rms kick over a complete residue system mod p (q residues); 'iso' uses the pooled kappa in both planes
+q        obs     plain exclusion   iso_exc      prox | top observed e_q (obs : model_exc)
+11       132      36.2      35.4      37.5    367.03 | e=6 8:7.2, e=4 8:6.7, e=10 6:0.9
+31       162      85.9      84.2      78.7    315.33 | e=2 48:47.4, e=3 14:15.4, e=24 6:0.2
+41       139      35.9      35.0      34.0   6275.99 | e=11 8:2.1, e=8 7:2.1, e=2 6:5.2
+61        71      53.9      52.7      52.3  26799.29 | e=6 34:22.2, e=1 12:12.5, e=5 9:1.3
+71       109      67.4      65.5      66.7   1476.72 | e=3 42:15.9, e=7 37:22.5, e=1 9:8.8
+101      122      58.5      57.3      55.8 356862.67 | e=3 81:31.1, e=1 6:5.0, e=13 4:1.8
+131       95      71.3      69.5      70.9    498.65 | e=6 56:32.7, e=1 15:16.1, e=5 5:4.2
+151       58      32.9      32.2      32.6 129170.90 | e=7 7:2.6, e=1 7:7.2, e=9 6:1.4
+181      104      38.7      37.9      38.0   8295.13 | e=3 30:12.0, e=22 10:1.1, e=9 7:1.8
+191      265     263.0     256.9     271.7   2551.41 | e=2 220:216.5, e=15 10:3.4, e=13 9:2.3
+211       91      77.2      75.6      75.4   1410.80 | e=4 28:20.9, e=1 25:25.6, e=3 14:8.1
+241       98      58.0      56.8      56.8  16130.90 | e=4 23:12.0, e=1 16:18.1, e=5 8:9.4
+251       92      35.7      34.9      35.5   2474.24 | e=18 9:2.2, e=6 8:1.5, e=4 8:5.2
+271      111      54.0      53.1      53.2    169.49 | e=1 27:27.9, e=13 10:4.2, e=12 8:2.8
+281       77      66.7      64.4      63.5  31571.97 | e=9 37:19.6, e=2 8:7.8, e=4 8:10.2
+311      118      70.2      68.9      68.4     36.87 | e=1 31:31.9, e=4 10:8.0, e=6 10:4.7
+331       72      66.0      64.9      65.7   5479.60 | e=1 25:27.2, e=2 15:17.7, e=16 5:1.4
+401       99      90.7      89.3      91.5   1962.15 | e=2 59:60.2, e=1 9:9.3, e=11 6:1.4
+421       50      49.3      48.3      48.2  10552.92 | e=5 14:9.5, e=2 14:15.4, e=21 6:1.4
+431      302     316.3     303.1     303.2    717.39 | e=3 263:243.6, e=1 17:20.6, e=4 7:5.1
+461       56      50.6      49.7      50.2    126.99 | e=1 17:23.3, e=11 10:2.3, e=4 7:4.5
+491       82      49.3      48.2      48.5    822.00 | e=3 52:18.3, e=5 13:9.9, e=2 4:3.4
+521       74      40.4      39.6      39.7    167.44 | e=14 19:4.0, e=1 9:11.5, e=2 7:7.0
+541      138     100.4      98.3      97.8  20013.23 | e=1 54:54.8, e=8 41:17.4, e=9 16:4.5
+571      126     100.9      98.9      98.5    540.26 | e=1 60:59.6, e=8 29:16.9, e=10 7:0.4
+601       68      59.3      58.1      58.5     68.61 | e=2 23:24.4, e=8 14:7.3, e=3 11:4.1
+631       72      52.2      51.2      51.1     67.87 | e=5 23:3.0, e=1 10:14.4, e=2 7:9.8
+641       75      41.7      40.9      41.1   1864.73 | e=1 14:13.8, e=17 8:1.4, e=2 7:7.9
+661       94      88.4      87.4      87.5    676.09 | e=1 67:65.8, e=6 5:2.3, e=17 4:1.6
+691       54      41.5      40.7      40.9    212.82 | e=1 12:14.6, e=14 6:3.5, e=4 6:4.1
+701      105      66.5      64.4      64.7   6134.31 | e=3 54:17.9, e=8 29:18.3, e=5 6:5.5
+751       67      55.9      54.6      54.9    199.25 | e=5 27:23.5, e=3 9:2.8, e=2 7:6.4
+761      117      59.1      58.1      58.5     81.75 | e=5 58:4.7, e=1 26:30.4, e=23 4:0.9
+811       42      37.3      36.5      36.6   1837.64 | e=2 7:9.9, e=6 5:1.8, e=1 5:6.7
+821       71      51.5      50.4      50.5     73.08 | e=6 14:5.0, e=1 14:16.2, e=10 13:6.7
+881       78      45.0      44.2      44.3    199.11 | e=1 18:18.8, e=12 8:2.0, e=10 7:3.3
+911      109      54.8      53.8      54.0    457.41 | e=5 64:4.8, e=1 22:23.8, e=12 11:4.2
+941      675     397.0     381.3     382.7   3304.70 | e=3 671:343.7, e=2 2:1.8, e=1 2:3.1
+971      304     289.7     271.7     274.2 826283.91 | e=4 250:203.8, e=1 20:21.1, e=3 8:6.0
+991       75      49.4      48.6      48.6    128.78 | e=1 30:25.9, e=8 13:3.4, e=13 10:2.9
+   strongly under-predicted single periods (obs >= 10 classes and obs/model > 3):
+      q=181  e_q=22  obs  10  model    1.1  (x8.9)   e*(a1,a2) mod 1 = (0.724, 0.901), nearest unit -z^1 at (0.024, 0.001); observed holonomies [('-z^1', 10)]
+      q=461  e_q=11  obs  10  model    2.3  (x4.4)   e*(a1,a2) mod 1 = (0.554, 0.518), nearest unit -z^0 at (0.054, 0.018); observed holonomies [('-z^0', 10)]
+      q=521  e_q=14  obs  19  model    4.0  (x4.7)   e*(a1,a2) mod 1 = (0.390, 0.821), nearest unit z^2 at (0.010, 0.021); observed holonomies [('z^2', 19)]
+      q=541  e_q=9   obs  16  model    4.5  (x3.6)   e*(a1,a2) mod 1 = (0.651, 0.897), nearest unit -z^1 at (0.049, 0.003); observed holonomies [('-z^1', 16)]
+      q=631  e_q=5   obs  23  model    3.0  (x7.6)   e*(a1,a2) mod 1 = (0.394, 0.484), nearest unit -z^0 at (0.106, 0.016); observed holonomies [('-z^0', 23)]
+      q=701  e_q=3   obs  54  model   17.9  (x3.0)   e*(a1,a2) mod 1 = (0.082, 0.645), nearest unit -z^3 at (0.018, 0.055); observed holonomies [('-z^3', 53), ('z^4', 1)]
+      q=761  e_q=5   obs  58  model    4.7  (x12.4)   e*(a1,a2) mod 1 = (0.561, 0.474), nearest unit -z^0 at (0.061, 0.026); observed holonomies [('-z^0', 58)]
+      q=911  e_q=5   obs  64  model    4.8  (x13.3)   e*(a1,a2) mod 1 = (0.052, 0.031), nearest unit z^0 at (0.052, 0.031); observed holonomies [('z^0', 64)]
+      q=991  e_q=8   obs  13  model    3.4  (x3.8)   e*(a1,a2) mod 1 = (0.168, 0.695), nearest unit -z^3 at (0.068, 0.005); observed holonomies [('-z^3', 13)]
+      q=991  e_q=13  obs  10  model    2.9  (x3.5)   e*(a1,a2) mod 1 = (0.273, 0.129), nearest unit -z^4 at (0.027, 0.029); observed holonomies [('-z^4', 10)]
+   corr(log obs, log model): plain 0.831, exclusion 0.830 (R^2 0.689, slope 0.75), iso-kappa exclusion 0.828, naive proxy 0.207; median obs/model(exc) 1.54 [1.20-1.87]; n = 40
+
+-- e_q = 1 classes: COMPLETE census (all z with T(z) = h z, not window-limited) --
+   T(z) = hz  <=>  rho z - h z in the Voronoi cell  =>  |(s_i rho - s_i h) s_i z| <= covering radius = 1 (both planes);
+   so the solutions lie in the polydisc |s_i z| <= 1/|s_i rho - s_i h|, enumerated exactly.
+   q=11   -z^3:1(maxR 4.2)  -z^1:1(maxR 1.7)
+   q=31   -z^1:3(maxR 2.6)
+   q=41   z^0:1(maxR 2.6)  z^3:1(maxR 2.6)  -z^1:4(maxR 2.2)
+   q=61   z^2:1(maxR 1.4)  -z^0:6(maxR 11.1)  -z^1:6(maxR 6.9)
+   q=71   -z^1:7(maxR 9.1)  z^4:2(maxR 1.7)
+   q=101  z^3:3(maxR 4.2)  z^4:3(maxR 6.9)
+   q=131  z^3:2(maxR 4.2)  -z^2:13(maxR 6.9)
+   q=151  z^0:3(maxR 6.9)  -z^3:1(maxR 1.4)  z^4:3(maxR 4.2)
+   q=181  z^0:5(maxR 4.2)  -z^4:1(maxR 4.2)
+   q=191  z^1:3(maxR 6.9)  -z^1:19(maxR 23.8)
+   q=211  z^3:4(maxR 8.1)  -z^2:21(maxR 6.9)
+   q=241  z^4:4(maxR 3.2)  -z^2:24(maxR 17.9)
+   q=251  z^4:4(maxR 2.6)  -z^2:1(maxR 2.6)
+   q=271  -z^3:27(maxR 3.6)
+   q=281  z^0:4(maxR 4.2)
+   q=311  -z^3:31(maxR 5.0)
+   q=331  -z^2:33(maxR 13.3)
+   q=401  z^0:9(maxR 6.9)
+   q=421  z^3:8(maxR 13.0)
+   q=431  z^2:8(maxR 4.2)  -z^1:43(maxR 30.6)
+   q=461  z^2:6(maxR 4.2)  -z^0:46(maxR 29.0)
+   q=491  (none)
+   q=521  z^2:9(maxR 2.8)
+   q=541  -z^2:54(maxR 6.9)
+   q=571  -z^3:57(maxR 11.1)  z^4:12(maxR 14.7)
+   q=601  z^0:12(maxR 17.9)
+   q=631  -z^4:63(maxR 41.6)  -z^2:3(maxR 4.2)
+   q=641  z^2:14(maxR 3.2)
+   q=661  z^4:1(maxR 2.6)  -z^2:66(maxR 9.1)
+   q=691  z^4:12(maxR 13.0)  -z^2:4(maxR 3.2)
+   q=701  z^0:1(maxR 2.6)
+   q=751  -z^3:5(maxR 4.2)
+   q=761  -z^3:76(maxR 29.0)  -z^2:4(maxR 11.1)
+   q=811  -z^3:4(maxR 5.0)  z^2:1(maxR 1.4)
+   q=821  z^3:17(maxR 11.1)
+   q=881  z^0:17(maxR 8.1)  -z^4:1(maxR 4.2)
+   q=911  z^0:17(maxR 13.0)  -z^3:1(maxR 1.4)  z^2:17(maxR 21.1)
+   q=941  -z^3:1(maxR 1.7)  -z^1:1(maxR 2.6)
+   q=971  z^4:19(maxR 5.3)  -z^2:1(maxR 2.6)
+   q=991  z^0:25(maxR 6.9)  -z^4:5(maxR 8.1)
+   identity: N(pbar - h p) = 1  =>  exactly q - 1 nonzero solutions of T(z) = hz, i.e. (q - 1)/10 classes (h != 1) [index argument]:
+      {'unit cases': 21, '#{z != 0: T z = h z} == q - 1': 21}
+      other units h (N(pbar - hp) = n > 1): (#solutions incl. 0)/(q/n): median 2.366, range [0.133, 15.536], n = 379 (volume heuristic, not exact)
+   totals by unit (classes): {('z^0', 1): 94, ('-z^3', 10): 204, ('z^1', 5): 3, ('-z^4', 10): 70, ('z^2', 5): 56, ('-z^0', 2): 52, ('z^3', 5): 35, ('-z^1', 10): 84, ('z^4', 5): 60, ('-z^2', 10): 224}
+   totals by ord(h): {1: 94, 10: 582, 5: 154, 2: 52}  (ord 5: pentagon in one plane + pentagram in the other; ord 10: decagon + decagram {10/3}; ord 2: digon)
+
+   gallery search: generators found for 442 primes q = 1 mod 5 <= 20000 (missing from the |a| <= 7 box: 121)
+   q=18311  h=z^2   |rho - h| = (0.1175, 0.1407), bound radii (8.5, 7.1): 365 classes (N(pbar - hp) = 5, (q-1)/10 = 1831), largest |z|_M = 7.94
+   q=11731  h=z^2   |rho - h| = (0.1401, 0.1474), bound radii (7.1, 6.8): 233 classes (N(pbar - hp) = 5, (q-1)/10 = 1173), largest |z|_M = 6.86
+   q=19001  h=z^2   |rho - h| = (0.1068, 0.1519), bound radii (9.4, 6.6): 381 classes (N(pbar - hp) = 5, (q-1)/10 = 1900), largest |z|_M = 8.54
+   q=8161   h=z^2   |rho - h| = (0.1340, 0.1847), bound radii (7.5, 5.4): 164 classes (N(pbar - hp) = 5, (q-1)/10 = 816), largest |z|_M = 6.86
+   q=13711  h=-z^2  |rho - h| = (0.1060, 0.0806), bound radii (9.4, 12.4): 1371 classes (N(pbar - hp) = 1, (q-1)/10 = 1371), largest |z|_M = 11.70
+   q=13721  h=-z^2  |rho - h| = (0.1269, 0.0673), bound radii (7.9, 14.9): 1372 classes (N(pbar - hp) = 1, (q-1)/10 = 1372), largest |z|_M = 13.71
+   q=16481  h=-z^2  |rho - h| = (0.1397, 0.0557), bound radii (7.2, 17.9): 1648 classes (N(pbar - hp) = 1, (q-1)/10 = 1648), largest |z|_M = 16.67
+   q=7561   h=-z^3  |rho - h| = (0.1491, 0.0772), bound radii (6.7, 13.0): 756 classes (N(pbar - hp) = 1, (q-1)/10 = 756), largest |z|_M = 12.12
+
+==============================================================================================================
+(c) SQUARE / HEX LATTICES: period-5 cycles of z -> round(u rho z) as pentagon / pentagram approximants
+==============================================================================================================
+For a prime p (Z[i]: N = q = 1 mod 4; Z[w]: q = 1 mod 3), rho = pbar/p rotates by theta = -2 arg(p)/2pi.  The quotient rotation
+number (theta4 = {4 theta}, theta6 = {6 theta}) near k/5 means ONE associate u rho (u a unit) has 5 theta'' near an integer n:
+its 5-cycles (h = 1) are lattice pentagons {5/1} (n = +-1) or pentagrams {5/2} (n = +-2).  Rigorous search radius: a 5-cycle
+needs |((u rho)^5 - 1) z| = |sum of 5 rotated kicks| <= 5 k_max (k_max = 1/sqrt2 square, 1/sqrt3 hex), so |z| <= 5 k_max/delta5,
+delta5 = |(u rho)^5 - 1|; every z in that disc is tested exactly (complete).  Defect = Fourier rms residual / radius of the best-fit
+regular {5/n} (polygeom.fourier_fit); max vertex deviation / radius also reported.
+
+-- Z[i]: 26 primes selected (record approximants of 1/5 and 2/5 rotation up to q = 3999949 with complete-search radius <= 1400, + small primes) --
+q        p            u   star      delta5    R5      | n5cyc   r_best rms/r best   maxdev/r  kappa sqrt5/r_best
+13       3+2i         1   pentagon  0.40043   10      |     0   (no 5-cycle)
+37       6+1i         i   pentagon  0.08067   45      |    28    16.27    0.01202    0.01752  0.05610  (w = +1)
+173      13+2i        i   pentagon  0.04430   81      |   132    35.82    0.00300    0.00514  0.02549  (w = +1)
+641      25+4i        i   pentagon  0.01576   226     |   816   107.25    0.00050    0.00055  0.00851  (w = +1)
+2441     40+29i       1   pentagon  0.01010   351     |  1964   204.00    0.00034    0.00049  0.00447  (w = -1)
+5869     62+45i       1   pentagon  0.00482   735     |  8636   311.25    0.00014    0.00017  0.00293  (w = -1)
+29629    170+27i      i   pentagon  0.00428   827     | 10936   311.25    0.00014    0.00017  0.00293  (w = +1)
+65609    253+40i      i   pentagon  0.00275   1288    | 26204   652.02    0.00007    0.00011  0.00140  (w = +1)
+430957   531+386i     1   pentagon  0.00254   1395    | 30860   957.92    0.00006    0.00009  0.00095  (w = -1)
+856421   914+145i     i   pentagon  0.00253   1401    | 31584   922.10    0.00007    0.00011  0.00099  (w = +1)
+149      10+7i        1   pentagon  0.17570   22      |     8     6.93    0.02784    0.03226  0.13181  (w = -1)
+229      15+2i        i   pentagon  0.24467   16      |     4     3.31    0.05315    0.06938  0.27613  (w = +1)
+269      13+10i       1   pentagon  0.27292   14      |     4     3.31    0.05315    0.06938  0.27613  (w = -1)
+409      20+3i        i   pentagon  0.08187   45      |    40    18.83    0.00411    0.00498  0.04848  (w = +1)
+5        2+1i         -i  pentagram 0.07589   48      |    44    22.14    0.00613    0.00759  0.04124  (w = -2)
+1061     31+10i       -1  pentagram 0.02117   168     |   608    92.68    0.00112    0.00152  0.00985  (w = +2)
+1277     34+11i       -1  pentagram 0.01258   283     |  1808   183.07    0.00061    0.00092  0.00499  (w = +2)
+2341     46+15i       -1  pentagram 0.01055   336     |  2436   204.00    0.00034    0.00049  0.00447  (w = +2)
+11617    96+49i       -i  pentagram 0.00707   501     |  5424   330.08    0.00020    0.00024  0.00277  (w = -2)
+12601    100+51i      -i  pentagram 0.00377   940     | 19052   652.02    0.00007    0.00011  0.00140  (w = -2)
+16729    123+40i      -1  pentagram 0.00256   1380    | 41132   652.02    0.00007    0.00011  0.00140  (w = +2)
+109      10+3i        -1  pentagram 0.22654   17      |     4     6.93    0.02784    0.03226  0.13181  (w = +2)
+157      11+6i        -i  pentagram 0.28015   14      |     4     6.93    0.02784    0.03226  0.13181  (w = -2)
+281      16+5i        -1  pentagram 0.11268   33      |    20    11.21    0.01590    0.02286  0.08146  (w = +2)
+353      17+8i        -i  pentagram 0.31268   13      |     0   (no 5-cycle)
+397      19+6i        -1  pentagram 0.08278   44      |    48    16.27    0.01202    0.01752  0.05610  (w = +2)
+   cross-check q=37: gauss.sweep_cycles (Collatz form, mu = u pbar, window R=45) e = 5 cycles: 28; vectorised round(u rho z) search: 28; common: 28
+
+-- Z[w]: 39231 primes q = 1 mod 3 <= 1000000 (one generator per conjugate pair), 25 selected --
+q        p=a+bw     m   star      delta5    R5      | n5cyc   r_best rms/r best   maxdev/r  ties
+19       5+2w       2   pentagon  0.10237   30      |    36    12.94    0.01307    0.01491  0
+73       9+1w       5   pentagon  0.03185   92      |   246    50.34    0.00221    0.00253  0
+607      26+3w      5   pentagon  0.00929   312     |  2382   199.16    0.00041    0.00051  0
+1741     44+5w      5   pentagon  0.00756   384     |  3504   240.80    0.00025    0.00028  0
+3343     61+7w      5   pentagon  0.00321   900     | 19554   711.87    0.00007    0.00010  0
+22147    157+18w    5   pentagon  0.00221   1309    | 41214   774.97    0.00006    0.00008  0
+325309   655+268w   2   pentagon  0.00209   1381    | 45798  1151.83    0.00003    0.00003  0
+37       7+3w       2   pentagon  0.22380   14      |     6     4.58    0.02996    0.04892  0
+43       7+1w       5   pentagon  0.27646   12      |     0   (no 5-cycle)
+109      12+5w      2   pentagon  0.08787   34      |    30    12.94    0.01307    0.01491  0
+199      15+2w      5   pentagon  0.18347   17      |    12     4.58    0.02996    0.04892  0
+7        3+1w       3   pentagram 0.19284   16      |     6     4.38    0.05071    0.08596  0
+67       9+2w       4   pentagram 0.03776   78      |   198    50.34    0.00221    0.00253  0
+379      22+7w      3   pentagram 0.02499   117     |   372    67.37    0.00177    0.00269  0
+439      23+5w      4   pentagram 0.01274   228     |  1746   141.61    0.00075    0.00113  0
+2287     54+17w     3   pentagram 0.01221   238     |  1806   195.88    0.00046    0.00059  0
+6277     87+19w     4   pentagram 0.00230   1255    | 51738   936.99    0.00005    0.00006  0
+128047   393+86w    4   pentagram 0.00228   1268    | 52578   936.99    0.00005    0.00006  0
+149749   425+93w    4   pentagram 0.00222   1304    | 55896   936.99    0.00005    0.00006  0
+173149   457+100w   4   pentagram 0.00216   1336    | 58716   936.99    0.00005    0.00006  0
+569077   852+269w   3   pentagram 0.00213   1356    | 60480   936.99    0.00005    0.00006  0
+79       10+3w      3   pentagram 0.17499   18      |     6     4.38    0.05071    0.08596  0
+139      13+3w      4   pentagram 0.12741   24      |    18    12.94    0.01307    0.01491  0
+163      14+3w      4   pentagram 0.04511   65      |   138    33.87    0.00409    0.00510  0
+229      17+5w      3   pentagram 0.23903   14      |     6     4.38    0.05071    0.08596  0
+   Zi: 24 selected primes have a best 5-cycle; 16 distinct vertex sets up to the lattice point group; shared by several primes: [[37, 397], [2441, 2341], [5869, 29629], [65609, 12601, 16729], [149, 109, 157], [229, 269]]
+   Zw: 24 selected primes have a best 5-cycle; 14 distinct vertex sets up to the lattice point group; shared by several primes: [[19, 109, 139], [73, 67], [37, 199], [7, 79, 229], [6277, 128047, 149749, 173149, 569077]]
+   -> a lattice 5-cycle is a cycle for every rotation in an open angle interval (its own tongue): the best approximants are lattice
+      pentagons, and nearby primes inherit the same one.
+
+-- approximant ladder: best defect vs angle error --
+   Zi: n = 23 primes; log(best rms/r) = -1.242 + 1.443 log delta5;  log r_best = 0.087 + -1.110 log delta5;  median (best rms/r)/delta5 = 0.050; smallest defect 5.90e-05
+   Zw: n = 24 primes; log(best rms/r) = -0.920 + 1.481 log delta5;  log r_best = -0.190 + -1.163 log delta5;  median (best rms/r)/delta5 = 0.059; smallest defect 2.97e-05
+   Z[zeta5]: the e_q = 1 cycles are EXACT regular pentagons/pentagrams (defect 0 up to float round-off, see (b)) -- no ladder needed;
+   their size, not their shape, is what the rotation's distance to zeta^k controls (bound radii 1/|s_i rho - s_i h|).
+   on Z[i] the pentagon rotation -72 deg = -2 arg(a + bi) needs b/a ~ tan 36 deg = sqrt(5 - 2 sqrt5) = 0.726543 (degree 4, CF [0, 1, 2, 1, 1, 1, 10, 1, 2]):
+   convergents b/a: [(1, 1), (2, 3), (3, 4), (5, 7), (8, 11), (85, 117), (93, 128)]  -- not Fibonacci ratios; the golden ladder appears only where phi is in the arithmetic (Z[zeta5], LHV/AH).
+
+==============================================================================================================
+(d) PRIOR ART REPRODUCED: F(x, y) = (floor(lam x) - y, x), lam = 2 cos(2 pi nu) golden (LHV 1997, KLV 2002, ABPS 2008),
+    and the Akiyama-Harriss (DCDS 33 (2013) 4375, arXiv 1102.4310) piecewise isometry with omega^2 self-induction
+==============================================================================================================
+   nu = 1/5  lam = +0.618034 : |x|,|y| <= 40: 6561/6561 orbits periodic (max period 1070); most common periods [(5, 4221), (20, 716), (70, 461), (1070, 401), (270, 349), (30, 282)]; floor check mismatches 0/10001
+   nu = 2/5  lam = -1.618034 : |x|,|y| <= 40: 6561/6561 orbits periodic (max period 2135); most common periods [(5, 1672), (10, 1398), (35, 784), (15, 699), (535, 636), (135, 498)]; floor check mismatches 0/10001
+   nu = 3/10 lam = -0.618034 : |x|,|y| <= 40: 6561/6561 orbits periodic (max period 857); most common periods [(30, 2256), (80, 752), (20, 560), (50, 481), (433, 419), (120, 412)]; floor check mismatches 0/10001
+   nu = 1/10 lam = +1.618034 : |x|,|y| <= 40: 6561/6561 orbits periodic (max period 3640); most common periods [(10, 5067), (840, 446), (210, 408), (140, 242), (50, 200), (560, 112)]; floor check mismatches 0/10001
+   embedding check (nu = 2/5, lam = -omega, a = -x):  (s_n, s_{n+1}) -> (s_{n+1}, s_{n+2}) with s_n = <omega a_n> is the AH map T(s,t) = (t, {t/omega - s}): 300/300 steps exact
+   self-induction (AH eq. (1)): omega^2 That(omega^-2 x) == T(x) exactly for 7959/10647 points x in (1/M) Z[zeta] cap L, M in {1,2,3,7}; first-return times {1: 3377, 3: 2688, 6: 4582} (AH: m in {1, 3, 6})
+      m=3: That-orbit == omega^-2 (T-orbit) as SETS                          2688
+      ('m=1', 'identity', 'period != 5')                                     3377
+      ('m=3', 'fails', 'x in P0 (period 5)')                                 2688
+      ('m=6', 'identity', 'period != 5')                                     4582
+   -> in our implementation (1) holds pointwise for every tested x outside the period-5 pentagon P0 (return times 1 and 6);
+      for x in P0 the scaled point returns after m = 3 steps and That = T^3 there is a rotation by zeta^-3, not zeta^-1:
+      same 5-point orbits as omega^-2 T omega^2 (as sets), traversed in pentagram instead of pentagon order.  AH state (1) for all
+      x in L; their period argument does not need P0 (U is undefined there).  Recorded as a reading caveat, not as an error claim.
+   Monte Carlo (exact arithmetic, 20000 random points of (1/1000003) Z[omega]^2 in [0,1)^2): period-5 fraction 0.2653 +- 0.0031, period-10 0.2037
+   periods of T on 289 points of Z[zeta] cap L: most common [(10, 70), (5, 64), (135, 57), (35, 50), (15, 27), (65, 13), (535, 7), (1, 1)]; aperiodic within cap: 0
+   period ladder pi(omega^-2k x), k = 0..6, seed period 5: [5, 15, 65, 265, 1065, 4265, 17065] ; ratios ['3.0000', '4.3333', '4.0769', '4.0189', '4.0047', '4.0012']
+   period ladder pi(omega^-2k x), k = 0..6, seed period 10: [10, 35, 135, 535, 2135, 8535, 34135] ; ratios ['3.5000', '3.8571', '3.9630', '3.9907', '3.9977', '3.9994']
+   period ladder pi(omega^-2k x), k = 0..6, seed period 1: [1, 1, 1, 1, 1, 1, 1] ; ratios ['1.0000', '1.0000', '1.0000', '1.0000', '1.0000', '1.0000']
+   (omega^4 = 6.854102 = Kac bound on the mean return time to L' = omega^-2 L; the non-returning pentagons P0, P1, P2 make the actual mean smaller)
+   nu = 2/5: period-5 integer points in |x|,|y| <= 300: 94970 (density 0.2629); pentagram{5/2} defect (Fourier rms/r in z_n = x_n - e^{-i theta} x_{n-1}) by radius:
+      r in [  0,  50): n   3425  min 1.26e-04  median 2.92e-03  median(defect * r) 0.104
+      r in [ 50, 100): n  10475  min 1.83e-05  median 1.32e-03  median(defect * r) 0.104
+      r in [100, 200): n  37323  min 2.68e-06  median 6.83e-04  median(defect * r) 0.105
+      r in [200, 400): n  34993  min 3.73e-06  median 3.61e-04  median(defect * r) 0.105
+      r in [400, 800): n   8754  min 3.91e-07  median 2.28e-04  median(defect * r) 0.105
+      log defect vs log r slope -0.996  (bounded kicks => absolute defect O(1), relative defect O(1/r))
+   nu = 1/5: period-5 integer points in |x|,|y| <= 300: 235472 (density 0.6519); pentagram{5/1} defect (Fourier rms/r in z_n = x_n - e^{-i theta} x_{n-1}) by radius:
+      r in [  0,  50): n   5315  min 7.77e-05  median 4.00e-03  median(defect * r) 0.133
+      r in [ 50, 100): n  16085  min 2.97e-05  median 1.73e-03  median(defect * r) 0.134
+      r in [100, 200): n  64500  min 4.33e-06  median 8.64e-04  median(defect * r) 0.134
+      r in [200, 400): n 141828  min 1.65e-06  median 4.89e-04  median(defect * r) 0.134
+      r in [400, 800): n   7744  min 6.57e-06  median 3.12e-04  median(defect * r) 0.133
+      log defect vs log r slope -1.000  (bounded kicks => absolute defect O(1), relative defect O(1/r))
+   (density of period-5 integer points should equal area(P0)/area(L) by Weyl equidistribution of (<omega a_n>, <omega a_n+1>); fraction of grid points of Z[zeta] cap L with period 5: 0.2215, period 10: 0.2422)
+
+-- relation of (d) to (b) --
+   LHV/KLV/ABPS: lattice Z^2, linear part an EXACT rational rotation (nu = 1/5, 2/5, 3/10, 1/10), irrational coefficient lam in Z[omega];
+   the round-off variables (<omega a_n>, <omega a_n+1>) live in Z[zeta5] cap L (dense), the round-off dynamics is the piecewise rotation by
+   zeta^-1 of AH, and boundedness comes from the Galois-conjugate plane (zeta -> zeta^2, omega -> -1/omega): the SAME two embeddings as (b).
+   Ours: lattice Z[zeta5] itself (rank 4), rotation rho = pbar/p never a root of unity (its angles (a1, a2) are rationally independent
+   of each other and of 1: pbar^k1 tau(pbar)^k2 ... has four distinct prime factors), zeta acts EXACTLY, so the 5-fold objects
+   are exact (e_q = 1 cycles) and the approximation lives in the rotation, not in the lattice.  Classification: analogous (same field,
+   same Minkowski/cut-and-project geometry, same role of the conjugate embedding), not an instance (different maps).  The LHV map is not
+   a T_p and no T_p is an LHV map.  The golden ladder (omega^2 self-induction) is a property of the LHV/AH map; no such exact
+   renormalisation was looked for or found for T_p.
+
+figures: cyclotomic5_gallery.png, cyclotomic5_square_hex_pentagons.png, cyclotomic5_tongue.png, cyclotomic5_ah_selfsim.png
+
+wrote C:\repos\collatz\scripts\noble\approximants\cyclotomic5.log and C:\repos\collatz\scripts\noble\approximants\cyclotomic5.json  (226.7 s)

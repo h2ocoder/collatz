@@ -1,0 +1,20 @@
+A. census completeness (M=1e+07, cap=1e+14); cells s <= 2000
+   q  s_cap  mass(s>s_cap)  #cells H>M (smallest s)  mass(H>M)
+    3    23   1.76e-01          0 (None)            0.00e+00
+    5    14   5.35e-01          0 (None)            0.00e+00
+    7    11   6.18e-02          0 (None)            0.00e+00
+    9    10   2.05e-02          0 (None)            0.00e+00
+   11     8   1.16e-02          0 (None)            0.00e+00
+   13     8   2.42e-02          0 (None)            0.00e+00
+   61     4   4.13e-05          0 (None)            0.00e+00
+  total heuristic mass in cells the cap could hide, all 30 q: 0.844 expected cycles
+
+B. stratified P-correlations
+  pooled: count vs P                                      Spearman +0.198 (p=0.294, n=30)
+  pooled: count vs d=1 component 1/||theta||              Spearman +0.349 (p=0.059, n=30)
+  q >= 7: count vs P                                      Spearman +0.463 (p=0.013, n=28)
+  q >= 7: count vs 1/||theta||                            Spearman +0.582 (p=0.001, n=28)
+  2^k+-1 maps only (8): count vs P                        Spearman -0.756 (p=0.030, n=8)
+  2^k+-1 maps only (8): count vs q                        Spearman -0.756 (p=0.030, n=8)
+  non-2^k+-1 maps (22): counts all zero -> no correlation defined
+  P for q=3,5 (the 4-cycle maps): 2.41, 3.25; median P of the other six 2^k+-1 maps: 11.09; median P of the 22 no-cycle maps: 4.67

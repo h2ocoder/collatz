@@ -1,0 +1,71 @@
+== 1. n = 1 tongue primes: where is the excess? (observed / model, disc+exclusion) ==
+  q=61   eps 0.1154 beat   8.7  total   85/  50.0   e=1   6/  7.6   beat band [7..11]:  18/ 10.5   rest  61/ 26.4   periods {1: 6, 6: 1, 7: 1, 8: 6, 9: 10, 10: 1, 17: 5, 26: 24, 27: 1, 35: 5, 42: 1, 43: 7, 44: 2, 52: 4}
+  q=101  eps 0.1269 beat   7.9  total   59/  78.0   e=1   6/  6.3   beat band [6..10]:  47/ 44.9   rest   6/ 21.8   periods {1: 6, 7: 1, 8: 46, 17: 1, 31: 1, 47: 1, 55: 1, 71: 2}
+  q=113  eps 0.0848 beat  11.8  total  114/  63.7   e=1  12/ 14.1   beat band [9..15]:  49/ 24.3   rest  53/ 20.1   periods {1: 12, 8: 1, 9: 1, 10: 1, 11: 7, 12: 37, 13: 2, 14: 1, 23: 5, 24: 1, 25: 1, 34: 1, 35: 6, 46: 1}
+  q=181  eps 0.0670 beat  14.9  total  145/  75.0   e=1  20/ 22.6   beat band [11..19]:  77/ 27.0   rest  48/ 20.5   periods {1: 20, 10: 1, 11: 1, 12: 1, 13: 1, 14: 10, 15: 58, 16: 4, 17: 1, 18: 1, 29: 2, 30: 2, 31: 1, 43: 1}
+  q=197  eps 0.0908 beat  11.0  total  110/  90.2   e=1  12/ 12.3   beat band [8..14]:  92/ 46.9   rest   6/ 26.3   periods {1: 12, 10: 1, 11: 89, 12: 2, 22: 1, 23: 1, 43: 1, 44: 1, 45: 1, 66: 1}
+  q=257  eps 0.0795 beat  12.6  total   78/  57.2   e=1  16/ 16.1   beat band [9..16]:  25/ 12.5   rest  37/ 23.2   periods {1: 16, 9: 1, 10: 1, 11: 1, 12: 8, 13: 11, 14: 2, 15: 1, 25: 22, 27: 1, 37: 1, 38: 5, 50: 3, 51: 2}
+  q=313  eps 0.0509 beat  19.6  total  155/  80.5   e=1  42/ 39.1   beat band [14..25]:  57/ 16.2   rest  56/ 20.1   periods {1: 42, 13: 1, 14: 1, 15: 1, 16: 1, 17: 1, 18: 1, 19: 22, 20: 23, 21: 3, 22: 2, 23: 1, 24: 1, 39: 17}
+  q=401  eps 0.0636 beat  15.7  total   87/  68.3   e=1  25/ 25.1   beat band [12..20]:  41/ 18.1   rest  21/ 19.7   periods {1: 25, 11: 1, 12: 1, 13: 1, 14: 1, 15: 7, 16: 25, 17: 4, 18: 1, 19: 1, 31: 7, 33: 2, 47: 6, 63: 1}
+  q=421  eps 0.0439 beat  22.8  total  160/  94.5   e=1  56/ 52.6   beat band [16..29]:  57/ 15.9   rest  47/ 20.8   periods {1: 56, 15: 1, 16: 1, 17: 1, 18: 1, 19: 1, 20: 1, 21: 1, 22: 24, 23: 17, 24: 4, 25: 3, 26: 1, 27: 1}
+  q=577  eps 0.0530 beat  18.9  total   99/  80.0   e=1  36/ 36.1   beat band [14..24]:  41/ 19.0   rest  22/ 19.7   periods {1: 36, 13: 1, 14: 1, 15: 1, 16: 1, 17: 1, 18: 8, 19: 20, 20: 5, 21: 2, 22: 1, 23: 1, 37: 5, 39: 2}
+  q=613  eps 0.0364 beat  27.5  total  183/ 119.3   e=1  72/ 76.6   beat band [20..35]:  72/ 14.0   rest  39/ 23.4   periods {1: 72, 18: 1, 19: 1, 20: 1, 21: 1, 22: 1, 23: 1, 24: 1, 25: 1, 26: 18, 27: 22, 28: 13, 29: 6, 30: 3}
+  q=617  eps 0.1089 beat   9.2  total   85/  62.2   e=1   8/  8.6   beat band [7..11]:  51/ 27.5   rest  26/ 21.1   periods {1: 8, 7: 1, 8: 1, 9: 46, 10: 2, 11: 1, 19: 1, 28: 2, 36: 1, 37: 7, 46: 3, 55: 2, 64: 2, 73: 2}
+  q=677  eps 0.0489 beat  20.4  total  102/  83.5   e=1  42/ 42.3   beat band [15..26]:  36/ 15.8   rest  24/ 19.8   periods {1: 42, 19: 1, 20: 23, 21: 10, 22: 2, 41: 8, 43: 1, 45: 1, 59: 1, 61: 3, 81: 1, 82: 1, 83: 1, 101: 2}
+  q=733  eps 0.0941 beat  10.6  total   70/  53.0   e=1  12/ 11.5   beat band [8..13]:  18/ 11.4   rest  40/ 24.8   periods {1: 12, 9: 1, 10: 7, 11: 9, 12: 1, 21: 16, 23: 1, 31: 1, 32: 10, 43: 1, 53: 5, 64: 3, 74: 1, 75: 1}
+  q=761  eps 0.0326 beat  30.6  total  193/ 139.3   e=1  90/ 95.1   beat band [22..39]:  68/ 13.2   rest  35/ 25.3   periods {1: 90, 20: 1, 21: 1, 22: 1, 23: 1, 24: 1, 25: 1, 26: 1, 27: 1, 28: 1, 29: 19, 30: 17, 31: 11, 32: 5}
+  pooled over 15 primes: e=1 455/466 (ratio 0.98); beat band 749/317 (ratio 2.36); rest 521/333 (ratio 1.56)
+
+== 2. restricted to q >= 29 ==
+  n = 71: log #classes ~ 0.036 log q (corr 0.050); ~ 0.578 log P (corr 0.676, R^2 0.457); two-variable 3.11 + 0.029 log q + 0.578 log P, R^2 0.458
+  tongue model (disc+excl) on q >= 29: corr 0.907  R^2 0.823  slope 1.23  median obs/model 1.07 [0.83-1.28]
+  observed slope vs log P: 0.578 ; model slope vs log P: 0.322  (hex 0.74 vs 0.52)
+
+== 3. mirror symmetry theta4 <-> 1 - theta4 (conjugate primes): nearest pairs ==
+  q=13   theta4 0.2513 obs  291 model  360.1   <->   q=877  theta4 0.7402 obs   43 model   52.5
+  q=41   theta4 0.1409 obs  114 model   93.7   <->   q=293  theta4 0.8509 obs   52 model   48.5
+  q=89   theta4 0.2888 obs   46 model   62.3   <->   q=509  theta4 0.7155 obs  163 model  126.0
+  q=97   theta4 0.4675 obs   43 model   57.9   <->   q=373  theta4 0.5278 obs   42 model   55.0
+  q=113  theta4 0.0848 obs  114 model   63.7   <->   q=257  theta4 0.9205 obs   78 model   57.2
+  q=149  theta4 0.2224 obs  150 model  109.2   <->   q=809  theta4 0.7750 obs   52 model   51.2
+  q=157  theta4 0.3642 obs   81 model   75.7   <->   q=109  theta4 0.6289 obs   36 model   47.8
+  q=181  theta4 0.0670 obs  145 model   75.0   <->   q=401  theta4 0.9364 obs   87 model   68.3
+  q=193  theta4 0.3276 obs  197 model  153.5   <->   q=241  theta4 0.6682 obs  929 model  609.6
+  q=233  theta4 0.2976 obs   42 model   50.4   <->   q=661  theta4 0.7001 obs  127 model   93.8
+  q=269  theta4 0.1651 obs  180 model  148.5   <->   q=229  theta4 0.8312 obs  130 model  116.6
+  q=313  theta4 0.0509 obs  155 model   80.5   <->   q=677  theta4 0.9511 obs  102 model   83.5
+  q=317  theta4 0.1521 obs   58 model   49.4   <->   q=293  theta4 0.8509 obs   52 model   48.5
+  q=337  theta4 0.3476 obs   57 model   55.8   <->   q=349  theta4 0.6550 obs   62 model   62.5
+  q=353  theta4 0.4400 obs   44 model   46.2   <->   q=137  theta4 0.5559 obs  118 model  106.4
+  q=389  theta4 0.3230 obs   83 model   69.2   <->   q=241  theta4 0.6682 obs  929 model  609.6
+  q=421  theta4 0.0439 obs  160 model   94.5   <->   q=677  theta4 0.9511 obs  102 model   83.5
+  q=433  theta4 0.2174 obs   47 model   46.6   <->   q=37   theta4 0.7897 obs   37 model   50.7
+  q=461  theta4 0.3831 obs   34 model   49.8   <->   q=281  theta4 0.6144 obs   40 model   55.3
+  q=521  theta4 0.3598 obs   32 model   46.3   <->   q=53   theta4 0.6457 obs   25 model   48.3
+  q=541  theta4 0.4341 obs   37 model   47.1   <->   q=449  theta4 0.5713 obs  207 model  165.6
+  q=557  theta4 0.1915 obs   47 model   49.2   <->   q=409  theta4 0.8104 obs   52 model   47.6
+  q=569  theta4 0.2661 obs   72 model   55.9   <->   q=601  theta4 0.7385 obs   43 model   49.7
+  q=653  theta4 0.3205 obs   58 model   58.5   <->   q=17   theta4 0.6881 obs   25 model   54.5
+  q=673  theta4 0.3877 obs   39 model   46.1   <->   q=397  theta4 0.6105 obs   45 model   49.7
+  q=709  theta4 0.2381 obs   55 model   51.2   <->   q=457  theta4 0.7603 obs   55 model   51.6
+  q=769  theta4 0.4302 obs   96 model  105.1   <->   q=449  theta4 0.5713 obs  207 model  165.6
+  q=773  theta4 0.1624 obs   80 model   59.0   <->   q=229  theta4 0.8312 obs  130 model  116.6
+  q=797  theta4 0.4904 obs  149 model  180.7   <->   q=29   theta4 0.5155 obs   56 model   88.6
+  q=821  theta4 0.3500 obs   63 model   54.2   <->   q=53   theta4 0.6457 obs   25 model   48.3
+  q=853  theta4 0.1545 obs   86 model   62.3   <->   q=293  theta4 0.8509 obs   52 model   48.5
+  q=881  theta4 0.2751 obs   47 model   47.5   <->   q=509  theta4 0.7155 obs  163 model  126.0
+
+== 4. spurious multiples in the h/n tongues: observed vs model at 2n, 3n ==
+  q=13   tongue n=4: e=n 279/282  e=2n 5/41  e=3n 4/13
+  q=193  tongue n=3: e=n 188/115  e=2n 0/13  e=3n 0/4
+  q=241  tongue n=3: e=n 928/501  e=2n 0/62  e=3n 0/20
+  q=313  tongue n=1: e=n 42/39  e=2n 0/5  e=3n 0/1
+  q=421  tongue n=1: e=n 56/53  e=2n 0/6  e=3n 0/2
+  q=577  tongue n=1: e=n 36/36  e=2n 0/4  e=3n 0/1
+  q=613  tongue n=1: e=n 72/77  e=2n 0/9  e=3n 0/3
+  q=677  tongue n=1: e=n 42/42  e=2n 0/5  e=3n 0/2
+  q=701  tongue n=4: e=n 29/24  e=2n 0/3  e=3n 0/1
+  q=761  tongue n=1: e=n 90/95  e=2n 0/12  e=3n 0/3
+  q=797  tongue n=2: e=n 136/137  e=2n 0/16  e=3n 0/5
+  q=877  tongue n=4: e=n 15/17  e=2n 0/2  e=3n 0/1
+wrote resonance_followup.json

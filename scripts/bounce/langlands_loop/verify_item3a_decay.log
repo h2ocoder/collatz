@@ -1,0 +1,49 @@
+== A. signed sums vs c(0) ==
+  sum_{|m|<=  1000} c_m = 4335.9480   (c(0) = 4335.7614, diff +1.867e-01)
+  sum_{|m|<= 32767} c_m = 4335.7614   (c(0) = 4335.7614, diff +4.613e-05)
+  sum_{|m|<=131071} c_m = 4335.7614   (c(0) = 4335.7614, diff +1.776e-05)
+  sum_{1<=|m|<=131071} |c_m| = 2146.6522 ; c_0 + 2*that = 4475.060 ; so sum|c_m| >= c(0) is the triangle inequality, gap 139.3 = sum of 2|c_m| over the negative c_m
+  fraction of c_m < 0 (1<=m<=131071): 0.500 ; 2*sum|negative c_m| = 69.65
+== B. kinks: second differences x G (G-independent at a kink) ==
+  top |second difference| spikes on the 262144 grid, with the 65536-grid value at the nearest theta:
+    theta = 0.993288 : G*D2 =   +64218.3 (262144)    +47415.4 (65536)  ratio 1.35 ; half-integer multiple: e = 670 ; c = 2440.5
+    theta = 0.006712 : G*D2 =   +64218.3 (262144)    +47415.4 (65536)  ratio 1.35 ; half-integer multiple: e = 670 ; c = 2440.5
+    theta = 0.000010 : G*D2 =     -471.9 (262144)     -1887.3 (65536)  ratio 0.25 ; half-integer multiple: e = None ; c = 4335.8
+    theta = 0.999990 : G*D2 =     -471.9 (262144)     -1887.3 (65536)  ratio 0.25 ; half-integer multiple: e = None ; c = 4335.8
+    theta = 0.999975 : G*D2 =     -471.8 (262144)     -1887.3 (65536)  ratio 0.25 ; half-integer multiple: e = None ; c = 4335.7
+    theta = 0.000025 : G*D2 =     -471.8 (262144)     -1887.3 (65536)  ratio 0.25 ; half-integer multiple: e = None ; c = 4335.7
+    theta = 0.000040 : G*D2 =     -471.8 (262144)     -1887.3 (65536)  ratio 0.25 ; half-integer multiple: e = None ; c = 4335.7
+    theta = 0.999960 : G*D2 =     -471.8 (262144)     -1887.3 (65536)  ratio 0.25 ; half-integer multiple: e = None ; c = 4335.7
+    theta = 0.000055 : G*D2 =     -471.8 (262144)     -1887.3 (65536)  ratio 0.25 ; half-integer multiple: e = None ; c = 4335.6
+    theta = 0.999945 : G*D2 =     -471.8 (262144)     -1887.3 (65536)  ratio 0.25 ; half-integer multiple: e = None ; c = 4335.6
+    theta = 0.000071 : G*D2 =     -471.7 (262144)     -1887.2 (65536)  ratio 0.25 ; half-integer multiple: e = None ; c = 4335.5
+    theta = 0.999929 : G*D2 =     -471.7 (262144)     -1887.2 (65536)  ratio 0.25 ; half-integer multiple: e = None ; c = 4335.5
+  baseline |G*D2| on theta in (0.2,0.3): median 1.518e+01 (262144) vs 6.063e+01 (65536) -> ratio 0.25 (smooth: ~1/G => 0.25)
+== C. the saturation kink theta*: g_1(theta*) = NWIN/6 ==
+  theta* = 0.00671282  (g_1 = 2440.167 = NWIN/6 = 2440.167) ; 1/theta* = 148.97 (expected oscillation period of c_m in m)
+  G= 65536, 2 cells each side: slope left -370448.9 right -287320.4  jump J* = +83128.5
+  G= 65536, 4 cells each side: slope left -370874.8 right -287481.8  jump J* = +83393.0
+  G=262144, 2 cells each side: slope left -369964.1 right -287129.6  jump J* = +82834.5
+  G=262144, 4 cells each side: slope left -370072.2 right -287172.6  jump J* = +82899.6
+  g_1'(theta*) = -369831.2 ; e>=2 sum at theta*+ (before the (1-used_1) factor) = 546.1 ; predicted J* = -6 g_1' /NWIN * that = +82762.4
+  prediction for the tail: c_m ~ -2 J* cos(2 pi m theta*)/(4 pi^2 m^2) => amplitude of m^2 c_m = 2J*/(4pi^2) = 4196.4 ; mean |.| = 2671.5 ; median 2967.3
+  fit m^2 c_m = A cos(2 pi m theta*) on m in [4000,32767]: A = -4189.9 (predicted -2J*/(4pi^2) = -4196.4) ; corr -0.9999 ; rms resid / rms = 0.011 ; mean|m^2 c_m| 2667.9 median 2964.0 max 4431.4
+  best period over theta in [0.8,1.2] theta*: theta_fit = 0.00671282 (theta* = 0.00671282, rel diff 0.0e+00), |corr| = 0.9999
+    band [ 256, 511]: A = -3997.5 corr -0.760 rms resid/rms 0.642
+    band [ 512,1023]: A = -4175.1 corr -0.989 rms resid/rms 0.150
+    band [1024,2047]: A = -4188.9 corr -0.999 rms resid/rms 0.053
+    band [2048,2999]: A = -4189.5 corr -1.000 rms resid/rms 0.031
+    band [3001,4095]: A = -4191.6 corr -1.000 rms resid/rms 0.023
+== D. mark of the cutoff E = 3000? recompute the 65536 grid with E = 1500 ==
+  E=1500 grid in 1.2 s ; max |c_E1500 - c_E3000| on the grid = 0.067 ; c_0 diff -6.052e-02
+    m in [ 500, 999]: rms(c_m^{E=1500} - c_m^{E=3000}) / rms(c_m^{E=3000}) = 0.0007 ; mean m^2|c_m|: 2746.9 (E=1500) 2747.0 (E=3000)
+    m in [1000,1499]: rms(c_m^{E=1500} - c_m^{E=3000}) / rms(c_m^{E=3000}) = 0.0011 ; mean m^2|c_m|: 2660.4 (E=1500) 2661.4 (E=3000)
+    m in [1501,2000]: rms(c_m^{E=1500} - c_m^{E=3000}) / rms(c_m^{E=3000}) = 0.0022 ; mean m^2|c_m|: 2609.5 (E=1500) 2608.5 (E=3000)
+    m in [2001,2999]: rms(c_m^{E=1500} - c_m^{E=3000}) / rms(c_m^{E=3000}) = 0.0002 ; mean m^2|c_m|: 2699.8 (E=1500) 2699.9 (E=3000)
+    m in [3001,4000]: rms(c_m^{E=1500} - c_m^{E=3000}) / rms(c_m^{E=3000}) = 0.0005 ; mean m^2|c_m|: 2616.1 (E=1500) 2616.4 (E=3000)
+  largest kink for theta<0.1: theta = 0.006706 (E=1500, G*D2 = +47411.9) vs 0.006706 (E=3000, G*D2 = +47415.4) ; theta* = 0.006713
+== E. limit of sum |c_m| ==
+  S(131071) = 2146.6522 (262144 grid; last dyad aliased by ~100%) ; tail ~ A (2/pi)/131072 = 0.0204  => sum_{m>=1}|c_m| ~ 2146.673 ; sum over Z ~ 4475.10
+  cross-check from M = 32767: S = 2146.5903 + tail 0.0814 = 2146.6717
+  dyadic increments from M=512: 2.6585, 1.3227, 0.6510, 0.3258, 0.1629, 0.0814, 0.0406 ; ratios 2.010, 2.032, 1.998, 2.000, 2.001, 2.005  (m^-2 => 2.000 ; m^-2.2 => 2.297)
+wrote verify_item3a_decay.json / .png

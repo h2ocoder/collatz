@@ -1,0 +1,1314 @@
+{
+ "per_prime": {
+  "11": {
+   "p": [
+    -2,
+    -2,
+    -1,
+    -1
+   ],
+   "classes": 11,
+   "ties_T": 0,
+   "decoder_vs_exact_classes": 0,
+   "decoder_vs_exact_random": 0,
+   "class_reduction_fail": 0,
+   "unit_fail": 0,
+   "unit_tests": 110,
+   "unit_ties": 0,
+   "galois_tau_fail": 0,
+   "galois_conj_fail": 0,
+   "galois_tau3_fail": 0,
+   "phi_fail_classes": 10,
+   "phiinv_fail_classes": 10,
+   "phi_fail_density": 0.9090909090909091,
+   "phi_conj_identity_fail": {
+    "1": 0,
+    "2": 0,
+    "-1": 0
+   },
+   "collatz_diff_by_k": {
+    "-2": 10,
+    "-1": 10,
+    "0": 0,
+    "1": 10,
+    "2": 10
+   },
+   "collatz_ties_by_k": {
+    "-2": 0,
+    "-1": 0,
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "collatz_vs_build_composite_fail": {
+    "0": 0,
+    "1": 0
+   },
+   "E_phi_p_conj_fail": 0,
+   "E_phi_p_conj_SETS_fail": 0,
+   "collatz_robust_diff_by_k": {
+    "-2": 10,
+    "-1": 10,
+    "0": 0,
+    "1": 10,
+    "2": 10
+   },
+   "collatz_tie_example": null,
+   "T_equals_collatz_k": [
+    0
+   ],
+   "T_equals_collatz_some_tiebreak_k": [
+    0
+   ],
+   "log_phi4_tT": -0.3439456569084483,
+   "maxR": 1
+  },
+  "31": {
+   "p": [
+    -3,
+    -2,
+    -2,
+    -2
+   ],
+   "classes": 31,
+   "ties_T": 0,
+   "decoder_vs_exact_classes": 0,
+   "decoder_vs_exact_random": 0,
+   "class_reduction_fail": 0,
+   "unit_fail": 0,
+   "unit_tests": 310,
+   "unit_ties": 0,
+   "galois_tau_fail": 0,
+   "galois_conj_fail": 0,
+   "galois_tau3_fail": 0,
+   "phi_fail_classes": 10,
+   "phiinv_fail_classes": 10,
+   "phi_fail_density": 0.3225806451612903,
+   "phi_conj_identity_fail": {
+    "1": 0,
+    "2": 0,
+    "-1": 0
+   },
+   "collatz_diff_by_k": {
+    "-2": 20,
+    "-1": 10,
+    "0": 0,
+    "1": 10,
+    "2": 20
+   },
+   "collatz_ties_by_k": {
+    "-2": 0,
+    "-1": 0,
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "collatz_vs_build_composite_fail": {
+    "0": 0,
+    "1": 0
+   },
+   "E_phi_p_conj_fail": 0,
+   "E_phi_p_conj_SETS_fail": 0,
+   "collatz_robust_diff_by_k": {
+    "-2": 20,
+    "-1": 10,
+    "0": 0,
+    "1": 10,
+    "2": 20
+   },
+   "collatz_tie_example": null,
+   "T_equals_collatz_k": [
+    0
+   ],
+   "T_equals_collatz_some_tiebreak_k": [
+    0
+   ],
+   "log_phi4_tT": 0.4068161048864932,
+   "maxR": 1
+  },
+  "41": {
+   "p": [
+    -3,
+    -2,
+    -2,
+    -1
+   ],
+   "classes": 41,
+   "ties_T": 0,
+   "decoder_vs_exact_classes": 0,
+   "decoder_vs_exact_random": 0,
+   "class_reduction_fail": 0,
+   "unit_fail": 0,
+   "unit_tests": 410,
+   "unit_ties": 0,
+   "galois_tau_fail": 0,
+   "galois_conj_fail": 0,
+   "galois_tau3_fail": 0,
+   "phi_fail_classes": 20,
+   "phiinv_fail_classes": 20,
+   "phi_fail_density": 0.4878048780487805,
+   "phi_conj_identity_fail": {
+    "1": 0,
+    "2": 0,
+    "-1": 0
+   },
+   "collatz_diff_by_k": {
+    "-2": 30,
+    "-1": 20,
+    "0": 0,
+    "1": 20,
+    "2": 30
+   },
+   "collatz_ties_by_k": {
+    "-2": 0,
+    "-1": 0,
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "collatz_vs_build_composite_fail": {
+    "0": 0,
+    "1": 0
+   },
+   "E_phi_p_conj_fail": 0,
+   "E_phi_p_conj_SETS_fail": 0,
+   "collatz_robust_diff_by_k": {
+    "-2": 30,
+    "-1": 20,
+    "0": 0,
+    "1": 20,
+    "2": 30
+   },
+   "collatz_tie_example": null,
+   "T_equals_collatz_k": [
+    0
+   ],
+   "T_equals_collatz_some_tiebreak_k": [
+    0
+   ],
+   "log_phi4_tT": -0.18051540640100158,
+   "maxR": 1
+  },
+  "61": {
+   "p": [
+    -3,
+    -3,
+    -3,
+    -2
+   ],
+   "classes": 61,
+   "ties_T": 0,
+   "decoder_vs_exact_classes": 0,
+   "decoder_vs_exact_random": 0,
+   "class_reduction_fail": 0,
+   "unit_fail": 0,
+   "unit_tests": 610,
+   "unit_ties": 0,
+   "galois_tau_fail": 0,
+   "galois_conj_fail": 0,
+   "galois_tau3_fail": 0,
+   "phi_fail_classes": 30,
+   "phiinv_fail_classes": 30,
+   "phi_fail_density": 0.4918032786885246,
+   "phi_conj_identity_fail": {
+    "1": 0,
+    "2": 0,
+    "-1": 0
+   },
+   "collatz_diff_by_k": {
+    "-2": 35,
+    "-1": 15,
+    "0": 15,
+    "1": 40,
+    "2": 50
+   },
+   "collatz_ties_by_k": {
+    "-2": 10,
+    "-1": 10,
+    "0": 10,
+    "1": 10,
+    "2": 10
+   },
+   "collatz_vs_build_composite_fail": {
+    "0": 8,
+    "1": 2
+   },
+   "E_phi_p_conj_fail": 10,
+   "E_phi_p_conj_SETS_fail": 0,
+   "collatz_robust_diff_by_k": {
+    "-2": 30,
+    "-1": 10,
+    "0": 10,
+    "1": 40,
+    "2": 50
+   },
+   "collatz_tie_example": {
+    "n": 2,
+    "minimisers": [
+     [
+      0,
+      -1,
+      2,
+      0
+     ],
+     [
+      0,
+      0,
+      2,
+      1
+     ]
+    ],
+    "residues": [
+     [
+      0,
+      1,
+      -1,
+      1
+     ],
+     [
+      2,
+      1,
+      1,
+      0
+     ]
+    ],
+    "trnorms": [
+     14,
+     14
+    ]
+   },
+   "T_equals_collatz_k": [],
+   "T_equals_collatz_some_tiebreak_k": [],
+   "log_phi4_tT": -0.43352741075465956,
+   "maxR": 1
+  },
+  "71": {
+   "p": [
+    -3,
+    -3,
+    -1,
+    -2
+   ],
+   "classes": 71,
+   "ties_T": 0,
+   "decoder_vs_exact_classes": 0,
+   "decoder_vs_exact_random": 0,
+   "class_reduction_fail": 0,
+   "unit_fail": 0,
+   "unit_tests": 710,
+   "unit_ties": 0,
+   "galois_tau_fail": 0,
+   "galois_conj_fail": 0,
+   "galois_tau3_fail": 0,
+   "phi_fail_classes": 30,
+   "phiinv_fail_classes": 30,
+   "phi_fail_density": 0.4225352112676056,
+   "phi_conj_identity_fail": {
+    "1": 0,
+    "2": 0,
+    "-1": 0
+   },
+   "collatz_diff_by_k": {
+    "-2": 50,
+    "-1": 30,
+    "0": 5,
+    "1": 25,
+    "2": 45
+   },
+   "collatz_ties_by_k": {
+    "-2": 10,
+    "-1": 10,
+    "0": 10,
+    "1": 10,
+    "2": 10
+   },
+   "collatz_vs_build_composite_fail": {
+    "0": 4,
+    "1": 4
+   },
+   "E_phi_p_conj_fail": 4,
+   "E_phi_p_conj_SETS_fail": 0,
+   "collatz_robust_diff_by_k": {
+    "-2": 50,
+    "-1": 30,
+    "0": 0,
+    "1": 20,
+    "2": 40
+   },
+   "collatz_tie_example": {
+    "n": 7,
+    "minimisers": [
+     [
+      -7,
+      -8,
+      -4,
+      -5
+     ],
+     [
+      -7,
+      -7,
+      -3,
+      -5
+     ]
+    ],
+    "residues": [
+     [
+      -1,
+      -1,
+      1,
+      0
+     ],
+     [
+      0,
+      -1,
+      -2,
+      -1
+     ]
+    ],
+    "trnorms": [
+     14,
+     14
+    ]
+   },
+   "T_equals_collatz_k": [],
+   "T_equals_collatz_some_tiebreak_k": [
+    0
+   ],
+   "log_phi4_tT": 0.1374653856240535,
+   "maxR": 1
+  },
+  "101": {
+   "p": [
+    -3,
+    -1,
+    -1,
+    1
+   ],
+   "classes": 101,
+   "ties_T": 0,
+   "decoder_vs_exact_classes": 0,
+   "decoder_vs_exact_random": 0,
+   "class_reduction_fail": 0,
+   "unit_fail": 0,
+   "unit_tests": 1010,
+   "unit_ties": 0,
+   "galois_tau_fail": 0,
+   "galois_conj_fail": 0,
+   "galois_tau3_fail": 0,
+   "phi_fail_classes": 50,
+   "phiinv_fail_classes": 50,
+   "phi_fail_density": 0.49504950495049505,
+   "phi_conj_identity_fail": {
+    "1": 0,
+    "2": 0,
+    "-1": 0
+   },
+   "collatz_diff_by_k": {
+    "-2": 65,
+    "-1": 25,
+    "0": 25,
+    "1": 60,
+    "2": 80
+   },
+   "collatz_ties_by_k": {
+    "-2": 10,
+    "-1": 10,
+    "0": 10,
+    "1": 10,
+    "2": 10
+   },
+   "collatz_vs_build_composite_fail": {
+    "0": 10,
+    "1": 0
+   },
+   "E_phi_p_conj_fail": 10,
+   "E_phi_p_conj_SETS_fail": 0,
+   "collatz_robust_diff_by_k": {
+    "-2": 60,
+    "-1": 20,
+    "0": 20,
+    "1": 60,
+    "2": 80
+   },
+   "collatz_tie_example": {
+    "n": 26,
+    "minimisers": [
+     [
+      8,
+      -7,
+      -17,
+      11
+     ],
+     [
+      9,
+      -7,
+      -17,
+      12
+     ]
+    ],
+    "residues": [
+     [
+      1,
+      -1,
+      -1,
+      0
+     ],
+     [
+      -2,
+      0,
+      -1,
+      -1
+     ]
+    ],
+    "trnorms": [
+     14,
+     14
+    ]
+   },
+   "T_equals_collatz_k": [],
+   "T_equals_collatz_some_tiebreak_k": [],
+   "log_phi4_tT": -0.4483269580523504,
+   "maxR": 1
+  },
+  "131": {
+   "p": [
+    -3,
+    0,
+    -1,
+    1
+   ],
+   "classes": 131,
+   "ties_T": 0,
+   "decoder_vs_exact_classes": 0,
+   "decoder_vs_exact_random": 0,
+   "class_reduction_fail": 0,
+   "unit_fail": 0,
+   "unit_tests": 1310,
+   "unit_ties": 0,
+   "galois_tau_fail": 0,
+   "galois_conj_fail": 0,
+   "galois_tau3_fail": 0,
+   "phi_fail_classes": 60,
+   "phiinv_fail_classes": 60,
+   "phi_fail_density": 0.4580152671755725,
+   "phi_conj_identity_fail": {
+    "1": 0,
+    "2": 0,
+    "-1": 0
+   },
+   "collatz_diff_by_k": {
+    "-2": 100,
+    "-1": 65,
+    "0": 5,
+    "1": 55,
+    "2": 100
+   },
+   "collatz_ties_by_k": {
+    "-2": 10,
+    "-1": 10,
+    "0": 10,
+    "1": 10,
+    "2": 10
+   },
+   "collatz_vs_build_composite_fail": {
+    "0": 8,
+    "1": 2
+   },
+   "E_phi_p_conj_fail": 6,
+   "E_phi_p_conj_SETS_fail": 0,
+   "collatz_robust_diff_by_k": {
+    "-2": 100,
+    "-1": 60,
+    "0": 0,
+    "1": 50,
+    "2": 100
+   },
+   "collatz_tie_example": {
+    "n": 3,
+    "minimisers": [
+     [
+      1,
+      0,
+      -2,
+      1
+     ],
+     [
+      2,
+      0,
+      -2,
+      1
+     ]
+    ],
+    "residues": [
+     [
+      1,
+      -1,
+      0,
+      -1
+     ],
+     [
+      -2,
+      -1,
+      -1,
+      0
+     ]
+    ],
+    "trnorms": [
+     14,
+     14
+    ]
+   },
+   "T_equals_collatz_k": [],
+   "T_equals_collatz_some_tiebreak_k": [
+    0
+   ],
+   "log_phi4_tT": 0.10133624418317685,
+   "maxR": 1
+  },
+  "151": {
+   "p": [
+    -3,
+    -2,
+    1,
+    -2
+   ],
+   "classes": 151,
+   "ties_T": 0,
+   "decoder_vs_exact_classes": 0,
+   "decoder_vs_exact_random": 0,
+   "class_reduction_fail": 0,
+   "unit_fail": 0,
+   "unit_tests": 1510,
+   "unit_ties": 0,
+   "galois_tau_fail": 0,
+   "galois_conj_fail": 0,
+   "galois_tau3_fail": 0,
+   "phi_fail_classes": 70,
+   "phiinv_fail_classes": 70,
+   "phi_fail_density": 0.46357615894039733,
+   "phi_conj_identity_fail": {
+    "1": 0,
+    "2": 0,
+    "-1": 0
+   },
+   "collatz_diff_by_k": {
+    "-2": 120,
+    "-1": 100,
+    "0": 30,
+    "1": 50,
+    "2": 100
+   },
+   "collatz_ties_by_k": {
+    "-2": 0,
+    "-1": 0,
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "collatz_vs_build_composite_fail": {
+    "0": 0,
+    "1": 0
+   },
+   "E_phi_p_conj_fail": 0,
+   "E_phi_p_conj_SETS_fail": 0,
+   "collatz_robust_diff_by_k": {
+    "-2": 120,
+    "-1": 100,
+    "0": 30,
+    "1": 50,
+    "2": 100
+   },
+   "collatz_tie_example": null,
+   "T_equals_collatz_k": [],
+   "T_equals_collatz_some_tiebreak_k": [],
+   "log_phi4_tT": 0.457733578632829,
+   "maxR": 1
+  },
+  "181": {
+   "p": [
+    -3,
+    1,
+    0,
+    1
+   ],
+   "classes": 181,
+   "ties_T": 0,
+   "decoder_vs_exact_classes": 0,
+   "decoder_vs_exact_random": 0,
+   "class_reduction_fail": 0,
+   "unit_fail": 0,
+   "unit_tests": 1810,
+   "unit_ties": 0,
+   "galois_tau_fail": 0,
+   "galois_conj_fail": 0,
+   "galois_tau3_fail": 0,
+   "phi_fail_classes": 80,
+   "phiinv_fail_classes": 80,
+   "phi_fail_density": 0.4419889502762431,
+   "phi_conj_identity_fail": {
+    "1": 0,
+    "2": 0,
+    "-1": 0
+   },
+   "collatz_diff_by_k": {
+    "-2": 130,
+    "-1": 85,
+    "0": 5,
+    "1": 75,
+    "2": 130
+   },
+   "collatz_ties_by_k": {
+    "-2": 10,
+    "-1": 10,
+    "0": 10,
+    "1": 10,
+    "2": 10
+   },
+   "collatz_vs_build_composite_fail": {
+    "0": 8,
+    "1": 2
+   },
+   "E_phi_p_conj_fail": 6,
+   "E_phi_p_conj_SETS_fail": 0,
+   "collatz_robust_diff_by_k": {
+    "-2": 130,
+    "-1": 80,
+    "0": 0,
+    "1": 70,
+    "2": 130
+   },
+   "collatz_tie_example": {
+    "n": 10,
+    "minimisers": [
+     [
+      10,
+      5,
+      -1,
+      3
+     ],
+     [
+      10,
+      5,
+      -1,
+      4
+     ]
+    ],
+    "residues": [
+     [
+      1,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      -1,
+      -2
+     ]
+    ],
+    "trnorms": [
+     16,
+     16
+    ]
+   },
+   "T_equals_collatz_k": [],
+   "T_equals_collatz_some_tiebreak_k": [
+    0
+   ],
+   "log_phi4_tT": 0.08624835387437971,
+   "maxR": 1
+  },
+  "191": {
+   "p": [
+    -3,
+    1,
+    1,
+    -1
+   ],
+   "classes": 191,
+   "ties_T": 0,
+   "decoder_vs_exact_classes": 0,
+   "decoder_vs_exact_random": 0,
+   "class_reduction_fail": 0,
+   "unit_fail": 0,
+   "unit_tests": 1910,
+   "unit_ties": 0,
+   "galois_tau_fail": 0,
+   "galois_conj_fail": 0,
+   "galois_tau3_fail": 0,
+   "phi_fail_classes": 80,
+   "phiinv_fail_classes": 80,
+   "phi_fail_density": 0.418848167539267,
+   "phi_conj_identity_fail": {
+    "1": 0,
+    "2": 0,
+    "-1": 0
+   },
+   "collatz_diff_by_k": {
+    "-2": 145,
+    "-1": 105,
+    "0": 30,
+    "1": 55,
+    "2": 120
+   },
+   "collatz_ties_by_k": {
+    "-2": 20,
+    "-1": 20,
+    "0": 20,
+    "1": 20,
+    "2": 20
+   },
+   "collatz_vs_build_composite_fail": {
+    "0": 16,
+    "1": 4
+   },
+   "E_phi_p_conj_fail": 16,
+   "E_phi_p_conj_SETS_fail": 0,
+   "collatz_robust_diff_by_k": {
+    "-2": 140,
+    "-1": 100,
+    "0": 20,
+    "1": 50,
+    "2": 120
+   },
+   "collatz_tie_example": {
+    "n": 19,
+    "minimisers": [
+     [
+      16,
+      8,
+      17,
+      0
+     ],
+     [
+      16,
+      8,
+      18,
+      0
+     ]
+    ],
+    "residues": [
+     [
+      2,
+      2,
+      2,
+      0
+     ],
+     [
+      0,
+      1,
+      -2,
+      0
+     ]
+    ],
+    "trnorms": [
+     24,
+     24
+    ]
+   },
+   "T_equals_collatz_k": [],
+   "T_equals_collatz_some_tiebreak_k": [],
+   "log_phi4_tT": 0.16738831362102957,
+   "maxR": 1
+  },
+  "211": {
+   "p": [
+    -3,
+    0,
+    0,
+    2
+   ],
+   "classes": 211,
+   "ties_T": 0,
+   "decoder_vs_exact_classes": 0,
+   "decoder_vs_exact_random": 0,
+   "class_reduction_fail": 0,
+   "unit_fail": 0,
+   "unit_tests": 2110,
+   "unit_ties": 0,
+   "galois_tau_fail": 0,
+   "galois_conj_fail": 0,
+   "galois_tau3_fail": 0,
+   "phi_fail_classes": 80,
+   "phiinv_fail_classes": 80,
+   "phi_fail_density": 0.3791469194312796,
+   "phi_conj_identity_fail": {
+    "1": 0,
+    "2": 0,
+    "-1": 0
+   },
+   "collatz_diff_by_k": {
+    "-2": 120,
+    "-1": 50,
+    "0": 30,
+    "1": 110,
+    "2": 170
+   },
+   "collatz_ties_by_k": {
+    "-2": 0,
+    "-1": 0,
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "collatz_vs_build_composite_fail": {
+    "0": 0,
+    "1": 0
+   },
+   "E_phi_p_conj_fail": 0,
+   "E_phi_p_conj_SETS_fail": 0,
+   "collatz_robust_diff_by_k": {
+    "-2": 120,
+    "-1": 50,
+    "0": 30,
+    "1": 110,
+    "2": 170
+   },
+   "collatz_tie_example": null,
+   "T_equals_collatz_k": [],
+   "T_equals_collatz_some_tiebreak_k": [],
+   "log_phi4_tT": -0.46424170802571163,
+   "maxR": 1
+  },
+  "241": {
+   "p": [
+    -3,
+    -3,
+    1,
+    -2
+   ],
+   "classes": 241,
+   "ties_T": 0,
+   "decoder_vs_exact_classes": 0,
+   "decoder_vs_exact_random": 0,
+   "class_reduction_fail": 0,
+   "unit_fail": 0,
+   "unit_tests": 2410,
+   "unit_ties": 0,
+   "galois_tau_fail": 0,
+   "galois_conj_fail": 0,
+   "galois_tau3_fail": 0,
+   "phi_fail_classes": 110,
+   "phiinv_fail_classes": 110,
+   "phi_fail_density": 0.45643153526970953,
+   "phi_conj_identity_fail": {
+    "1": 0,
+    "2": 0,
+    "-1": 0
+   },
+   "collatz_diff_by_k": {
+    "-2": 190,
+    "-1": 130,
+    "0": 40,
+    "1": 90,
+    "2": 160
+   },
+   "collatz_ties_by_k": {
+    "-2": 0,
+    "-1": 0,
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "collatz_vs_build_composite_fail": {
+    "0": 0,
+    "1": 0
+   },
+   "E_phi_p_conj_fail": 0,
+   "E_phi_p_conj_SETS_fail": 0,
+   "collatz_robust_diff_by_k": {
+    "-2": 190,
+    "-1": 130,
+    "0": 40,
+    "1": 90,
+    "2": 160
+   },
+   "collatz_tie_example": null,
+   "T_equals_collatz_k": [],
+   "T_equals_collatz_some_tiebreak_k": [],
+   "log_phi4_tT": 0.36650620946081314,
+   "maxR": 1
+  },
+  "251": {
+   "p": [
+    -3,
+    -3,
+    1,
+    -1
+   ],
+   "classes": 251,
+   "ties_T": 0,
+   "decoder_vs_exact_classes": 0,
+   "decoder_vs_exact_random": 0,
+   "class_reduction_fail": 0,
+   "unit_fail": 0,
+   "unit_tests": 2510,
+   "unit_ties": 0,
+   "galois_tau_fail": 0,
+   "galois_conj_fail": 0,
+   "galois_tau3_fail": 0,
+   "phi_fail_classes": 110,
+   "phiinv_fail_classes": 110,
+   "phi_fail_density": 0.43824701195219123,
+   "phi_conj_identity_fail": {
+    "1": 0,
+    "2": 0,
+    "-1": 0
+   },
+   "collatz_diff_by_k": {
+    "-2": 170,
+    "-1": 110,
+    "0": 5,
+    "1": 115,
+    "2": 175
+   },
+   "collatz_ties_by_k": {
+    "-2": 10,
+    "-1": 10,
+    "0": 10,
+    "1": 10,
+    "2": 10
+   },
+   "collatz_vs_build_composite_fail": {
+    "0": 6,
+    "1": 4
+   },
+   "E_phi_p_conj_fail": 6,
+   "E_phi_p_conj_SETS_fail": 0,
+   "collatz_robust_diff_by_k": {
+    "-2": 170,
+    "-1": 110,
+    "0": 0,
+    "1": 110,
+    "2": 170
+   },
+   "collatz_tie_example": {
+    "n": 5,
+    "minimisers": [
+     [
+      -4,
+      -3,
+      -6,
+      -5
+     ],
+     [
+      -4,
+      -3,
+      -5,
+      -5
+     ]
+    ],
+    "residues": [
+     [
+      1,
+      -1,
+      1,
+      2
+     ],
+     [
+      -1,
+      -2,
+      -3,
+      -2
+     ]
+    ],
+    "trnorms": [
+     26,
+     26
+    ]
+   },
+   "T_equals_collatz_k": [],
+   "T_equals_collatz_some_tiebreak_k": [
+    0
+   ],
+   "log_phi4_tT": -0.14616735614821022,
+   "maxR": 1
+  },
+  "271": {
+   "p": [
+    -3,
+    -1,
+    2,
+    -1
+   ],
+   "classes": 271,
+   "ties_T": 0,
+   "decoder_vs_exact_classes": 0,
+   "decoder_vs_exact_random": 0,
+   "class_reduction_fail": 0,
+   "unit_fail": 0,
+   "unit_tests": 2710,
+   "unit_ties": 0,
+   "galois_tau_fail": 0,
+   "galois_conj_fail": 0,
+   "galois_tau3_fail": 0,
+   "phi_fail_classes": 140,
+   "phiinv_fail_classes": 140,
+   "phi_fail_density": 0.5166051660516605,
+   "phi_conj_identity_fail": {
+    "1": 0,
+    "2": 0,
+    "-1": 0
+   },
+   "collatz_diff_by_k": {
+    "-2": 195,
+    "-1": 125,
+    "0": 15,
+    "1": 150,
+    "2": 220
+   },
+   "collatz_ties_by_k": {
+    "-2": 10,
+    "-1": 10,
+    "0": 10,
+    "1": 10,
+    "2": 10
+   },
+   "collatz_vs_build_composite_fail": {
+    "0": 6,
+    "1": 4
+   },
+   "E_phi_p_conj_fail": 10,
+   "E_phi_p_conj_SETS_fail": 0,
+   "collatz_robust_diff_by_k": {
+    "-2": 190,
+    "-1": 120,
+    "0": 10,
+    "1": 150,
+    "2": 220
+   },
+   "collatz_tie_example": {
+    "n": 14,
+    "minimisers": [
+     [
+      -3,
+      -2,
+      -4,
+      -16
+     ],
+     [
+      -2,
+      -1,
+      -4,
+      -15
+     ]
+    ],
+    "residues": [
+     [
+      -1,
+      1,
+      -2,
+      -1
+     ],
+     [
+      0,
+      -2,
+      1,
+      -1
+     ]
+    ],
+    "trnorms": [
+     26,
+     26
+    ]
+   },
+   "T_equals_collatz_k": [],
+   "T_equals_collatz_some_tiebreak_k": [],
+   "log_phi4_tT": -0.07051325623950186,
+   "maxR": 1
+  },
+  "281": {
+   "p": [
+    -3,
+    1,
+    1,
+    2
+   ],
+   "classes": 281,
+   "ties_T": 0,
+   "decoder_vs_exact_classes": 0,
+   "decoder_vs_exact_random": 0,
+   "class_reduction_fail": 0,
+   "unit_fail": 0,
+   "unit_tests": 2810,
+   "unit_ties": 0,
+   "galois_tau_fail": 0,
+   "galois_conj_fail": 0,
+   "galois_tau3_fail": 0,
+   "phi_fail_classes": 130,
+   "phiinv_fail_classes": 130,
+   "phi_fail_density": 0.4626334519572954,
+   "phi_conj_identity_fail": {
+    "1": 0,
+    "2": 0,
+    "-1": 0
+   },
+   "collatz_diff_by_k": {
+    "-2": 170,
+    "-1": 80,
+    "0": 55,
+    "1": 165,
+    "2": 235
+   },
+   "collatz_ties_by_k": {
+    "-2": 30,
+    "-1": 30,
+    "0": 30,
+    "1": 30,
+    "2": 30
+   },
+   "collatz_vs_build_composite_fail": {
+    "0": 26,
+    "1": 4
+   },
+   "E_phi_p_conj_fail": 26,
+   "E_phi_p_conj_SETS_fail": 0,
+   "collatz_robust_diff_by_k": {
+    "-2": 160,
+    "-1": 70,
+    "0": 40,
+    "1": 160,
+    "2": 230
+   },
+   "collatz_tie_example": {
+    "n": 3,
+    "minimisers": [
+     [
+      2,
+      1,
+      -1,
+      0
+     ],
+     [
+      3,
+      1,
+      -1,
+      1
+     ]
+    ],
+    "residues": [
+     [
+      3,
+      1,
+      2,
+      3
+     ],
+     [
+      0,
+      3,
+      2,
+      1
+     ]
+    ],
+    "trnorms": [
+     34,
+     34
+    ]
+   },
+   "T_equals_collatz_k": [],
+   "T_equals_collatz_some_tiebreak_k": [],
+   "log_phi4_tT": -0.46901252555516204,
+   "maxR": 1
+  }
+ },
+ "circle": {
+  "11": {
+   "grid": 400,
+   "distinct_maps": 2,
+   "changes": 2,
+   "near_ties": 0,
+   "mingap": Infinity,
+   "t1_matches_exact": true
+  },
+  "31": {
+   "grid": 400,
+   "distinct_maps": 2,
+   "changes": 2,
+   "near_ties": 0,
+   "mingap": Infinity,
+   "t1_matches_exact": true
+  },
+  "41": {
+   "grid": 400,
+   "distinct_maps": 3,
+   "changes": 3,
+   "near_ties": 0,
+   "mingap": Infinity,
+   "t1_matches_exact": true
+  },
+  "61": {
+   "grid": 400,
+   "distinct_maps": 4,
+   "changes": 4,
+   "near_ties": 0,
+   "mingap": Infinity,
+   "t1_matches_exact": true
+  }
+ },
+ "tau_inverts_t": {
+  "2.5": [
+   0,
+   10
+  ],
+  "0.3": [
+   0,
+   10
+  ],
+  "7.0": [
+   0,
+   10
+  ]
+ },
+ "fieldnorm": {
+  "11": {
+   "ord_phi": 10,
+   "same_coset": true,
+   "norms": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "trnorms": [
+    6,
+    79206,
+    1198149156,
+    18124402203606
+   ]
+  },
+  "31": {
+   "ord_phi": 15,
+   "same_coset": true,
+   "norms": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "trnorms": [
+    6,
+    9741694,
+    18124402203606,
+    33720414050994814094
+   ]
+  },
+  "61": {
+   "ord_phi": 60,
+   "same_coset": true,
+   "norms": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "trnorms": [
+    6,
+    62736762901029625230055206,
+    751690282901825676504866665154398633685467317902406,
+    9006494044016947605130511990379646002322487587611183158009193324766813941606
+   ]
+  }
+ },
+ "runtime_s": 26.746442079544067
+}

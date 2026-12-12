@@ -40,5 +40,20 @@ site/.vitepress/dist/
 emanon/src/**/bin/
 emanon/src/**/obj/
 
+# Third-party datasets (downloaded by scripts/pinball_experiments.py)
+data/sms_spam/
+
+# Rust build output
+scripts/double_halving_rs/target/
+
+# LaTeX build files
+research/investigate-pinball-analogy/paper/*.aux
+research/investigate-pinball-analogy/paper/*.log
+research/investigate-pinball-analogy/paper/*.out
+scripts/double_halving_rs/target2/
+
 # Large regenerable eigenvector dumps (up to 1.4 GB; exceed GitHub limits)
 data/kl_eigvec_k*.npy
+
+# Third-party Lean statements (pre-release, not ours to redistribute)
+/statements/

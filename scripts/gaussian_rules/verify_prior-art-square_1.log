@@ -1,0 +1,57 @@
+A. |Z[i]/dZ[i]| by enumeration (rank e = 2, so Kionke's d^{d^e} == d^{|L/dL|})
+   d=2  |Z[i]/dZ[i]| = 4  d^2 = 4  ok=True
+   d=3  |Z[i]/dZ[i]| = 9  d^2 = 9  ok=True
+   d=5  |Z[i]/dZ[i]| = 25  d^2 = 25  ok=True
+   d=7  |Z[i]/dZ[i]| = 49  d^2 = 49  ok=True
+
+B. Kionke Thm 3 specialised to modulus (d), d inert rational prime, mu positive rational integer:
+   condition mu^{d^2-1} < d^{d^2}  <=>  N(mu) = mu^2 < d^{2 d^2/(d^2-1)} = N(d)^{N(d)/(N(d)-1)}
+   d= 3 N(d)=  9  Thm3: mu < 3.44161  => N(mu) < 11.84467 ; repo Modulus.pred = 11.84467 ; equal=True ; rational mu covered: [1, 2]
+   d= 7 N(d)= 49  Thm3: mu < 7.28961  => N(mu) < 53.13840 ; repo Modulus.pred = 53.13840 ; equal=True ; rational mu covered: [1, 2, 3, 4, 5, 6]
+   d=11 N(d)=121  Thm3: mu < 11.22202  => N(mu) < 125.93369 ; repo Modulus.pred = 125.93369 ; equal=True ; rational mu covered: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+C. Is some power of the divisor a (unit times) rational integer?  [Kionke's Z[sqrt2] trick needs exactly a rational scalar]
+   lam=1+i  N=  2 : unit*rational at k=2, p^k = (-2, 0)
+   2+i      N=  5 : none up to k=12
+   3+2i     N= 13 : none up to k=12
+   4+i      N= 17 : none up to k=12
+   5+2i     N= 29 : none up to k=12
+   Z[sqrt2]: (sqrt2)^2 = 2 is rational -> Kionke's Example 1 uses T = C^2 with scalar d = 2 (checked by hand).
+   => split-prime moduli: no power is scalar (p-bar never divides p^k); lam: lam^2 = 2i needs the unit-twisted
+      multiplier class 'm_w g_w, g_w in GL(Lambda)' that Kionke lists only as an outlook (p.11).
+
+D. Finite-stopping-time fraction in the box |a|,|b| <= R under make_rule(Modulus([3]), mu) (sanity only)
+   mu=2+0i  N= 4  below repo threshold 11.84: True   Thm3 applies: True   stop 0.9952  diverge 0.0000  undecided 0.0048  (0.0s)
+   mu=4+0i  N=16  below repo threshold 11.84: False  Thm3 applies: False  stop 0.4905  diverge 0.4714  undecided 0.0381  (0.3s)
+   mu=5+0i  N=25  below repo threshold 11.84: False  Thm3 applies: False  stop 0.3286  diverge 0.6571  undecided 0.0143  (0.1s)
+   mu=3+1i  N=10  below repo threshold 11.84: True   Thm3 applies: False  stop 0.9952  diverge 0.0000  undecided 0.0048  (0.1s)
+   mu=3+2i  N=13  below repo threshold 11.84: False  Thm3 applies: False  stop 0.6571  diverge 0.3357  undecided 0.0071  (0.2s)
+   Note: 'finite stopping time' (Kionke) is one-sided -- orbits above threshold may still dip below the start.
+
+E. arXiv abstract pages (network; skipped on failure)
+   1511.05893: geometric approach to divergent points=True, Monatsh. Math. 182 (2017), 851-863=True, Kionke=True
+   2609.33018: Almost-Boundedness=True, Hydra=True, Dimension Constraint=True, Siegel=True, O'Dwyer=True, Tao=True
+   2601.17030: Hydra Map and Numen=True, global field=True, Siegel=True
+   2111.07882: Withdrawn=True, quotient of a ring of algebraic integers modulo an ideal=True, Functional Equations=True
+
+F. Shift set S_r = {c(z)} of make_rule: Kionke's Thm 1-2 (divergent cones) need S_r ACUTE (all non-zero shifts in an
+   open half-space).  Voronoi offsets should satisfy c(-z) = -c(z) up to boundary ties, giving antipodal pairs.
+   m=3      mu=2+0i   residues   72  c(-z)=-c(z):   72  violations(ties)   0  nonzero shifts   8  with antipode   8  acute=False
+   m=3      mu=3+1i   residues   72  c(-z)=-c(z):   72  violations(ties)   0  nonzero shifts   8  with antipode   8  acute=False
+   m=3      mu=-6-1i  residues   72  c(-z)=-c(z):   72  violations(ties)   0  nonzero shifts   8  with antipode   8  acute=False
+   m=7      mu=2+0i   residues 2352  c(-z)=-c(z): 2352  violations(ties)   0  nonzero shifts  48  with antipode  48  acute=False
+   m=7      mu=3+1i   residues 2352  c(-z)=-c(z): 2352  violations(ties)   0  nonzero shifts  48  with antipode  48  acute=False
+   m=7      mu=-6-1i  residues 2352  c(-z)=-c(z): 2352  violations(ties)   0  nonzero shifts  48  with antipode  48  acute=False
+   m=lam    mu=-6-1i  residues    2  c(-z)=-c(z):    0  violations(ties)   2  nonzero shifts   1  with antipode   0  acute=True
+   m=p5     mu=2+0i   residues   20  c(-z)=-c(z):   20  violations(ties)   0  nonzero shifts   4  with antipode   4  acute=False
+   m=p5     mu=3+1i   residues   20  c(-z)=-c(z):   20  violations(ties)   0  nonzero shifts   4  with antipode   4  acute=False
+   m=p5     mu=-6-1i  residues   20  c(-z)=-c(z):   20  violations(ties)   0  nonzero shifts   4  with antipode   4  acute=False
+   m=p13    mu=2+0i   residues  156  c(-z)=-c(z):  156  violations(ties)   0  nonzero shifts  12  with antipode  12  acute=False
+   m=p13    mu=3+1i   residues  156  c(-z)=-c(z):  156  violations(ties)   0  nonzero shifts  12  with antipode  12  acute=False
+   m=p13    mu=-6-1i  residues  156  c(-z)=-c(z):  156  violations(ties)   0  nonzero shifts  12  with antipode  12  acute=False
+   m=lam*3  mu=-6-1i  residues  144  c(-z)=-c(z):   72  violations(ties)  72  nonzero shifts   8  with antipode   4  acute=False
+   => For odd moduli c(-z) = -c(z) exactly (0 violations), so S_r is centrally symmetric and NOT acute: Kionke's
+      Thm 1-2 cannot apply.  For m = lam the two classes are closed under negation, S_r = {0, c} is trivially
+      acute, but the map divides by lam (not a scalar d), so it is outside the class of Thm 1-3 anyway.
+
+written verify_prior-art-square_1.json

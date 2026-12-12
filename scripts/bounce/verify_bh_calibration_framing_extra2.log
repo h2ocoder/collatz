@@ -1,0 +1,11 @@
+Cramer control pool: 631797 30-rough integers coprime to 6 <= 4e6 ; sum q = 141473 (split primes 141448)
+67 lines: total primes 15992 vs BH 15975.9 (Bernoulli sd 114.8, z = +0.14) ; S = mean z^2 = 0.239 ; max |z| = 1.09 ; z quantiles [5,25,50,75,95]: [-0.77, -0.31, 0.01, 0.39, 0.96]
+  pi-lines                       n = 27 : S = 0.278 ; sum primes  5876 vs BH  5826.2
+  unit-lines                     n = 40 : S = 0.213 ; sum primes 10116 vs BH 10149.7
+  index {2,3}-smooth             n = 20 : S = 0.292 ; sum primes  4178 vs BH  4167.7
+  index has a prime factor >= 5  n = 47 : S = 0.217 ; sum primes 11814 vs BH 11808.2
+BH-Bernoulli model, 3000 reps: S mean 1.005 [5,95] = [0.744, 1.301] ; P(S <= 0.239) = 0.00000 ; total-count sd 113.0 (Bernoulli 114.8)
+Cramer control (CR_30 on integers), 300 reps: S mean 1.001 [5,95] = [0.738, 1.297]  (should be ~1: it is a Bernoulli model)
+  norm in [10000, 100000): 67 lines, S = 0.281 (Bernoulli 1.0 +- 0.17)
+  norm in [100000, 1e+06): 67 lines, S = 0.462 (Bernoulli 1.0 +- 0.17)
+  norm in [1e+06, 4e+06): 67 lines, S = 0.452 (Bernoulli 1.0 +- 0.17)

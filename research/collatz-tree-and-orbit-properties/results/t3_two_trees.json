@@ -1,0 +1,399 @@
+{
+  "forward": [
+    {
+      "k": 1,
+      "fixed_by_n_mod_2^k": true,
+      "distinct_words": 2,
+      "all_words_occur_once": true
+    },
+    {
+      "k": 2,
+      "fixed_by_n_mod_2^k": true,
+      "distinct_words": 4,
+      "all_words_occur_once": true
+    },
+    {
+      "k": 3,
+      "fixed_by_n_mod_2^k": true,
+      "distinct_words": 8,
+      "all_words_occur_once": true
+    },
+    {
+      "k": 4,
+      "fixed_by_n_mod_2^k": true,
+      "distinct_words": 16,
+      "all_words_occur_once": true
+    },
+    {
+      "k": 5,
+      "fixed_by_n_mod_2^k": true,
+      "distinct_words": 32,
+      "all_words_occur_once": true
+    },
+    {
+      "k": 6,
+      "fixed_by_n_mod_2^k": true,
+      "distinct_words": 64,
+      "all_words_occur_once": true
+    },
+    {
+      "k": 7,
+      "fixed_by_n_mod_2^k": true,
+      "distinct_words": 128,
+      "all_words_occur_once": true
+    },
+    {
+      "k": 8,
+      "fixed_by_n_mod_2^k": true,
+      "distinct_words": 256,
+      "all_words_occur_once": true
+    },
+    {
+      "k": 9,
+      "fixed_by_n_mod_2^k": true,
+      "distinct_words": 512,
+      "all_words_occur_once": true
+    },
+    {
+      "k": 10,
+      "fixed_by_n_mod_2^k": true,
+      "distinct_words": 1024,
+      "all_words_occur_once": true
+    },
+    {
+      "k": 11,
+      "fixed_by_n_mod_2^k": true,
+      "distinct_words": 2048,
+      "all_words_occur_once": true
+    },
+    {
+      "k": 12,
+      "fixed_by_n_mod_2^k": true,
+      "distinct_words": 4096,
+      "all_words_occur_once": true
+    },
+    {
+      "k": 13,
+      "fixed_by_n_mod_2^k": true,
+      "distinct_words": 8192,
+      "all_words_occur_once": true
+    },
+    {
+      "k": 14,
+      "fixed_by_n_mod_2^k": true,
+      "distinct_words": 16384,
+      "all_words_occur_once": true
+    }
+  ],
+  "forward_one_bit_fewer_is_not_enough": true,
+  "backward_halved_map": [
+    {
+      "k": 1,
+      "fixed_by_a_mod_3^k": true,
+      "distinct_shapes": 2,
+      "mean_branches": "4/3",
+      "equals_(4/3)^k": true,
+      "min_branches": 1,
+      "max_branches": 2,
+      "min_branches_a_not_multiple_of_3": 1,
+      "branch_histogram": {
+        "1": 2,
+        "2": 1
+      }
+    },
+    {
+      "k": 2,
+      "fixed_by_a_mod_3^k": true,
+      "distinct_shapes": 4,
+      "mean_branches": "16/9",
+      "equals_(4/3)^k": true,
+      "min_branches": 1,
+      "max_branches": 3,
+      "min_branches_a_not_multiple_of_3": 2,
+      "branch_histogram": {
+        "1": 3,
+        "2": 5,
+        "3": 1
+      }
+    },
+    {
+      "k": 3,
+      "fixed_by_a_mod_3^k": true,
+      "distinct_shapes": 7,
+      "mean_branches": "64/27",
+      "equals_(4/3)^k": true,
+      "min_branches": 1,
+      "max_branches": 5,
+      "min_branches_a_not_multiple_of_3": 2,
+      "branch_histogram": {
+        "1": 9,
+        "2": 6,
+        "3": 6,
+        "4": 5,
+        "5": 1
+      }
+    },
+    {
+      "k": 4,
+      "fixed_by_a_mod_3^k": true,
+      "distinct_shapes": 12,
+      "mean_branches": "256/81",
+      "equals_(4/3)^k": true,
+      "min_branches": 1,
+      "max_branches": 7,
+      "min_branches_a_not_multiple_of_3": 3,
+      "branch_histogram": {
+        "1": 27,
+        "3": 18,
+        "4": 15,
+        "5": 12,
+        "6": 8,
+        "7": 1
+      }
+    },
+    {
+      "k": 5,
+      "fixed_by_a_mod_3^k": true,
+      "distinct_shapes": 20,
+      "mean_branches": "1024/243",
+      "equals_(4/3)^k": true,
+      "min_branches": 1,
+      "max_branches": 10,
+      "min_branches_a_not_multiple_of_3": 3,
+      "branch_histogram": {
+        "1": 81,
+        "3": 27,
+        "5": 54,
+        "6": 33,
+        "7": 12,
+        "8": 18,
+        "9": 14,
+        "10": 4
+      }
+    },
+    {
+      "k": 6,
+      "fixed_by_a_mod_3^k": true,
+      "distinct_shapes": 34,
+      "mean_branches": "4096/729",
+      "equals_(4/3)^k": true,
+      "min_branches": 1,
+      "max_branches": 14,
+      "min_branches_a_not_multiple_of_3": 5,
+      "branch_histogram": {
+        "1": 243,
+        "5": 81,
+        "6": 81,
+        "7": 54,
+        "8": 81,
+        "9": 78,
+        "10": 39,
+        "11": 36,
+        "12": 23,
+        "13": 10,
+        "14": 3
+      }
+    },
+    {
+      "k": 7,
+      "fixed_by_a_mod_3^k": true,
+      "distinct_shapes": 60,
+      "mean_branches": "16384/2187",
+      "equals_(4/3)^k": true,
+      "min_branches": 1,
+      "max_branches": 20,
+      "min_branches_a_not_multiple_of_3": 6,
+      "branch_histogram": {
+        "1": 729,
+        "6": 162,
+        "7": 81,
+        "8": 162,
+        "9": 189,
+        "10": 135,
+        "11": 189,
+        "12": 96,
+        "13": 138,
+        "14": 99,
+        "15": 72,
+        "16": 63,
+        "17": 41,
+        "18": 19,
+        "19": 9,
+        "20": 3
+      }
+    },
+    {
+      "k": 8,
+      "fixed_by_a_mod_3^k": true,
+      "distinct_shapes": 108,
+      "mean_branches": "65536/6561",
+      "equals_(4/3)^k": true,
+      "min_branches": 1,
+      "max_branches": 26,
+      "min_branches_a_not_multiple_of_3": 8,
+      "branch_histogram": {
+        "1": 2187,
+        "8": 243,
+        "9": 243,
+        "10": 405,
+        "11": 405,
+        "12": 243,
+        "13": 405,
+        "14": 324,
+        "15": 324,
+        "16": 270,
+        "17": 474,
+        "18": 219,
+        "19": 297,
+        "20": 180,
+        "21": 135,
+        "22": 99,
+        "23": 59,
+        "24": 28,
+        "25": 15,
+        "26": 6
+      }
+    },
+    {
+      "k": 9,
+      "fixed_by_a_mod_3^k": "not re-tested at this k",
+      "distinct_shapes": 197,
+      "mean_branches": "262144/19683",
+      "equals_(4/3)^k": true,
+      "min_branches": 1,
+      "max_branches": 36,
+      "min_branches_a_not_multiple_of_3": 10,
+      "branch_histogram": {
+        "1": 6561,
+        "10": 729,
+        "11": 486,
+        "12": 486,
+        "13": 243,
+        "14": 891,
+        "15": 810,
+        "16": 648,
+        "17": 1296,
+        "18": 648,
+        "19": 891,
+        "20": 810,
+        "21": 432,
+        "22": 540,
+        "23": 420,
+        "24": 786,
+        "25": 585,
+        "26": 531,
+        "27": 594,
+        "28": 441,
+        "29": 342,
+        "30": 225,
+        "31": 149,
+        "32": 73,
+        "33": 36,
+        "34": 18,
+        "35": 9,
+        "36": 3
+      }
+    },
+    {
+      "k": 10,
+      "fixed_by_a_mod_3^k": "not re-tested at this k",
+      "distinct_shapes": 363,
+      "mean_branches": "1048576/59049",
+      "equals_(4/3)^k": true,
+      "min_branches": 1,
+      "max_branches": 48,
+      "min_branches_a_not_multiple_of_3": 14,
+      "branch_histogram": {
+        "1": 19683,
+        "14": 2187,
+        "15": 1458,
+        "16": 1215,
+        "17": 729,
+        "18": 2673,
+        "19": 1215,
+        "20": 2349,
+        "21": 810,
+        "22": 1296,
+        "23": 1053,
+        "24": 2268,
+        "25": 1701,
+        "26": 1593,
+        "27": 2295,
+        "28": 1809,
+        "29": 1674,
+        "30": 1242,
+        "31": 1581,
+        "32": 1326,
+        "33": 1188,
+        "34": 675,
+        "35": 864,
+        "36": 1305,
+        "37": 1296,
+        "38": 1224,
+        "39": 855,
+        "40": 612,
+        "41": 392,
+        "42": 226,
+        "43": 135,
+        "44": 63,
+        "45": 30,
+        "46": 15,
+        "47": 9,
+        "48": 3
+      }
+    }
+  ],
+  "backward_one_power_of_3_fewer_is_not_enough": true,
+  "backward_plain_map": [
+    {
+      "k": 1,
+      "smallest_j_with_2*3^j_enough": 1,
+      "ceil(k/2)": 1
+    },
+    {
+      "k": 2,
+      "smallest_j_with_2*3^j_enough": 1,
+      "ceil(k/2)": 1
+    },
+    {
+      "k": 3,
+      "smallest_j_with_2*3^j_enough": 2,
+      "ceil(k/2)": 2
+    },
+    {
+      "k": 4,
+      "smallest_j_with_2*3^j_enough": 2,
+      "ceil(k/2)": 2
+    },
+    {
+      "k": 5,
+      "smallest_j_with_2*3^j_enough": 3,
+      "ceil(k/2)": 3
+    },
+    {
+      "k": 6,
+      "smallest_j_with_2*3^j_enough": 3,
+      "ceil(k/2)": 3
+    },
+    {
+      "k": 7,
+      "smallest_j_with_2*3^j_enough": 4,
+      "ceil(k/2)": 4
+    },
+    {
+      "k": 8,
+      "smallest_j_with_2*3^j_enough": 4,
+      "ceil(k/2)": 4
+    },
+    {
+      "k": 9,
+      "smallest_j_with_2*3^j_enough": 5,
+      "ceil(k/2)": 5
+    },
+    {
+      "k": 10,
+      "smallest_j_with_2*3^j_enough": 5,
+      "ceil(k/2)": 5
+    }
+  ]
+}

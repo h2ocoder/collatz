@@ -1,0 +1,44 @@
+== A. convergence of c_m (65536 grid) against G = 262144 ==
+  262144 grid computed in 33.3 s; c_0 = 181.756006 (65536: 181.756008); grid max 4335.761 (65536: 4335.758)
+  m<=2000: max |c6-c8| = 1.54e-06 ; median rel 3.59e-04 ; max rel 2.61e-01 at m=1677 (|c8|=3.86e-07)
+    m in [   1,  99]: median rel 7.72e-08, max rel 2.32e-05 ; frac rel > 1%: 0.000
+    m in [ 100, 255]: median rel 5.20e-06, max rel 4.14e-04 ; frac rel > 1%: 0.000
+    m in [ 256, 511]: median rel 5.28e-05, max rel 9.48e-04 ; frac rel > 1%: 0.000
+    m in [ 512,1023]: median rel 2.09e-04, max rel 3.88e-02 ; frac rel > 1%: 0.002
+    m in [1024,2000]: median rel 8.23e-04, max rel 2.61e-01 ; frac rel > 1%: 0.005
+  band stats on 262144 grid: all 0.0322 prime 0.0242 2p 0.0608 7-smooth 0.1332 ; 2|m ratio 1.830 ; top-6 [120, 105, 108, 100, 112, 126]
+== B. sign structure in the band ==
+  fraction of negative c_m: saturated model m in [100,2000] 0.508, m in [1,99] 0.101 ; unsaturated sum 0.000 / 0.000
+  min unsaturated c0_m over m<=2000: 1.836e-04 at m=1999
+  saturated c_m at m = 2p in [100,170]: 106:-1.14 118:-1.10 122:-1.07 134:-0.97 142:-0.88 146:-0.84 158:-0.68 166:-0.58
+  unsaturated c0_m at the same m:      106:+1.12 118:+0.62 122:+0.52 134:+0.31 142:+0.23 146:+0.20 158:+0.14 166:+0.11
+  saturated / unsaturated at the headline spikes: 120:+2.65/+6.67 105:+2.10/+4.47 108:+2.01/+6.26 100:+1.70/+5.57 112:+1.60/+4.61 126:+1.17/+4.03
+  saturation correction c - c0: grid min -2794.8 (at theta6=0.0000), mean -47.52 ; |corr_m| m=1..12: 21.0 27.2 23.4 28.3 21.5 29.7 20.8 27.9 22.7 26.8 19.7 29.7
+  |correction_m| / |c_m| (65536) dyadic means: [64,127]:2.01 [128,255]:2.76 [256,511]:3.10 [512,1023]:1.68 [1024,2000]:1.19
+== C. permutation tests (20000 label shuffles) ==
+  [ 100, 127] 7-smooth/non mean ratio 2.89 (p=0.0011, n=7) ; 2p/prime 2.86 (p=0.0122, n=3/6) ; even/odd 2.28 (p=0.0053)
+  [ 128, 255] 7-smooth/non mean ratio 1.32 (p=0.2327, n=24) ; 2p/prime 2.96 (p=0.0080, n=13/23) ; even/odd 1.80 (p=0.0009)
+  [ 100, 255] 7-smooth/non mean ratio 2.19 (p=0.0015, n=31) ; 2p/prime 2.84 (p=0.0020, n=16/29) ; even/odd 2.00 (p=0.0003)
+  [ 256, 511] 7-smooth/non mean ratio 1.03 (p=0.8604, n=29) ; 2p/prime 1.44 (p=0.0528, n=23/43) ; even/odd 1.35 (p=0.0070)
+  [ 512,2000] 7-smooth/non mean ratio 1.27 (p=0.0521, n=82) ; 2p/prime 0.96 (p=0.7687, n=114/206) ; even/odd 1.00 (p=0.9542)
+  band-wide running-median residual: 7-smooth - rest = +0.170 (factor 1.19), p = 0.0519
+  band-wide residual:  2|m - rest = +0.060 (factor 1.06), p = 0.1977
+  band-wide residual:  3|m - rest = +0.015 (factor 1.02), p = 0.7624
+  band-wide residual:  4|m - rest = +0.051 (factor 1.05), p = 0.3402
+  band-wide residual:  6|m - rest = +0.028 (factor 1.03), p = 0.6541
+  band-wide residual: 12|m - rest = +0.058 (factor 1.06), p = 0.4865
+  m >= 256 residual: 7-smooth - rest +0.062 (p=0.523) ; 2p - prime +0.005 (p=0.967) ; even - odd +0.016 (p=0.747)
+== D. |c_m| (saturated) vs |c0_m| (unsaturated divisor sum) ==
+  m in [   1,  30]: Pearson(c, c0) 0.997 ; Spearman(|c|,|c0|) 0.994 ; corr(log|c|, log|c0|) 0.998 ; mean|c|/mean|c0| 0.704
+  m in [  31,  99]: Pearson(c, c0) 0.992 ; Spearman(|c|,|c0|) 0.961 ; corr(log|c|, log|c0|) 0.883 ; mean|c|/mean|c0| 0.474
+  m in [ 100, 130]: Pearson(c, c0) 0.882 ; Spearman(|c|,|c0|) 0.548 ; corr(log|c|, log|c0|) 0.405 ; mean|c|/mean|c0| 0.363
+  m in [ 100, 255]: Pearson(c, c0) 0.749 ; Spearman(|c|,|c0|) 0.458 ; corr(log|c|, log|c0|) 0.453 ; mean|c|/mean|c0| 0.382
+  m in [ 256, 511]: Pearson(c, c0) 0.276 ; Spearman(|c|,|c0|) 0.258 ; corr(log|c|, log|c0|) 0.243 ; mean|c|/mean|c0| 0.357
+  m in [ 512,2000]: Pearson(c, c0) 0.179 ; Spearman(|c|,|c0|) 0.654 ; corr(log|c|, log|c0|) 0.579 ; mean|c|/mean|c0| 0.770
+  overlap of top-25 |c_m| (saturated) and top-25 |c0_m| (unsaturated) in the band: 14 / 25 ; saturated-only: [106, 118, 122, 124, 134, 142, 146, 148, 158, 164, 166]
+  corr of running-median residuals (saturated vs unsaturated): band 0.028 ; m<256 0.223 ; m>=256 -0.006
+== E. agent's band statistics restricted to m >= 256 and m >= 512 (65536 saturated) ==
+  m >=  100: all 0.0322 prime 0.0242 2p 0.0608 7-smooth 0.1332 (n=142) ; smooth/all 4.14 ; 2p/prime 2.51 ; ratios 2:1.83 3:1.26 4:1.66 5:1.28 6:1.55 12:1.89 ; corr(log|c|,log d) -0.077 ; partial|log m +0.023
+  m >=  256: all 0.0058 prime 0.0055 2p 0.0068 7-smooth 0.0090 (n=111) ; smooth/all 1.54 ; 2p/prime 1.23 ; ratios 2:1.20 3:1.08 4:1.14 5:0.95 6:1.14 12:1.06 ; corr(log|c|,log d) -0.056 ; partial|log m +0.002
+  m >=  512: all 0.0027 prime 0.0027 2p 0.0026 7-smooth 0.0033 (n=82) ; smooth/all 1.25 ; 2p/prime 0.96 ; ratios 2:1.00 3:0.99 4:1.01 5:1.01 6:0.99 12:1.01 ; corr(log|c|,log d) -0.033 ; partial|log m -0.003
+wrote verify_item3a_extra.json

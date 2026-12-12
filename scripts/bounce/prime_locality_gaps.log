@@ -1,0 +1,70 @@
+[   0.0s] Collatz arrays
+[   3.2s] sieve
+[   3.8s] tot ~ -2.05 + 10.406 ln n
+[   3.8s] === A. prime gaps ===
+  primes in [1e5,1e7): 654987; normalised gap u: mean 1.0005, sd 0.8299, P(u>3) = 0.0318 (Exp(1): e^-3 = 0.0498); max gap 154 (u = 10.20)
+  u ~ tot_res(p)    r=-0.0013 [-0.0037,+0.0011]  rho=-0.0011 [-0.0035,+0.0014]  (n=654987)
+  u ~ st(p)         r=-0.0012 [-0.0036,+0.0013]  rho=-0.0002 [-0.0026,+0.0022]  (n=654987)
+  u ~ log10_exc(p)  r=-0.0008 [-0.0032,+0.0016]  rho=+0.0033 [+0.0009,+0.0058]  (n=654987)
+  decile of u     range          n    mean tot_res (se)    mean st (se)
+    0  [0.12,0.25]    65499   +6.423 (0.242)   9.449 (0.053)
+    1  [0.25,0.38]    65499   +6.195 (0.242)   9.482 (0.054)
+    2  [0.38,0.42]    65498   +6.151 (0.242)   9.556 (0.055)
+    3  [0.42,0.63]    65499   +6.366 (0.240)   9.481 (0.054)
+    4  [0.63,0.77]    65498   +6.791 (0.245)   9.494 (0.054)
+    5  [0.77,0.93]    65499   +6.004 (0.240)   9.496 (0.054)
+    6  [0.93,1.20]    65499   +6.348 (0.241)   9.514 (0.054)
+    7  [1.20,1.54]    65498   +6.276 (0.242)   9.506 (0.054)
+    8  [1.54,2.08]    65499   +5.829 (0.240)   9.468 (0.054)
+    9  [2.08,10.20]    65499   +6.264 (0.241)   9.411 (0.053)
+  isolated (u>3, n=20861) minus typical (0.5<=u<=1.5, n=297266) tot_res: -0.4410 [-1.3021,+0.4201]  d=-0.0072
+  isolated (u>3, n=20861) minus typical (0.5<=u<=1.5, n=297266) st: -0.0759 [-0.2634,+0.1115]  d=-0.0056
+  composites in gaps (odd, 3-coprime, n=2645011): u ~ tot_res(n)  r=-0.0003 [-0.0016,+0.0009]  rho=-0.0003 [-0.0015,+0.0009]  (n=2645011)
+  composites in gaps (odd, 3-coprime, n=2645011): u ~ st(n)       r=-0.0002 [-0.0014,+0.0010]  rho=+0.0000 [-0.0012,+0.0012]  (n=2645011)
+  composites in big gaps (u>3, n=376672) minus typical: tot_res -0.0250 [-0.2549,+0.2050]
+[   5.5s] === B. local density D_h(n) ===
+  h=   50: sd(D)=1.981 (Poisson 2.552);  D~tot_res r=-0.0012 [-0.0023,-0.0001]  rho=-0.0013 [-0.0024,-0.0002]  (n=2998333)
+           D~st      r=+0.0000 [-0.0011,+0.0012]  rho=-0.0000 [-0.0012,+0.0011]  (n=2998333)
+           block-shift null for D~tot_res: 95% band [-0.0020,+0.0023] (sd 0.0011, 1x the iid sd);  p_shift = 0.260
+  h=  500: sd(D)=5.444 (Poisson 8.071);  D~tot_res r=-0.0020 [-0.0032,-0.0009]  rho=-0.0024 [-0.0035,-0.0013]  (n=2998333)
+           D~st      r=+0.0003 [-0.0008,+0.0015]  rho=+0.0000 [-0.0011,+0.0012]  (n=2998333)
+           block-shift null for D~tot_res: 95% band [-0.0041,+0.0044] (sd 0.0023, 4x the iid sd);  p_shift = 0.425
+  h= 5000: sd(D)=13.751 (Poisson 25.524);  D~tot_res r=-0.0027 [-0.0039,-0.0016]  rho=-0.0044 [-0.0056,-0.0033]  (n=2998333)
+           D~st      r=+0.0000 [-0.0011,+0.0011]  rho=+0.0000 [-0.0011,+0.0011]  (n=2998333)
+           block-shift null for D~tot_res: 95% band [-0.0065,+0.0058] (sd 0.0032, 5x the iid sd);  p_shift = 0.435
+  positive control  st ~ [n=3 mod 4]   r=+0.4700 [+0.4691,+0.4708]  rho=+0.9281 [+0.9279,+0.9282]  (n=2998333)
+  positive control  st ~ v2(3n+1)      r=-0.3323 [-0.3333,-0.3313]  rho=-0.8681 [-0.8684,-0.8678]  (n=2998333)
+  positive control  tot_res ~ [n=3mod4]r=+0.0991 [+0.0980,+0.1002]  rho=+0.0961 [+0.0949,+0.0972]  (n=2998333)
+  null control      D_500 ~ permuted tot_res r=+0.0007 [-0.0005,+0.0018]  rho=+0.0004 [-0.0007,+0.0016]  (n=2998333)
+  20 quantile bins of D500: mean ln n in bins 1, 10, 20 = 15.339, 15.371, 15.351 (overall 15.374); tot_res in extreme bins +7.215 [6.133518665972091, 8.157463155851506] / +6.628 [5.695577135945232, 7.6215969232465115]; iid se 0.160 vs block half-width 0.516
+  20 quantile bins of Z500: mean ln n in bins 1, 10, 20 = 15.382, 15.361, 15.391 (overall 15.374); tot_res in extreme bins +7.216 [6.258453344181662, 8.231595728202839] / +6.583 [5.4730046374548635, 7.712831139707977]; iid se 0.161 vs block half-width 0.503
+  tail Z_500 poor5pct  tot_res: mean minus overall = +1.0379 (shift-null sd 0.4807, z = +2.16, p_shift = 0.037, n = 149917)
+  tail Z_500 poor5pct  st     : mean minus overall = -0.0138 (shift-null sd 0.0218, z = -0.63, p_shift = 0.520, n = 149917)
+  tail Z_500 rich5pct  tot_res: mean minus overall = +0.4053 (shift-null sd 0.4586, z = +0.88, p_shift = 0.423, n = 149917)
+  tail Z_500 rich5pct  st     : mean minus overall = +0.0224 (shift-null sd 0.0230, z = +0.97, p_shift = 0.347, n = 149917)
+  tail Z_500 anom10pct tot_res: mean minus overall = +0.7684 (shift-null sd 0.3145, z = +2.44, p_shift = 0.020, n = 299834)
+  tail Z_500 anom10pct st     : mean minus overall = +0.0101 (shift-null sd 0.0151, z = +0.67, p_shift = 0.513, n = 299834)
+[  39.8s] === C. window tails / split-half ===
+  prime-poor windows: detrended dpi_li <= -22.2; prime-rich: >= +23.2; sd(Pd) = 13.7
+  mean_tot_res         poor-mid -0.9090 (-0.12 sd, p=0.395)   rich-mid -1.8820 (-0.26 sd, p=0.053)   |anom|10%-all -1.2887 (-0.20 sd, p=0.041)
+  mean_st              poor-mid +0.0034 (+0.08 sd, p=0.553)   rich-mid -0.0066 (-0.15 sd, p=0.286)   |anom|10%-all -0.0009 (-0.02 sd, p=0.821)
+  max_exc_ratio        poor-mid -0.0726 (-0.15 sd, p=0.290)   rich-mid -0.0391 (-0.07 sd, p=0.601)   |anom|10%-all -0.0551 (-0.12 sd, p=0.205)
+  frac_totres_gt_p95   poor-mid +0.0032 (+0.15 sd, p=0.299)   rich-mid -0.0041 (-0.18 sd, p=0.187)   |anom|10%-all -0.0001 (-0.00 sd, p=0.964)
+  split-half frac_totres_gt_p95  : windows 1-499 r=+0.014; windows 500-999 r=-0.098; all r=-0.051; null band per half +-0.088
+  split-half mean_st             : windows 1-499 r=+0.002; windows 500-999 r=-0.080; all r=-0.038; null band per half +-0.088
+  split-half mean_tot_res        : windows 1-499 r=-0.070; windows 500-999 r=+0.015; all r=-0.016; null band per half +-0.088
+[  41.9s] === D. log10_exc KS artifact check ===
+  KS null scale 0.05: 0.00198
+  KS of ln n, primes vs odd 3-coprime composites: 0.02027  (size distributions differ)
+  KS of log10(gmax/n): raw 0.00609;  rounded to 1e-4: 0.00055;  composites reweighted by 1/ln n: 0.00148 (KS of ln n after reweighting: 0.00424)
+  KS of st: 0.00043;  KS of tot_res: 0.00151
+  fraction of odd 3-coprime n with gmax = 3n+1 exactly (the largest 'atom' of gmax/n): 0.2870
+[  43.3s] === E. 2-adic (Terras) bound ===
+  min(st,16) constant on residue classes mod 2^16 over [1e6,1e7): violations = 0 (65536 classes)
+  K= 4: TV(primes, composites) mod 2^K = 0.00035;  random relabelling of the same integers: 0.00157 +- 0.00055;  KS(min(st,K)) = 0.00008  (bound: KS <= TV)
+  K= 8: TV(primes, composites) mod 2^K = 0.00328;  random relabelling of the same integers: 0.00646 +- 0.00024;  KS(min(st,K)) = 0.00020  (bound: KS <= TV)
+  K=12: TV(primes, composites) mod 2^K = 0.01797;  random relabelling of the same integers: 0.02591 +- 0.00041;  KS(min(st,K)) = 0.00020  (bound: KS <= TV)
+  K=16: TV(primes, composites) mod 2^K = 0.08629;  random relabelling of the same integers: 0.10510 +- 0.00070;  KS(min(st,K)) = 0.00020  (bound: KS <= TV)
+[  46.4s] figure
+[  47.9s] saved C:\repos\collatz\scripts\bounce\prime_locality_gaps.png
+[  47.9s] saved prime_locality_gaps_results.json

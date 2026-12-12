@@ -1,0 +1,101 @@
+== EXACT degree bounds by resultants (verify_fields-ladder_0.py exact)
+  tO-1   {'deg_Q(a)': 3, 'exact_lower_bound': 3, 'claimed': 3, 'lower_bound_attains_claim': True}
+  tC-1   {'deg_Q(a/sqrt2)': 2, 'exact_lower_bound': 2, 'claimed': 2, 'lower_bound_attains_claim': True}
+  rC-1   {'deg_Q(a/sqrt2)': 2, 'exact_lower_bound': 2, 'claimed': 2, 'lower_bound_attains_claim': True}
+  tI-1   {'deg_Q(sqrt5,a)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  tI-2   {'deg_Q(sqrt5,a)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  tI-3   {'deg_Q(sqrt5,a)': 2, 'exact_lower_bound': 2, 'claimed': 2, 'lower_bound_attains_claim': True}
+  tI-4   {'deg_Q(sqrt5,a)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  tI-5   {'deg_Q(sqrt5,a)': 2, 'exact_lower_bound': 2, 'claimed': 2, 'lower_bound_attains_claim': True}
+  tI-6   {'deg_Q(sqrt5,a)': 2, 'exact_lower_bound': 2, 'claimed': 2, 'lower_bound_attains_claim': True}
+  tI-7   {'deg_Q(sqrt5,a)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  tD-1   {'deg_Q(sqrt5,a)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  tD-2   {'deg_Q(sqrt5,a)': 2, 'exact_lower_bound': 2, 'claimed': 2, 'lower_bound_attains_claim': True}
+  tD-3   {'deg_Q(sqrt5,a)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  tD-4   {'deg_Q(sqrt5,a)': 2, 'exact_lower_bound': 2, 'claimed': 2, 'lower_bound_attains_claim': True}
+  rD-1   {'deg_Q(sqrt5,a)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  rD-2   {'deg_Q(sqrt5,a)': 2, 'exact_lower_bound': 2, 'claimed': 2, 'lower_bound_attains_claim': True}
+  rD-3   {'deg_Q(sqrt5,a)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  rD-4   {'deg_Q(sqrt5,a)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  rD-5   {'deg_Q(sqrt5,a)': 2, 'exact_lower_bound': 2, 'claimed': 2, 'lower_bound_attains_claim': True}
+  rD-6   {'deg_Q(sqrt5,a)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  rD-7   {'deg_Q(sqrt5,a)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  rD-8   {'deg_Q(sqrt5,a)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  sC-1   {'deg_Q(a/sqrt2)': 3, 'deg_Q(b)': 3, 'exact_lower_bound': 3, 'claimed': 3, 'lower_bound_attains_claim': True}
+  sC-2   {'deg_Q(a/sqrt2)': 4, 'deg_Q(b)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  sC-3   {'deg_Q(a/sqrt2)': 2, 'deg_Q(b)': 2, 'exact_lower_bound': 2, 'claimed': 2, 'lower_bound_attains_claim': True}
+  sC-4   {'deg_Q(a/sqrt2)': 4, 'deg_Q(b)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  sC-5   {'deg_Q(a/sqrt2)': 3, 'deg_Q(b)': 3, 'exact_lower_bound': 3, 'claimed': 3, 'lower_bound_attains_claim': True}
+  sC-6   {'deg_Q(a/sqrt2)': 3, 'deg_Q(b)': 3, 'exact_lower_bound': 3, 'claimed': 3, 'lower_bound_attains_claim': True}
+  gC-1   {'deg_Q(a/sqrt2)': 5, 'deg_Q(b)': 5, 'exact_lower_bound': 5, 'claimed': 5, 'lower_bound_attains_claim': True}
+  gC-2   {'deg_Q(a/sqrt2)': 5, 'deg_Q(b)': 5, 'exact_lower_bound': 5, 'claimed': 5, 'lower_bound_attains_claim': True}
+  gC-3   {'deg_Q(a/sqrt2)': 3, 'deg_Q(b)': 3, 'exact_lower_bound': 3, 'claimed': 3, 'lower_bound_attains_claim': True}
+  sD-1   {'deg_Q(sqrt5,a)': 8, 'deg_Q(sqrt5,b)': 8, 'exact_lower_bound': 8, 'claimed': 8, 'lower_bound_attains_claim': True}
+  sD-2   {'deg_Q(sqrt5,a)': 8, 'deg_Q(sqrt5,b)': 8, 'exact_lower_bound': 8, 'claimed': 8, 'lower_bound_attains_claim': True}
+  sD-3   {'deg_Q(sqrt5,a)': 8, 'deg_Q(sqrt5,b)': 8, 'exact_lower_bound': 8, 'claimed': 8, 'lower_bound_attains_claim': True}
+  sD-4   {'deg_Q(sqrt5,a)': 4, 'deg_Q(sqrt5,b)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  sD-5   {'deg_Q(sqrt5,a)': 6, 'deg_Q(sqrt5,b)': 6, 'exact_lower_bound': 6, 'claimed': 6, 'lower_bound_attains_claim': True}
+  sD-6   {'deg_Q(sqrt5,a)': 6, 'deg_Q(sqrt5,b)': 6, 'exact_lower_bound': 6, 'claimed': 6, 'lower_bound_attains_claim': True}
+  sD-7   {'deg_Q(sqrt5,a)': 8, 'deg_Q(sqrt5,b)': 8, 'exact_lower_bound': 8, 'claimed': 8, 'lower_bound_attains_claim': True}
+  sD-8   {'deg_Q(sqrt5,a)': 6, 'deg_Q(sqrt5,b)': 6, 'exact_lower_bound': 6, 'claimed': 6, 'lower_bound_attains_claim': True}
+  sD-9   {'deg_Q(sqrt5,a)': 4, 'deg_Q(sqrt5,b)': 2, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  sD-10  {'deg_Q(sqrt5,a)': 4, 'deg_Q(sqrt5,b)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  sD-11  {'deg_Q(sqrt5,a)': 8, 'deg_Q(sqrt5,b)': 8, 'exact_lower_bound': 8, 'claimed': 8, 'lower_bound_attains_claim': True}
+  sD-12  {'deg_Q(sqrt5,a)': 4, 'deg_Q(sqrt5,b)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  sD-13  {'deg_Q(sqrt5,a)': 6, 'deg_Q(sqrt5,b)': 6, 'exact_lower_bound': 6, 'claimed': 6, 'lower_bound_attains_claim': True}
+  sD-14  {'deg_Q(sqrt5,a)': 8, 'deg_Q(sqrt5,b)': 8, 'exact_lower_bound': 8, 'claimed': 8, 'lower_bound_attains_claim': True}
+  sD-15  {'deg_Q(sqrt5,a)': 6, 'deg_Q(sqrt5,b)': 6, 'exact_lower_bound': 6, 'claimed': 6, 'lower_bound_attains_claim': True}
+  sD-16  {'deg_Q(sqrt5,a)': 6, 'deg_Q(sqrt5,b)': 6, 'exact_lower_bound': 6, 'claimed': 6, 'lower_bound_attains_claim': True}
+  sD-17  {'deg_Q(sqrt5,a)': 8, 'deg_Q(sqrt5,b)': 8, 'exact_lower_bound': 8, 'claimed': 8, 'lower_bound_attains_claim': True}
+  sD-18  {'deg_Q(sqrt5,a)': 2, 'deg_Q(sqrt5,b)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  sD-19  {'deg_Q(sqrt5,a)': 2, 'deg_Q(sqrt5,b)': 2, 'exact_lower_bound': 2, 'claimed': 2, 'lower_bound_attains_claim': True}
+  sD-20  {'deg_Q(sqrt5,a)': 4, 'deg_Q(sqrt5,b)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  sD-21  {'deg_Q(sqrt5,a)': 4, 'deg_Q(sqrt5,b)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  sD-22  {'deg_Q(sqrt5,a)': 6, 'deg_Q(sqrt5,b)': 6, 'exact_lower_bound': 6, 'claimed': 6, 'lower_bound_attains_claim': True}
+  sD-23  {'deg_Q(sqrt5,a)': 8, 'deg_Q(sqrt5,b)': 8, 'exact_lower_bound': 8, 'claimed': 8, 'lower_bound_attains_claim': True}
+  sD-24  {'deg_Q(sqrt5,a)': 6, 'deg_Q(sqrt5,b)': 6, 'exact_lower_bound': 6, 'claimed': 6, 'lower_bound_attains_claim': True}
+  sD-25  {'deg_Q(sqrt5,a)': 6, 'deg_Q(sqrt5,b)': 6, 'exact_lower_bound': 6, 'claimed': 6, 'lower_bound_attains_claim': True}
+  sD-26  {'deg_Q(sqrt5,a)': 6, 'deg_Q(sqrt5,b)': 6, 'exact_lower_bound': 6, 'claimed': 6, 'lower_bound_attains_claim': True}
+  sD-27  {'deg_Q(sqrt5,a)': 6, 'deg_Q(sqrt5,b)': 6, 'exact_lower_bound': 6, 'claimed': 6, 'lower_bound_attains_claim': True}
+  sD-28  {'deg_Q(sqrt5,a)': 4, 'deg_Q(sqrt5,b)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  sD-29  {'deg_Q(sqrt5,a)': 4, 'deg_Q(sqrt5,b)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  gD-1   {'deg_Q(sqrt5,a)': 10, 'deg_Q(sqrt5,b)': 10, 'exact_lower_bound': 10, 'claimed': 10, 'lower_bound_attains_claim': True}
+  gD-2   {'deg_Q(sqrt5,a)': 12, 'deg_Q(sqrt5,b)': 12, 'exact_lower_bound': 12, 'claimed': 12, 'lower_bound_attains_claim': True}
+  gD-3   {'deg_Q(sqrt5,a)': 4, 'deg_Q(sqrt5,b)': 2, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  gD-4   {'deg_Q(sqrt5,a)': 12, 'deg_Q(sqrt5,b)': 12, 'exact_lower_bound': 12, 'claimed': 12, 'lower_bound_attains_claim': True}
+  gD-5   {'deg_Q(sqrt5,a)': 10, 'deg_Q(sqrt5,b)': 10, 'exact_lower_bound': 10, 'claimed': 10, 'lower_bound_attains_claim': True}
+  gD-6   {'deg_Q(sqrt5,a)': 8, 'deg_Q(sqrt5,b)': 8, 'exact_lower_bound': 8, 'claimed': 8, 'lower_bound_attains_claim': True}
+  gD-7   {'deg_Q(sqrt5,a)': 10, 'deg_Q(sqrt5,b)': 10, 'exact_lower_bound': 10, 'claimed': 10, 'lower_bound_attains_claim': True}
+  gD-8   {'deg_Q(sqrt5,a)': 4, 'deg_Q(sqrt5,b)': 2, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  gD-9   {'deg_Q(sqrt5,a)': 12, 'deg_Q(sqrt5,b)': 12, 'exact_lower_bound': 12, 'claimed': 12, 'lower_bound_attains_claim': True}
+  gD-10  {'deg_Q(sqrt5,a)': 12, 'deg_Q(sqrt5,b)': 12, 'exact_lower_bound': 12, 'claimed': 12, 'lower_bound_attains_claim': True}
+  gD-11  {'deg_Q(sqrt5,a)': 10, 'deg_Q(sqrt5,b)': 10, 'exact_lower_bound': 10, 'claimed': 10, 'lower_bound_attains_claim': True}
+  gD-12  {'deg_Q(sqrt5,a)': 12, 'deg_Q(sqrt5,b)': 12, 'exact_lower_bound': 12, 'claimed': 12, 'lower_bound_attains_claim': True}
+  gD-13  {'deg_Q(sqrt5,a)': 10, 'deg_Q(sqrt5,b)': 10, 'exact_lower_bound': 10, 'claimed': 10, 'lower_bound_attains_claim': True}
+  gD-14  {'deg_Q(sqrt5,a)': 8, 'deg_Q(sqrt5,b)': 8, 'exact_lower_bound': 8, 'claimed': 8, 'lower_bound_attains_claim': True}
+  gD-15  {'deg_Q(sqrt5,a)': 8, 'deg_Q(sqrt5,b)': 8, 'exact_lower_bound': 8, 'claimed': 8, 'lower_bound_attains_claim': True}
+  gD-16  {'deg_Q(sqrt5,a)': 8, 'deg_Q(sqrt5,b)': 8, 'exact_lower_bound': 8, 'claimed': 8, 'lower_bound_attains_claim': True}
+  gD-17  {'deg_Q(sqrt5,a)': 4, 'deg_Q(sqrt5,b)': 2, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  gD-18  {'deg_Q(sqrt5,a)': 4, 'deg_Q(sqrt5,b)': 2, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  gD-19  {'deg_Q(sqrt5,a)': 4, 'deg_Q(sqrt5,b)': 2, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  gD-20  {'deg_Q(sqrt5,a)': 10, 'deg_Q(sqrt5,b)': 10, 'exact_lower_bound': 10, 'claimed': 10, 'lower_bound_attains_claim': True}
+  gD-21  {'deg_Q(sqrt5,a)': 12, 'deg_Q(sqrt5,b)': 12, 'exact_lower_bound': 12, 'claimed': 12, 'lower_bound_attains_claim': True}
+  gD-22  {'deg_Q(sqrt5,a)': 2, 'deg_Q(sqrt5,b)': 2, 'exact_lower_bound': 2, 'claimed': 2, 'lower_bound_attains_claim': True}
+  gD-23  {'deg_Q(sqrt5,a)': 2, 'deg_Q(sqrt5,b)': 2, 'exact_lower_bound': 2, 'claimed': 2, 'lower_bound_attains_claim': True}
+  gD-24  {'deg_Q(sqrt5,a)': 10, 'deg_Q(sqrt5,b)': 10, 'exact_lower_bound': 10, 'claimed': 10, 'lower_bound_attains_claim': True}
+  gD-25  {'deg_Q(sqrt5,a)': 10, 'deg_Q(sqrt5,b)': 10, 'exact_lower_bound': 10, 'claimed': 10, 'lower_bound_attains_claim': True}
+  gD-26  {'deg_Q(sqrt5,a)': 12, 'deg_Q(sqrt5,b)': 12, 'exact_lower_bound': 12, 'claimed': 12, 'lower_bound_attains_claim': True}
+  gD-27  {'deg_Q(sqrt5,a)': 2, 'deg_Q(sqrt5,b)': 2, 'exact_lower_bound': 2, 'claimed': 2, 'lower_bound_attains_claim': True}
+  gD-28  {'deg_Q(sqrt5,a)': 4, 'deg_Q(sqrt5,b)': 4, 'exact_lower_bound': 4, 'claimed': 4, 'lower_bound_attains_claim': True}
+  gD-29  {'deg_Q(sqrt5,a)': 8, 'deg_Q(sqrt5,b)': 8, 'exact_lower_bound': 8, 'claimed': 8, 'lower_bound_attains_claim': True}
+  gD-30  {'deg_Q(sqrt5,a)': 10, 'deg_Q(sqrt5,b)': 10, 'exact_lower_bound': 10, 'claimed': 10, 'lower_bound_attains_claim': True}
+  gD-31  {'deg_Q(sqrt5,a)': 12, 'deg_Q(sqrt5,b)': 12, 'exact_lower_bound': 12, 'claimed': 12, 'lower_bound_attains_claim': True}
+  gD-32  {'deg_Q(sqrt5,a)': 12, 'deg_Q(sqrt5,b)': 12, 'exact_lower_bound': 12, 'claimed': 12, 'lower_bound_attains_claim': True}
+  gD-33  {'deg_Q(sqrt5,a)': 12, 'deg_Q(sqrt5,b)': 12, 'exact_lower_bound': 12, 'claimed': 12, 'lower_bound_attains_claim': True}
+  gD-34  {'deg_Q(sqrt5,a)': 12, 'deg_Q(sqrt5,b)': 12, 'exact_lower_bound': 12, 'claimed': 12, 'lower_bound_attains_claim': True}
+  gD-35  {'deg_Q(sqrt5,a)': 10, 'deg_Q(sqrt5,b)': 10, 'exact_lower_bound': 10, 'claimed': 10, 'lower_bound_attains_claim': True}
+  gD-36  {'deg_Q(sqrt5,a)': 12, 'deg_Q(sqrt5,b)': 12, 'exact_lower_bound': 12, 'claimed': 12, 'lower_bound_attains_claim': True}
+  gD-37  {'deg_Q(sqrt5,a)': 12, 'deg_Q(sqrt5,b)': 12, 'exact_lower_bound': 12, 'claimed': 12, 'lower_bound_attains_claim': True}
+  gD-38  {'deg_Q(sqrt5,a)': 12, 'deg_Q(sqrt5,b)': 12, 'exact_lower_bound': 12, 'claimed': 12, 'lower_bound_attains_claim': True}
+  orbits where the exact lower bound is BELOW the claimed degree (claim then rests on PSLQ only): []
+  orbits where the exact lower bound EXCEEDS the claim: []

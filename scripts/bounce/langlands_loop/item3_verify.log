@@ -1,0 +1,83 @@
+== 1. cached 65536 grid: re-verify values and coefficients ==
+  cached cg vs scalar model_count at 40 random grid points: max |diff| = 0.00e+00 ; my vectorisation vs scalar: 5.68e-14
+  c_0 = 181.7560 ; sup on grid = 4335.758 ; analytic c(0) = R^2/(6 kappa^2) = 4335.761 (e>=2 terms excluded since used saturates)
+  check model_vec(0) = 4335.761
+  |c_m| m=1..12: 67.09 88.66 75.45 91.11 62.88 93.57 55.27 81.21 61.56 72.10 44.29 83.99  -> min 44.29 (m=11) max 93.57 (m=6)
+  claim said plateau 55-94 for m<=12: NOT exact: |c_11| = 44.29 < 55
+  dyadic means (65536): [1,1] 67.09, [2,3] 82.06, [4,7] 75.71, [8,15] 61.65, [16,31] 36.61, [32,63] 12.15, [64,127] 1.654, [128,255] 0.2155, [256,511] 0.02428, [512,1023] 0.005213, [1024,2047] 0.001293, [2048,4095] 0.0003168, [4096,8191] 7.861e-05, [8192,16383] 1.881e-05, [16384,32767] 3.463e-06
+  S(50)=1918.82 S(200)=2129.09 S(1000)=2144.02 S(2000)=2145.33 S(32767)=2146.549
+  dyadic increments S(2M)-S(M): 256: 6.200, 512: 2.658, 1024: 1.322, 2048: 0.649, 4096: 0.322, 8192: 0.154, 16383: 0.057
+  sum over Z (|m|<=32767) = c_0 + 2 S = 4474.85  vs sup c = 4335.76  (ratio 1.0321)
+  slope (65536) m in [20,2000]: pointwise -2.412 ; dyadic mean -2.685
+  slope (65536) m in [200,2000]: pointwise -2.160 ; dyadic mean -2.118
+  slope (65536) m in [2000,32767]: pointwise -2.363 ; dyadic mean -2.161
+  slope (65536) m in [8000,32767]: pointwise -2.730 ; dyadic mean -2.441
+  slope (65536) m in [200,32767]: pointwise -2.247 ; dyadic mean -2.092
+== 2. finer grids: aliasing of the 65536-grid coefficients ==
+  computed G=262144 in 32.2 s
+  G=262144: c_0 = 181.7560 ; sup = 4335.761 ; Lipschitz lower bound max|slope| = 3.914e+05 (65536: 3.914e+05)
+  alias identity m=  100: a6 = +1.6990e+00 ; a8[m] - a8[G-m] + a8[G+m] - a8[2G-m] = +1.6990e+00 ; a8[m] alone = +1.6990e+00 ; rel aliasing error of a6 vs a8[m]: 0.000
+  alias identity m= 2000: a6 = +9.1422e-04 ; a8[m] - a8[G-m] + a8[G+m] - a8[2G-m] = +9.1485e-04 ; a8[m] alone = +9.1554e-04 ; rel aliasing error of a6 vs a8[m]: 0.001
+  alias identity m= 8000: a6 = +1.8867e-05 ; a8[m] - a8[G-m] + a8[G+m] - a8[2G-m] = +2.0280e-05 ; a8[m] alone = +1.9165e-05 ; rel aliasing error of a6 vs a8[m]: 0.016
+  alias identity m=16000: a6 = +1.1566e-05 ; a8[m] - a8[G-m] + a8[G+m] - a8[2G-m] = +1.1565e-05 ; a8[m] alone = +1.3239e-05 ; rel aliasing error of a6 vs a8[m]: 0.126
+  alias identity m=30000: a6 = +3.3338e-07 ; a8[m] - a8[G-m] + a8[G+m] - a8[2G-m] = -1.5082e-07 ; a8[m] alone = +3.3597e-06 ; rel aliasing error of a6 vs a8[m]: 0.901
+  dyadic means |c_m| (262144 grid):
+    [     1,     1] 6.7090e+01   65536-grid 6.7090e+01  ratio 1.000
+    [     2,     3] 8.2057e+01   65536-grid 8.2057e+01  ratio 1.000
+    [     4,     7] 7.5709e+01   65536-grid 7.5709e+01  ratio 1.000
+    [     8,    15] 6.1654e+01   65536-grid 6.1654e+01  ratio 1.000
+    [    16,    31] 3.6608e+01   65536-grid 3.6608e+01  ratio 1.000
+    [    32,    63] 1.2146e+01   65536-grid 1.2146e+01  ratio 1.000
+    [    64,   127] 1.6544e+00   65536-grid 1.6544e+00  ratio 1.000
+    [   128,   255] 2.1555e-01   65536-grid 2.1555e-01  ratio 1.000
+    [   256,   511] 2.4284e-02   65536-grid 2.4284e-02  ratio 1.000
+    [   512,  1023] 5.2140e-03   65536-grid 5.2131e-03  ratio 1.000
+    [  1024,  2047] 1.2942e-03   65536-grid 1.2932e-03  ratio 0.999
+    [  2048,  4095] 3.1776e-04   65536-grid 3.1680e-04  ratio 0.997
+    [  4096,  8191] 7.9598e-05   65536-grid 7.8611e-05  ratio 0.988
+    [  8192, 16383] 1.9891e-05   65536-grid 1.8808e-05  ratio 0.946
+    [ 16384, 32767] 4.9682e-06   65536-grid 3.4633e-06  ratio 0.697
+    [ 32768, 65535] 1.2390e-06
+    [ 65536,131071] 3.2594e-07
+  band [2000,4095]: rms(a6 - a8)/rms(a8) = 0.003 ; mean|a6|/mean|a8| = 0.997
+  band [4096,8191]: rms(a6 - a8)/rms(a8) = 0.012 ; mean|a6|/mean|a8| = 0.988
+  band [8192,16383]: rms(a6 - a8)/rms(a8) = 0.051 ; mean|a6|/mean|a8| = 0.946
+  band [16384,32767]: rms(a6 - a8)/rms(a8) = 0.320 ; mean|a6|/mean|a8| = 0.697
+== 3. exponent on the 262144 grid ==
+  slope (262144) m in [200,2000]: pointwise -2.160 ; dyadic mean -2.118
+  slope (262144) m in [2000,32767]: pointwise -2.002 ; dyadic mean -2.000
+  slope (262144) m in [8000,32767]: pointwise -2.000 ; dyadic mean -2.001
+  slope (262144) m in [200,32767]: pointwise -2.011 ; dyadic mean -2.030
+  slope (262144) m in [32768,131071]: pointwise -1.852 ; dyadic mean -1.926
+  slope (262144) m in [2000,131071]: pointwise -1.958 ; dyadic mean -1.990
+  slope (262144) m in [8000,65535]: pointwise -2.003 ; dyadic mean -2.002
+  dyadic means of m^2 |c_m| (flat => exponent 2):
+    [   128,   255] mean m^2|c_m| = 6576.7  median 5468.2  max 19644.5
+    [   256,   511] mean m^2|c_m| = 3012.9  median 2582.1  max 9308.6
+    [   512,  1023] mean m^2|c_m| = 2670.2  median 2930.7  max 5437.7
+    [  1024,  2047] mean m^2|c_m| = 2694.1  median 2998.2  max 4339.2
+    [  2048,  4095] mean m^2|c_m| = 2666.5  median 2956.8  max 4240.7
+    [  4096,  8191] mean m^2|c_m| = 2669.3  median 2964.0  max 4262.7
+    [  8192, 16383] mean m^2|c_m| = 2668.6  median 2962.3  max 4310.1
+    [ 16384, 32767] mean m^2|c_m| = 2666.1  median 2960.4  max 4431.4
+    [ 32768, 65535] mean m^2|c_m| = 2659.3  median 2952.2  max 4476.5
+    [ 65536,131071] mean m^2|c_m| = 2879.9  median 3166.4  max 5760.9
+  local dyadic slopes (262144): 32->64: -2.86, 64->128: -2.93, 128->256: -3.15, 256->512: -2.22, 512->1024: -2.01, 1024->2048: -2.03, 2048->4096: -2.00, 4096->8192: -2.00, 8192->16384: -2.00, 16384->32768: -2.00, 32768->65536: -1.93
+== 4. tail and limit of sum |c_m| ==
+  S(32767) on 262144 grid = 2146.5903 (65536 grid: 2146.5490) ; sum_{32768<=m<=131071} |c_m| = 0.0620
+  last two dyadic means 1.239e-06, 3.259e-07 (ratio 0.263 -> local exponent 1.93)
+  tail beyond 131071: geometric extrapolation 0.0237 ; pure A/m^2 with A = mean m^2|c_m| on [65536,131071] = 2879.9 gives 0.0220
+  => sum_{m>=1}|c_m| = 2146.652 (to 131071) + tail ~ 0.022 .. 0.024  =>  limit ~ 2146.674 ; sum over Z ~ 4475.10 vs sup 4335.76
+== 5. character convention and LMFDB check ==
+  theta6 cached vs recomputed from rho = pbar/p: max circ diff 6.7e-16
+  max |e^{2 pi i theta6} - conj((pi/|pi|)^6)| = 2.00e+00 
+  max |e^{2 pi i theta6} - conj((pi/|pi|)^12)| = 4.71e-15 <- matches
+  max |e^{2 pi i theta6} - conj((pi/|pi|)^18)| = 2.00e+00 
+  max |e^{2 pi i theta6} - conj((pi/|pi|)^24)| = 2.00e+00 
+  => e^{2 pi i m theta6(pi)} = conj(chi_{2m}(pi)) with chi_k = (pi/|pi|)^{6k}; only even-index unit-trivial characters chi_{2m} = (pi/|pi|)^{12m} occur in c(theta6).
+  lmfdb_3_7_b_a.json keys: ['table', 'timestamp', 'data', 'start', 'offset', 'query', 'next', 'rec_id']
+  p=7: pi^6 + pibar^6 = -286.0
+  p=13: pi^6 + pibar^6 = 506.0
+  p=19: pi^6 + pibar^6 = -10582.0
+  p=31: pi^6 + pibar^6 = 35282.0
+wrote item3_verify_results.json

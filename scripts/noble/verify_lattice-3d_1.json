@@ -1,0 +1,1374 @@
+{
+ "subgroups": 98,
+ "n_q_all": 3016,
+ "n_classes": 156,
+ "exact_checks": {
+  "octahedron face (1,0,0)(0,1,0)(0,0,1)": {
+   "n_q": 96,
+   "norms": [
+    7,
+    13,
+    21,
+    31,
+    43,
+    45,
+    47,
+    49
+   ],
+   "examples": [
+    [
+     1,
+     -4,
+     -4,
+     -4
+    ],
+    [
+     1,
+     -2,
+     -2,
+     -2
+    ],
+    [
+     1,
+     -2,
+     -1,
+     -1
+    ],
+    [
+     1,
+     -1,
+     -2,
+     -1
+    ],
+    [
+     1,
+     -1,
+     -1,
+     -2
+    ],
+    [
+     1,
+     1,
+     1,
+     2
+    ],
+    [
+     1,
+     1,
+     2,
+     1
+    ],
+    [
+     1,
+     2,
+     1,
+     1
+    ]
+   ]
+  },
+  "D_2d disphenoid (b,c)=(1,1) face (-b,c,0),(b,0,c),(b,0,-c)": {
+   "n_q": 6,
+   "norms": [
+    17,
+    29,
+    43
+   ],
+   "examples": [
+    [
+     2,
+     -2,
+     -3,
+     0
+    ],
+    [
+     2,
+     2,
+     3,
+     0
+    ],
+    [
+     3,
+     -3,
+     -5,
+     0
+    ],
+    [
+     3,
+     -2,
+     -4,
+     0
+    ],
+    [
+     3,
+     2,
+     4,
+     0
+    ],
+    [
+     3,
+     3,
+     5,
+     0
+    ]
+   ]
+  },
+  "D_2d disphenoid (b,c)=(1,2) face (-b,c,0),(b,0,c),(b,0,-c)": {
+   "n_q": 2,
+   "norms": [
+    17
+   ],
+   "examples": [
+    [
+     2,
+     -2,
+     -3,
+     0
+    ],
+    [
+     2,
+     2,
+     3,
+     0
+    ]
+   ]
+  },
+  "D_2d disphenoid (b,c)=(2,3) face (-b,c,0),(b,0,c),(b,0,-c)": {
+   "n_q": 4,
+   "norms": [
+    17,
+    43
+   ],
+   "examples": [
+    [
+     2,
+     -2,
+     -3,
+     0
+    ],
+    [
+     2,
+     2,
+     3,
+     0
+    ],
+    [
+     3,
+     -3,
+     -5,
+     0
+    ],
+    [
+     3,
+     3,
+     5,
+     0
+    ]
+   ]
+  },
+  "D_2d disphenoid (b,c)=(3,4) face (-b,c,0),(b,0,c),(b,0,-c)": {
+   "n_q": 2,
+   "norms": [
+    17
+   ],
+   "examples": [
+    [
+     2,
+     -2,
+     -3,
+     0
+    ],
+    [
+     2,
+     2,
+     3,
+     0
+    ]
+   ]
+  },
+  "D_2d disphenoid (b,c)=(4,6) face (-b,c,0),(b,0,c),(b,0,-c)": {
+   "n_q": 2,
+   "norms": [
+    17
+   ],
+   "examples": [
+    [
+     2,
+     -2,
+     -3,
+     0
+    ],
+    [
+     2,
+     2,
+     3,
+     0
+    ]
+   ]
+  },
+  "D_2d disphenoid (b,c)=(5,7) face (-b,c,0),(b,0,c),(b,0,-c)": {
+   "n_q": 2,
+   "norms": [
+    17
+   ],
+   "examples": [
+    [
+     2,
+     -2,
+     -3,
+     0
+    ],
+    [
+     2,
+     2,
+     3,
+     0
+    ]
+   ]
+  },
+  "D_2d disphenoid (b,c)=(7,10) face (-b,c,0),(b,0,c),(b,0,-c)": {
+   "n_q": 2,
+   "norms": [
+    17
+   ],
+   "examples": [
+    [
+     2,
+     -2,
+     -3,
+     0
+    ],
+    [
+     2,
+     2,
+     3,
+     0
+    ]
+   ]
+  },
+  "S_4 disphenoid face from log (1,2,3)": {
+   "n_q": 1,
+   "norms": [
+    35
+   ],
+   "examples": [
+    [
+     3,
+     4,
+     3,
+     1
+    ]
+   ]
+  },
+  "S_4 disphenoid face from log (3,8,11)": {
+   "n_q": 1,
+   "norms": [
+    35
+   ],
+   "examples": [
+    [
+     3,
+     4,
+     3,
+     1
+    ]
+   ]
+  },
+  "centre: rotated regular tetrahedron face (u-coords)": {
+   "n_q": 1,
+   "norms": [
+    35
+   ],
+   "examples": [
+    [
+     3,
+     4,
+     3,
+     -1
+    ]
+   ]
+  },
+  "centre: S_4 disphenoid (1,3,5) (u-coords)": {
+   "n_q": 2,
+   "norms": [
+    35
+   ],
+   "examples": [
+    [
+     3,
+     -4,
+     -3,
+     -1
+    ],
+    [
+     3,
+     4,
+     3,
+     1
+    ]
+   ]
+  },
+  "cube face (1,1,1)(1,-1,1)(-1,-1,1)(-1,1,1)": {
+   "n_q": 12,
+   "norms": [
+    13,
+    25,
+    41
+   ],
+   "examples": [
+    [
+     2,
+     0,
+     0,
+     -3
+    ],
+    [
+     2,
+     0,
+     0,
+     3
+    ],
+    [
+     3,
+     0,
+     0,
+     -4
+    ],
+    [
+     3,
+     0,
+     0,
+     -2
+    ],
+    [
+     3,
+     0,
+     0,
+     2
+    ],
+    [
+     3,
+     0,
+     0,
+     4
+    ],
+    [
+     4,
+     0,
+     0,
+     -5
+    ],
+    [
+     4,
+     0,
+     0,
+     -3
+    ]
+   ]
+  }
+ },
+ "near_regular": [
+  {
+   "b": 1,
+   "c": 1,
+   "d2": [
+    4,
+    4,
+    6,
+    6,
+    6,
+    6
+   ],
+   "ratio": 1.224744871391589
+  },
+  {
+   "b": 1,
+   "c": 2,
+   "d2": [
+    12,
+    12,
+    12,
+    12,
+    16,
+    16
+   ],
+   "ratio": 1.1547005383792515
+  },
+  {
+   "b": 2,
+   "c": 3,
+   "d2": [
+    34,
+    34,
+    34,
+    34,
+    36,
+    36
+   ],
+   "ratio": 1.0289915108550531
+  },
+  {
+   "b": 3,
+   "c": 4,
+   "d2": [
+    64,
+    64,
+    68,
+    68,
+    68,
+    68
+   ],
+   "ratio": 1.0307764064044151
+  },
+  {
+   "b": 4,
+   "c": 6,
+   "d2": [
+    136,
+    136,
+    136,
+    136,
+    144,
+    144
+   ],
+   "ratio": 1.0289915108550531
+  },
+  {
+   "b": 5,
+   "c": 7,
+   "d2": [
+    196,
+    196,
+    198,
+    198,
+    198,
+    198
+   ],
+   "ratio": 1.0050890913907349
+  },
+  {
+   "b": 7,
+   "c": 10,
+   "d2": [
+    396,
+    396,
+    396,
+    396,
+    400,
+    400
+   ],
+   "ratio": 1.005037815259212
+  }
+ ],
+ "search_origin": {
+  "cycles": 166863,
+  "hits": 1991,
+  "hit_classes": 480,
+  "face_sets": 2002,
+  "kinds": {
+   "polygon compound": 1844,
+   "mixed edge multiplicities {1: 6, 2: 6}": 10,
+   "polyhedron": 18,
+   "mixed edge multiplicities {4: 24}": 1,
+   "mixed edge multiplicities {1: 24, 2: 12}": 23,
+   "mixed edge multiplicities {1: 8, 2: 4}": 15,
+   "mixed edge multiplicities {1: 16, 2: 8}": 4,
+   "mixed edge multiplicities {1: 48, 2: 24}": 7,
+   "polyhedron compound(2)": 23,
+   "polyhedron compound(6)": 11,
+   "mixed edge multiplicities {1: 24, 2: 6}": 4,
+   "edge-2, vertex figure not one circuit / unfaithful": 2,
+   "mixed edge multiplicities {1: 6, 2: 3}": 1,
+   "mixed edge multiplicities {1: 12, 2: 6}": 5,
+   "coplanar-adjacent (degenerate)": 5,
+   "mixed edge multiplicities {1: 48, 2: 12}": 6,
+   "mixed edge multiplicities {1: 24, 2: 24}": 2,
+   "skew-faced": 2,
+   "polyhedron compound(4)": 5,
+   "polyhedron compound(12)": 5,
+   "mixed edge multiplicities {1: 96, 2: 24}": 2,
+   "mixed edge multiplicities {1: 48, 2: 48}": 1,
+   "mixed edge multiplicities {1: 8, 2: 8}": 1,
+   "mixed edge multiplicities {1: 12, 2: 12}": 1,
+   "mixed edge multiplicities {1: 16, 2: 16}": 1,
+   "mixed edge multiplicities {1: 48, 2: 24, 4: 12}": 1,
+   "mixed edge multiplicities {1: 24, 2: 24, 4: 12}": 1,
+   "mixed edge multiplicities {1: 24, 2: 36}": 1
+  },
+  "polyhedra": {
+   "octahedron [stab 48]": 3,
+   "cube [stab 48]": 2,
+   "tetragonal disphenoid [lattice stabiliser order 8]": 7,
+   "regular tetrahedron [lattice stabiliser order 24]": 1,
+   "tetragonal disphenoid [lattice stabiliser order 4]": 5
+  },
+  "polyhedra_list": [
+   [
+    "cube [stab 48]",
+    [
+     2,
+     -3,
+     0,
+     0
+    ]
+   ],
+   [
+    "cube [stab 48]",
+    [
+     4,
+     -5,
+     0,
+     0
+    ]
+   ],
+   [
+    "octahedron [stab 48]",
+    [
+     1,
+     -2,
+     -1,
+     -1
+    ]
+   ],
+   [
+    "octahedron [stab 48]",
+    [
+     2,
+     -3,
+     -2,
+     -2
+    ]
+   ],
+   [
+    "octahedron [stab 48]",
+    [
+     3,
+     -4,
+     -3,
+     -3
+    ]
+   ],
+   [
+    "regular tetrahedron [lattice stabiliser order 24]",
+    [
+     2,
+     -3,
+     -2,
+     -2
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     3,
+     -4,
+     -3,
+     -1
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     3,
+     -4,
+     -3,
+     -1
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     3,
+     -4,
+     -3,
+     1
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     3,
+     -4,
+     -3,
+     1
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     3,
+     -4,
+     -3,
+     1
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     2,
+     -3,
+     -2,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     2,
+     -3,
+     -2,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     2,
+     -3,
+     -2,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     2,
+     -3,
+     -2,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     2,
+     -3,
+     -2,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     2,
+     -3,
+     -2,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     2,
+     -3,
+     -2,
+     0
+    ]
+   ]
+  ]
+ },
+ "search_centre": {
+  "cycles": 144401,
+  "hits": 2059,
+  "hit_classes": 387,
+  "face_sets": 1683,
+  "kinds": {
+   "polygon compound": 1501,
+   "mixed edge multiplicities {1: 24, 2: 12}": 13,
+   "mixed edge multiplicities {1: 8, 2: 4}": 10,
+   "polyhedron": 8,
+   "polyhedron compound(2)": 14,
+   "mixed edge multiplicities {1: 12, 2: 6}": 8,
+   "mixed edge multiplicities {1: 16, 2: 8}": 10,
+   "mixed edge multiplicities {1: 24, 2: 36}": 4,
+   "mixed edge multiplicities {1: 24, 2: 24}": 6,
+   "mixed edge multiplicities {1: 48, 2: 36}": 2,
+   "mixed edge multiplicities {1: 72, 2: 24}": 2,
+   "mixed edge multiplicities {1: 48, 2: 24, 3: 48}": 1,
+   "skew-faced": 3,
+   "mixed edge multiplicities {1: 24, 2: 6}": 1,
+   "mixed edge multiplicities {1: 48, 2: 12}": 11,
+   "mixed edge multiplicities {1: 96, 2: 24}": 8,
+   "coplanar-adjacent (degenerate)": 7,
+   "mixed edge multiplicities {1: 6, 2: 6}": 5,
+   "mixed edge multiplicities {1: 8, 2: 8}": 7,
+   "mixed edge multiplicities {1: 16, 2: 4}": 2,
+   "mixed edge multiplicities {2: 16, 4: 4}": 2,
+   "mixed edge multiplicities {2: 12, 4: 12}": 1,
+   "mixed edge multiplicities {1: 8, 3: 8}": 1,
+   "mixed edge multiplicities {1: 16, 4: 4}": 1,
+   "mixed edge multiplicities {2: 12, 6: 12}": 1,
+   "mixed edge multiplicities {1: 12, 3: 12}": 1,
+   "mixed edge multiplicities {1: 6, 2: 3}": 3,
+   "mixed edge multiplicities {1: 48, 2: 24}": 12,
+   "mixed edge multiplicities {1: 24, 3: 48}": 1,
+   "mixed edge multiplicities {1: 24, 2: 24, 4: 24}": 1,
+   "mixed edge multiplicities {1: 24, 2: 48}": 3,
+   "mixed edge multiplicities {1: 12, 2: 12}": 5,
+   "mixed edge multiplicities {1: 48, 2: 48}": 4,
+   "mixed edge multiplicities {1: 24, 2: 24, 4: 12}": 1,
+   "mixed edge multiplicities {1: 16, 2: 16}": 3,
+   "mixed edge multiplicities {1: 48, 2: 24, 4: 12}": 2,
+   "mixed edge multiplicities {1: 72, 2: 48}": 2,
+   "mixed edge multiplicities {1: 48, 2: 48, 3: 48, 4: 12}": 1,
+   "mixed edge multiplicities {1: 144, 2: 48}": 1,
+   "polyhedron compound(4)": 4,
+   "polyhedron compound(6)": 4,
+   "polyhedron compound(12)": 4,
+   "mixed edge multiplicities {2: 48, 4: 36}": 1,
+   "mixed edge multiplicities {1: 48, 4: 12}": 1
+  },
+  "polyhedra": {
+   "cube [stab 48]": 2,
+   "regular tetrahedron [lattice stabiliser order 24]": 2,
+   "tetragonal disphenoid [lattice stabiliser order 4]": 3,
+   "regular tetrahedron [lattice stabiliser order 4]": 1
+  },
+  "polyhedra_list": [
+   [
+    "cube [stab 48]",
+    [
+     1,
+     -2,
+     0,
+     0
+    ]
+   ],
+   [
+    "cube [stab 48]",
+    [
+     3,
+     -4,
+     0,
+     0
+    ]
+   ],
+   [
+    "regular tetrahedron [lattice stabiliser order 24]",
+    [
+     1,
+     -2,
+     -1,
+     -1
+    ]
+   ],
+   [
+    "regular tetrahedron [lattice stabiliser order 24]",
+    [
+     3,
+     -4,
+     -3,
+     -3
+    ]
+   ],
+   [
+    "regular tetrahedron [lattice stabiliser order 4]",
+    [
+     3,
+     -4,
+     -3,
+     -1
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     3,
+     -4,
+     -3,
+     -1
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     3,
+     -4,
+     -3,
+     -1
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     3,
+     -4,
+     -3,
+     -1
+    ]
+   ]
+  ]
+ },
+ "coverage_direct": {
+  "origin": {
+   "tested": 2092,
+   "by_kind": {
+    "rhombic": 1012,
+    "tetragonal": 1067,
+    "regular": 13
+   },
+   "found": {
+    "tetragonal": 12,
+    "regular": 1
+   }
+  },
+  "centre": {
+   "tested": 2483,
+   "by_kind": {
+    "rhombic": 1300,
+    "regular": 17,
+    "tetragonal": 1166
+   },
+   "found": {
+    "regular": 3,
+    "tetragonal": 3
+   }
+  }
+ },
+ "ext_origin": {
+  "cycles": 1824173,
+  "hits": 9190,
+  "hit_classes": 1308,
+  "face_sets": 5819,
+  "kinds": {
+   "polygon compound": 5465,
+   "mixed edge multiplicities {1: 6, 2: 6}": 15,
+   "polyhedron": 34,
+   "mixed edge multiplicities {4: 24}": 1,
+   "mixed edge multiplicities {1: 24, 2: 12}": 41,
+   "mixed edge multiplicities {1: 8, 2: 4}": 36,
+   "mixed edge multiplicities {1: 16, 2: 8}": 15,
+   "mixed edge multiplicities {1: 48, 2: 24}": 23,
+   "polyhedron compound(2)": 45,
+   "polyhedron compound(6)": 24,
+   "mixed edge multiplicities {1: 24, 2: 6}": 10,
+   "edge-2, vertex figure not one circuit / unfaithful": 2,
+   "mixed edge multiplicities {1: 6, 2: 3}": 5,
+   "mixed edge multiplicities {1: 12, 2: 6}": 12,
+   "coplanar-adjacent (degenerate)": 8,
+   "mixed edge multiplicities {1: 48, 2: 12}": 23,
+   "mixed edge multiplicities {1: 24, 2: 24}": 5,
+   "skew-faced": 9,
+   "polyhedron compound(4)": 9,
+   "polyhedron compound(12)": 9,
+   "mixed edge multiplicities {1: 96, 2: 24}": 8,
+   "mixed edge multiplicities {1: 48, 2: 48}": 6,
+   "mixed edge multiplicities {1: 8, 2: 8}": 2,
+   "mixed edge multiplicities {1: 12, 2: 12}": 3,
+   "mixed edge multiplicities {1: 16, 2: 16}": 2,
+   "mixed edge multiplicities {1: 48, 2: 24, 4: 12}": 1,
+   "mixed edge multiplicities {1: 24, 2: 24, 4: 12}": 2,
+   "mixed edge multiplicities {1: 24, 2: 36}": 2,
+   "mixed edge multiplicities {2: 12, 4: 24}": 1,
+   "mixed edge multiplicities {1: 36, 2: 12}": 1
+  },
+  "polyhedra": {
+   "octahedron [stab 48]": 4,
+   "cube [stab 48]": 3,
+   "tetragonal disphenoid [lattice stabiliser order 8]": 16,
+   "regular tetrahedron [lattice stabiliser order 24]": 2,
+   "tetragonal disphenoid [lattice stabiliser order 4]": 8,
+   "regular tetrahedron [lattice stabiliser order 4]": 1
+  },
+  "polyhedra_list": [
+   [
+    "cube [stab 48]",
+    [
+     2,
+     -3,
+     0,
+     0
+    ]
+   ],
+   [
+    "cube [stab 48]",
+    [
+     4,
+     -5,
+     0,
+     0
+    ]
+   ],
+   [
+    "cube [stab 48]",
+    [
+     6,
+     -7,
+     0,
+     0
+    ]
+   ],
+   [
+    "octahedron [stab 48]",
+    [
+     1,
+     -2,
+     -1,
+     -1
+    ]
+   ],
+   [
+    "octahedron [stab 48]",
+    [
+     2,
+     -3,
+     -2,
+     -2
+    ]
+   ],
+   [
+    "octahedron [stab 48]",
+    [
+     3,
+     -4,
+     -3,
+     -3
+    ]
+   ],
+   [
+    "octahedron [stab 48]",
+    [
+     4,
+     -5,
+     -4,
+     -4
+    ]
+   ],
+   [
+    "regular tetrahedron [lattice stabiliser order 24]",
+    [
+     2,
+     -3,
+     -2,
+     -2
+    ]
+   ],
+   [
+    "regular tetrahedron [lattice stabiliser order 24]",
+    [
+     4,
+     -5,
+     -4,
+     -4
+    ]
+   ],
+   [
+    "regular tetrahedron [lattice stabiliser order 4]",
+    [
+     4,
+     -6,
+     -4,
+     1
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     3,
+     -4,
+     -3,
+     -1
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     3,
+     -4,
+     -3,
+     -1
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     3,
+     -4,
+     -3,
+     1
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     3,
+     -4,
+     -3,
+     1
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     3,
+     -4,
+     -3,
+     1
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     4,
+     -5,
+     -4,
+     -2
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     4,
+     -5,
+     -4,
+     -2
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     5,
+     -6,
+     -5,
+     -3
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     2,
+     -3,
+     -2,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     2,
+     -3,
+     -2,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     2,
+     -3,
+     -2,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     2,
+     -3,
+     -2,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     2,
+     -3,
+     -2,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     2,
+     -3,
+     -2,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     2,
+     -3,
+     -2,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     5,
+     -7,
+     -5,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     5,
+     -7,
+     -5,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     5,
+     -7,
+     -5,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     5,
+     -7,
+     -5,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     5,
+     -7,
+     -5,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     5,
+     -7,
+     -5,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     5,
+     -7,
+     -5,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     5,
+     -7,
+     -5,
+     0
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 8]",
+    [
+     5,
+     -7,
+     -5,
+     0
+    ]
+   ]
+  ]
+ },
+ "ext_centre": {
+  "cycles": 1654774,
+  "hits": 10085,
+  "hit_classes": 1188,
+  "face_sets": 5447,
+  "kinds": {
+   "polygon compound": 5090,
+   "mixed edge multiplicities {1: 24, 2: 12}": 19,
+   "mixed edge multiplicities {1: 8, 2: 4}": 23,
+   "polyhedron": 13,
+   "polyhedron compound(2)": 26,
+   "mixed edge multiplicities {1: 12, 2: 6}": 12,
+   "mixed edge multiplicities {1: 16, 2: 8}": 24,
+   "mixed edge multiplicities {1: 24, 2: 36}": 4,
+   "mixed edge multiplicities {1: 24, 2: 24}": 11,
+   "mixed edge multiplicities {1: 48, 2: 36}": 3,
+   "mixed edge multiplicities {1: 72, 2: 24}": 2,
+   "mixed edge multiplicities {1: 48, 2: 24, 3: 48}": 1,
+   "skew-faced": 13,
+   "mixed edge multiplicities {1: 24, 2: 6}": 5,
+   "mixed edge multiplicities {1: 48, 2: 12}": 28,
+   "mixed edge multiplicities {1: 96, 2: 24}": 15,
+   "coplanar-adjacent (degenerate)": 15,
+   "mixed edge multiplicities {1: 6, 2: 6}": 9,
+   "mixed edge multiplicities {1: 8, 2: 8}": 9,
+   "mixed edge multiplicities {1: 16, 2: 4}": 2,
+   "mixed edge multiplicities {2: 16, 4: 4}": 2,
+   "mixed edge multiplicities {2: 12, 4: 12}": 1,
+   "mixed edge multiplicities {1: 8, 3: 8}": 1,
+   "mixed edge multiplicities {1: 16, 4: 4}": 1,
+   "mixed edge multiplicities {2: 12, 6: 12}": 1,
+   "mixed edge multiplicities {1: 12, 3: 12}": 1,
+   "mixed edge multiplicities {1: 6, 2: 3}": 5,
+   "mixed edge multiplicities {1: 48, 2: 24}": 29,
+   "mixed edge multiplicities {1: 24, 3: 48}": 1,
+   "mixed edge multiplicities {1: 24, 2: 24, 4: 24}": 1,
+   "mixed edge multiplicities {1: 24, 2: 48}": 5,
+   "mixed edge multiplicities {1: 12, 2: 12}": 9,
+   "mixed edge multiplicities {1: 48, 2: 48}": 8,
+   "mixed edge multiplicities {1: 24, 2: 24, 4: 12}": 1,
+   "mixed edge multiplicities {1: 16, 2: 16}": 5,
+   "mixed edge multiplicities {1: 48, 2: 24, 4: 12}": 3,
+   "mixed edge multiplicities {1: 72, 2: 48}": 3,
+   "mixed edge multiplicities {1: 48, 2: 48, 3: 48, 4: 12}": 1,
+   "mixed edge multiplicities {1: 144, 2: 48}": 1,
+   "polyhedron compound(4)": 8,
+   "polyhedron compound(6)": 8,
+   "polyhedron compound(12)": 8,
+   "mixed edge multiplicities {2: 48, 4: 36}": 1,
+   "mixed edge multiplicities {1: 48, 4: 12}": 1,
+   "edge-2, vertex figure not one circuit / unfaithful": 1,
+   "mixed edge multiplicities {1: 96, 2: 120}": 1,
+   "mixed edge multiplicities {2: 48, 3: 48}": 1,
+   "mixed edge multiplicities {1: 144, 2: 24}": 1,
+   "mixed edge multiplicities {1: 96, 2: 36}": 1,
+   "mixed edge multiplicities {1: 48, 2: 96, 4: 24}": 1,
+   "mixed edge multiplicities {1: 96, 2: 72}": 2,
+   "mixed edge multiplicities {2: 4, 4: 8}": 1,
+   "mixed edge multiplicities {2: 8, 4: 16}": 1,
+   "mixed edge multiplicities {2: 12, 4: 24}": 1,
+   "mixed edge multiplicities {2: 36, 4: 12}": 1,
+   "mixed edge multiplicities {4: 24, 6: 24}": 1,
+   "mixed edge multiplicities {1: 24, 2: 72}": 2,
+   "mixed edge multiplicities {1: 48, 4: 72}": 1,
+   "mixed edge multiplicities {1: 72, 2: 12}": 1,
+   "mixed edge multiplicities {1: 48, 2: 72}": 1
+  },
+  "polyhedra": {
+   "cube [stab 48]": 3,
+   "regular tetrahedron [lattice stabiliser order 24]": 2,
+   "tetragonal disphenoid [lattice stabiliser order 4]": 6,
+   "regular tetrahedron [lattice stabiliser order 4]": 2
+  },
+  "polyhedra_list": [
+   [
+    "cube [stab 48]",
+    [
+     1,
+     -2,
+     0,
+     0
+    ]
+   ],
+   [
+    "cube [stab 48]",
+    [
+     3,
+     -4,
+     0,
+     0
+    ]
+   ],
+   [
+    "cube [stab 48]",
+    [
+     5,
+     -6,
+     0,
+     0
+    ]
+   ],
+   [
+    "regular tetrahedron [lattice stabiliser order 24]",
+    [
+     1,
+     -2,
+     -1,
+     -1
+    ]
+   ],
+   [
+    "regular tetrahedron [lattice stabiliser order 24]",
+    [
+     3,
+     -4,
+     -3,
+     -3
+    ]
+   ],
+   [
+    "regular tetrahedron [lattice stabiliser order 4]",
+    [
+     3,
+     -4,
+     -3,
+     -1
+    ]
+   ],
+   [
+    "regular tetrahedron [lattice stabiliser order 4]",
+    [
+     4,
+     -5,
+     -4,
+     -2
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     3,
+     -4,
+     -3,
+     -1
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     3,
+     -4,
+     -3,
+     -1
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     3,
+     -4,
+     -3,
+     -1
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     3,
+     -4,
+     -3,
+     -1
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     4,
+     -5,
+     -4,
+     -2
+    ]
+   ],
+   [
+    "tetragonal disphenoid [lattice stabiliser order 4]",
+    [
+     5,
+     -6,
+     -5,
+     3
+    ]
+   ]
+  ]
+ }
+}

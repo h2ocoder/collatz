@@ -1,0 +1,778 @@
+                                                                                                                      Lowres version
+
+Noname manuscript No.
+(will be inserted by the editor)
+
+Characterization of bijective digitized rotations on the
+hexagonal grid
+
+Kacper Pluta · Tristan Roussillon · David Coeurjolly · Pascal
+Romon · Yukiko Kenmochi · Victor Ostromoukhov
+
+the date of receipt and acceptance should be inserted later
+
+Abstract Digitized rotations on discrete spaces are          bijective. Over last 20 years, digitized rotations
+usually defined as the composition of a Euclidean            on the square grid have attracted more attention
+rotation and a rounding operator; they are in gen-           than ones defined on the hexagonal grid. Indeed,
+eral not bijective. Nevertheless, it is well known           the square grid is predominant over other grids in
+that digitized rotations defined on the square grid          fields such as image processing, mostly because of
+are bijective for some specific angles. This infinite        its common use by image acquisition devices, even
+family of angles has been characterized by Nou-              though it is burdened with fundamental topological
+vel and Rémila and more recently by Roussillon               problems ­ one has to choose between different
+and Coeurjolly. In this article, we characterize bijec-      connectivity relations for objects of interest and
+tive digitized rotations on the hexagonal grid using         their complements [12, 13].
+arithmetical properties of the Eisenstein integers.
+                                                                 On the contrary, the hexagonal grid is free from
+1 Introduction                                               these problems since it possesses the following
+                                                             properties: equidistant neighbors--each hexagon
+Rotations defined on discrete spaces are simple yet          has six equidistant neighbors; uniform connectiv-
+crucial operations in many image processing appli-           ity--there is only one type of connectivity [15,
+cations involving 2D data: for example, template             24]. Besides, the famous honeycomb conjecture--
+matching [5], object tracking [25] and halftoning            proved by Hales [8]--states that the regular hexag-
+and printing [19,20]. While rotations defined on R2          onal grid is the best way to divide Euclidean plane
+are isometric and bijective, their digitized cousins,        into regions of equal area with the least total perime-
+in general, do not preserve distances and are not            ter. The hexagonal grid has also been shown to
+                                                             provide better solutions to other problems such as
+Kacper Pluta and Yukiko Kenmochi                             reconstruction of continuous signals from sampled
+Université Paris-Est, LIGM, CNRS-ESIEE Paris, France         data [2, 3] and edge detection [14] to name some.
+                                                             We refer readers who are interested in an exhaus-
+Kacper Pluta and Pascal Romon                                tive comparison between image processing tasks
+Université Paris-Est, LAMA, France                           with respect to the hexagonal and square grids to
+                                                             the book by Middleton and Sivaswamy [15].
+Tristan Roussillon, David Coeurjolly and Victor Ostro-
+moukhov                                                          Concerning the characterization of the bijec-
+Université de Lyon, CNRS, LIRIS, UMR5205, F-69622,           tive digitized rotations on the square grid, the most
+France                                                       important studies are the following: Andres and
+
+Lowres version
+                                                                                                                                         Lowres version
+
+2                                                                                                                           Kacper Pluta et al.
+
+Jacob were the first to give a sufficient condition                                 
+for bijectivity [11]; Nouvel and Rémila prove its                             1      3
+necessity [17] using their framework introduced                         (-    2  ,  2    )
+in [16]; more recently Roussillon and Coeurjolly
+provided another proof which is based on the arith-                                      (1, 0)
+metical properties of Gaussian integers [23]. It is
+also worth to mention that Pluta et al. used an ex-                                 (a)                                             (b)
+tension of the framework proposed originally by
+Nouvel and Rémila [16], to characterize bijective                 Fig. 1 Two variations of hexagonal grids, called pointy
+digitized rigid motions [21].
+
+    Studies related to digitized rotations on the                 topped (a) and flat topped (b) hexagonal grids which are
+hexagonal grid are less numerous: Her in [10]--
+while working with the hexagonal grid represented                 equivalent  up    to   rotation  by  (2k  +  1)     ,  k      Z.  Arrows  repre-
+by cube coordinate system in 3D--showed how to                                                                     6
+derive a rotation matrix such that it is simpler than
+a 3D rotation matrix obtained in a direct way ; Pluta             sent the bases of the underlying lattices
+et al. in [22] provided a framework to study local
+alterations of discrete points on the hexagonal grid              2 Eisenstein integers
+under digitized rigid motions. They also character-
+ized Eisenstein rational rotations on the hexagonal               A hexagonal grid H is a grid formed by a tessella-
+grid which, together with their framework, allowed
+them to compare the loss of information induced by                tion of the complex plane C by hexagons of side
+digitized rigid motions with the both grids . Indeed,
+it is shown in [22] that, on average, digitized rigid             length 1 . Figure 1 shows two examples of such
+motions defined on the hexagonal grid lose less
+information than their counterparts defined with                                 3
+respect to the square grid.
+                                                                  hexagonal grids. Hereafter, without lack of general-
+
+                                                                  ity, we consider pointy topped hexagonal grid (see
+
+                                                                  Figure 1). In such a setting we consider centroids of
+
+                                                                  hexagons, i.e., the points of theunderlying lattice
+                                                                                                            1          3
+                                                                    :=  Z     Z,         where     :=  -    2  +      2     i,  is  a  solution  of
+
+                                                                  2 +  + 1 = 0. Thus H is the Voronoi tessellation
+
+                                                                  associated with the lattice  in C. The elements of
+
+                                                                   are called Eisenstein integers [4, 9]; they are the
+
+                In this article, we consider an approach similar  complex numbers of the form
+
+to the one proposed by Roussillon and Coeurjolly                                             := a + b,
+
+[23], based on complex numbers. Indeed points in
+
+Z2 can be identified with Gaussian integers, and                  where a, b  Z.
+
+rational rotations correspond to multiplications by
+
+complex numbers of unit modulus with rational                     2.1 Properties of Eisenstein integers
+
+real and imaginary parts. For the hexagonal lattice,              The Eisenstein integers form a Euclidean ring Z[]
+                                                                  in C; in particular they possess similar properties to
+we use Eisenstein integers instead of Gaussian inte-              the ordinary integers: division, prime factorization
+                                                                  and greatest common divisor are well defined. Let
+gers [4, 9]. First, we discuss the density of rational            us consider  := a + b  ;
+
+rotations on the hexagonal grid, which were char-                  ­ The conjugate of  is given as ¯ = (a - b) - b.
+                                                                   ­ The squared modulus of  is given as ||2 :=
+acterized in [22]. That is similar to the study of
+                                                                       · ¯ = a2 - ab + b2.
+rational rotations on the square grid ­ angles given               ­ The units of  are  := {±1, ±, ±¯ }, where
+
+by right triangles of integer sides [1]. Then, we                     ¯ = 2.
+                                                                   ­  is divisible by  if there exists    such
+prove that there exist two subsets of Eisenstein in-
+                                                                      that  =  · .
+tegers yielding bijective digitized rotations. This
+
+differs from the square case, where only one subset
+
+is involved. We also show that bijective digitized
+
+rotations on the hexagonal grid are more numerous
+
+than their counterparts on the square grid for angles
+
+relatively      close  to  multiple  of     k,  k    Z  angle.
+                                         3
+
+Lowres version
+                                                                                                                                          Lowres version
+
+Characterization of bijective digitized rotations on the hexagonal grid                                         3
+
+   ­ Given ,   , a greatest common divisor
+      gcd(, ) =    is defined as a largest Eisen-
+      stein integer (up to multiplications by units) that
+      divides both  and ; every common divisor of
+       and  also divides . By a largest Eisenstein
+      integer, we mean one of a largest modulus.
+
+   ­  is said to be an Eisenstein prime if its divisors
+      are only of the form  ·  such that   .
+
+Moreover, as for the ordinary complex numbers, the
+
+product of two Eisenstein integers has a geometric
+
+interpretation. Let ,   , then  ·  is equal to a
+                                                                   
+combination of a rotation by angle  := tan-1                      3b
+                                                               2a-b
+                                                             
+                                                               3b
+and the scaling by ||. Note that sin  =                      2||   and
+
+cos     =   2a-b  .                                                       Fig. 2 Visualization of + for 0 < a, b  2000. Note that
+            2||                                                           the axes were scaled for a better visualization effect and the
+                                                                          distance between two consecutive axes' ticks is 30
+2.2 Eisenstein triples
+                                                                          that
+Eisenstein triples (a, b, c)  Z3 are triples of inte-
+gers such that                                                                                a = s2 + 2st,
+                                                                                              b = t2 + 2st,
+               ||2 = a2 - ab + b2 = c2.                                                       c = s2 + t2 + st.
+
+Thanks to symmetry, hereafter, we consider only
+
+positive primitive Eisenstein triples, i.e., 0 < a <
+
+c < b, gcd(a, b, c) = 1 and either a + b + c 0                            For the proof, see the discussion provided by Gilder
+                                                                          in [6].
+(mod 3) or 2b - a + c 0 (mod 3) [7]. The later
+                                                                              Notice that the union of triangles of side lengths
+condition, is that we exclude triples which lead                          (a, b, c)  Z3 and (b - a, b, c)  Z3 is equal to an
+                                                                          equilateral triangle of the integer side length equal
+to  rotations     by   k     ,  k    Z,  e.g.,  (1, 1,  1).  Note  that,  to b (see Figure 3). For more information about
+                          3                                               Eisenstein integers we encourage the reader to look
+if gcd(a, b, c) = d  Z+ the rotation by a + b re-                         into [6, 7].
+
+duces to that given by the primitive Eisenstein triple                        Furthermore, we state the following results re-
+                                                                          lated to factoring of primitive Eisenstein integers
+1  (a,  b,  c),  with  the      scale  factor.  Let  us  then  denote     and used in the later sections.
+d
+
+the set of positive primitive Eisenstein triples by
+
+E+ and consider the subset
+
+                                          
+    + :=  := a + b   (a, b, a2 - ab + b2)  E+ .
+
+A part of + is illustrated by Figure 2. Moreover,                         Lemma 2 Let  be an Eisenstein integer such that
+we denote by E and , respectively, the set of
+                                                                           is not the product of an integer and an Eisenstein
+primitive Eisenstein triples and a subset of  which                       unit. Then  = ¯ ·  where   , if and only if
+is defined in a similar way to +.                                         ||2  0 (mod 3).
+
+                                                                          Proof Solving  = ¯ ·  where   , is equiv-
+
+Lemma 1 ([7]) Positive integers a, b and c form                           Cal)enatretoso=lvi±n|g|2=, w|he|2re,  whose solutions (in
+                                                                                                                   means any root.
+a pair of primitive Eisenstein triples (a, b, c) and
+(b - a, b, c), if and only if there exist s, t  Z, 0 <                    Two possibilities occur: (i)   {1, , ¯ }, which are
+s < t, gcd(s, t) = 1 and t - s 0 (mod 3), such
+                                                                          squares in ; this is the first case in the Lemma; (ii)
+
+Lowres version
+                                                                                     Lowres version
+
+4                                                                                    Kacper Pluta et al.
+
+                                                              (resp. ¯ = ¯1¯2 . . . ¯n). Such prime factors are
+                                                              uniquely defined up to their associates. From (3)
+                                                              and Lemma 2, prime factor decomposition of  and
+                                                              ¯ have no common factors (beside units) and thus
+                                                              gcd(, ¯) = 1.
+
+                                                                  Statement (5) follows from Equations (1­2) and
+                                                              (4).
+
+                b              c              b
+
+                                                              3 Digitized rotations
+
+                                                              Given a complex number   C, rotations on C are
+                                                              defined as
+
+                                       a                      U : C  C                                 (6)
+
+                b-a                                           x    ·x      .
+                                                                   ||
+
+Fig. 3 Geometric interpretation of a pair of Eisenstein           According to Equation (6), we generally have
+                                                              U() . As a consequence, in order to define
+                                              = tan-1     3a  digitized rotations as maps from  to , we com-
+triples, (a, b, c) and (b - a, b, c), where            2b-a   monly apply rigid motions on  as a part of C and
+                                                              then combine the results with a digitization oper-
+                       3(b-a)                                 ator. To define a digitization operator on , let us
+                       b+a                                    first define, for a given rotation and scaling factor
+and  = tan-1                                                     and for all   , the hexagonal cell
+
+ {-1, -, -¯ }, whose roots are not in  but in
+/ 3; in order for  to be anEisenstein integer, its
+modulus || must contains a 3 factor.
+
+Lemma 3 For a given  := a + b  +, con-                        C() := x  C       +, ( x -   x -  +  · 
+sidering  := (s + t) + t   where s and t are                                                                        ,
+                                                                               x- < x--· )
+generators of (a, b, c) (see Lemma 1), we have
+
+                        =  · ,                         (1)    where + := {1, , -¯ }. Figure 4(a) illustrates
+
+                       || = c =  · ¯,                  (2)    some hexagonal cells with different , and Fig-
+
+                       ||2 0 (mod 3) ,                 (3)    ure 4(b) depicts the adjacency of the sides and the
+
+                       gcd(, ¯) = 1,                   (4)    vertices of hexagonal cells. Finally, we define the
+                                                              digitization operator as a function D : C   such
+                       gcd(, c) = .                    (5)    that x  C, !D(x)   and x  C1(D(x)). We de-
+                                                              fine then digitized rigid motions as U = D  U|.
+Proof Equations (1­2) are direct consequences of
+the parameterization given in Lemma 1.                            Due to the behavior of D that maps C onto ,
+                                                              digitized rotations U are, most of the time, non-
+    For Statement (3), let us suppose that there ex-
+ists    such that  = µ with |µ|2 = 3 and                      bijective (see Figure 5).
+µ  . Since the squared modulus is multiplicative,
+||2 = (|µ|||)2 and thus c = 3||2, which means that            4 Bijectivity of digitized rotations
+3 divides c. From [7, Theorem 1], we know that 3
+does not divide c for a valid prime Eisenstein triple,        4.1 Set of remainders
+which contradicts the hypothesis that  exists.
+                                                              Let us compare the rotated lattice U() with .
+    To prove (4), let us consider prime factors {i}n          The digitized rotation U := D  U is bijec-
+of  (resp. {i }n of ¯ ). We have  = 12 . . . n                tive if and only if    !   such that
+                                                              U()  C1(). This is equivalent to the "double"
+
+Lowres version
+                                                                                                                                           Lowres version
+
+Characterization of bijective digitized rotations on the hexagonal grid                                                              5
+                                                                                                                      2
+surjectivity relation, used by Roussillon and Coeur-
+jolly [23]:                                                                                                                 2
+
+        ,             ,  U()        C1()                                           0
+
+                                                                        (7)
+   ,   ,   C  (U())
+                                                           ||
+
+provided that  and  in the first and the second con-
+ditions of Formula (7) are the same (see Figure 6).
+
+                                                                                     2
+
+  Instead of studying the whole source and target
+
+spaces, we study the set of remainders defined by
+
+the map
+
+                  S : ×  C
+
+                         (, )                   ·   -          .
+                                                ||
+
+                                                                  -¯
+
+                                          -¯                                 Fig. 5 Examples of three different point mappings: digiti-
+                                             3                               zation cells which contain zero or two points of U() are
+
+                -1                                                           marked by green lined and red dotted patterns, respectively.
+                  3
+                                                                  1-¯        Moreover, such cells have labels which correspond to a num-
+
+                                                                     3       ber of the points. White dots indicate the positions of the
+
+                                                                             images of the points of the initial set  under U
+
+  -1                           0                                        1
+
+                ¯ -1                                              1-
+                  3                                                 3
+
+                               ¯ -
+                                 3
+
+                  ¯                                               -
+
+                               (a)
+
+                                  (b)                                        Fig. 6 Visualization of a mapping between  and U().
+                                                                             Arrows which corresponds to bijective and non-bijective
+Fig. 4 In (a) visualization of hexagonal cells: C1(0) (in                    mappings are marked in blue and green (resp. brown), re-
+black) C(2+)(0) (in red). Dashed lines and white circles--                   spectively. (see Formula (7))
+which represents points--are not included in hexagonal cells.
+(b) illustrates the adjacency of the sides and the vertices of               Then, (7) can be rewritten as
+hexagonal cells. The space between the hexagonal cells has
+been added for a visualization purpose.                                            ,        ,  S (, )       C1(0)
+                                                                             
+                                                                                                                               (8)
+                                                                                   ,        ,  S (, )       C  (0) ,
+                                                                                                                ||
+
+Lowres version
+                                                                                                                                            Lowres version
+
+6                                                                                                                               Kacper Pluta et al.
+
+provided                that  S  (,     )     C1(0)  =   S  (,      )     C       (0).  4.3 Density of Eisenstein rational rotations
+                                                                              ||
+                                                                                        Let us focus on the density of rational rotations, in
+In other words                                                                          general. In the case of rational rotations given by
+                                                                                        Pythagorean triples it is known that they are dense
+S               (,  )((C1(0)C                (0))  \(C1  (0)     C      (0)))  =  .     [1]. On the other hand, in the case of Eisenstein
+                                         ||                         ||                  rational rotations we provide the following result.
+
+4.2 Eisenstein rational rotations                                                       Lemma 6 Eisenstein rational rotations are dense.
+
+The key to understand the conditions that ensure                                        Proof Let   R be any angle. Then there are u, v 
+the bijectivity of U is the structure of the images
+
+of S (, ), i.e.,
+
+                                 Z         Z  ·          Z       Z.                     R such that  := arg(u + v). For a rational rotation
+                                    ||         ||
+                        G  :=                                                           to have an angle close to , we need  = a+b  
+
+                                                                                        to satisfy   b    v  .  The   same   reasoning      holds  for
+                                                                                                     a    u
+
+For this reason, we start by looking at G, and dis-                                     the square roots of  (see Lemma 3). Hence, we
+cuss its density. In the case of the square grid, it is
+known that the equivalent of G is a lattice if and                                      might as well work with  = (s + t) + t, and
+only if cosine and sine are rational numbers, i.e.,
+rotations are given by primitive Pythagorean triples                                    prove  that  the  ratio  s+t  takes  a  dense  set  of  values
+[16, 18, 21]. When on the contrary cosine or/and                                                                  t
+sine are irrational, G is an infinite and dense set                                     in R. Equivalently, we prove that any number x
+[16, 18, 21].
+                                                                                        can be approximated with arbitrary precision by a
+    In [22] we proved that in the hexagonal grid
+case a similar result is obtained for rotations corre-                                  ratio s/t where s, t  Z, gcd(s, t) = 1 and s - t
+sponding to Eisenstein integers. We shall say that a
+rotation U is Eisenstein rational1 if  is given by                                      0 (mod 3). The first constraint is satisfied by the
+a Eisenstein triple and then we have the following
+result [22, Proposition 9].                                                             rational approximations of a real number. There
+
+                                                                                        remains to show that we can choose s, t  Z so that
+
+                                                                                        s - t 0 (mod 3). Without loss of generality, we
+
+                                                                                        restrict to denominators t that are prime; since these
+
+                                                                                        can be chosen arbitrarily large, the approximation
+
+                                                                                        property still holds.
+
+                                                                                        Now consider s/t, (s + 1)/t and (s - 1)/t. For
+
+Lemma 4 The group G is a lattice of rank 2 if and                                       t large enough, they are all very close to x  R, so
+only if   .
+                                                                                        approximation is not an issue. Among these three
+
+                                                                                        numerators, only one can be equal to 0 mod 3, and
+
+    When G is not a lattice, then we have the fol-                                      we consider the two remaining ones. Finally, we
+lowing.
+                                                                                        note that the two numerators cannot be multiples
+
+                                                                                        of t, because their difference--which is equal to 1
+
+Lemma 5 Whenever G is not a lattice the corre-                                          or 2--would also be multiple of t.
+sponding digitized rotation is not bijective.
+                                                                                        We recall that any Eisenstein rational rotation
+Proof Since G is dense, there exist µ, µ  G                                             which is not given by a primitive Eisenstein triple
+                                                                                        reduces to such, i.e. if  , !  , such that
+C1(0) such that S (, ) = µ and S ( + 1, ) = µ .                                         the corresponding rotations are same.
+                                                                 (+1)·
+Then,               we  have     µ+      =   µ     and   ·    ,     ||         C1()
+                                     ||                  ||
+
+for some , . On the contrary, if this is not the case,
+
+then G is not dense.                                                                    4.4 Reduced set of remainders
+
+We hereafter, consider only Eisenstein rational ro-                                     Working in the framework of Eisenstein rational
+tations for the bijectivity characterization.                                           rotations defined by   , allows us to turn to
+                                                                                        Eisenstein integers as ||G  . For the reason that
+  1 Note that the relevant notion in hexagonal geometry is                              Eisenstein integers are nicer to work with, we do
+not that cosine and sine are rational numbers.
+
+Lowres version
+                                                                                                                                  Lowres version
+
+Characterization of bijective digitized rotations on the hexagonal grid                                                       7
+
+scale G by ||. Similarly to the former discussion,       Lemma 7 If s 1 or t s + 1, then   S (, )
+                                                         such that   (C¯ (0)  C(0)) \ (C¯ (0)  C(0)).
+after scaling G by ||, we consider the finite set
+
+of remainders, obtained by comparing the lattice
+
+||U() with the lattice ||, and applying the              Proof Thanks to the symmetry, we focus on one of
+                                                         the vertices of C¯·(2+)(0), ¯ . Then we consider the
+scaled version of the map S  defined as                  two closest points of C¯·(2+)(0)   to ¯ , namely,
+                                                          := (¯ - 1) and  := (¯ + ). Note that since
+S  :  ×                                     (9)          0 < s < t, we need to consider only this case.
+     (, )   ·  - || .
+                                                             We now show that if t s + 1 or s 1 then 
+Indeed, Formula (8) is rewritten by                      C·(2+)(0) or  C·(2+)(0). Figure 8 illustrates
+                                                         examples of such a situation.
+     , S (, )  C||(0)                       (10)
+                                                             Let us consider the closest oriented edge of
+     , S (, )  C(0) .                                    C·(2+)(0) to ¯ , namely, = (- · , ¯ · ).
+
+Let us consider    such that  = 2  +                         To verify if  and  lay on the left-hand side of
+and || =  · ¯ (see Lemma 3). We then see that             , we then need to verify the following inequalities
+Formulae (9) and (10) are multiples of . Since
+division by  removes the common multiple while           s2 - st + t < 0,                                                (13)
+ensuring results to stay in , let us define
+
+S : ×                                       (11)         s2 - st + s + t < 0,                                            (14)
+     (, )   ·  - ¯ · .
+
+Then, the bijectivity of U is ensured when               respectively. Then by substituting t with s + e, In-
+                                                         equalities (13 ­ 14) are rewritten by
+      ,             ,  S (, )    C¯ (0)
+
+                                            (12)
+   ,   , S (, )  C(0),
+                                                         e(s - 1) > s,                                                   (15)
+
+provided that S (, )  C¯ (0) = S (, )  C(0)              e(s - 1) > 2s,                                                  (16)
+ S (, )((C(0)C¯ (0))\(C(0)C¯ (0))) = .
+
+                                                         respectively. We notice that Inequalities (15 ­ 16)
+
+5 Characterization of bijective digitized                are violated when s = 1 or when s > 1 and e = 1.
+rotations
+                                                              Finally,        we     then  show  that  either      or      ,  is
+In this section we provide sufficient and necessary                                                            2+      2+
+conditions for bijectivity of U. Our goal is to prove
+that the bijectivity of U is ensured if and only if      an element of S (, ). First, we have that
+ is given by a primitive Eisenstein triple such that
+its generators s, t are of the form s > 0, t = s + 1 or     = - e + 1 + (1 - 2e) - s                                     (17)
+s = 1, t > 1.                                            2+                   3               3
+
+    Before going into the main discussion of this        and
+section, we note that the cyclic order of the vertices
+of C(0) and that of C¯ (0) is invariable. It is due         = - e - 1 + 2(1 - e) - s ,                                   (18)
+to the fact that || = |¯ |, U = U-¯ and 0 < s < t.       2+                   3               3
+Also, the vertices of the hexagonal cells C(0) and
+C¯ (0) are not in . Indeed, the vertices of C1(0) are    where e = t - s. We notice that Formula (17) (resp.
+not in  (see Figure 7) and ||2 (resp. |¯ |2) is not a
+multiple of 3 (see Lemma 3). Therefore, vertices         Formula (18)) has integer values when e = 3n +
+of C(0) =  · C1(0) (resp. C¯ (0) = ¯ · C1(0)) are
+not in . For the simplification of the following         2 (resp. e = 3n + 1), n  Z. We note that from
+discussion we scale the cells C(0) and C¯ (0) by                                                                         
+2 +  so that the vertices are in  (see Figure 7).        Lemma 1, e                  0  (mod  3),  therefore   either  2+     or
+
+                                                              has        integer     values,  namely   either                 or
+                                                         2+                                                    2+
+                                                          
+                                                         2+              .
+
+                                                              Finally, since gcd(, ¯) = 1, there exist  
+
+                                                           and                    such that either     S (, )      =          or
+                                                                                                                       2+
+
+                                                         S (, )          =        .
+                                                                              2+
+
+Lowres version
+                                                                                                                                     Lowres version
+
+8                                                                                                                        Kacper Pluta et al.
+
+                                                                          -¯                                               (-) · 
+                                                                                                                   ¯ + 
+                                                      -¯                  1-¯                                     ¯ - 1 ¯
+                                                         3                  3                              ¯ · 
+
+                            -1                                                           1                 (a)
+                              3
+                                                                          1-
+-1                                               0                          3
+
+                            ¯ -1
+                              3
+
+                                              ¯ -
+                                                3
+
+                            ¯                                       -
+
+Fig. 7 A unit cell C1(0) and its set of vertices V. The outer
+hexagon is the result of the multiplication (2 + )C1(0),
+namely, C(2+)(0), where the red arrows indicate the new
+position of the vertices
+
+Lemma 8 If s = 1, t > 1 or s > 0, t = s+1 we have
+
+that S (, )  ((C¯ (0)  C(0)) \ (C¯ (0)  C(0))) =
+.
+
+Proof Thanks to the symmetry of C·(2+)(0) and                                                                                      (-) · 
+C¯·(2+)(0), we need to focus on a pair of consec-
+utive vertices of C·(2+)(0), for example,  and                                                                                  ¯ + 
+- · , and those of C¯·(2+)(0), (i) ¯ and -¯ · ¯ if
+s > 0, t = s + 1; (ii)  · ¯ and -¯ · ¯ if s = 1, t > 0.                                                                        ¯ - 1 ¯
+
+                Then we consider the distances between the                                                           ¯ · 
+
+parallel lines. The pair of parallel lines are defined                                                                         (b)
+                                                                                             Fig. 8 Visualization of C·(2+)(0) and C¯·(2+)(0) for: s =
+by (i) {, ¯} and {- · , -¯ · ¯}; (ii) {, -¯ · ¯} and                                         3, t = 5 (a); s = 4, t = 9 (b), depicted in black and green,
+                                                                                             respectively. The usual hexagonal grid is depicted in gray,
+{- · ,  · ¯} (see Figure 9(a) and (b), respectively).                                        whereas its mapping by 2 +  is depicted in gray and repre-
+                                                                                             sented by dashed line segments
+These distances are                      (i)  d  =          1  -    1     and   (ii)   d  =
+                                                            2     6s+4
+                                                                                
+ 3                    3                                     1                    3
+2               -  2t+2  ,  and   thus,  (i)  d  <          2  and  (ii)  d  <  2   .
+
+                Since the parallel lines go through points of 
+
+and are (i) parallel and (ii) orthogonal to the hexag-
+
+onal grid edges, the space between the parallel lines
+
+does not contain points of  ­ except on the bound-
+
+ary. This implies that   ,   C(0)   
+C¯ (0).
+
+    From Lemma 7 and Lemma 8, we obtain the                                                  Even though rational rotations are dense in the
+main theorem.
+                                                                                             hexagonal and the square grids (see Lemma 6),
+
+                                                                                             bijective digitized rotations are not dense, as illus-
+
+Theorem 1 A digitized rotation associated with                                               trated in Figure 10, where numbers of the biggest
+ = 2  ,  = (s + t) + t, is bijective if and only
+if the generators of  are of the form s = 1, t > 0                                           bijective angles are presented on the unit circle.
+
+or s > 0, t = s + 1.                                                                         Moreover, the asymptotic convergence of the an-
+                                                                                                        1                         3
+                                                                                             gles are:  t  for the square grid;  3t  (for t = s + 1)
+
+Lowres version
+                                                                                                                                     Lowres version
+
+Characterization of bijective digitized rotations on the hexagonal grid                                                           9
+
+                  (-¯ ) ·   · ¯                                                             90 °
+
+   -¯                                                                           135 °                       45 °
+·                                         (-¯ ) · ¯
+
+                                                                         180 °                                                0°
+
+¯ · ¯                                     (-) ·                                 225 °                       315 °
+   -                                            ¯
+
+                  (-) · ¯ ¯ ·                                                               270 °
+
+                                (a)                                                         (a)
+
+           -¯   (-¯ ) ·   · ¯                                                                         90 °
+                                                                                     120 °
+                                                                              135 °                         60 °
+                                                                                                                  45 °
+                                                                         150 °
+                                                                                                                        30 °
+
+    ·                                          (-¯ ) · ¯
+
+                                                                         180 °                                                0°
+
+    ¯ · ¯                                      (-) · 
+
+           -                                      ¯                      210 °                                          330 °
+              (-) · ¯                     ¯ · 
+                                                                              225 °                               315 °
+                                                                                     240 °                  300 °
+
+                                                                                            270 °
+
+                                  (b)                                                              (b)
+
+Fig. 9 Visualization of C·(2+)(0) and C¯·(2+)(0) for the          Fig. 10 Distribution of angles whose digitized rotations by
+case: s > 0, t = s+1 (a) and s = 1, t > 1 (b). The two parallel   them are bijective in (a) the square and (b) the hexagonal
+lines discussed in the proof of Lemma 8 are illustrated by        grids. In (b), angles obtain from generators of the form s > 0
+red and blue dashed lines                                         and t = s + 1 are colored in blue, while angles generated by
+                                                                  s = 1 and t > 0, are colored in green
+
+     
+      3
+and  t   (for   s  =  1, t  >   0)   for  the  hexagonal  grid.   we can see that angles for which a bijective rotation
+                                                                  exists covers more frequently the unit circle than in
+We   note  that,   the  limits  are  multiples  of        and     the square grid case.
+                                                     2         3
+                                                                      Some examples of bijective and non-bijective
+for the square and the hexagonal grids, respectively.             digitized rotations on the hexagonal grid are pre-
+                                                                  sented in Figure 11.
+Note that, in the hexagonal grid case, angles of the
+
+family generated by s = 1, t > 0, are asymptoti-
+
+cally three times as frequent as the angles given by
+
+generators s > 0, t = s + 1. From the frequencies
+
+Lowres version
+                                                                                             Lowres version
+
+10                                                                                           Kacper Pluta et al.
+
+                                                                                     Acknowledgments. This work received fund-
+                                                                                 ing from the project CoMeDiC (ANR­15­CE40­
+                                                                                 0006).
+
+                                                                                 References
+
+                         (a)                   (b)                                1. Anglin, W.S.: Using Pythagorean triangles to approxi-
+                                                                                      mate angles. American Mathematical Monthly 95(6),
+                         (c)                              (d)                         540­541 (1988)
+
+Fig. 11 Visualization of a bicuspid curve together with                           2. Condat, L., Van De Ville, D., Blu, T.: Hexagonal versus
+                                                                                      orthogonal lattices: A new comparison using approxi-
+Gaussian digitization of its interior on the hexagonal grid (a)                       mation theory. In: ICIP 2005, vol. 3, pp. III­1116. IEEE
+                                                                                      (2005)
+and its digitized rotations: non-bijective digitized rotation by
+                                                                                  3. Condat, L., Ville, D.V.D.: Quasi-interpolating spline
+angle              (b);  bijective  digitized  rotations  given  by  Eisenstein       models for hexagonally-sampled data. IEEE Trans.
+                9                                                                     Image Processing 16(5), 1195­1206 (2007)
+integers generated by s = 1, t = 2 and s = 1, t = 3 (c-d),
+                                                                                  4. Conway, J., Smith, D.: On Quaternions and Octonions.
+respectively. In (b) digitization cells which correspond to                           Ak Peters Series. Taylor & Francis (2003)
+
+non-injective cases are marked in red                                             5. Fredriksson, K.: Rotation Invariant Template Matching.
+                                                                                      Ph.D. thesis, University of Helsinki (2001)
+6 Conclusion
+                                                                                  6. Gilder, J.: Integer-Sided Triangles with an Angle of 60.
+In this article, we characterized bijective digitized                                 The Mathematical Gazette 66(438), 261­266 (1982)
+rotations defined on the hexagonal grid.
+                                                                                  7. Gordon, R.A.: Properties of Eisenstein triples. Mathe-
+    Our approach is similar to that used by Rous-                                     matics Magazine 85(1), 12­25 (2012)
+sillon and Coeurjolly to prove the conditions for
+bijectivity of 2D digitized rotations on the square                               8. Hales, T.C.: The honeycomb conjecture. Discrete &
+grid using Gaussian integers [23]. In our work, we                                    Computational Geometry 25(1), 1­22 (2001)
+used Eisenstein integers, which play a similar role
+to Gaussian integers. The main difference between                                 9. Hardy, G.H., Wright, E.M.: An introduction to the the-
+bijective digitized rotations defined on the square                                   ory of numbers. Oxford University Press (1979)
+and the hexagonal grids is that, for the later grid,
+there exist two families of angles such that respec-                             10. Her, I.: Geometric transformations on the hexagonal
+tive digitized rotations are bijective. On contrary,                                  grid. IEEE Transactions on Image Processing 4(9),
+there exists only one such a family for digitized ro-                                 1213­1222 (1995)
+tations defined on the square grid. In addition, our
+arithmetical characterization of bijective rational                              11. Jacob, M.A., Andres, E.: On discrete rotations. In:
+rotations is consistent with the symmetry propri-                                     5th Int. Workshop on Discrete Geometry for Computer
+eties of the hexagonal lattice in the sense that angles                               Imagery, pp. 161­174 (1995)
+for which a bijective rotation exists covers more
+frequently the unit circle than in the square grid                               12. Klette, R., Rosenfeld, A.: Digital Geometry: Geometric
+case.                                                                                 Methods for Digital Picture Analysis. Elsevier (2004)
+
+                                                                                 13. Kong, T., Rosenfeld, A.: Digital topology: Introduction
+                                                                                      and survey. Computer Vision, Graphics, and Image
+                                                                                      Processing 48(3), 357­393 (1989)
+
+                                                                                 14. Middleton, L., Sivaswamy, J.: Edge detection in a
+                                                                                      hexagonal-image processing framework. Image and
+                                                                                      Vision Computing 19(14), 1071­1081 (2001)
+
+                                                                                 15. Middleton, L., Sivaswamy, J.: Hexagonal Image Pro-
+                                                                                      cessing: A Practical Approach. Advances in Pattern
+                                                                                      Recognition. Springer (2005)
+
+                                                                                 16. Nouvel, B., Rémila, E.: On colorations induced by dis-
+                                                                                      crete rotations. In: DGCI, Proceedings, Lecture Notes
+                                                                                      in Computer Science, vol. 2886, pp. 174­183. Springer
+                                                                                      (2003)
+
+                                                                                 17. Nouvel, B., Rémila, E.: Characterization of bijective
+                                                                                      discretized rotations. In: R. Klette, J. Zunic´ (eds.) Com-
+                                                                                      binatorial Image Analysis, Lecture Notes in Computer
+                                                                                      Science, vol. 3322, pp. 248­259. Springer Berlin Hei-
+                                                                                      delberg (2005)
+
+                                                                                 18. Nouvel, B., Rémila, E.: Configurations induced by dis-
+                                                                                      crete rotations: Periodicity and quasi-periodicity proper-
+                                                                                      ties. Discrete Applied Mathematics 147(2­3), 325­343
+                                                                                      (2005)
+
+Lowres version
+Characterization of bijective digitized rotations on the hexagonal grid    Lowres version
+
+19. Ostromoukhov, V., Hersch, R.D.: Halftoning by rotat-                 11
+     ing non-bayer dispersed dither arrays. SPIE Milestone
+     Series 154, 238­255 (1999)
+
+20. Ostromoukhov, V., Hersch, R.D., Amidror, I.: Rotated
+     dispersed dither: a new technique for digital halftoning.
+     In: Proceedings of the 21st annual conference on Com-
+     puter graphics and interactive techniques, pp. 123­130.
+     ACM (1994)
+
+21. Pluta, K., Romon, P., Kenmochi, Y., Passat, N.: Bijec-
+     tive digitized rigid motions on subsets of the plane.
+     Journal of Mathematical Imaging and Vision (2017)
+
+22. Pluta, K., Romon, P., Kenmochi, Y., Passat, N.: Hon-
+     eycomb Geometry: Rigid Motions on the Hexagonal
+     Grid. In: DGCI 2017, pp. 33­45. Springer International
+     Publishing, Cham (2017)
+
+23. Roussillon, T., Coeurjolly, D.: Characterization of bi-
+     jective discretized rotations by Gaussian integers. Re-
+     search report, LIRIS UMR CNRS 5205 (2016). URL
+     https://hal.archives-ouvertes.fr/hal-01259826
+
+24. Serra, J.: Image Analysis and Mathematical Morphol-
+     ogy. Academic Press, London (1982)
+
+25. Yilmaz, A., Javed, O., Shah, M.: Object tracking: A
+     survey. ACM Computing Surveys 38(4) (2006)
+
+Lowres version
+

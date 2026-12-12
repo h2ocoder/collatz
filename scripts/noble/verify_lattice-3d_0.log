@@ -1,0 +1,92 @@
+O_h subgroups enumerated independently: 98  (literature: 98)
+====================================================================================================
+1. exact lattice rotations, box |x|,|y|,|z| <= 6 (2197 points), half-up rounding (irrelevant: exact)
+q=1+i      N=2 R_q integral=True in O_h=True det=1  cycles=559 periods={1: 13, 4: 546}  every cycle in one O_h orbit-type=True  every cycle a <R_q>-orbit=True
+q=1+i+j+k  N=4 R_q integral=True in O_h=True det=1  cycles=741 periods={1: 13, 3: 728}  every cycle in one O_h orbit-type=True  every cycle a <R_q>-orbit=True
+q=i        N=1 R_q integral=True in O_h=True det=1  cycles=1105 periods={1: 13, 2: 1092}  every cycle in one O_h orbit-type=True  every cycle a <R_q>-orbit=True
+q=i+j      N=2 R_q integral=True in O_h=True det=1  cycles=1105 periods={1: 13, 2: 1092}  every cycle in one O_h orbit-type=True  every cycle a <R_q>-orbit=True
+====================================================================================================
+2. G(C) over ALL subgroups G <= O_h with V(C) in one G-orbit, for every cycle (e >= 3) of 1+i and 1+i+j+k, box 6
+q=1+i: cycles e>=3: 546; O_h-classes of polygons: 189
+  object classes tally: {'polygon compound': 981, 'mixed': 12, 'polyhedron': 6}
+  HIT type=(1, 1, 1) start=(-1, -1, -1) e=4 -> polyhedron G=O(|G|=24) V/E/F=8/12/6 chi=2
+  HIT type=(2, 2, 2) start=(-2, -2, -2) e=4 -> polyhedron G=O(|G|=24) V/E/F=8/12/6 chi=2
+  HIT type=(3, 3, 3) start=(-3, -3, -3) e=4 -> polyhedron G=O(|G|=24) V/E/F=8/12/6 chi=2
+  HIT type=(4, 4, 4) start=(-4, -4, -4) e=4 -> polyhedron G=O(|G|=24) V/E/F=8/12/6 chi=2
+  HIT type=(5, 5, 5) start=(-5, -5, -5) e=4 -> polyhedron G=O(|G|=24) V/E/F=8/12/6 chi=2
+  HIT type=(6, 6, 6) start=(-6, -6, -6) e=4 -> polyhedron G=O(|G|=24) V/E/F=8/12/6 chi=2
+q=1+i+j+k: cycles e>=3: 728; O_h-classes of polygons: 224
+  object classes tally: {'polygon compound': 1718, 'polyhedron': 12, 'polyhedron compound(2)': 6, 'mixed': 18}
+  HIT type=(0, 0, 1) start=(-1, 0, 0) e=3 -> polyhedron G=O(|G|=24) V/E/F=6/12/8 chi=2
+  HIT type=(1, 1, 1) start=(-1, -1, 1) e=3 -> polyhedron G=order4(|G|=4) V/E/F=4/6/4 chi=2
+  HIT type=(1, 1, 1) start=(-1, -1, 1) e=3 -> polyhedron compound(2) G=order8(|G|=8) V/E/F=8/12/8 chi=4
+  HIT type=(0, 0, 2) start=(-2, 0, 0) e=3 -> polyhedron G=O(|G|=24) V/E/F=6/12/8 chi=2
+  HIT type=(2, 2, 2) start=(-2, -2, 2) e=3 -> polyhedron G=order4(|G|=4) V/E/F=4/6/4 chi=2
+  HIT type=(2, 2, 2) start=(-2, -2, 2) e=3 -> polyhedron compound(2) G=order8(|G|=8) V/E/F=8/12/8 chi=4
+  HIT type=(0, 0, 3) start=(-3, 0, 0) e=3 -> polyhedron G=O(|G|=24) V/E/F=6/12/8 chi=2
+  HIT type=(3, 3, 3) start=(-3, -3, 3) e=3 -> polyhedron G=order4(|G|=4) V/E/F=4/6/4 chi=2
+  HIT type=(3, 3, 3) start=(-3, -3, 3) e=3 -> polyhedron compound(2) G=order8(|G|=8) V/E/F=8/12/8 chi=4
+  HIT type=(0, 0, 4) start=(-4, 0, 0) e=3 -> polyhedron G=O(|G|=24) V/E/F=6/12/8 chi=2
+  HIT type=(4, 4, 4) start=(-4, -4, 4) e=3 -> polyhedron G=order4(|G|=4) V/E/F=4/6/4 chi=2
+  HIT type=(4, 4, 4) start=(-4, -4, 4) e=3 -> polyhedron compound(2) G=order8(|G|=8) V/E/F=8/12/8 chi=4
+  HIT type=(0, 0, 5) start=(-5, 0, 0) e=3 -> polyhedron G=O(|G|=24) V/E/F=6/12/8 chi=2
+  HIT type=(5, 5, 5) start=(-5, -5, 5) e=3 -> polyhedron G=order4(|G|=4) V/E/F=4/6/4 chi=2
+  HIT type=(5, 5, 5) start=(-5, -5, 5) e=3 -> polyhedron compound(2) G=order8(|G|=8) V/E/F=8/12/8 chi=4
+  HIT type=(0, 0, 6) start=(-6, 0, 0) e=3 -> polyhedron G=O(|G|=24) V/E/F=6/12/8 chi=2
+  HIT type=(6, 6, 6) start=(-6, -6, 6) e=3 -> polyhedron G=order4(|G|=4) V/E/F=4/6/4 chi=2
+  HIT type=(6, 6, 6) start=(-6, -6, 6) e=3 -> polyhedron compound(2) G=order8(|G|=8) V/E/F=8/12/8 chi=4
+====================================================================================================
+3. squares of 1+i through (c,k,k), c != +-k: any polyhedron?
+  start (-6, 1, 1): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (-5, 1, 1): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (-4, 1, 1): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (-3, 1, 1): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (-2, 1, 1): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (0, 1, 1): e=4 objects=4 polyhedra/compounds=0 classes=[('polygon compound', 4)]
+  start (2, 1, 1): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (3, 1, 1): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (4, 1, 1): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (5, 1, 1): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (6, 1, 1): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (-6, 2, 2): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (-5, 2, 2): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (-4, 2, 2): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (-3, 2, 2): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (-1, 2, 2): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (0, 2, 2): e=4 objects=4 polyhedra/compounds=0 classes=[('polygon compound', 4)]
+  start (1, 2, 2): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (3, 2, 2): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (4, 2, 2): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (5, 2, 2): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (6, 2, 2): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (-6, 3, 3): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (-5, 3, 3): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (-4, 3, 3): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (-2, 3, 3): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (-1, 3, 3): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (0, 3, 3): e=4 objects=4 polyhedra/compounds=0 classes=[('polygon compound', 4)]
+  start (1, 3, 3): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (2, 3, 3): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (4, 3, 3): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (5, 3, 3): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+  start (6, 3, 3): e=4 objects=5 polyhedra/compounds=0 classes=[('polygon compound', 5)]
+====================================================================================================
+4. scope: regular lattice polyhedra whose symmetry group is NOT inside O_h
+  cube +-u+-v+-w: vertices [(-5, -1, -1), (-3, 3, 3), (-1, -5, 1), (-1, 1, -5), (1, -1, 5), (1, 5, -1), (3, -3, -3), (5, 1, 1)]; |Stab_Oh(V)| = 12; Stab_Oh-orbit of a vertex has 6 of 8 points -> NOT a G(F) with G <= O_h acting vertex-transitively
+  octahedron +-u,+-v,+-w: vertices [(-2, -1, 2), (-2, 2, -1), (-1, -2, -2), (1, 2, 2), (2, -2, 1), (2, 1, -2)]; |Stab_Oh(V)| = 12; Stab_Oh-orbit of a vertex has 6 of 6 points ->  a G(F) with G <= O_h acting vertex-transitively
+  tetrahedron (abc=+1): vertices [(-3, 3, 3), (-1, -5, 1), (-1, 1, -5), (5, 1, 1)]; |Stab_Oh(V)| = 6; Stab_Oh-orbit of a vertex has 3 of 4 points -> NOT a G(F) with G <= O_h acting vertex-transitively
+  q=(3, 1, 2, 2) N=18 (90 deg about u=(1,2,2)); R_q integral: False; f_q cycle from (5, 1, 1): [(5, 1, 1), (1, 5, -1), (-3, 3, 3), (1, -1, 5)] (e=4); equals the cube face: True; R_q exact on these 4 points: True
+  q=(3, -1, -2, -2) N=18 (90 deg about u=(1,2,2)); R_q integral: False; f_q cycle from (5, 1, 1): [(5, 1, 1), (1, -1, 5), (-3, 3, 3), (1, 5, -1)] (e=4); equals the cube face: True; R_q exact on these 4 points: True
+  octahedron face (u,v,w) has normal u+v+w = (5, 1, 1)
+  q=(3, 5, 1, 1) N=36: R_q integral False; f_q cycle from u: [(1, 2, 2), (2, -2, 1), (2, 1, -2)] (e=3); equals face {u,v,w}: True
+  q=(3, -5, -1, -1) N=36: R_q integral False; f_q cycle from u: [(1, 2, 2), (2, 1, -2), (2, -2, 1)] (e=3); equals face {u,v,w}: True
+  axis-aligned cubes of ODD edge (e.g. [0,1]^3) are lattice cubes centred at half-integer points: not G(C) for rotations about the origin; they need the centre-(1/2,1/2,1/2) maps (lattice_3d.py part b'), not checked here
+====================================================================================================
+5. named groups: D_2 = diag det+1 (order 4) and D_2h = all diag (order 8) on the (k,k,k) triangle; T_h on cube/octahedron faces
+  k=1: D_2(tri)={'cls': 'polyhedron', 'V': 4, 'E': 6, 'F': 4, 'comps': 1, 'chi': 2}  D_2h(tri)={'cls': 'polyhedron compound(2)', 'V': 8, 'E': 12, 'F': 8, 'comps': 2, 'chi': 4}  T_h(square)={'cls': 'polyhedron', 'V': 8, 'E': 12, 'F': 6, 'comps': 1, 'chi': 2}  T_h(oct tri)={'cls': 'polyhedron', 'V': 6, 'E': 12, 'F': 8, 'comps': 1, 'chi': 2}
+  k=2: D_2(tri)={'cls': 'polyhedron', 'V': 4, 'E': 6, 'F': 4, 'comps': 1, 'chi': 2}  D_2h(tri)={'cls': 'polyhedron compound(2)', 'V': 8, 'E': 12, 'F': 8, 'comps': 2, 'chi': 4}  T_h(square)={'cls': 'polyhedron', 'V': 8, 'E': 12, 'F': 6, 'comps': 1, 'chi': 2}  T_h(oct tri)={'cls': 'polyhedron', 'V': 6, 'E': 12, 'F': 8, 'comps': 1, 'chi': 2}
+  k=3: D_2(tri)={'cls': 'polyhedron', 'V': 4, 'E': 6, 'F': 4, 'comps': 1, 'chi': 2}  D_2h(tri)={'cls': 'polyhedron compound(2)', 'V': 8, 'E': 12, 'F': 8, 'comps': 2, 'chi': 4}  T_h(square)={'cls': 'polyhedron', 'V': 8, 'E': 12, 'F': 6, 'comps': 1, 'chi': 2}  T_h(oct tri)={'cls': 'polyhedron', 'V': 6, 'E': 12, 'F': 8, 'comps': 1, 'chi': 2}
+  k=4: D_2(tri)={'cls': 'polyhedron', 'V': 4, 'E': 6, 'F': 4, 'comps': 1, 'chi': 2}  D_2h(tri)={'cls': 'polyhedron compound(2)', 'V': 8, 'E': 12, 'F': 8, 'comps': 2, 'chi': 4}  T_h(square)={'cls': 'polyhedron', 'V': 8, 'E': 12, 'F': 6, 'comps': 1, 'chi': 2}  T_h(oct tri)={'cls': 'polyhedron', 'V': 6, 'E': 12, 'F': 8, 'comps': 1, 'chi': 2}
+  k=5: D_2(tri)={'cls': 'polyhedron', 'V': 4, 'E': 6, 'F': 4, 'comps': 1, 'chi': 2}  D_2h(tri)={'cls': 'polyhedron compound(2)', 'V': 8, 'E': 12, 'F': 8, 'comps': 2, 'chi': 4}  T_h(square)={'cls': 'polyhedron', 'V': 8, 'E': 12, 'F': 6, 'comps': 1, 'chi': 2}  T_h(oct tri)={'cls': 'polyhedron', 'V': 6, 'E': 12, 'F': 8, 'comps': 1, 'chi': 2}
+  k=6: D_2(tri)={'cls': 'polyhedron', 'V': 4, 'E': 6, 'F': 4, 'comps': 1, 'chi': 2}  D_2h(tri)={'cls': 'polyhedron compound(2)', 'V': 8, 'E': 12, 'F': 8, 'comps': 2, 'chi': 4}  T_h(square)={'cls': 'polyhedron', 'V': 8, 'E': 12, 'F': 6, 'comps': 1, 'chi': 2}  T_h(oct tri)={'cls': 'polyhedron', 'V': 6, 'E': 12, 'F': 8, 'comps': 1, 'chi': 2}
+done

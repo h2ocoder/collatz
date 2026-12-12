@@ -1,0 +1,77 @@
+q= 3 done  [0.0s]
+q= 5 done  [0.0s]
+q= 7 done  [0.0s]
+q= 9 done  [0.1s]
+q=11 done  [0.1s]
+q=13 done  [0.2s]
+q=15 done  [0.4s]
+q=17 done  [0.5s]
+q=19 done  [0.7s]
+q=21 done  [1.0s]
+q=23 done  [1.3s]
+q=25 done  [1.6s]
+q=27 done  [2.0s]
+q=29 done  [2.5s]
+q=31 done  [3.0s]
+q=33 done  [3.5s]
+q=35 done  [4.1s]
+q=37 done  [4.7s]
+q=39 done  [5.4s]
+q=41 done  [6.2s]
+q=43 done  [7.0s]
+q=45 done  [7.8s]
+q=47 done  [8.8s]
+q=49 done  [9.8s]
+q=51 done  [10.9s]
+q=53 done  [12.0s]
+q=55 done  [13.1s]
+q=57 done  [14.2s]
+q=59 done  [15.6s]
+q=61 done  [16.9s]
+
+Exact cell census, s <= 6, q = 3..61, both signs
+  all cells (s >= 1)                       cells= 360  sum lambda= 25.226  sum lambda_c= 17.009  exact= 13
+  s = 1 (exact by construction)            cells=  60  sum lambda= 15.767  sum lambda_c=  9.000  exact=  9
+  nontrivial s >= 2                        cells= 300  sum lambda=  9.459  sum lambda_c=  8.009  exact=  4
+    q = 3                                  cells=  10  sum lambda=  2.532  sum lambda_c=  2.460  exact=  1
+    q = 5                                  cells=  10  sum lambda=  2.691  sum lambda_c=  2.600  exact=  3
+    q >= 7                                 cells= 280  sum lambda=  4.237  sum lambda_c=  2.948  exact=  0
+    positive                               cells= 150  sum lambda=  5.649  sum lambda_c=  4.976  exact=  3
+    negative                               cells= 150  sum lambda=  3.810  sum lambda_c=  3.033  exact=  1
+    H < 1 (no cycle possible)              cells= 218  sum lambda=  1.661  sum lambda_c=  0.562  exact=  0
+    1 <= H < 10                            cells=  74  sum lambda=  4.561  sum lambda_c=  4.209  exact=  2
+    H >= 10                                cells=   8  sum lambda=  3.238  sum lambda_c=  3.238  exact=  2
+    H >= 1 only (lambda_H), all q          cells=  82  sum lambda=  7.799  sum lambda_c=  7.447  exact=  4
+    H >= 1 only (lambda_H), q >= 7         cells=  64  sum lambda=  2.737  sum lambda_c=  2.469  exact=  0
+
+nontrivial cells with lambda >= 0.1 or exact > 0:
+  q= 3 s=2 sign=+1 k= 4 D=       7 L=    1 H<   1.2 lambda=0.143 lambda_c=0.071 exact=0 minima=[]
+  q= 3 s=2 sign=-1 k= 3 D=      -1 L=    1 H<   5.7 lambda=1.000 lambda_c=1.000 exact=1 minima=[-5]
+  q= 3 s=3 sign=+1 k= 5 D=       5 L=    2 H<   5.9 lambda=0.400 lambda_c=0.400 exact=0 minima=[]
+  q= 3 s=4 sign=+1 k= 7 D=      47 L=    5 H<   2.9 lambda=0.106 lambda_c=0.106 exact=0 minima=[]
+  q= 3 s=4 sign=-1 k= 6 D=     -17 L=    2 H<   5.7 lambda=0.118 lambda_c=0.118 exact=0 minima=[]
+  q= 3 s=5 sign=+1 k= 8 D=      13 L=    7 H<  32.0 lambda=0.538 lambda_c=0.538 exact=0 minima=[]
+  q= 5 s=2 sign=+1 k= 5 D=       7 L=    2 H<   1.6 lambda=0.286 lambda_c=0.286 exact=1 minima=[1]
+  q= 5 s=2 sign=-1 k= 4 D=      -9 L=    1 H<   0.9 lambda=0.111 lambda_c=0.056 exact=0 minima=[]
+  q= 5 s=3 sign=+1 k= 7 D=       3 L=    5 H<  25.3 lambda=1.667 lambda_c=1.667 exact=2 minima=[13, 17]
+  q= 5 s=4 sign=-1 k= 9 D=    -113 L=   14 H<   4.0 lambda=0.124 lambda_c=0.124 exact=0 minima=[]
+  q= 5 s=6 sign=+1 k=14 D=     759 L=  212 H<  25.3 lambda=0.279 lambda_c=0.279 exact=0 minima=[]
+  q= 7 s=2 sign=+1 k= 6 D=      15 L=    2 H<   1.1 lambda=0.133 lambda_c=0.067 exact=0 minima=[]
+  q= 7 s=2 sign=-1 k= 5 D=     -17 L=    2 H<   0.7 lambda=0.118 lambda_c=0.029 exact=0 minima=[]
+  q= 7 s=5 sign=-1 k=14 D=    -423 L=  143 H<  28.0 lambda=0.338 lambda_c=0.338 exact=0 minima=[]
+  q= 9 s=2 sign=-1 k= 6 D=     -17 L=    2 H<   0.9 lambda=0.118 lambda_c=0.059 exact=0 minima=[]
+  q= 9 s=6 sign=-1 k=19 D=   -7153 L= 1428 H<  49.2 lambda=0.200 lambda_c=0.200 exact=0 minima=[]
+  q=11 s=2 sign=+1 k= 7 D=       7 L=    3 H<   3.2 lambda=0.429 lambda_c=0.429 exact=0 minima=[]
+  q=13 s=3 sign=-1 k=11 D=    -149 L=   15 H<   3.3 lambda=0.101 lambda_c=0.101 exact=0 minima=[]
+  q=19 s=4 sign=+1 k=17 D=     751 L=  140 H<  36.6 lambda=0.186 lambda_c=0.186 exact=0 minima=[]
+  q=23 s=2 sign=-1 k= 9 D=     -17 L=    4 H<   2.7 lambda=0.235 lambda_c=0.235 exact=0 minima=[]
+  q=45 s=2 sign=+1 k=11 D=      23 L=    5 H<   3.9 lambda=0.217 lambda_c=0.217 exact=0 minima=[]
+  Poisson P(count <= 4 | lam sum 9.459) for all q: 0.041
+  Poisson P(count <= 4 | lam_c sum 8.009) for all q: 0.099
+  Poisson P(count <= 4 | lam_H sum 7.799) for all q: 0.112
+  Poisson P(count <= 0 | lam sum 4.237) for q >= 7: 0.014
+  Poisson P(count <= 0 | lam_c sum 2.948) for q >= 7: 0.052
+  Poisson P(count <= 0 | lam_H sum 2.737) for q >= 7: 0.065
+
+cross-check vs orbit census (cycles with s <= 6): mismatching q = 0 of 30
+wrote C:\repos\collatz\scripts\bounce\qx1_cell_exact.json  total 16.9s

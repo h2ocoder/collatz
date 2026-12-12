@@ -1,0 +1,46 @@
+
+================ R1_R400: Family A (mod 3, mu = 2, rho = 1), window |a|,|b| <= 400 ================
+  sweep + table: 4.0s; 641600 points -> 80600 symmetry classes; T range 0..41; primes 11622 (14.4%); max excursion norm 1.92e+06
+  omega exact vs omega_N (distinct rational primes of N): equal in 96.5% of classes; mean 2.452 vs 2.417
+  positive control R2 of T: norm 0.2758, +mod3 0.3616, +mod9 0.4416, +mod27 0.5233
+  [T] n classes 80600 (points 641600); R2: norm 0.2758 -> +mod27(729) 0.5233 -> +factorisation 0.5233  (gain 0.00003; perm 95% 0.00007, p=0.34)
+     partial corr(isprime  , resid) = +0.0046  95% CI [-0.0017, +0.0108]   (z = +1.30)
+     partial corr(omega    , resid) = -0.0047  95% CI [-0.0116, +0.0013]   (z = -1.32)
+     partial corr(Omega    , resid) = -0.0069  95% CI [-0.0132, +0.0010]   (z = -1.96)
+     partial corr(lc_excess, resid) = -0.0006  95% CI [-0.0089, +0.0053]   (z = -0.18)
+     partial corr(lpf      , resid) = +0.0070  95% CI [+0.0007, +0.0136]   (z = +1.99)
+     primes only (n 11622): corr(resid, local excess) = +0.0050  CI [-0.0108, +0.0230]
+     primes - composites (coprime) residual difference = +0.049  CI [-0.027, +0.122]  (resid sd 3.576)
+     matched [composites coprime to rule prime(s), 12 norm bins]: n_p 11622 n_c 41979  stratified mean diff -0.016 CI [-0.103, +0.069]; pooled KS D 0.0074 p 0.703; per-bin KS p min 0.139 (of 12 bins)
+     matched [composites coprime to rule prime(s) and to 6, 12 norm bins]: n_p 11622 n_c 28513  stratified mean diff -0.026 CI [-0.119, +0.067]; pooled KS D 0.0086 p 0.569; per-bin KS p min 0.064 (of 12 bins)
+     matched [composites coprime, strata = 12 norm bins x z mod 9]: n_p 11622 n_c 41979  stratified mean diff -0.016 CI [-0.104, +0.073]; pooled KS D 0.0098 p 0.343; per-bin KS p min 0.002 (of 648 bins)
+     local prime count: mean 18.25 sd 3.56 over 126 neighbours (crude theory 1.654*126/log N -> 18.27)
+  [T_Nge100] n classes 80563 (points 641240); R2: norm 0.2704 -> +mod27(729) 0.5198 -> +factorisation 0.5198  (gain 0.00004; perm 95% 0.00006, p=0.28)
+     partial corr(isprime  , resid) = +0.0046  95% CI [-0.0037, +0.0113]   (z = +1.31)
+     partial corr(omega    , resid) = -0.0047  95% CI [-0.0111, +0.0023]   (z = -1.33)
+     partial corr(Omega    , resid) = -0.0069  95% CI [-0.0141, -0.0001]   (z = -1.96)
+     partial corr(lc_excess, resid) = -0.0017  95% CI [-0.0082, +0.0041]   (z = -0.47)
+     partial corr(lpf      , resid) = +0.0071  95% CI [+0.0005, +0.0144]   (z = +2.02)
+     primes only (n 11608): corr(resid, local excess) = +0.0027  CI [-0.0155, +0.0202]
+     primes - composites (coprime) residual difference = +0.049  CI [-0.011, +0.127]  (resid sd 3.577)
+     matched [composites coprime to rule prime(s), 12 norm bins]: n_p 11608 n_c 41969  stratified mean diff -0.003 CI [-0.089, +0.080]; pooled KS D 0.0070 p 0.754; per-bin KS p min 0.335 (of 12 bins)
+     matched [composites coprime to rule prime(s) and to 6, 12 norm bins]: n_p 11608 n_c 28508  stratified mean diff -0.012 CI [-0.089, +0.076]; pooled KS D 0.0097 p 0.413; per-bin KS p min 0.133 (of 12 bins)
+     matched [composites coprime, strata = 12 norm bins x z mod 9]: n_p 11608 n_c 41969  stratified mean diff -0.006 CI [-0.092, +0.090]; pooled KS D 0.0103 p 0.291; per-bin KS p min 0.002 (of 648 bins)
+     local prime count: mean 18.23 sd 3.48 over 126 neighbours (crude theory 1.654*126/log N -> 18.24)
+  [excursion_DEGENERATE] n classes 80600 (points 641600); R2: norm 0.0000 -> +mod27(729) 0.9999 -> +factorisation 0.9999  (gain 0.00000; perm 95% 0.00000, p=0.00)
+     partial corr(isprime  , resid) = +0.0016  95% CI [-0.0080, +0.0106]   (z = +0.47)
+     partial corr(omega    , resid) = +0.0017  95% CI [-0.0017, +0.0062]   (z = +0.49)
+     partial corr(Omega    , resid) = +0.0014  95% CI [-0.0023, +0.0049]   (z = +0.41)
+     partial corr(lc_excess, resid) = +0.0461  95% CI [+0.0178, +0.0767]   (z = +13.09)
+     partial corr(lpf      , resid) = -0.0050  95% CI [-0.0111, +0.0019]   (z = -1.41)
+     primes only (n 11622): corr(resid, local excess) = +0.0596  CI [+0.0216, +0.1000]
+     primes - composites (coprime) residual difference = +0.000  CI [-0.000, +0.000]  (resid sd 0.006)
+     matched [composites coprime to rule prime(s), 12 norm bins]: n_p 11622 n_c 41979  stratified mean diff -0.000 CI [-0.000, +0.000]; pooled KS D 0.0187 p 0.003; per-bin KS p min 0.298 (of 12 bins)
+     matched [composites coprime to rule prime(s) and to 6, 12 norm bins]: n_p 11622 n_c 28513  stratified mean diff -0.000 CI [-0.000, +0.000]; pooled KS D 0.0211 p 0.001; per-bin KS p min 0.215 (of 12 bins)
+     matched [composites coprime, strata = 12 norm bins x z mod 9]: n_p 11622 n_c 41979  stratified mean diff -0.000 CI [-0.000, +0.000]; pooled KS D 0.0211 p 0.001; per-bin KS p min 0.006 (of 648 bins)
+     local prime count: mean 18.25 sd 3.56 over 126 neighbours (crude theory 1.654*126/log N -> 18.27)
+     polar blocks (30 deg sector, ~60 pts): n 604, corr(mean resid, prime excess) = -0.005 CI [-0.083, +0.072], Spearman -0.009, perm p 0.911; vs z-scored excess -0.003
+     naive 15x15 (a,b) blocks: all 2809 blocks corr +0.047; per 30-deg sector: 0:+0.11 1:+0.12 2:+0.08 3:+0.11 4:+0.05 5:+0.01 6:+0.07 7:+0.12 8:+0.07 9:+0.07 10:+0.01 11:+0.05
+
+wrote C:\repos\collatz\scripts\bounce\hex_factorisation_fate_results.json
+exit 0

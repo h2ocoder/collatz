@@ -1,0 +1,48 @@
+80 split primes <= 1000: 57 non-injective, 23 injective; majority-class accuracy 0.713
+
+(i) congruence rules q mod M (optimistic best-assignment accuracy vs permutation null)
+  M=12: classes used  2, best acc 0.713; null mean 0.713, 95% 0.713, p = 1.000; rule {np.int64(1): 1, np.int64(7): 1}
+  M=24: classes used  4, best acc 0.713; null mean 0.713, 95% 0.713, p = 1.000; rule {np.int64(1): 1, np.int64(7): 1, np.int64(13): 1, np.int64(19): 1}
+  M=36: classes used  6, best acc 0.713; null mean 0.716, 95% 0.738, p = 1.000; rule {np.int64(1): 1, np.int64(7): 1, np.int64(13): 1, np.int64(19): 1, np.int64(25): 1, np.int64(31): 1}
+  M=72: classes used 12, best acc 0.725; null mean 0.732, 95% 0.775, p = 0.676; rule {np.int64(1): 1, np.int64(7): 1, np.int64(13): 1, np.int64(19): 1, np.int64(25): 1, np.int64(31): 1, np.int64(37): 1, np.int64(43): 1, np.int64(49): 1, np.int64(55): 0, np.int64(61): 1, np.int64(67): 1}
+
+(ii) representative data
+  primary a mod 2             : best acc 0.713 (null mean 0.713, p = 1.000)
+  primary b mod 2             : best acc 0.713 (null mean 0.713, p = 1.000)
+  primary (a mod 2, b mod 2)  : best acc 0.713 (null mean 0.713, p = 1.000)
+  primary a mod 9             : best acc 0.713 (null mean 0.713, p = 1.000)
+  primary b mod 9             : best acc 0.713 (null mean 0.713, p = 1.000)
+  canonical a mod 2           : best acc 0.713 (null mean 0.713, p = 1.000)
+  canonical b mod 2           : best acc 0.713 (null mean 0.713, p = 1.000)
+  canonical (a,b) mod 3       : best acc 0.725 (null mean 0.716, p = 0.176)
+  q mod 4                     : best acc 0.713 (null mean 0.713, p = 1.000)
+  q mod 8                     : best acc 0.713 (null mean 0.713, p = 1.000)
+  q mod 9                     : best acc 0.713 (null mean 0.713, p = 1.000)
+  q mod 7                     : best acc 0.762 (null mean 0.719, p = 0.013)
+  q mod 5                     : best acc 0.713 (null mean 0.713, p = 1.000)
+
+(iii) line families
+  cuban 3t^2+3t+1             : best acc 0.850; members 11, of which injective 11; injective primes not in family: 12
+  a^2-a+1                     : best acc 0.875; members 13, of which injective 13; injective primes not in family: 10
+  cuban or a^2-a+1            : best acc 1.000; members 23, of which injective 23; injective primes not in family: 0
+  injective primes and their family: [(7, 'cuban'), (13, 'a2-a+1'), (19, 'cuban'), (31, 'a2-a+1'), (37, 'cuban'), (43, 'a2-a+1'), (61, 'cuban'), (73, 'a2-a+1'), (127, 'cuban'), (157, 'a2-a+1'), (211, 'a2-a+1'), (241, 'a2-a+1'), (271, 'cuban'), (307, 'a2-a+1'), (331, 'cuban'), (397, 'cuban'), (421, 'a2-a+1'), (463, 'a2-a+1'), (547, 'cuban'), (601, 'a2-a+1'), (631, 'cuban'), (757, 'a2-a+1'), (919, 'cuban')]
+
+(iv) cubic residuacity
+  2 is a cube mod q           : best acc 0.713 (null mean 0.713, p = 1.000); rule {np.int64(0): 1, np.int64(1): 1}
+  3 is a cube mod q           : best acc 0.713 (null mean 0.713, p = 1.000); rule {np.int64(0): 1, np.int64(1): 1}
+  (2 cube, 3 cube)            : best acc 0.713 (null mean 0.715, p = 1.000); rule {np.int64(0): 1, np.int64(1): 1, np.int64(2): 1, np.int64(3): 1}
+
+(v) continuous features: best single threshold (accuracy, threshold, direction)
+  q                           : acc 0.800 at thr 64 (x>thr => non-inj)
+  psi (folded angle, deg)     : acc 0.875 at thr 8.091 (x>thr => non-inj)
+  theta6 folded |theta6-1/2|  : acc 0.875 at thr 0.3651 (x<thr => non-inj)
+  lambda = tr(pbar^2)/q       : acc 0.800 at thr 1.978 (x<thr => non-inj)
+  2 - lambda                  : acc 0.800 at thr 0.01473 (x>thr => non-inj)
+  q*psi^2 (rad)               : acc 1.000 at thr 3.531 (x>thr => non-inj)
+  areaD                       : acc 0.875 at thr 0.004404 (x>thr => non-inj)
+  E = (2/sqrt3) q areaD       : acc 1.000 at thr 0.9052 (x>thr => non-inj)
+  kick max norm / q           : acc 0.800 at thr 0.2641 (x>thr => non-inj)
+  E: max over injective = 0.8930 (q=757), min over non-injective = 0.9174 (q=109)
+  corr(K, E) = 0.9945; K/E over non-injective: median 1.012, range 0.630-2.180
+  K - E: mean -0.055, sd 0.657; max |K - E| = 1.672
+saved injectivity_criterion.png

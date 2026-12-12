@@ -1,0 +1,84 @@
+<h1>Unit 2 · Powers of 2 against powers of 3</h1>
+<p class="sub">Why one number, $\log_2 3$, sits behind every drop and every cycle.</p>
+
+<h2>1. Logarithms <span class="small">(skip if you know this)</span></h2>
+<p>$\log_2 x$ is the power of 2 that gives $x$: $\log_2 8 = 3$ because $2^3 = 8$. Two rules do all the work: $\log_2(xy) = \log_2 x + \log_2 y$ and $\log_2(x^s) = s \log_2 x$. So comparing $3^s$ with $2^k$ is comparing $s\log_2 3$ with $k$.</p>
+<p>$\log_2 3 = 1.58496\ldots$ It lies between 1 and 2 because $2^1 &lt; 3 &lt; 2^2$.</p>
+<div class="ex">Use $3^2 = 9 &gt; 8 = 2^3$ and $3^5 = 243 &lt; 256 = 2^8$ to trap $\log_2 3$ between two fractions.</div>
+<div class="work s"></div>
+<div class="ex">Prove that $\log_2 3$ is not a fraction. (Suppose $\log_2 3 = k/s$ with whole numbers $k, s \ge 1$. What equation between a power of 2 and a power of 3 follows, and why is it impossible?)</div>
+<div class="work"></div>
+
+<h2>2. When does a word drop?</h2>
+<p>From Unit 1: after a word of length $k$ with $s$ ones, $T^k(n) = (3^s n + C)/2^k$. For large $n$ this is about $n \cdot 3^s/2^k$. So the word takes $n$ <b>down</b> when $3^s &lt; 2^k$, that is when $k &gt; s \log_2 3$. The first whole number that works is</p>
+$$k = \lfloor s \log_2 3 \rfloor + 1 .$$
+<div class="ex">Fill in the table. ($\lfloor x \rfloor$ means round down.) Compare with the stopping times you found for 11, 7 and 15 in Unit 1.</div>
+<table>
+<tr><th>$s$</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><th>$s\log_2 3$</th><td>0</td><td>1.58</td><td>3.17</td><td>4.75</td><td>6.34</td><td>7.92</td><td>9.51</td></tr>
+<tr><th>$k$</th><td>1</td><td>&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
+<tr><th>$k + s$</th><td>1</td><td>&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
+</table>
+<p>The bottom row is the list of dropping times that the words allow (known: OEIS A122437). Whether an actual number can ever drop at a time off that list is the open conjecture from the end of Unit 1.</p>
+
+<h2>3. The picture: a lattice and a line</h2>
+<p>Put the number $2^a 3^b$ at the point $(a, b)$. A parity word is a path: every step moves one unit right (a halving), and an odd step also moves one unit up (a tripling). The line $2^a = 3^b$ is where the two balance. A word has dropped when its end point is to the right of the line.</p>
+<svg width="118mm" height="62mm" viewBox="0 0 118 62">
+  <line x1="12" y1="52" x2="95.3" y2="6" stroke="#000" stroke-width="0.6" stroke-dasharray="2 1.2"/>
+  <text x="94" y="4" font-size="3.4">2<tspan dy="-1.3" font-size="2.5">a</tspan><tspan dy="1.3"> = 3</tspan><tspan dy="-1.3" font-size="2.5">b</tspan></text>
+  <g font-size="3.2" text-anchor="middle">
+    <g fill="#fff" stroke="#000" stroke-width="0.35">
+      <circle cx="12" cy="52" r="3.6"/><circle cx="28" cy="52" r="3.6"/><circle cx="44" cy="52" r="3.6"/><circle cx="60" cy="52" r="3.6"/><circle cx="76" cy="52" r="3.6"/><circle cx="92" cy="52" r="3.6"/><circle cx="108" cy="52" r="3.6"/>
+      <circle cx="12" cy="38" r="3.6"/><circle cx="28" cy="38" r="3.6"/><circle cx="44" cy="38" r="3.6"/><circle cx="60" cy="38" r="3.6"/><circle cx="76" cy="38" r="3.6"/><circle cx="92" cy="38" r="3.6"/><circle cx="108" cy="38" r="3.6"/>
+      <circle cx="12" cy="24" r="3.6"/><circle cx="28" cy="24" r="3.6"/><circle cx="44" cy="24" r="3.6"/><circle cx="60" cy="24" r="3.6"/><circle cx="76" cy="24" r="3.6"/><circle cx="92" cy="24" r="3.6"/><circle cx="108" cy="24" r="3.6"/>
+      <circle cx="12" cy="10" r="3.6"/><circle cx="28" cy="10" r="3.6"/><circle cx="44" cy="10" r="3.6"/><circle cx="60" cy="10" r="3.6"/><circle cx="76" cy="10" r="3.6"/><circle cx="92" cy="10" r="3.6"/><circle cx="108" cy="10" r="3.6"/>
+    </g>
+    <text x="12" y="53.1">1</text><text x="28" y="53.1">2</text><text x="44" y="53.1">4</text><text x="60" y="53.1">8</text><text x="76" y="53.1">16</text><text x="92" y="53.1">32</text><text x="108" y="53.1">64</text>
+    <text x="12" y="39.1">3</text><text x="28" y="39.1">6</text><text x="44" y="39.1">12</text><text x="60" y="39.1">24</text><text x="76" y="39.1">48</text><text x="92" y="39.1">96</text><text x="108" y="39.1">192</text>
+    <text x="12" y="25.1">9</text><text x="28" y="25.1">18</text><text x="44" y="25.1">36</text><text x="60" y="25.1">72</text><text x="76" y="25.1">144</text><text x="92" y="25.1">288</text><text x="108" y="25.1">576</text>
+    <text x="12" y="11.1">27</text><text x="28" y="11.1">54</text><text x="44" y="11.1">108</text><text x="60" y="11.1">216</text><text x="76" y="11.1">432</text><text x="92" y="11.1">864</text><text x="108" y="11.1" font-size="2.6">1728</text>
+    <text x="60" y="60" font-size="3.4">a: factors of 2  →</text>
+  </g>
+  <text x="4" y="32" font-size="3.4" transform="rotate(-90 4 32)" text-anchor="middle">b: factors of 3  →</text>
+</svg>
+<div class="ex">On the picture, draw the path of the word 1 1 0 0 (from Unit 1, exercise 8), starting at the point 1. At which point does it end? Is that point right of the dashed line? Then draw 1 1 1 0 1 0 0, the word of 7.</div>
+
+<h2>4. Near misses</h2>
+<p>A power of 2 never equals a power of 3 (exercise 2), but they can come close. Each near miss is a good fraction for $\log_2 3$.</p>
+<div class="ex">Compute $2^k - 3^s$ for $(k, s) = (2,1),\ (3,2),\ (5,3),\ (8,5),\ (19,12)$. For each, write the fraction $k/s$ as a decimal and compare with $1.58496$. ($2^{19} = 524288$, $3^{12} = 531441$.)</div>
+<div class="work l"></div>
+<p>These fractions $2/1,\ 3/2,\ 8/5,\ 19/12$ are <b>convergents</b> of $\log_2 3$: the best fractions for their size. The next ones are $65/41$ and $84/53$. A musician knows them: 12 fifths against 7 octaves is $3^{12}$ against $2^{19}$.</p>
+
+<div class="box">
+<p><span class="label">Theorem (known: Levi ben Gerson, 1343).</span> The only powers of 2 and 3 that differ by exactly 1 are $1, 2$; $\ 2, 3$; $\ 3, 4$; and $8, 9$.</p>
+</div>
+
+<h2>5. Why near misses matter: cycles</h2>
+<p>Suppose a number comes back to itself after a word of length $k$ with $s$ ones: $T^k(n) = n$. The formula gives $(3^s n + C)/2^k = n$, so</p>
+$$n\,(2^k - 3^s) = C .$$
+<p>$C$ is a positive whole number fixed by the word. So a cycle needs $2^k - 3^s$ to divide $C$. When $2^k - 3^s = \pm 1$ that is automatic.</p>
+<div class="ex">The word 1 0 has $k = 2$, $s = 1$, and $T^2(n) = (3n+1)/4$. Solve $T^2(n) = n$. Which cycle is this?</div>
+<div class="work s"></div>
+<div class="ex">The word 1 1 0 has $k = 3$, $s = 2$. From Unit 1, $T^3(3) = 4$; use it to find $C$. Then solve $n(2^3 - 3^2) = C$ and write out the cycle you get. (The rule works for negative numbers too.)</div>
+<div class="work"></div>
+<p>So the pair $8, 9$ owns a cycle among the negative numbers. Among positive numbers only the cycle $1 \to 2 \to 1$ is known, and that there is no other is <b>open</b>. What is proved (Steiner 1977; Simons and de Weger 2005) covers cycles of special shapes only.</p>
+
+<h2>6. A second coordinate</h2>
+<p>Write $v = n + 1$. For odd $n$: $T(n) + 1 = (3n+1)/2 + 1 = \tfrac32 (n+1)$. So in the coordinate $v$ an odd step is exactly "multiply by $\tfrac32$".</p>
+<div class="ex">Take $n = 7$, so $v = 8 = 2^3$. Write $v$ along the orbit $7 \to 11 \to 17 \to 26$. What happens to the factors of 2 in $v$? Predict where $n = 2^a - 1$ is after $a$ steps.</div>
+<div class="work"></div>
+<div class="ex">Write the cycle from exercise 7 in the coordinate $v$. Multiply its first and last entries. (This is the one place where the number 36 meets the Collatz map with a reason, and the reason is $9 - 8 = 1$.)</div>
+<div class="work s"></div>
+
+<div class="answers">
+<h2>Answers</h2>
+<p><b>1.</b> $3^2 &gt; 2^3$ gives $2\log_2 3 &gt; 3$, so $\log_2 3 &gt; 3/2$. $3^5 &lt; 2^8$ gives $\log_2 3 &lt; 8/5$. So $1.5 &lt; \log_2 3 &lt; 1.6$.</p>
+<p><b>2.</b> $\log_2 3 = k/s$ means $3 = 2^{k/s}$, so $3^s = 2^k$. The left side is odd and the right side is even (as $k \ge 1$). Impossible.</p>
+<p><b>3.</b> $k = 1, 2, 4, 5, 7, 8, 10$ and $k + s = 1, 3, 6, 8, 11, 13, 16$. In Unit 1: 11 had $s = 3$, $k = 5$; 7 and 15 had $s = 4$, $k = 7$. They match.</p>
+<p><b>4.</b> 1 1 0 0: right-and-up, right-and-up, right, right. It ends at $(4, 2)$, the number 144, right of the line ($16 &gt; 9$). The word of 7 ends at $(7, 4)$, the number $2^7 3^4$, off the picture to the right: $128 &gt; 81$.</p>
+<p><b>5.</b> $4 - 3 = 1$, $k/s = 2$. &nbsp; $8 - 9 = -1$, $1.5$. &nbsp; $32 - 27 = 5$, $1.667$. &nbsp; $256 - 243 = 13$, $1.6$. &nbsp; $524288 - 531441 = -7153$, $1.58333$. The fractions close in on $1.58496$; $5/3$ is the odd one out, a stepping stone between the convergents $3/2$ and $8/5$.</p>
+<p><b>6.</b> $(3n+1)/4 = n$ gives $n = 1$: the cycle $1 \to 2 \to 1$.</p>
+<p><b>7.</b> $(9\cdot 3 + C)/8 = 4$ gives $C = 5$. Then $n(8 - 9) = 5$, so $n = -5$. Check: $-5 \to -7 \to -10 \to -5$.</p>
+<p><b>8.</b> $v = 8 \to 12 \to 18 \to 27$. Each odd step trades one factor of 2 for a factor of 3. So $2^a - 1$ reaches $3^a - 1$ after $a$ steps.</p>
+<p><b>9.</b> $v = -4 \to -6 \to -9$, and $(-4)(-9) = 36$.</p>
+</div>

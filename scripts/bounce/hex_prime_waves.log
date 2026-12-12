@@ -1,0 +1,123 @@
+=== 0. data and conventions ===
+split primes <= 4e6: N = 141448 ; representative angles arg(rep) in [-29.9856 deg, -0.0249 deg] (all in the wedge [-30, 0]: True)
+raw phi(rep) = 6 arg(rep) mod 2pi: min 3.1431, max 6.2806 -> fraction in [pi, 2pi]: 1.0000 (the representative convention selects the ideal by angle; the rep staircase alone is half-circle supported)
+x_p = -6 arg(rep) = pi * theta6(p) in (0, pi): min 0.00261 max 3.14009 ; ideal set = {x_p, 2pi - x_p}, 2N = 282896 angles
+constant c_0 = M/2 - sum phi_j / 2pi: ideal set 0.000000 (exactly 0 by symmetry) ; rep-only set -35347.0 (would be -N/4 = -35362.0 for uniform x)
+exclusion zone at phi = 0: smallest ideal angle x = 0.002605 (p = 3978031, rep (1994,-1), on the line a^2-a+1: True) -> D(x^-) = -(N/pi) x = -117.3
+exclusion zone at phi = pi: largest x = 3.140090 (p = 3984769, rep (1153,-1152), pi - x = 0.001503) -> D(x^+) = N - (N/pi) x = 67.7
+global minimum of D on [0, pi/2): -146.9 at phi = 0.28591 (after 12726 ideals; the zone edge itself is at 0.00261 with D = -117.3) ; maximum on (pi/2, pi]: +67.8 at phi = 3.14006 ; sqrt(2N) = 531.9
+prime ideals missing from the cache: 154 inert (q), q = 2 mod 3, q^2 <= 4e6 (q <= 1997), all at Hecke angle phi = 0 ; one ramified (1 - w), norm 3, phi = pi. Full Hecke staircase has 283051 points.
+
+=== 1. Fourier identity, D(phi) = sum_{m>=1} W_m sin(m phi)/(pi m), W_m = 2 sum_p cos(m x_p) ===
+Weyl sums W_1..W_2000 computed [2 s]; W_1..W_6 = [-107.09, -54.86, -52.1, -322.43, -358.4, -189.32]
+coefficient check (grid quadrature, G = 2^21)  m: quadrature  vs  W_m/(2 pi i m)
+   m=1: -0.00000+17.04326i  vs  +0.00000+17.04329i   |diff| = 2.6e-05
+   m=2: -0.00000+4.36595i  vs  +0.00000+4.36600i   |diff| = 5.2e-05
+   m=3: -0.00000+2.76403i  vs  +0.00000+2.76396i   |diff| = 6.7e-05
+   m=4: -0.00000+12.82913i  vs  +0.00000+12.82911i   |diff| = 1.5e-05
+   m=5: -0.00000+11.40820i  vs  +0.00000+11.40826i   |diff| = 6.2e-05
+mean of D over the grid (c_0): 0.0000
+exact ||D||_2^2 = (1/2pi) int D^2 = 2253.652 ; grid value 2253.645 ; Parseval partial sums sum_{m<=M} W_m^2/(2 pi^2 m^2): M=5 1223.819, 20 1910.327, 100 2140.879, 1000 2241.908, 2000 2247.788 (tail -> steps + zones)
+full set (2N = 282896 ideal angles), sup|D| = 146.86, ||D||_2 = 47.473:
+  full M=     5: max|D-D_M| at steps 116.56 (vs step midpoints 116.06), on grid 116.48 at phi=0.0026 ; rms 32.091 (Parseval 32.091 ; iid expectation 50.977 ; ratio 0.63) ; frac of circle with |err|>1: 0.976
+  full M=    20: max|D-D_M| at steps 115.01 (vs step midpoints 114.51), on grid 114.94 at phi=0.0026 ; rms 18.529 (Parseval 18.529 ; iid expectation 26.438 ; ratio 0.70) ; frac of circle with |err|>1: 0.960
+  full M=   100: max|D-D_M| at steps 104.78 (vs step midpoints 104.28), on grid 104.71 at phi=0.0026 ; rms 10.619 (Parseval 10.619 ; iid expectation 11.942 ; ratio 0.89) ; frac of circle with |err|>1: 0.922
+  full M=  1000: max|D-D_M| at steps 41.42 (vs step midpoints 40.92), on grid 41.35 at phi=3.1431 ; rms 3.427 (Parseval 3.427 ; iid expectation 3.785 ; ratio 0.91) ; frac of circle with |err|>1: 0.753
+  full M=100: max error within 0.05 rad of phi=0 or pi: 104.71 ; elsewhere: 48.93 (sup error is the exclusion-zone spike: True)
+  full M=1000: max error within 0.05 rad of phi=0 or pi: 41.35 ; elsewhere: 32.98 (sup error is the exclusion-zone spike: True)
+first 2000 primes (p <= 38011; 2n = 4000 ideal angles), sup|D| = 17.01, ||D||_2 = 6.529:
+  2000 M=     5: max|D-D_M| at steps 16.85 (vs step midpoints 16.35), on grid 16.85 at phi=0.0267 ; rms 3.480 (Parseval 3.480 ; iid expectation 6.062 ; ratio 0.57) ; frac of circle with |err|>1: 0.785
+  2000 M=    20: max|D-D_M| at steps 14.52 (vs step midpoints 14.02), on grid 14.52 at phi=0.0267 ; rms 2.528 (Parseval 2.528 ; iid expectation 3.144 ; ratio 0.80) ; frac of circle with |err|>1: 0.657
+  2000 M=   100: max|D-D_M| at steps 5.77 (vs step midpoints 5.27), on grid 5.77 at phi=1.1349 ; rms 1.180 (Parseval 1.180 ; iid expectation 1.420 ; ratio 0.83) ; frac of circle with |err|>1: 0.378
+  2000 M=  1000: max|D-D_M| at steps 1.75 (vs step midpoints 1.25), on grid 1.75 at phi=0.0276 ; rms 0.402 (Parseval 0.402 ; iid expectation 0.450 ; ratio 0.89) ; frac of circle with |err|>1: 0.015
+  2000 M= 10000: max|D-D_M| at steps 0.67 (vs step midpoints 0.17), on grid 0.66 at phi=2.2733 ; rms 0.141 (Parseval 0.141 ; iid expectation 0.142 ; ratio 0.99) ; frac of circle with |err|>1: 0.000
+  2000 M=100000: max|D-D_M| at steps 0.54 (vs step midpoints 0.04), on grid 0.52 at phi=4.5650 ; rms 0.045 (Parseval 0.045 ; iid expectation 0.045 ; ratio 1.00) ; frac of circle with |err|>1: 0.000
+Gibbs overshoot (Wilbraham-Gibbs constant Si(pi)/pi - 1/2 = 0.08949 per unit jump):
+  200 primes M=   100: pi/M = 3.1e-02 (min step gap 2.2e-03, steps resolved: False) ; overshoot D_M - D at phi_j + pi/M: median 0.0967, mean 0.1018, max 1.2790  [Gibbs constant 0.08949]
+  200 primes M=  1000: pi/M = 3.1e-03 (min step gap 2.2e-03, steps resolved: False) ; overshoot D_M - D at phi_j + pi/M: median 0.0864, mean 0.0757, max 0.6108  [Gibbs constant 0.08949]
+  200 primes M= 10000: pi/M = 3.1e-04 (min step gap 2.2e-03, steps resolved: True) ; overshoot D_M - D at phi_j + pi/M: median 0.0894, mean 0.0895, max 0.1084  [Gibbs constant 0.08949]
+  200 primes M=100000: pi/M = 3.1e-05 (min step gap 2.2e-03, steps resolved: True) ; overshoot D_M - D at phi_j + pi/M: median 0.0895, mean 0.0895, max 0.0912  [Gibbs constant 0.08949]
+  2000 primes M=  1000: pi/M = 3.1e-03 (min step gap 1.4e-04, steps resolved: False) ; overshoot D_M - D at phi_j + pi/M: median 0.0704, mean 0.0673, max 1.5964  [Gibbs constant 0.08949]
+  2000 primes M= 10000: pi/M = 3.1e-04 (min step gap 1.4e-04, steps resolved: False) ; overshoot D_M - D at phi_j + pi/M: median 0.0849, mean 0.0838, max 0.6415  [Gibbs constant 0.08949]
+  2000 primes M=100000: pi/M = 3.1e-05 (min step gap 1.4e-04, steps resolved: True) ; overshoot D_M - D at phi_j + pi/M: median 0.0895, mean 0.0895, max 0.1285  [Gibbs constant 0.08949]
+  full set M=  1000: pi/M = 3.1e-03 (min step gap 1.3e-06, steps resolved: False) ; overshoot D_M - D at phi_j + pi/M: median 0.0615, mean 0.0659, max 41.3925  [Gibbs constant 0.08949]
+
+=== 2. amplitudes |W_m|, m = 1..200, vs iid and the lattice (Cramer) null ===
+iid references for |W_m|: symmetric null (W real, var 2N): E|W| = 2 sqrt(N/pi) = 424.4, 5% quantile 33.4 ; unconstrained Rayleigh over N angles sqrt(pi N)/2 = 333.3 ; over 2N angles sqrt(2 pi N)/2 = 471.4
+primes: S_m = W_m/sqrt(2N) for m = 1..12: [-0.201, -0.103, -0.098, -0.606, -0.674, -0.356, -1.061, 0.212, -0.002, -0.652, -1.233, -0.182]
+        |W_m|/sqrt(N) (project normalisation; symmetric-iid expectation 1.128): m=1..12 [0.285, 0.146, 0.139, 0.857, 0.953, 0.503, 1.5, 0.3, 0.003, 0.923, 1.744, 0.257]
+cross-check vs hex_prime_regularity2.log sqrt(N)|W_k(theta6)| (0.09, 0.56, 0.31, 0.47, 0.68, 0.16 at k = 1,2,3,4,6,12): [0.087, 0.559, 0.312, 0.473, 0.677, 0.163]
+iid simulation (R=100): mean|W_m| over m,reps 426.9 (theory 424.4) ; 5% quantile of |W_m| pooled 33.3 (theory 33.4)  [30 s]
+lattice null: enumerating sector pairs 0 < b < a/2 with norm coprime to 6, norm <= 4e6 ...
+  pool: 604262 pairs (141448 primes among them) ; q(n) median at n~1e3 0.467, 1e4 0.352, 1e5 0.289, 1e6 0.239, 4e6 0.218 ; sum q = 141470 (N = 141448)
+  Cramer model, analytic: mean W_m (lattice bias) m=1..12: [-175.2, -173.5, -177.7, -173.3, -176.2, -173.1, -175.6, -172.2, -177.9, -173.2, -174.7, -174.0] ; sd m=1..12: [464.8, 464.8, 464.8, 464.8, 464.8, 464.8, 464.8, 464.8, 464.8, 464.8, 464.8, 464.8] (iid sd 531.9)
+  mean bias by parity: even m<=200 mean -170.7, odd m<=200 mean -164.3 ; |bias|/sd: even 0.37, odd 0.35
+  unweighted pool sum_pairs cos(m x), m=1..12 (lattice directions are equidistributed up to boundary terms): [-340.5, -334.5, -346.1, -335.6, -339.7, -335.8, -346.6, -334.3, -350.7, -332.2, -341.2, -340.4] (pool size 604262)
+  Cramer expected D near 0: min -116.9 at phi=0.00260 ; near pi: max +67.6 at phi=3.14009  (primes: -146.9 at 0.28591 ; +67.8 at 3.14006)
+  D profile, primes vs Cramer expectation (sd = sqrt(sum q(1-q)) over the sector):
+    phi=0.003: primes D=  -101.1 ; Cramer E[D]=   -96.0 sd    5.5 ; z=-0.91
+    phi=0.010: primes D=   -80.2 ; Cramer E[D]=   -81.9 sd   16.8 ; z=+0.10
+    phi=0.030: primes D=   -68.7 ; Cramer E[D]=   -84.1 sd   31.2 ; z=+0.49
+    phi=0.100: primes D=   -86.4 ; Cramer E[D]=   -84.4 sd   58.1 ; z=-0.03
+    phi=0.200: primes D=   -83.9 ; Cramer E[D]=   -82.1 sd   82.6 ; z=-0.02
+    phi=0.286: primes D=  -142.9 ; Cramer E[D]=   -79.2 sd   98.9 ; z=-0.64
+    phi=0.500: primes D=   -49.1 ; Cramer E[D]=   -73.7 sd  131.0 ; z=+0.19
+    phi=1.000: primes D=   +49.7 ; Cramer E[D]=   -59.6 sd  185.4 ; z=+0.59
+    phi=1.500: primes D=   -59.4 ; Cramer E[D]=   -45.6 sd  227.1 ; z=-0.06
+    phi=2.000: primes D=   -12.6 ; Cramer E[D]=   -26.6 sd  262.3 ; z=+0.05
+    phi=2.500: primes D=    -8.7 ; Cramer E[D]=   -18.1 sd  293.3 ; z=+0.03
+    phi=3.000: primes D=   -30.9 ; Cramer E[D]=    -4.8 sd  321.3 ; z=-0.08
+    phi=3.100: primes D=   -19.3 ; Cramer E[D]=    -2.2 sd  326.6 ; z=-0.05
+    phi=3.138: primes D=    -5.2 ; Cramer E[D]=   -13.2 sd  328.6 ; z=+0.02
+  ray ideals (a) excluded from the pool: 666 with a coprime to 6, a^2 <= 4e6 ; Cramer weight sum q(a^2) = 171.4 -- compare the flat bias of W_m (-167.5) and the actual count of inert prime ideals 154
+  Cramer replicates R=100: sizes 140147..142334 (N=141448) ; simulated mean W_m vs analytic, m=1..6: [-197.4, -186.0, -128.5, -174.8, -261.4, -160.6] vs [-175.2, -173.5, -177.7, -173.3, -176.2, -173.1] ; simulated sd vs analytic: [472.6, 449.7, 407.6, 384.0, 478.5, 429.2] vs [464.8, 464.8, 464.8, 464.8, 464.8, 464.8]  [58 s]
+primes below the 5%% quantile of |W_m| (expected 10 of 200 under each null):
+  iid (symmetric, q5 = 33.4): 11 modes: [9, 13, 62, 65, 67, 74, 79, 85, 141, 160, 164]
+  lattice analytic Gaussian:   11 modes: [9, 13, 62, 65, 67, 74, 79, 85, 141, 160, 164]
+  lattice simulated (R=100):    15 modes: [9, 13, 21, 46, 62, 65, 67, 74, 79, 85, 141, 160, 161, 164, 169]
+  calibration: count below q5 per replicate, iid 10.0 +- 2.6 ; lattice 10.2 +- 3.2 (binomial 10 +- 3.1)
+  primes' z = (W_m - mu_lat)/sd_lat, m=1..12: [0.15, 0.26, 0.27, -0.32, -0.39, -0.03, -0.84, 0.61, 0.38, -0.37, -1.04, 0.17] ; mean z over m<=200 +0.014, mean z^2 0.680 (null 1) ; modes with |z| > 2.5: []
+  distribution of |S_m| for m <= 50: rms 0.587 (iid 1, lattice reps 0.919) ; fraction below the iid median 0.6745: 0.72 (iid 0.50) ; max |S_m| 1.23
+mean |W_m|/E_iid by band (E_iid = 424.4):  primes | iid reps [5,95] | lattice reps mean [5,95]
+  m in [  1, 10]: 0.497 | 1.027 [0.665, 1.517] | 0.931 [0.604, 1.353] ; p(lattice <= primes) = 0.020
+  m in [ 11, 50]: 0.607 | 1.014 [0.809, 1.214] | 0.917 [0.751, 1.146] ; p(lattice <= primes) = 0.000
+  m in [ 51,200]: 0.847 | 1.002 [0.883, 1.103] | 0.924 [0.841, 1.019] ; p(lattice <= primes) = 0.070
+beyond 200 (primes only, no simulation): mean |W_m|/E_iid for m in [201,500] 0.943, [501,1000] 0.951, [1001,2000] 0.915
+sum_{m<=200} S_m^2: primes 122.4 (iid: chi^2_200, mean 200, sd 20 -> z = -3.88) ; lattice reps 171.1 [142.1, 197.5]
+parity split of S_m^2 (m<=200): even 51.3, odd 71.1 (each chi^2_100: 100 +- 14) ; lattice reps even 87.3, odd 83.8
+
+=== 2b. full prime-ideal staircase (split ideals + 154 inert at phi = 0 + ramified at phi = pi) ===
+full staircase: c_0 = n_inert/2 = 77.0 ; sup|D| = 191.1 (= 0.508 sqrt N; the jump of 154 at phi = 0 alone gives >= 77.0) ; ||D - c_0||_2 = 34.81 (0.093 sqrt N) ; Parseval to M=2000 1204.98 -> 99.5% of ||D - c_0||^2
+W_m^all = W_m + 154 + (-1)^m: m=1..12 [45.9, 100.1, 100.9, -167.4, -205.4, -34.3, -411.2, 267.9, 151.7, -192.0, -503.0, 58.2] ; S_m^all = W^all/sqrt(2N): [0.086, 0.188, 0.19, -0.315, -0.386, -0.065, -0.773, 0.504, 0.285, -0.361, -0.946, 0.109]
+mean over m<=200: W_m^split -160.8 (Cramer mean -167.5) ; W_m^all -6.8 (Cramer-with-ray mean -13.5 ; iid-plus-inert would be +154.0)
+sum_{m<=200} (S_m^all)^2: primes 104.1 ; iid split + deterministic inert 217.7 [182.9, 252.0] ; Cramer split + inert 152.2 [125.2, 179.4] ; p(lat <= primes) = 0.000
+mean |W_m^all|/E_iid by band: [1,10] 0.395  [11,50] 0.566  [51,200] 0.782  (Cramer+inert reps: 0.858  0.865  0.873)
+
+=== 3. discrepancy sup|D|, ||D||_2 and sector variance (split ideals, symmetric staircase) ===
+sup|D| / sqrt(N): primes 0.390 ; iid reps 0.912 [0.540, 1.301] (Kolmogorov mean sqrt(pi/2) ln 2 = 0.8687) ; lattice reps 0.776 [0.442, 1.241] ; p(lat <= primes) 0.020
+||D||_2 / sqrt(N): primes 0.126 ; iid reps 0.410 [0.208, 0.689] (Cramer-von Mises mean sqrt(1/6) = 0.408) ; lattice reps 0.350 [0.165, 0.652] ; p(lat <= primes) 0.010
+sup|D| for the primes is attained at phi = 0.28591 (D = -146.9) -- a broad deficit, NOT the zone edge (D at the edge = -117.3)
+sup|D| excluding 0.05 rad around phi = 0 and pi: primes 0.390 sqrt(N) ; lattice reps 0.788 [0.488, 1.225] ; p(lat <= primes) 0.000
+sector variance V_K = mean_k (N_k - N/K)^2 over K equal sectors of the half circle (= windows of L = N/K consecutive angles):
+      K    L=N/K |    primes | iid mean [5,95]                  | lattice mean [5,95]  p                 | ratio primes/iid  primes/lat  lat/iid
+      2    70724 |     361.0 |   36961.9 [   223.6, 122119.1] |   32300.9 [   288.2, 106900.1] 0.06 | 0.010  0.011  0.874
+      3    47149 |    1640.2 |   36647.9 [  2993.6,  91389.2] |   22146.8 [  1076.5,  68837.9] 0.12 | 0.045  0.074  0.604
+      4    35362 |     535.5 |   26924.8 [  4904.8,  69151.2] |   20216.7 [  1794.0,  47592.9] 0.00 | 0.020  0.026  0.751
+      6    23575 |     978.6 |   21833.5 [  5165.4,  43363.2] |   15359.2 [  3435.7,  27932.9] 0.01 | 0.045  0.064  0.703
+      8    17681 |    1986.0 |   15138.0 [  5809.2,  30737.3] |   12020.3 [  4167.6,  21711.7] 0.00 | 0.131  0.165  0.794
+     12    11787 |    3435.9 |   10861.4 [  4653.7,  18057.2] |    8840.8 [  4012.4,  16078.5] 0.03 | 0.316  0.389  0.814
+     14    10103 |    2183.7 |    9186.6 [  4700.9,  15429.2] |    7418.1 [  3289.4,  12018.9] 0.00 | 0.238  0.294  0.807
+     16     8840 |    1868.5 |    8172.1 [  3761.6,  13529.5] |    6489.6 [  3217.6,  10504.7] 0.00 | 0.229  0.288  0.794
+     24     5894 |    1735.2 |    5601.5 [  3155.4,   8137.4] |    4548.4 [  2404.1,   6602.9] 0.00 | 0.310  0.382  0.812
+     32     4420 |    1875.1 |    4302.4 [  2476.4,   6596.3] |    3374.4 [  2029.6,   5021.2] 0.02 | 0.436  0.556  0.784
+     48     2947 |     942.2 |    2918.2 [  1935.9,   3916.3] |    2327.1 [  1599.3,   3186.9] 0.00 | 0.323  0.405  0.797
+     64     2210 |     902.7 |    2186.8 [  1585.5,   2955.3] |    1754.0 [  1294.4,   2281.6] 0.00 | 0.413  0.515  0.802
+    100     1414 |     602.1 |    1403.6 [  1081.6,   1754.5] |    1129.2 [   869.2,   1435.1] 0.00 | 0.429  0.533  0.804
+    141     1003 |     456.4 |    1005.7 [   809.7,   1200.2] |     810.0 [   649.4,    972.4] 0.00 | 0.454  0.563  0.805
+    200      707 |     425.9 |     715.5 [   593.4,    851.8] |     572.4 [   466.8,    652.8] 0.00 | 0.595  0.744  0.800
+    500      283 |     203.4 |     284.1 [   259.8,    312.3] |     228.3 [   206.9,    249.8] 0.03 | 0.716  0.891  0.803
+   1414      100 |      79.1 |     100.0 [    93.5,    106.3] |      87.5 [    82.2,     92.3] 0.00 | 0.792  0.904  0.875
+Fourier reading: N_k - N/K = D(b_k) - D(a_k) = sum_m W_m [sin(m b_k) - sin(m a_k)]/(pi m): V_K is a weighted sum of W_m^2 concentrated on m <~ K, so sub-Poisson sector variance at K <~ 50 and sub-random |W_m| at small m are the same fact.
+
+figures ...
+done [64 s]; wrote hex_prime_waves.log/.json/.png/_amplitudes.png

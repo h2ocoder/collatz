@@ -1,0 +1,15 @@
+== 1. small-prime shares of D(s) and of the truncation error ==
+  s=1.2: D = 85.3481 ; shares q=5..61: 5:0.161 13:0.387 17:0.043 29:0.037 37:0.016 41:0.025 53:0.010 61:0.008
+         M=50 error -23.1259, of which q=13 alone -12.3367 (53%) [S_50 c(0.2513) = 224.8 vs c = 358.7] ; M=200 error +0.6339, q=13 part +0.5659 (89%) [S_200 c = 364.9]
+  s=1.5: D = 31.5211 ; shares q=5..61: 5:0.269 13:0.486 17:0.049 29:0.036 37:0.014 41:0.023 53:0.008 61:0.007
+         M=50 error -11.4810, of which q=13 alone -5.7150 (50%) [S_50 c(0.2513) = 224.8 vs c = 358.7] ; M=200 error +0.2262, q=13 part +0.2622 (116%) [S_200 c = 364.9]
+  s=2.0: D = 9.0807 ; shares q=5..61: 5:0.418 13:0.467 17:0.041 29:0.023 37:0.008 41:0.012 53:0.004 61:0.003
+         M=50 error -3.8149, of which q=13 alone -1.5851 (42%) [S_50 c(0.2513) = 224.8 vs c = 358.7] ; M=200 error +0.0353, q=13 part +0.0727 (206%) [S_200 c = 364.9]
+== 2. the m maximising |P_m| (m = 24675): fractional parts {m theta4(q)} at the first primes ==
+  m* = 24675 = (3, 1) x (5, 2) x (7, 1) x (47, 1) ; (q, {m* theta4}, cos): 5: 0.497, -1.000 ; 13: 0.613, -0.758 ; 17: 0.460, -0.968 ; 29: 0.560, -0.929 ; 37: 0.493, -0.999 ; 41: 0.538, -0.971 ; 53: 0.608, -0.779 ; 61: 0.279, -0.178
+  s=2: P_m* = -0.1021 ; from q <= 100: -0.1019 ; iid sd 0.0574
+== 3. Fourier mass: sum |c_m| vs the exact signed sum (c(0) - c_0)/2 ==
+  square: c(0) = 5400.0, c_0 = 172.24, sum_{m>=1} c_m = 2613.88 (= (c(0)-c_0)/2 = 2613.88), sum |c_m| = 2715.29, negative mass 50.7 (1.9%), ratio abs/signed = 1.039
+  hex:    c(0) = R^2/(6 kappa^2) = 4335.8, c_0 = 181.76, (c(0)-c_0)/2 = 2077.0, sum |c_m| = 2147 (README), ratio = 1.034
+  c(0) ratio square/hex = 1.245 ; sum|c_m| ratio = 1.265 ; (6/4)(kappa_hex/kappa_sq)^2 = 1.245
+wrote dirichlet_square_followup.json

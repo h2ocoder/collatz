@@ -1,0 +1,36 @@
+== m=1, k=5: 21 claimed zeros below 40, claimed (N, eps) = (4, +1) ==
+  coefficients: multiplicative vs lattice sum, n <= 20000: 0 mismatches; eta quotient vs multiplicative, n <= 400: 0 mismatches; a(1..13) = [1, -4, 0, 16, -14, 0, 0, -64, 81, 56, 0, 0, -238]
+  Deligne |a(p)| <= 2p^2 violations among split p <= 20000: 0
+  own FE test (relative A-dependence at s=(2.799999999999999822364316059974953532219 + 2.100000000000000088817841970012523233891j)): {'N4_eps+1': '5.1e-42', 'N4_eps-1': '6.6e-01', 'N8_eps+1': '7.9e-02', 'N8_eps-1': '2.6e-01', 'N16_eps+1': '1.6e-01', 'N16_eps-1': '8.6e-02'}
+  own L_mod(5/2) = (0.52007446769493024181 + 0.0j)  (LMFDB 0.5200744676; build agent 0.52007446769493)
+  precision budget at dps 30: digits surviving ~ 30 - 0.682 T: {10: '23.2', 20: '16.4', 30: '9.5', 40: '2.7'}
+  # 1 gamma=7.5351560760  Z(A=1)=+2.33e-13  Z(A=.8)=+2.33e-13  Im=+0.0e+00  Z'=-1.55  refined=7.535156076017816012149926  delta=1.5e-13  refined-LMFDB=8.9e-32  claimed-LMFDB=-1.5e-13
+  # 2 gamma=9.9484195813  Z(A=1)=-1.04e-13  Z(A=.8)=-1.04e-13  Im=+0.0e+00  Z'=+1.82  refined=9.948419581278415768829475  delta=5.8e-14  refined-LMFDB=4.4e-33  claimed-LMFDB=-5.8e-14
+  # 3 gamma=12.1028359084  Z(A=1)=-6.05e-13  Z(A=.8)=-6.05e-13  Im=+0.0e+00  Z'=-3.12  refined=12.10283590839698097617567  delta=-1.9e-13  refined-LMFDB=1.5e-31  claimed-LMFDB=1.9e-13
+  # 4 gamma=15.1945574261  Z(A=1)=+9.75e-13  Z(A=.8)=+9.75e-13  Im=+0.0e+00  Z'=+3.42  refined=15.19455742605285905728439  delta=-2.9e-13  refined-LMFDB=1.3e-31  claimed-LMFDB=2.9e-13
+  # 5 gamma=16.7627308402  Z(A=1)=+3.67e-13  Z(A=.8)=+3.67e-13  Im=+0.0e+00  Z'=-2.62  refined=16.76273084018153415905875  delta=1.4e-13  refined-LMFDB=-9.5e-32  claimed-LMFDB=-1.4e-13
+  # 6 gamma=18.5547993723  Z(A=1)=+3.38e-13  Z(A=.8)=+3.38e-13  Im=+0.0e+00  Z'=+2.35  refined=18.55479937229342170131234  delta=-1.4e-13  refined-LMFDB=2.4e-31  claimed-LMFDB=1.4e-13
+  # 7 gamma=19.8059941998  Z(A=1)=+1.99e-13  Z(A=.8)=+1.99e-13  Im=+0.0e+00  Z'=-2.78  refined=19.80599419980979259865605  delta=7.2e-14  refined-LMFDB=-2.2e-31  claimed-LMFDB=-7.2e-14
+  # 8 gamma=21.5231999036  Z(A=1)=-5.93e-13  Z(A=.8)=-5.93e-13  Im=+0.0e+00  Z'=+5.32  refined=21.52319990358057348244286  delta=1.1e-13  refined-LMFDB=-1.6e-31  claimed-LMFDB=-1.1e-13
+  # 9 gamma=23.7953090111  Z(A=1)=+1.53e-12  Z(A=.8)=+1.53e-12  Im=+0.0e+00  Z'=-5.07  refined=23.79530901106330221372802  delta=3.0e-13  refined-LMFDB=-3.6e-31  claimed-LMFDB=-3.0e-13
+  #10 gamma=25.1057649207  Z(A=1)=+7.21e-14  Z(A=.8)=+7.21e-14  Im=+0.0e+00  Z'=+3.85  refined=25.10576492074504075178504  delta=-1.9e-14  refined-LMFDB=4.2e-31  claimed-LMFDB=1.9e-14
+  #11 gamma=26.8054221728  Z(A=1)=-3.07e-13  Z(A=.8)=-3.07e-13  Im=+0.0e+00  Z'=-2.25  refined=26.80542217279385224093777  delta=-1.4e-13  refined-LMFDB=-  claimed-LMFDB=-
+  #12 gamma=27.5776660782  Z(A=1)=+1.32e-13  Z(A=.8)=+1.32e-13  Im=+0.0e+00  Z'=+2.26  refined=27.57766607822444483582793  delta=-5.8e-14  refined-LMFDB=-  claimed-LMFDB=-
+  #13 gamma=29.2029493743  Z(A=1)=-3.35e-13  Z(A=.8)=-3.35e-13  Im=+0.0e+00  Z'=-3.98  refined=29.20294937428944698917235  delta=-8.4e-14  refined-LMFDB=-  claimed-LMFDB=-
+  #14 gamma=30.3653171747  Z(A=1)=-1.11e-12  Z(A=.8)=-1.11e-12  Im=+0.0e+00  Z'=+5.44  refined=30.36531717469972848899229  delta=2.1e-13  refined-LMFDB=-  claimed-LMFDB=-
+  #15 gamma=32.1959786141  Z(A=1)=+2.48e-12  Z(A=.8)=+2.48e-12  Im=+0.0e+00  Z'=-7.73  refined=32.19597861412472083971799  delta=3.2e-13  refined-LMFDB=-  claimed-LMFDB=-
+  #16 gamma=33.7943051022  Z(A=1)=-9.13e-13  Z(A=.8)=-9.13e-13  Im=+0.0e+00  Z'=+4.79  refined=33.79430510224393811461208  delta=1.9e-13  refined-LMFDB=-  claimed-LMFDB=-
+  #17 gamma=34.9183723162  Z(A=1)=+7.13e-13  Z(A=.8)=+7.13e-13  Im=+0.0e+00  Z'=-3.24  refined=34.91837231621960991317807  delta=2.2e-13  refined-LMFDB=-  claimed-LMFDB=-
+  #18 gamma=36.0246350938  Z(A=1)=+1.25e-12  Z(A=.8)=+1.25e-12  Im=+0.0e+00  Z'=+3.03  refined=36.02463509384246924451147  delta=-4.1e-13  refined-LMFDB=-  claimed-LMFDB=-
+  #19 gamma=37.1217817375  Z(A=1)=+2.17e-12  Z(A=.8)=+2.17e-12  Im=+0.0e+00  Z'=-3.79  refined=37.12178173746599803163694  delta=5.7e-13  refined-LMFDB=-  claimed-LMFDB=-
+  #20 gamma=38.6399780626  Z(A=1)=+2.55e-11  Z(A=.8)=+2.55e-11  Im=+0.0e+00  Z'=+3.11  refined=38.6399780625609913084449  delta=-8.2e-12  refined-LMFDB=-  claimed-LMFDB=-
+  #21 gamma=39.2277949189  Z(A=1)=-1.13e-10  Z(A=.8)=-1.13e-10  Im=+0.0e+00  Z'=-3.84  refined=39.22779491890391021001151  delta=-3.0e-11  refined-LMFDB=-  claimed-LMFDB=-
+  max |Z| at claimed zeros 1.1e-10 ; max |delta gamma| after 40-digit refinement 3.0e-11 (zeros 1-16: 3.2e-13) ; max |Im part| 0.0e+00
+  LMFDB (10 zeros, API): max |refined - LMFDB| 4.2e-31 ; max |claimed - LMFDB| 3.0e-13
+  Backlund N(20.0) = 7.000000 -> 7 ; claimed below T: 7 ; theta/pi 6.387 ; S(T) +0.613 ; leg0 positive True ; corner mismatch -3.6e-15 ; max horizontal phase step 0.190 ; |Im Lambda|/|Lambda| at end 4.2e-14
+  Backlund N(30.0) = 13.000000 -> 13 ; claimed below T: 13 ; theta/pi 12.978 ; S(T) +0.022 ; leg0 positive True ; corner mismatch 7.1e-15 ; max horizontal phase step 0.145 ; |Im Lambda|/|Lambda| at end 3.1e-14
+  Backlund N(40.0) = 21.000000 -> 21 ; claimed below T: 21 ; theta/pi 20.645 ; S(T) +0.355 ; leg0 positive True ; corner mismatch 0.0e+00 ; max horizontal phase step 0.070 ; |Im Lambda|/|Lambda| at end 4.0e-15
+  fine grid step 0.025: 21 sign changes in 109s
+  sign-change cells without a claimed zero: 0 ; claimed zeros not in a cell: 0
+saved verify_hecke-L-explicit_1.json (146s)
+exit=0

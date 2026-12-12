@@ -1,0 +1,35 @@
+(1) resonance.jsonl: 74 primes, R values [60], 6994 classes; eq=1 classes 526 by h {'-i': 345, '1': 181}; e!=ord(h) among eq=1: 0; ncyc!=4/ord(h) among eq=1: 0, among all classes: 0
+(2) Z[i]: 74 primes; cycles 11065; total equivariance violations 0 / 3250080 checks; ties 0; replication agreement 1083434 / 1083434
+    (eq==1, exact-regular) counts: {(False, False): 9996, (True, True): 1069} ; eq=1 by (h, e): {('-i', 4): 345, ('1', 1): 724}
+    eq>1 regular (incl. e=2 'digons' trivially regular): 0; eq>1 cycles with e=2: 0
+    e = 4 cycles by (h, shape): {'-i|not-crossed': 345}
+    holonomies over all cycles (h, e_q>1): {'-i': 2900, '-1': 2370, 'i': 1602, '1': 3124}
+    divergent starts (maxlen/cap hit): 0
+(3) Z[w]: 6 primes; cycles 828; equivariance violations 0 / 439200; ties 0; replication agreement 87846 / 87846
+    per prime ncyc: {7: 37, 13: 121, 19: 106, 31: 216, 61: 246, 67: 102}
+    (eq==1, exact-regular): {(False, False): 796, (True, True): 32} ; eq=1 by (h, e): {('-w', 6): 14, ('1', 1): 18}
+    e = 4 cycles by (h, shape): {}
+    q=7 rotation angle -38.2 deg
+    q=13 rotation angle -27.8 deg
+    q=19 rotation angle -46.8 deg
+    q=31 rotation angle -17.9 deg
+    q=61 rotation angle -52.7 deg
+    q=67 rotation angle -24.4 deg
+(4) associates (Z[w] q = 7, 13; Z[i] q = 13): eq = 1 cycles for p' = u p
+    Z[w] q=7 p'=1*p angle=-38.2            eq=1 cycles (h, e, regular): {('-w', 6, True): 1}
+    Z[w] q=7 p'=-w2*p angle=-158.2         eq=1 cycles (h, e, regular): {('-1', 2, True): 3}
+    Z[w] q=7 p'=w*p angle=81.8             eq=1 cycles (h, e, regular): {('-w2', 6, True): 1}
+    Z[w] q=7 p'=-1*p angle=-38.2           eq=1 cycles (h, e, regular): {('-w', 6, True): 1}
+    Z[w] q=7 p'=w2*p angle=-158.2          eq=1 cycles (h, e, regular): {('-1', 2, True): 3}
+    Z[w] q=7 p'=-w*p angle=81.8            eq=1 cycles (h, e, regular): {('-w2', 6, True): 1}
+    Z[w] q=13 p'=1*p angle=-27.8           eq=1 cycles (h, e, regular): {('1', 1, True): 6}
+    Z[w] q=13 p'=-w2*p angle=-147.8        eq=1 cycles (h, e, regular): {('w2', 3, True): 2}
+    Z[w] q=13 p'=w*p angle=92.2            eq=1 cycles (h, e, regular): {('w', 3, True): 2}
+    Z[w] q=13 p'=-1*p angle=-27.8          eq=1 cycles (h, e, regular): {('1', 1, True): 6}
+    Z[w] q=13 p'=w2*p angle=-147.8         eq=1 cycles (h, e, regular): {('w2', 3, True): 2}
+    Z[w] q=13 p'=-w*p angle=92.2           eq=1 cycles (h, e, regular): {('w', 3, True): 2}
+    Z[i] q=13 p'=1*p angle=-67.4           eq=1 cycles (h, e, regular): {('-i', 4, True): 2}
+    Z[i] q=13 p'=i*p angle=112.6           eq=1 cycles (h, e, regular): {('i', 4, True): 2}
+    Z[i] q=13 p'=-1*p angle=-67.4          eq=1 cycles (h, e, regular): {('-i', 4, True): 2}
+    Z[i] q=13 p'=-i*p angle=112.6          eq=1 cycles (h, e, regular): {('i', 4, True): 2}
+done 23.2 s

@@ -1,0 +1,76 @@
+{
+ "gram_ok": true,
+ "det": "125/16",
+ "A4_roots": 20,
+ "dual_is_A4_gram": true,
+ "n_min": 10,
+ "min_is_mu10": true,
+ "min_tr": 4,
+ "split": {
+  "nprimes": 40,
+  "tot": 14400,
+  "bad": 0,
+  "ties_true": 0,
+  "ties_rep": 0,
+  "eqv_bad": 0,
+  "eqv_n": 16000,
+  "rho_ok": 40,
+  "modmax": 2.220446049250313e-16
+ },
+ "generic": {
+  "2": {
+   "n": 16,
+   "bad": 0,
+   "ties_true": 15,
+   "ties_rep": 15
+  },
+  "3": {
+   "n": 81,
+   "bad": 0,
+   "ties_true": 30,
+   "ties_rep": 30
+  },
+  "4": {
+   "n": 256,
+   "bad": 0,
+   "ties_true": 75,
+   "ties_rep": 75
+  },
+  "5": {
+   "n": 625,
+   "bad": 0,
+   "ties_true": 74,
+   "ties_rep": 74
+  },
+  "6": {
+   "n": 1296,
+   "bad": 0,
+   "ties_true": 165,
+   "ties_rep": 165
+  },
+  "7": {
+   "n": 2401,
+   "bad": 0,
+   "ties_true": 330,
+   "ties_rep": 330
+  },
+  "8": {
+   "n": 4096,
+   "bad": 0,
+   "ties_true": 465,
+   "ties_rep": 465
+  },
+  "9": {
+   "n": 6561,
+   "bad": 0,
+   "ties_true": 720,
+   "ties_rep": 720
+  }
+ },
+ "exhaustive_residues": {
+  "n": 18470,
+  "bad": 0,
+  "ties": 0,
+  "tie_primes": []
+ }
+}

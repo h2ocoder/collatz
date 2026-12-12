@@ -1,0 +1,60 @@
+name: Lean
+
+# Rebuilds the Lean package and runs two checks. Runs only when the Lean sources change.
+#
+# 1. Axiom audit: every headline theorem listed in Collatz/Audit.lean may depend only on
+#    the three standard axioms. This covers those theorems and everything they use.
+# 2. Source scan: no `sorry`, `admit`, axiom declaration or `native_decide` anywhere in the
+#    four libraries, comments and docstrings aside (scripts/check_sources.py).
+
+on:
+  pull_request:
+    paths:
+      - "lean/**"
+      - ".github/workflows/lean.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scan the sources for sorry, added axioms and native_decide
+        working-directory: lean/CollatzHopf
+        run: |
+          python3 scripts/check_sources.py --selftest
+          python3 scripts/check_sources.py
+
+      - name: Build all four libraries
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean/CollatzHopf
+          build-args: "CollatzHopf MirrorMap PoSW Collatz"
+          use-mathlib-cache: true
+
+      - name: Audit the axioms of the headline theorems
+        working-directory: lean/CollatzHopf
+        run: |
+          set -o pipefail
+          # Collatz/Audit.lean prints the axioms of every headline theorem when it is elaborated.
+          lake env lean Collatz/Audit.lean | tee audit.log
+          expected=$(grep -c '^#print axioms' Collatz/Audit.lean)
+          got=$(grep -c -E "depends on axioms|does not depend on any axioms" audit.log || true)
+          if [ "$got" -ne "$expected" ]; then
+            echo "::error::the audit printed $got results, expected $expected"; exit 1
+          fi
+          if grep -q "sorryAx" audit.log; then
+            echo "::error::a headline theorem depends on sorry"; exit 1
+          fi
+          if grep -E "depends on axioms" audit.log | grep -v -E "^\S+ depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$" ; then
+            echo "::error::a headline theorem depends on a non-standard axiom"; exit 1
+          fi

@@ -1,0 +1,37 @@
+q=(2, 4, 3, 0) N=29 angle=136.3972 deg  cycle from (-2,1,0): length 5  [(-2, 1, 0), (0, -2, 1), (-1, 0, -2), (-1, 0, 2), (0, -2, -1)]
+q=(2, 5, 4, 0) N=45 angle=145.3079 deg  cycle from (-2,1,0): length 5  [(-2, 1, 0), (0, -2, 1), (-1, 0, -2), (-1, 0, 2), (0, -2, -1)]
+|O_h|=48 |T_h|=24 |T|=12
+V (T-orbit vertices of the cycle): 12 points
+V == A (cyclic perms of (0,+-1,+-2)) ? False   |V & A| = 0
+V == B (cyclic perms of (+-2,+-1,0), Wikipedia/MathWorld Jessen coordinates) ? True   |V & B| = 12
+A == B ? False   |A & B| = 0   A u B = all 24 signed perms of (0,1,2)? True
+O_h elements mapping A onto B: 24 (dets [-1, 1]); e.g. ((1, 0, 0), (0, 0, 1), (0, 1, 0))
+  90-degree rotation about z maps A onto B: True ; swap x<->y maps A onto B: True
+  lattice_3d phi_substitution vertex test accepts A: True  accepts B: True
+Iso(V) in O(3): order 24; all integer signed permutation matrices: True; equals T_h: True
+  element census (det, trace, order): {'(-1, -3.0, 2)': 1, '(-1, 0.0, 6)': 8, '(-1, 1.0, 2)': 3, '(1, -1.0, 2)': 3, '(1, 0.0, 3)': 8, '(1, 3.0, 1)': 1}
+  contains -I: True
+squared distances in V: {4: 6, 6: 24, 14: 24, 16: 6, 20: 6}
+triangles of V with sq sides (6,6,6): 8 ; (6,6,16): 12
+Jessen: F=20 E=30 V=12  chi=2  edge multiplicities {2: 30}  edge sq-lengths {6: 24, 16: 6}
+Jessen vertex links are single cycles: True  faces per vertex: [5]
+Jessen consistently orientable: True   6*volume = 120  volume = 20
+Jessen dihedral census (sq edge length, convex?, interior angle deg): {(6, True, 90.0): 24, (16, False, 270.0): 6}
+  exact: n_i . n_j = 0 at every edge: True
+Jessen face-set symmetry inside Iso(V): order 24 (= T_h? True); rotations 12
+Jessen vertex-transitive under its symmetry group: True
+convex hull of V: 20 triangular facets, sq-side census {(4, 6, 6): 12, (6, 6, 6): 8}
+  hull facets shared with Jessen: 8 (the 8 equilateral ones expected)
+  2 * cyclic perms of (0,+-1,+-1/2) == V: True ; the pattern edge (0,1,x)-(0,-1,x) scaled = (0,2,1)-(0,-2,1) has sq length 16 and is a Jessen edge: True
+skew {5,5} (T-orbit of C): F=12 E=30 V=12 chi=-6 edge mult {2: 30}, edge sq-lengths {14: 24, 16: 6}
+  vertex links single cycles: True  faces per vertex: [5]
+  face C planar? False ; any face planar? False
+  consistently orientable: True
+  face-set symmetry inside Iso(V): order 24, equals T_h: True, T_h-orbit of C equals T-orbit: True
+  T-stabiliser of C (as unoriented polygon): 1 ; T_h-stabiliser of C: 2
+  edges shared with Jessen: 6 (sq lengths {16: 6}); faces shared: 0
+  lattice_3d.phi_substitution(skew {5,5}) -> small stellated dodecahedron {5/2,5} (planar pentagrams)
+  phi-substituted V: distinct distances [2.0, 3.236067977, 3.804226065] (regular icosahedron, edge 2: expect 2, 2phi=3.236068, diameter 3.804226)
+  Jessen faces after 2->phi: side-length census {(2.0, 2.0, 2.0): 8, (2.0, 2.0, 3.236068): 12}
+cycle C edge lengths: [3.741657, 3.741657, 4.0, 3.741657, 3.741657]
+runtime 0.03 s

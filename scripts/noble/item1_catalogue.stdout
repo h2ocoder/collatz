@@ -1,0 +1,177 @@
+Parsed 146 rows from Hill Tables 5-9 (pages 24-27).
+
+== Tally by orbit type (Hill text, Sec. 5.2, says: {'T': 1, 'O': 1, 'C': 1, 'tO': 1, 'tC': 1, 'rC': 1, 'I': 4, 'ID': 6, 'D': 7, 'tI': 17, 'tD': 6, 'rD': 19, 'sC': 7, 'gC': 3, 'sD': 33, 'gD': 38})
+  T    dof=0 |orbit|=   4  count=  1
+  O    dof=0 |orbit|=   6  count=  1
+  C    dof=0 |orbit|=   8  count=  1
+  I    dof=0 |orbit|=  12  count=  4
+  D    dof=0 |orbit|=  20  count=  7
+  ID   dof=0 |orbit|=  30  count=  6
+  rC   dof=1 |orbit|=  24  count=  1
+  tC   dof=1 |orbit|=  24  count=  1
+  tO   dof=1 |orbit|=  24  count=  1
+  rD   dof=1 |orbit|=  60  count= 19
+  tD   dof=1 |orbit|=  60  count=  6
+  tI   dof=1 |orbit|=  60  count= 17
+  sC   dof=2 |orbit|=  24  count=  7
+  gC   dof=2 |orbit|=  48  count=  3
+  sD   dof=2 |orbit|=  60  count= 33
+  gD   dof=2 |orbit|= 120  count= 38
+  orbit types with no noble polyhedra (Hill): CO, tT, rT, rP, sT, gT, gP
+
+== Tally by symmetry group (orbifold -> Schoenflies)
+  *332  (Td): 1
+  *432  (Oh): 8
+  *532  (Ih): 82
+  432   (O ): 7
+  532   (I ): 48
+
+== Tally by family: {'tetrahedral': 1, 'octahedral': 15, 'icosahedral': 130}
+== Tally by face p-gon: {3: 8, 4: 6, 5: 95, 6: 27, 8: 4, 9: 3, 12: 3}
+== Tally by vertex valence q: {3: 11, 4: 5, 5: 94, 6: 27, 8: 4, 9: 1, 12: 4}
+== Tally by Schlaefli type: {'{12,3}': 3, '{3,12}': 3, '{3,3}': 1, '{3,4}': 1, '{3,5}': 2, '{3,9}': 1, '{4,12}': 1, '{4,3}': 1, '{4,8}': 4, '{5,3}': 3, '{5,5}': 92, '{6,6}': 27, '{8,4}': 4, '{9,3}': 3}
+== Tally by vertex count: {4: 1, 6: 1, 8: 1, 12: 4, 20: 7, 24: 10, 30: 6, 48: 3, 60: 75, 120: 38}
+== Tally by degrees of freedom of orbit type: {0: 20, 1: 45, 2: 81}
+== Self-dual (dual == self): 14 ['D-3', 'T-1', 'gD-14.1', 'sC-3.1', 'sC-5.1', 'sC-6.2', 'sD-19.1', 'sD-22.1', 'sD-25.3', 'sD-5.3', 'sD-9.1', 'tD-1.1', 'tI-3.2', 'tI-4.2']
+== Rows whose dual is fissary (not among the 146): ['D-4', 'D-5', 'gD-19.1', 'gD-28.1']
+== Chiral symmetry group (no reflections): 55
+
+== Appendix A arithmetic inconsistencies (typos in the paper's table, by E=qV/2, F=2E/p and dual check):
+    D-2 vs dual rD-5.1: {9,3} V20 E90 F60 vs {9,3} V60 E90 F20
+    D-2: printed {9,3} V=20 E=90 F=60; from V,E,F one gets p=2E/F=3, q=2E/V=9
+    D-7 vs dual tI-5.7: {5,3} V20 E90 F60 vs {9,3} V60 E90 F20
+    D-7: printed {5,3} V=20 E=90 F=60; from V,E,F one gets p=2E/F=3, q=2E/V=9
+    ID-5 vs dual rD-5.2: {4,8} V30 E120 F60 vs {8,4} V60 E180 F60
+    rD-5.1 vs dual D-2: {9,3} V60 E90 F20 vs {9,3} V20 E90 F60
+    rD-5.2 vs dual ID-5: {8,4} V60 E180 F60 vs {4,8} V30 E120 F60
+    rD-5.2: printed {8,4} V=60 E=180 F=60; from V,E,F one gets p=2E/F=6, q=2E/V=6
+    rD-5.7 vs dual tI-5.6: {6,6} V60 E180 F60 vs {5,5} V60 E150 F60
+    tI-5.6 vs dual rD-5.7: {5,5} V60 E150 F60 vs {6,6} V60 E180 F60
+    tI-5.7 vs dual D-7: {9,3} V60 E90 F20 vs {5,3} V20 E90 F60
+== Tally by face p-gon AFTER corrections (D-2, D-7 -> {3,9}; tI-5.6 -> {6,6}, confirmed by item1_facetings.py): {3: 10, 4: 6, 5: 93, 6: 28, 8: 4, 9: 2, 12: 3}
+== Tally by Schlaefli type after corrections: {'{12,3}': 3, '{3,12}': 3, '{3,3}': 1, '{3,4}': 1, '{3,5}': 2, '{3,9}': 3, '{4,12}': 1, '{4,3}': 1, '{4,8}': 4, '{5,3}': 2, '{5,5}': 91, '{6,6}': 28, '{8,4}': 4, '{9,3}': 2}
+
+== Lattice realisability
+  432 parametrisation check: {'generating_point': ['A', 'A + sqrt(2)*B', 'A + sqrt(2)*(B + C)'], 'tC(1)': ['1', '1 + sqrt(2)', '1 + sqrt(2)'], 'rC(1)': ['1', '1', '1 + sqrt(2)'], 'tO(1)': ['0', 'sqrt(2)', '2*sqrt(2)']}
+  icosahedral obstruction: trace(5-fold) = {'trace_of_5fold_rotation': '1/2 + sqrt(5)/2', 'is_rational': False, 'numeric': 1.618033988749895}
+  tO-1  V(0,a,1)  lattice=False ratios=[0.0, 1.0, 1.4655712319]  a-minpoly=a**3 - a**2 - 2*a - 1 (deg 3)
+  tC-1  V(a,1,0)  lattice=False ratios=[1.0, 2.4142135624, 2.4142135624]  a-minpoly=a - 1 (deg 1)
+  rC-1  V(a,0,1)  lattice=False ratios=[1.0, 1.0, 2.4142135624]  a-minpoly=a - 1 (deg 1)
+  sC-1  V(a,b,1)  lattice=False ratios=[1.0, 2.7692923542, 7.6689801432]  a-minpoly=a**6 + 24*a**2 - 2 (deg 6)  b-minpoly=b**3 - b**2 + 3*b - 1 (deg 3)
+  sC-2  V(a,b,1)  lattice=False ratios=[1.0, 8.4877342025, 12.6078638612]  a-minpoly=a**8 - 10*a**6 + 14*a**4 - 10*a**2 + 1 (deg 8)  b-minpoly=b**4 - 3*b**2 - 1 (deg 4)
+  sC-3  V(a,b,1)  lattice=False ratios=[1.0, 2.4142135624, 5.8284271247]  a-minpoly=a**2 + 2*a - 1 (deg 2)  b-minpoly=b**2 + 2*b - 1 (deg 2)
+  sC-4  V(a,b,1)  lattice=False ratios=[1.0, 5.1201296588, 8.4877342025]  a-minpoly=9*a**8 - 8*a**6 + 3*a**4 - 6*a**2 + 1 (deg 8)  b-minpoly=3*b**4 + 2*b**3 - 3*b**2 - 4*b - 1 (deg 4)
+  sC-5  V(a,b,1)  lattice=False ratios=[1.0, 1.8392867552, 3.3829757679]  a-minpoly=a**6 + 2*a**4 - 2 (deg 6)  b-minpoly=b**3 + b**2 + b - 1 (deg 3)
+  sC-6  V(a,b,1)  lattice=False ratios=[1.0, 2.1303954348, 2.7692923542]  a-minpoly=a**6 - 4*a**4 - 4*a**2 - 2 (deg 6)  b-minpoly=b**3 - 2*b - 2 (deg 3)
+  gC-1  V(a,b,1)  lattice=False ratios=[1.0, 6.1505233835, 10.5122263398]  a-minpoly=8*a**10 + 32*a**8 + 48*a**6 + 28*a**4 + 6*a**2 - 1 (deg 10)  b-minpoly=2*b**5 + 4*b**4 + 2*b**3 - 4*b**2 - 6*b - 3 (deg 5)
+  gC-2  V(a,b,1)  lattice=False ratios=[1.0, 10.5122263398, 14.5942294907]  a-minpoly=a**10 - 4*a**6 + 6*a**4 + 16*a**2 - 2 (deg 10)  b-minpoly=b**5 - 2*b**4 - 4*b**2 + 6*b - 2 (deg 5)
+  gC-3  V(a,b,1)  lattice=False ratios=[1.0, 5.2957980714, 8.2269405352]  a-minpoly=8*a**6 + 8*a**4 + 2*a**2 - 1 (deg 6)  b-minpoly=b**3 - b**2 - 1 (deg 3)
+  => lattice polyhedra among the 146: 3: ['T-1', 'O-1', 'C-1']
+
+== Stephanoids (Hill Defs 4.1/4.2) for n <= 12
+  AC(4,2,1) gcd=1 polyhedron=True connected=True V=8 E=16 F=8 chi=0
+  AC(5,2,1) gcd=1 polyhedron=True connected=True V=10 E=20 F=10 chi=0
+  PC(5,3,1) gcd=1 polyhedron=True connected=True V=10 E=20 F=10 chi=0
+  AC(6,2,1) gcd=1 polyhedron=True connected=True V=12 E=24 F=12 chi=0
+  PC(6,3,1) gcd=1 polyhedron=True connected=True V=12 E=24 F=12 chi=0
+  AC(6,3,1) gcd=1 polyhedron=True connected=True V=12 E=24 F=12 chi=0
+  AC(6,4,3) gcd=1 polyhedron=True connected=True V=12 E=24 F=12 chi=0
+  AC(7,2,1) gcd=1 polyhedron=True connected=True V=14 E=28 F=14 chi=0
+  PC(7,3,1) gcd=1 polyhedron=True connected=True V=14 E=28 F=14 chi=0
+  AC(7,3,1) gcd=1 polyhedron=True connected=True V=14 E=28 F=14 chi=0
+  PC(7,4,1) gcd=1 polyhedron=True connected=True V=14 E=28 F=14 chi=0
+  AC(7,4,3) gcd=1 polyhedron=True connected=True V=14 E=28 F=14 chi=0
+  PC(7,5,2) gcd=1 polyhedron=True connected=True V=14 E=28 F=14 chi=0
+  AC(8,2,1) gcd=1 polyhedron=True connected=True V=16 E=32 F=16 chi=0
+  PC(8,3,1) gcd=1 polyhedron=True connected=True V=16 E=32 F=16 chi=0
+  AC(8,3,1) gcd=1 polyhedron=True connected=True V=16 E=32 F=16 chi=0
+  PC(8,4,1) gcd=1 polyhedron=False connected=False V=16 E=32 F=16 chi=0
+  AC(8,4,1) gcd=1 polyhedron=True connected=True V=16 E=32 F=16 chi=0
+  AC(8,4,3) gcd=1 polyhedron=True connected=True V=16 E=32 F=16 chi=0
+  PC(8,5,2) gcd=1 polyhedron=True connected=True V=16 E=32 F=16 chi=0
+  AC(8,5,3) gcd=1 polyhedron=True connected=True V=16 E=32 F=16 chi=0
+  AC(8,6,5) gcd=1 polyhedron=True connected=True V=16 E=32 F=16 chi=0
+  AC(9,2,1) gcd=1 polyhedron=True connected=True V=18 E=36 F=18 chi=0
+  PC(9,3,1) gcd=1 polyhedron=True connected=True V=18 E=36 F=18 chi=0
+  AC(9,3,1) gcd=1 polyhedron=True connected=True V=18 E=36 F=18 chi=0
+  PC(9,4,1) gcd=1 polyhedron=True connected=True V=18 E=36 F=18 chi=0
+  AC(9,4,1) gcd=1 polyhedron=True connected=True V=18 E=36 F=18 chi=0
+  AC(9,4,3) gcd=1 polyhedron=True connected=True V=18 E=36 F=18 chi=0
+  PC(9,5,1) gcd=1 polyhedron=True connected=True V=18 E=36 F=18 chi=0
+  PC(9,5,2) gcd=1 polyhedron=True connected=True V=18 E=36 F=18 chi=0
+  AC(9,5,3) gcd=1 polyhedron=True connected=True V=18 E=36 F=18 chi=0
+  PC(9,6,2) gcd=1 polyhedron=True connected=True V=18 E=36 F=18 chi=0
+  AC(9,6,5) gcd=1 polyhedron=True connected=True V=18 E=36 F=18 chi=0
+  PC(9,7,3) gcd=1 polyhedron=True connected=True V=18 E=36 F=18 chi=0
+  AC(10,2,1) gcd=1 polyhedron=True connected=True V=20 E=40 F=20 chi=0
+  PC(10,3,1) gcd=1 polyhedron=True connected=True V=20 E=40 F=20 chi=0
+  AC(10,3,1) gcd=1 polyhedron=True connected=True V=20 E=40 F=20 chi=0
+  PC(10,4,1) gcd=1 polyhedron=False connected=False V=20 E=40 F=20 chi=0
+  AC(10,4,1) gcd=1 polyhedron=True connected=True V=20 E=40 F=20 chi=0
+  AC(10,4,3) gcd=1 polyhedron=True connected=True V=20 E=40 F=20 chi=0
+  PC(10,5,1) gcd=1 polyhedron=True connected=True V=20 E=40 F=20 chi=0
+  AC(10,5,1) gcd=1 polyhedron=True connected=True V=20 E=40 F=20 chi=0
+  PC(10,5,2) gcd=1 polyhedron=True connected=True V=20 E=40 F=20 chi=0
+  AC(10,5,3) gcd=1 polyhedron=True connected=True V=20 E=40 F=20 chi=0
+  PC(10,6,2) gcd=2 polyhedron=False connected=False V=20 E=40 F=20 chi=0
+  AC(10,6,3) gcd=1 polyhedron=True connected=True V=20 E=40 F=20 chi=0
+  AC(10,6,5) gcd=1 polyhedron=True connected=True V=20 E=40 F=20 chi=0
+  PC(10,7,3) gcd=1 polyhedron=True connected=True V=20 E=40 F=20 chi=0
+  AC(10,7,5) gcd=1 polyhedron=True connected=True V=20 E=40 F=20 chi=0
+  AC(10,8,7) gcd=1 polyhedron=True connected=True V=20 E=40 F=20 chi=0
+  AC(11,2,1) gcd=1 polyhedron=True connected=True V=22 E=44 F=22 chi=0
+  PC(11,3,1) gcd=1 polyhedron=True connected=True V=22 E=44 F=22 chi=0
+  AC(11,3,1) gcd=1 polyhedron=True connected=True V=22 E=44 F=22 chi=0
+  PC(11,4,1) gcd=1 polyhedron=True connected=True V=22 E=44 F=22 chi=0
+  AC(11,4,1) gcd=1 polyhedron=True connected=True V=22 E=44 F=22 chi=0
+  AC(11,4,3) gcd=1 polyhedron=True connected=True V=22 E=44 F=22 chi=0
+  PC(11,5,1) gcd=1 polyhedron=True connected=True V=22 E=44 F=22 chi=0
+  AC(11,5,1) gcd=1 polyhedron=True connected=True V=22 E=44 F=22 chi=0
+  PC(11,5,2) gcd=1 polyhedron=True connected=True V=22 E=44 F=22 chi=0
+  AC(11,5,3) gcd=1 polyhedron=True connected=True V=22 E=44 F=22 chi=0
+  PC(11,6,1) gcd=1 polyhedron=True connected=True V=22 E=44 F=22 chi=0
+  PC(11,6,2) gcd=1 polyhedron=True connected=True V=22 E=44 F=22 chi=0
+  AC(11,6,3) gcd=1 polyhedron=True connected=True V=22 E=44 F=22 chi=0
+  AC(11,6,5) gcd=1 polyhedron=True connected=True V=22 E=44 F=22 chi=0
+  PC(11,7,2) gcd=1 polyhedron=True connected=True V=22 E=44 F=22 chi=0
+  PC(11,7,3) gcd=1 polyhedron=True connected=True V=22 E=44 F=22 chi=0
+  AC(11,7,5) gcd=1 polyhedron=True connected=True V=22 E=44 F=22 chi=0
+  PC(11,8,3) gcd=1 polyhedron=True connected=True V=22 E=44 F=22 chi=0
+  AC(11,8,7) gcd=1 polyhedron=True connected=True V=22 E=44 F=22 chi=0
+  PC(11,9,4) gcd=1 polyhedron=True connected=True V=22 E=44 F=22 chi=0
+  AC(12,2,1) gcd=1 polyhedron=True connected=True V=24 E=48 F=24 chi=0
+  PC(12,3,1) gcd=1 polyhedron=True connected=True V=24 E=48 F=24 chi=0
+  AC(12,3,1) gcd=1 polyhedron=True connected=True V=24 E=48 F=24 chi=0
+  PC(12,4,1) gcd=1 polyhedron=False connected=False V=24 E=48 F=24 chi=0
+  AC(12,4,1) gcd=1 polyhedron=True connected=True V=24 E=48 F=24 chi=0
+  AC(12,4,3) gcd=1 polyhedron=True connected=True V=24 E=48 F=24 chi=0
+  PC(12,5,1) gcd=1 polyhedron=True connected=True V=24 E=48 F=24 chi=0
+  AC(12,5,1) gcd=1 polyhedron=True connected=True V=24 E=48 F=24 chi=0
+  PC(12,5,2) gcd=1 polyhedron=True connected=True V=24 E=48 F=24 chi=0
+  AC(12,5,3) gcd=1 polyhedron=True connected=True V=24 E=48 F=24 chi=0
+  PC(12,6,1) gcd=1 polyhedron=False connected=False V=24 E=48 F=24 chi=0
+  AC(12,6,1) gcd=1 polyhedron=True connected=True V=24 E=48 F=24 chi=0
+  PC(12,6,2) gcd=2 polyhedron=False connected=False V=24 E=48 F=24 chi=0
+  AC(12,6,3) gcd=3 polyhedron=False connected=False V=24 E=48 F=24 chi=0
+  AC(12,6,5) gcd=1 polyhedron=True connected=True V=24 E=48 F=24 chi=0
+  PC(12,7,2) gcd=1 polyhedron=True connected=True V=24 E=48 F=24 chi=0
+  PC(12,7,3) gcd=1 polyhedron=True connected=True V=24 E=48 F=24 chi=0
+  AC(12,7,3) gcd=1 polyhedron=True connected=True V=24 E=48 F=24 chi=0
+  AC(12,7,5) gcd=1 polyhedron=True connected=True V=24 E=48 F=24 chi=0
+  PC(12,8,3) gcd=1 polyhedron=False connected=False V=24 E=48 F=24 chi=0
+  AC(12,8,5) gcd=1 polyhedron=True connected=True V=24 E=48 F=24 chi=0
+  AC(12,8,7) gcd=1 polyhedron=True connected=True V=24 E=48 F=24 chi=0
+  PC(12,9,4) gcd=1 polyhedron=True connected=True V=24 E=48 F=24 chi=0
+  AC(12,9,7) gcd=1 polyhedron=True connected=True V=24 E=48 F=24 chi=0
+  AC(12,10,9) gcd=1 polyhedron=True connected=True V=24 E=48 F=24 chi=0
+  disconnected (compound) cases: [('PC', 8, 4, 1, 'gcd', 1, 'comps', 2), ('PC', 10, 4, 1, 'gcd', 1, 'comps', 2), ('PC', 10, 6, 2, 'gcd', 2, 'comps', 2), ('PC', 12, 4, 1, 'gcd', 1, 'comps', 2), ('PC', 12, 6, 1, 'gcd', 1, 'comps', 2), ('PC', 12, 6, 2, 'gcd', 2, 'comps', 2), ('AC', 12, 6, 3, 'gcd', 3, 'comps', 3), ('PC', 12, 8, 3, 'gcd', 1, 'comps', 2)]
+  rule 'compound iff gcd(n,p,q)>1 or (PC with n,p even and q odd)' holds for all n<=12: True
+  stephanoids whose orbit type is a lattice set (P_n: n in {3,4,6}; A_n: n in {2,3}): [('PC', 6, 3, 1, True)]
+  PC(6,3,1) integer realisation: {"top_hexagon": [[1, -1, 0], [1, 0, -1], [0, 1, -1], [-1, 1, 0], [-1, 0, 1], [0, -1, 1]], "bottom_hexagon": [[2, 0, 1], [2, 1, 0], [1, 2, 0], [0, 2, 1], [0, 1, 2], [1, 0, 2]], "faces_exact_planar": true, "every_edge_in_two_faces": true, "no_coplanar_adjacent_faces": true, "example_face_labels": ["a1", "b2", "a4", "b3"], "example_face_coords": [[1, -1, 0], [2, 1, 0], [-1, 1, 0], [1, 2, 0]], "n_faces": 12, "n_vertices": 12, "n_edges": 24, "euler_characteristic": 0}
+  PC(6,3,1) numeric axioms: {'faces_distinct_vertex_sets': True, 'vertices_distinct_points': True, 'faces_planar': True, 'every_edge_in_exactly_two_faces': True, 'n_edges': 24, 'no_coplanar_adjacent_faces': True, 'vertex_figures_single_cycle': True, 'n_components': 1, 'connected': True, 'V': 12, 'F': 12, 'euler_characteristic': 0, 'is_nondegenerate_polyhedron': True}
+
+== 2D: [3, 4, 6]
+
+figure -> C:\repos\collatz\scripts\noble\item1_breakdown.png
+results -> C:\repos\collatz\scripts\noble\item1_results.json
+log -> C:\repos\collatz\scripts\noble\item1_catalogue.log

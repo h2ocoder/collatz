@@ -1,0 +1,39 @@
+== 1. exact parity-word census, s <= 8 (q <= 7) / s <= 6 (q >= 9), q = 3..61, both signs ==
+  q= 3: [(1, 1, 2), (-1, 1, 1), (-5, 2, 3), (-17, 7, 11)]
+  q= 5: [(1, 2, 5), (13, 3, 7), (17, 3, 7), (-1, 1, 2)]
+  q= 7: [(1, 1, 3)]
+  q= 9: [(-1, 1, 3)]
+  q=15: [(1, 1, 4)]
+  q=17: [(-1, 1, 4)]
+  q=31: [(1, 1, 5)]
+  q=33: [(-1, 1, 5)]
+  total exact cycles (s <= 8): 14   [9.8s]
+
+== 2. numpy cycle-minimum census, odd |m| <= 1000000, value cap 1e+14, step cap 20000 ==
+  q= 3: [(1, 1, 2), (-1, 1, 1), (-5, 2, 3), (-17, 7, 11)]  undecided starts=[]  [0.5s]
+  q= 5: [(1, 2, 5), (13, 3, 7), (17, 3, 7), (-1, 1, 2)]  undecided starts=[5]  [4.8s]
+  q= 7: [(1, 1, 3)]  undecided starts=[]  [2.0s]
+  q= 9: [(-1, 1, 3)]  undecided starts=[]  [1.7s]
+  q=15: [(1, 1, 4)]  undecided starts=[]  [1.1s]
+  q=17: [(-1, 1, 4)]  undecided starts=[]  [1.0s]
+  q=31: [(1, 1, 5)]  undecided starts=[]  [0.9s]
+  q=33: [(-1, 1, 5)]  undecided starts=[]  [0.9s]
+  total orbit cycles: 14
+
+== comparison ==
+  exact(s<=8) vs orbit(min<=1e6): mismatching q = []
+  probe's claimed list vs my orbit census: mismatching q = []
+  probe's claimed list vs my exact census: mismatching q = []
+
+== 2b. cap control: pure-Python census, odd |m| <= 10000, value cap 1e30, step cap 20000 ==
+  q where the 1e30-cap census (|m|<=10000) differs from the 1e14 one, or has undecided starts: [(5, [(1, 2, 5), (13, 3, 7), (17, 3, 7), (-1, 1, 2)], [5])]  [3.8s]
+
+== 3. cap sensitivity of divergence fraction, |n| <= 20000 ==
+  q=5 vcap=1e14 scap=1e4: conv+=1121 conv-=1794 div_frac=0.9271  [0.2s]
+  q=5 vcap=1e30 scap=1e5: conv+=1121 conv-=1794 div_frac=0.9271  [0.7s]
+  q=5 vcap=1e60 scap=1e6: conv+=1121 conv-=1794 div_frac=0.9271  [1.5s]
+  q=7 vcap=1e14 scap=1e4: conv+=100 conv-=0 div_frac=0.9975  [0.2s]
+  q=7 vcap=1e30 scap=1e5: conv+=100 conv-=0 div_frac=0.9975  [0.5s]
+  q=7 vcap=1e60 scap=1e6: conv+=100 conv-=0 div_frac=0.9975  [1.2s]
+
+total 49.6s

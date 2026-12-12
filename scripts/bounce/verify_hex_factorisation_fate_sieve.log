@@ -1,0 +1,67 @@
+
+=== A1 mu=2 rho=1 | disc N<=16875: 10194 unit classes ===
+  [1] partial corr(T resid, [p | z]) with iid z and Bartlett-corrected z:
+     2(inert,N=4)           frac 0.250  r=-0.0083  z_iid=-0.84  z_bartlett=-1.16 (factor 0.53)
+     p7                     frac 0.143  r=-0.0035  z_iid=-0.35  z_bartlett=-0.69 (factor 0.26)
+     p7bar                  frac 0.143  r=-0.0035  z_iid=-0.36  z_bartlett=-0.69 (factor 0.26)
+     p13                    frac 0.077  r=+0.0019  z_iid=+0.19  z_bartlett=+0.32 (factor 0.36)
+     p13bar                 frac 0.077  r=+0.0017  z_iid=+0.17  z_bartlett=+0.28 (factor 0.36)
+     p19                    frac 0.053  r=-0.0081  z_iid=-0.82  z_bartlett=-1.28 (factor 0.41)
+     p19bar                 frac 0.053  r=-0.0081  z_iid=-0.82  z_bartlett=-1.28 (factor 0.41)
+     primitive gcd(a,b)=1   frac 0.608  r=+0.0044  z_iid=+0.45  z_bartlett=+0.54 (factor 0.69)
+  [2]/[3] real primes: partial r(lc_excess) = -0.1243.  Sieve survivors S_Q and density-matched pseudo-primes:
+     Q=  4: survivors 0.501 of points | deterministic survivor count: r=+0.0081 (z_iid +0.82) | pseudo-primes (100 draws): mean -0.0011 sd 0.0393 [-0.0695, +0.0701] -> real value at z -3.14
+     Q= 13: survivors 0.314 of points | deterministic survivor count: r=-0.0254 (z_iid -2.56) | pseudo-primes (100 draws): mean -0.0176 sd 0.0380 [-0.0946, +0.0417] -> real value at z -2.81
+     Q= 50: survivors 0.228 of points | deterministic survivor count: r=-0.0878 (z_iid -8.86) | pseudo-primes (100 draws): mean -0.0644 sd 0.0270 [-0.1166, -0.0130] -> real value at z -2.22
+     Q=150: survivors 0.183 of points | deterministic survivor count: r=-0.1241 (z_iid -12.53) | pseudo-primes (100 draws): mean -0.1242 sd 0.0004 [-0.1249, -0.1234] -> real value at z -0.11
+
+=== A1 mu=2 rho=1 | window R=150: 22650 unit classes ===
+  [1] partial corr(T resid, [p | z]) with iid z and Bartlett-corrected z:
+     2(inert,N=4)           frac 0.252  r=-0.0073  z_iid=-1.10  z_bartlett=-1.64 (factor 0.45)
+     p7                     frac 0.143  r=+0.0001  z_iid=+0.01  z_bartlett=+0.02 (factor 0.18)
+     p7bar                  frac 0.143  r=+0.0000  z_iid=+0.00  z_bartlett=+0.01 (factor 0.18)
+     p13                    frac 0.077  r=-0.0002  z_iid=-0.03  z_bartlett=-0.04 (factor 0.38)
+     p13bar                 frac 0.077  r=-0.0001  z_iid=-0.01  z_bartlett=-0.02 (factor 0.38)
+     p19                    frac 0.053  r=-0.0034  z_iid=-0.52  z_bartlett=-0.82 (factor 0.39)
+     p19bar                 frac 0.053  r=-0.0034  z_iid=-0.51  z_bartlett=-0.81 (factor 0.39)
+     primitive gcd(a,b)=1   frac 0.606  r=+0.0076  z_iid=+1.15  z_bartlett=+1.39 (factor 0.69)
+  [2]/[3] real primes: partial r(lc_excess) = -0.0060.  Sieve survivors S_Q and density-matched pseudo-primes:
+     Q=  4: survivors 0.501 of points | deterministic survivor count: r=+0.0077 (z_iid +1.16) | pseudo-primes (100 draws): mean +0.0057 sd 0.0263 [-0.0421, +0.0556] -> real value at z -0.44
+     Q= 13: survivors 0.314 of points | deterministic survivor count: r=-0.0113 (z_iid -1.70) | pseudo-primes (100 draws): mean -0.0069 sd 0.0252 [-0.0504, +0.0428] -> real value at z +0.04
+     Q= 50: survivors 0.228 of points | deterministic survivor count: r=+0.0069 (z_iid +1.04) | pseudo-primes (100 draws): mean +0.0019 sd 0.0189 [-0.0314, +0.0389] -> real value at z -0.41
+     Q=150: survivors 0.183 of points | deterministic survivor count: r=+0.0032 (z_iid +0.48) | pseudo-primes (100 draws): mean -0.0015 sd 0.0066 [-0.0132, +0.0112] -> real value at z -0.68
+  8s
+
+=== A2 mu=2-w rho=-w2 | disc N<=16875: 10194 unit classes ===
+  [1] partial corr(T resid, [p | z]) with iid z and Bartlett-corrected z:
+     2(inert,N=4)           frac 0.250  r=+0.0044  z_iid=+0.44  z_bartlett=+0.62 (factor 0.52)
+     p7                     frac 0.143  r=-0.0075  z_iid=-0.76  z_bartlett=-0.96 (factor 0.62)
+     p7bar                  frac 0.143  r=-0.0151  z_iid=-1.53  z_bartlett=-1.94 (factor 0.62)
+     p13                    frac 0.077  r=+0.0097  z_iid=+0.98  z_bartlett=+1.20 (factor 0.66)
+     p13bar                 frac 0.077  r=-0.0044  z_iid=-0.45  z_bartlett=-0.55 (factor 0.66)
+     p19                    frac 0.053  r=+0.0122  z_iid=+1.23  z_bartlett=+1.33 (factor 0.85)
+     p19bar                 frac 0.053  r=-0.0107  z_iid=-1.08  z_bartlett=-1.17 (factor 0.85)
+     primitive gcd(a,b)=1   frac 0.608  r=-0.0062  z_iid=-0.62  z_bartlett=-0.76 (factor 0.67)
+  [2]/[3] real primes: partial r(lc_excess) = -0.0205.  Sieve survivors S_Q and density-matched pseudo-primes:
+     Q=  4: survivors 0.501 of points | deterministic survivor count: r=-0.0043 (z_iid -0.43) | pseudo-primes (100 draws): mean -0.0033 sd 0.0306 [-0.0595, +0.0491] -> real value at z -0.56
+     Q= 13: survivors 0.314 of points | deterministic survivor count: r=+0.0198 (z_iid +2.00) | pseudo-primes (100 draws): mean +0.0051 sd 0.0256 [-0.0560, +0.0495] -> real value at z -1.00
+     Q= 50: survivors 0.228 of points | deterministic survivor count: r=-0.0037 (z_iid -0.37) | pseudo-primes (100 draws): mean -0.0011 sd 0.0229 [-0.0455, +0.0316] -> real value at z -0.84
+     Q=150: survivors 0.183 of points | deterministic survivor count: r=-0.0206 (z_iid -2.08) | pseudo-primes (100 draws): mean -0.0205 sd 0.0002 [-0.0208, -0.0202] -> real value at z +0.34
+
+=== A2 mu=2-w rho=-w2 | window R=150: 22650 unit classes ===
+  [1] partial corr(T resid, [p | z]) with iid z and Bartlett-corrected z:
+     2(inert,N=4)           frac 0.252  r=+0.0003  z_iid=+0.04  z_bartlett=+0.06 (factor 0.46)
+     p7                     frac 0.143  r=-0.0052  z_iid=-0.79  z_bartlett=-1.02 (factor 0.60)
+     p7bar                  frac 0.143  r=-0.0039  z_iid=-0.59  z_bartlett=-0.76 (factor 0.60)
+     p13                    frac 0.077  r=+0.0076  z_iid=+1.14  z_bartlett=+1.44 (factor 0.62)
+     p13bar                 frac 0.077  r=-0.0073  z_iid=-1.10  z_bartlett=-1.39 (factor 0.62)
+     p19                    frac 0.053  r=+0.0022  z_iid=+0.33  z_bartlett=+0.36 (factor 0.82)
+     p19bar                 frac 0.053  r=-0.0048  z_iid=-0.72  z_bartlett=-0.79 (factor 0.82)
+     primitive gcd(a,b)=1   frac 0.606  r=+0.0015  z_iid=+0.23  z_bartlett=+0.29 (factor 0.64)
+  [2]/[3] real primes: partial r(lc_excess) = +0.0121.  Sieve survivors S_Q and density-matched pseudo-primes:
+     Q=  4: survivors 0.501 of points | deterministic survivor count: r=-0.0000 (z_iid -0.00) | pseudo-primes (100 draws): mean -0.0018 sd 0.0221 [-0.0361, +0.0391] -> real value at z +0.63
+     Q= 13: survivors 0.314 of points | deterministic survivor count: r=+0.0153 (z_iid +2.30) | pseudo-primes (100 draws): mean +0.0022 sd 0.0191 [-0.0388, +0.0385] -> real value at z +0.52
+     Q= 50: survivors 0.228 of points | deterministic survivor count: r=+0.0017 (z_iid +0.25) | pseudo-primes (100 draws): mean +0.0020 sd 0.0173 [-0.0249, +0.0363] -> real value at z +0.58
+     Q=150: survivors 0.183 of points | deterministic survivor count: r=+0.0067 (z_iid +1.01) | pseudo-primes (100 draws): mean +0.0036 sd 0.0067 [-0.0088, +0.0163] -> real value at z +1.26
+  9s
+wrote C:\repos\collatz\scripts\bounce\verify_hex_factorisation_fate_sieve.json

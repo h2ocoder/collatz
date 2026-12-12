@@ -1,0 +1,272 @@
+== A. FIELD CENSUS of Hill's 146 noble polyhedra
+  orbits carrying noble polyhedra: 104; polyhedra: 146
+  computed in 89s; generating-point check vs item1_facetings: max |dp| = 7.1e-15
+  2-parameter icosahedral orbits with b in Q(sqrt5)(a) EXACTLY verified: 66/66; failures []
+  orbits with undetermined degree: []
+  orbits whose printed approximation is off its printed polynomial (field reported for the root that item1_facetings used, which reproduces a polyhedron of Hill's type): ['sD-3', 'sD-16', 'gD-15']
+
+  per orbit: family | field | [F:Q] | module rank r | ladder parameters r-1 | polyhedra
+   T      tet | Q                                        | [F:Q]=1 | r=1 | 0 | T-1
+   O      oct | Q                                        | [F:Q]=1 | r=1 | 0 | O-1
+   C      oct | Q                                        | [F:Q]=1 | r=1 | 0 | C-1
+   I      ico | Q(sqrt5)                                 | [F:Q]=2 | r=2 | 1 | I-1 I-2 I-3 I-4
+   ID     ico | Q(sqrt5)                                 | [F:Q]=2 | r=2 | 1 | ID-1 ID-2 ID-3 ID-4 ID-5 ID-6
+   D      ico | Q(sqrt5)                                 | [F:Q]=2 | r=2 | 1 | D-1 D-2 D-4 D-3 D-5 D-6 D-7
+   tO-1   oct | cubic over Q                             | [F:Q]=3 | r=2 | 1 | tO-1.1
+   tC-1   oct | Q(sqrt2)                                 | [F:Q]=2 | r=2 | 1 | tC-1.1
+   rC-1   oct | Q(sqrt2)                                 | [F:Q]=2 | r=2 | 1 | rC-1.1
+   tI-1   ico | quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt2) | [F:Q]=4 | r=4 | 3 | tI-1.1 tI-1.2
+   tI-2   ico | quadratic over Q(sqrt5): D4 (non-Galois quartic) | [F:Q]=4 | r=4 | 3 | tI-2.1 tI-2.2
+   tI-3   ico | Q(sqrt5)                                 | [F:Q]=2 | r=2 | 1 | tI-3.1 tI-3.2
+   tI-4   ico | quadratic over Q(sqrt5): D4 (non-Galois quartic) | [F:Q]=4 | r=4 | 3 | tI-4.1 tI-4.2
+   tI-5   ico | Q(sqrt5)                                 | [F:Q]=2 | r=2 | 1 | tI-5.1 tI-5.2 tI-5.3 UNMATCHED tI-5.4 tI-5.5 tI-5.7
+   tI-6   ico | Q(sqrt5)                                 | [F:Q]=2 | r=2 | 1 | tI-6.1
+   tI-7   ico | quadratic over Q(sqrt5): D4 (non-Galois quartic) | [F:Q]=4 | r=4 | 3 | tI-7.1
+   tD-1   ico | quadratic over Q(sqrt5): D4 (non-Galois quartic) | [F:Q]=4 | r=4 | 3 | tD-1.2 tD-1.1
+   tD-2   ico | Q(sqrt5)                                 | [F:Q]=2 | r=2 | 1 | tD-2.1
+   tD-3   ico | quadratic over Q(sqrt5): D4 (non-Galois quartic) | [F:Q]=4 | r=4 | 3 | tD-3.1 tD-3.2
+   tD-4   ico | Q(sqrt5)                                 | [F:Q]=2 | r=2 | 1 | tD-4.1
+   rD-1   ico | quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt2) | [F:Q]=4 | r=4 | 3 | rD-1.1 rD-1.2
+   rD-2   ico | Q(sqrt5)                                 | [F:Q]=2 | r=2 | 1 | rD-2.1
+   rD-3   ico | quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt2) | [F:Q]=4 | r=4 | 3 | rD-3.1 rD-3.2
+   rD-4   ico | quadratic over Q(sqrt5): D4 (non-Galois quartic) | [F:Q]=4 | r=4 | 3 | rD-4.1 rD-4.2
+   rD-5   ico | Q(sqrt5)                                 | [F:Q]=2 | r=2 | 1 | rD-5.1 rD-5.2 rD-5.4 rD-5.7 rD-5.5 rD-5.3 rD-5.6
+   rD-6   ico | quadratic over Q(sqrt5): D4 (non-Galois quartic) | [F:Q]=4 | r=4 | 3 | rD-6.1
+   rD-7   ico | quadratic over Q(sqrt5): D4 (non-Galois quartic) | [F:Q]=4 | r=4 | 3 | rD-7.1 rD-7.2
+   rD-8   ico | quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt2) | [F:Q]=4 | r=4 | 3 | rD-8.1 rD-8.2
+   sC-1   oct | cubic over Q                             | [F:Q]=3 | r=3 | 2 | sC-1.1
+   sC-2   oct | degree 4 over Q                          | [F:Q]=4 | r=3 | 2 | sC-2.1
+   sC-3   oct | Q(sqrt2)                                 | [F:Q]=2 | r=2 | 1 | sC-3.1
+   sC-4   oct | degree 4 over Q                          | [F:Q]=4 | r=3 | 2 | sC-4.1
+   sC-5   oct | cubic over Q                             | [F:Q]=3 | r=3 | 2 | sC-5.1
+   sC-6   oct | cubic over Q                             | [F:Q]=3 | r=3 | 2 | sC-6.1 sC-6.2
+   gC-1   oct | degree 5 over Q                          | [F:Q]=5 | r=3 | 2 | gC-1.1
+   gC-2   oct | degree 5 over Q                          | [F:Q]=5 | r=3 | 2 | gC-2.1
+   gC-3   oct | cubic over Q                             | [F:Q]=3 | r=3 | 2 | gC-3.1
+   sD-1   ico | degree 4 over Q(sqrt5)                   | [F:Q]=8 | r=6 | 5 | sD-1.1
+   sD-2   ico | degree 4 over Q(sqrt5)                   | [F:Q]=8 | r=6 | 5 | sD-2.1
+   sD-3   ico | degree 4 over Q(sqrt5)                   | [F:Q]=8 | r=6 | 5 | sD-3.1
+   sD-4   ico | quadratic over Q(sqrt5): D4 (non-Galois quartic) | [F:Q]=4 | r=4 | 3 | sD-4.1
+   sD-5   ico | cubic over Q(sqrt5)                      | [F:Q]=6 | r=6 | 5 | sD-5.1 sD-5.2 sD-5.3
+   sD-6   ico | cubic over Q(sqrt5)                      | [F:Q]=6 | r=6 | 5 | sD-6.1
+   sD-7   ico | degree 4 over Q(sqrt5)                   | [F:Q]=8 | r=6 | 5 | sD-7.1
+   sD-8   ico | cubic over Q(sqrt5)                      | [F:Q]=6 | r=6 | 5 | sD-8.1
+   sD-9   ico | quadratic over Q(sqrt5): D4 (non-Galois quartic) | [F:Q]=4 | r=4 | 3 | sD-9.1
+   sD-10  ico | quadratic over Q(sqrt5): D4 (non-Galois quartic) | [F:Q]=4 | r=4 | 3 | sD-10.1
+   sD-11  ico | degree 4 over Q(sqrt5)                   | [F:Q]=8 | r=6 | 5 | sD-11.1
+   sD-12  ico | quadratic over Q(sqrt5): D4 (non-Galois quartic) | [F:Q]=4 | r=4 | 3 | sD-12.1
+   sD-13  ico | cubic over Q(sqrt5)                      | [F:Q]=6 | r=6 | 5 | sD-13.1
+   sD-14  ico | degree 4 over Q(sqrt5)                   | [F:Q]=8 | r=6 | 5 | sD-14.1
+   sD-15  ico | cubic over Q(sqrt5)                      | [F:Q]=6 | r=6 | 5 | sD-15.1
+   sD-16  ico | cubic over Q(sqrt5)                      | [F:Q]=6 | r=6 | 5 | sD-16.1
+   sD-17  ico | degree 4 over Q(sqrt5)                   | [F:Q]=8 | r=6 | 5 | sD-17.1
+   sD-18  ico | quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt2) | [F:Q]=4 | r=4 | 3 | sD-18.1
+   sD-19  ico | Q(sqrt5)                                 | [F:Q]=2 | r=2 | 1 | sD-19.1
+   sD-20  ico | quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt2) | [F:Q]=4 | r=4 | 3 | sD-20.1
+   sD-21  ico | quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt2) | [F:Q]=4 | r=4 | 3 | sD-21.1
+   sD-22  ico | cubic over Q(sqrt5)                      | [F:Q]=6 | r=6 | 5 | sD-22.1
+   sD-23  ico | degree 4 over Q(sqrt5)                   | [F:Q]=8 | r=6 | 5 | sD-23.1
+   sD-24  ico | cubic over Q(sqrt5)                      | [F:Q]=6 | r=6 | 5 | sD-24.1
+   sD-25  ico | cubic over Q(sqrt5)                      | [F:Q]=6 | r=6 | 5 | sD-25.3 sD-25.1 sD-25.2
+   sD-26  ico | cubic over Q(sqrt5)                      | [F:Q]=6 | r=6 | 5 | sD-26.1
+   sD-27  ico | cubic over Q(sqrt5)                      | [F:Q]=6 | r=6 | 5 | sD-27.1
+   sD-28  ico | quadratic over Q(sqrt5): D4 (non-Galois quartic) | [F:Q]=4 | r=4 | 3 | sD-28.1
+   sD-29  ico | quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt2) | [F:Q]=4 | r=4 | 3 | sD-29.1
+   gD-1   ico | degree 5 over Q(sqrt5)                   | [F:Q]=10 | r=6 | 5 | gD-1.1
+   gD-2   ico | degree 6 over Q(sqrt5)                   | [F:Q]=12 | r=6 | 5 | gD-2.1
+   gD-3   ico | quadratic over Q(sqrt5): D4 (non-Galois quartic) | [F:Q]=4 | r=4 | 3 | gD-3.1
+   gD-4   ico | degree 6 over Q(sqrt5)                   | [F:Q]=12 | r=6 | 5 | gD-4.1
+   gD-5   ico | degree 5 over Q(sqrt5)                   | [F:Q]=10 | r=6 | 5 | gD-5.1
+   gD-6   ico | degree 4 over Q(sqrt5)                   | [F:Q]=8 | r=6 | 5 | gD-6.1
+   gD-7   ico | degree 5 over Q(sqrt5)                   | [F:Q]=10 | r=6 | 5 | gD-7.1
+   gD-8   ico | quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt17) | [F:Q]=4 | r=4 | 3 | gD-8.1
+   gD-9   ico | degree 6 over Q(sqrt5)                   | [F:Q]=12 | r=6 | 5 | gD-9.1
+   gD-10  ico | degree 6 over Q(sqrt5)                   | [F:Q]=12 | r=6 | 5 | gD-10.1
+   gD-11  ico | degree 5 over Q(sqrt5)                   | [F:Q]=10 | r=6 | 5 | gD-11.1
+   gD-12  ico | degree 6 over Q(sqrt5)                   | [F:Q]=12 | r=6 | 5 | gD-12.1
+   gD-13  ico | degree 5 over Q(sqrt5)                   | [F:Q]=10 | r=6 | 5 | gD-13.1
+   gD-14  ico | degree 4 over Q(sqrt5)                   | [F:Q]=8 | r=6 | 5 | gD-14.1
+   gD-15  ico | degree 4 over Q(sqrt5)                   | [F:Q]=8 | r=6 | 5 | gD-15.1
+   gD-16  ico | degree 4 over Q(sqrt5)                   | [F:Q]=8 | r=6 | 5 | gD-16.1
+   gD-17  ico | quadratic over Q(sqrt5): D4 (non-Galois quartic) | [F:Q]=4 | r=4 | 3 | gD-17.1
+   gD-18  ico | quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt17) | [F:Q]=4 | r=4 | 3 | gD-18.1
+   gD-19  ico | quadratic over Q(sqrt5): D4 (non-Galois quartic) | [F:Q]=4 | r=4 | 3 | gD-19.1
+   gD-20  ico | degree 5 over Q(sqrt5)                   | [F:Q]=10 | r=6 | 5 | gD-20.1
+   gD-21  ico | degree 6 over Q(sqrt5)                   | [F:Q]=12 | r=6 | 5 | gD-21.1
+   gD-22  ico | Q(sqrt5)                                 | [F:Q]=2 | r=2 | 1 | gD-22.1
+   gD-23  ico | Q(sqrt5)                                 | [F:Q]=2 | r=2 | 1 | gD-23.1
+   gD-24  ico | degree 5 over Q(sqrt5)                   | [F:Q]=10 | r=6 | 5 | gD-24.1
+   gD-25  ico | degree 5 over Q(sqrt5)                   | [F:Q]=10 | r=6 | 5 | gD-25.1
+   gD-26  ico | degree 6 over Q(sqrt5)                   | [F:Q]=12 | r=6 | 5 | gD-26.1
+   gD-27  ico | Q(sqrt5)                                 | [F:Q]=2 | r=2 | 1 | gD-27.1
+   gD-28  ico | quadratic over Q(sqrt5): D4 (non-Galois quartic) | [F:Q]=4 | r=4 | 3 | gD-28.1
+   gD-29  ico | degree 4 over Q(sqrt5)                   | [F:Q]=8 | r=6 | 5 | gD-29.1
+   gD-30  ico | degree 5 over Q(sqrt5)                   | [F:Q]=10 | r=6 | 5 | gD-30.1
+   gD-31  ico | degree 6 over Q(sqrt5)                   | [F:Q]=12 | r=6 | 5 | gD-31.1
+   gD-32  ico | degree 6 over Q(sqrt5)                   | [F:Q]=12 | r=6 | 5 | gD-32.1
+   gD-33  ico | degree 6 over Q(sqrt5)                   | [F:Q]=12 | r=6 | 5 | gD-33.1
+   gD-34  ico | degree 6 over Q(sqrt5)                   | [F:Q]=12 | r=6 | 5 | gD-34.1
+   gD-35  ico | degree 5 over Q(sqrt5)                   | [F:Q]=10 | r=6 | 5 | gD-35.1
+   gD-36  ico | degree 6 over Q(sqrt5)                   | [F:Q]=12 | r=6 | 5 | gD-36.1
+   gD-37  ico | degree 6 over Q(sqrt5)                   | [F:Q]=12 | r=6 | 5 | gD-37.1
+   gD-38  ico | degree 6 over Q(sqrt5)                   | [F:Q]=12 | r=6 | 5 | gD-38.1
+
+  TALLY over the 146 polyhedra by field bucket: {'Q': 3, 'Q(sqrt5)': 41, 'cubic over Q': 6, 'Q(sqrt2)': 3, 'quadratic over Q(sqrt5)': 37, 'higher': 41, 'cubic over Q(sqrt5)': 15}
+  by (family, field): {('tet', 'Q'): 1, ('oct', 'Q'): 2, ('ico', 'Q(sqrt5)'): 41, ('oct', 'cubic over Q'): 6, ('oct', 'Q(sqrt2)'): 3, ('ico', 'quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt2)'): 12, ('ico', 'quadratic over Q(sqrt5): D4 (non-Galois quartic)'): 23, ('oct', 'degree 4 over Q'): 2, ('oct', 'degree 5 over Q'): 2, ('ico', 'degree 4 over Q(sqrt5)'): 13, ('ico', 'cubic over Q(sqrt5)'): 15, ('ico', 'degree 5 over Q(sqrt5)'): 10, ('ico', 'degree 6 over Q(sqrt5)'): 14, ('ico', 'quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt17)'): 2}
+  by [F:Q]: {1: 3, 2: 44, 3: 6, 4: 39, 5: 2, 6: 15, 8: 13, 10: 10, 12: 14}
+  by module rank r (ladder parameters r-1): {1: 3, 2: 45, 3: 9, 4: 37, 6: 52}
+  by (family, r): {('ico', 2): 41, ('ico', 4): 37, ('ico', 6): 52, ('oct', 1): 2, ('oct', 2): 4, ('oct', 3): 9, ('tet', 1): 1}
+  Fibonacci-approximable (all coordinates in Q(phi)): 41: ['I-1', 'I-2', 'I-3', 'I-4', 'ID-1', 'ID-2', 'ID-3', 'ID-4', 'ID-5', 'ID-6', 'D-1', 'D-2', 'D-4', 'D-3', 'D-5', 'D-6', 'D-7', 'tI-3.1', 'tI-3.2', 'tI-5.1', 'tI-5.2', 'tI-5.3', 'UNMATCHED', 'tI-5.4', 'tI-5.5', 'tI-5.7', 'tI-6.1', 'tD-2.1', 'tD-4.1', 'rD-2.1', 'rD-5.1', 'rD-5.2', 'rD-5.4', 'rD-5.7', 'rD-5.5', 'rD-5.3', 'rD-5.6', 'sD-19.1', 'gD-22.1', 'gD-23.1', 'gD-27.1']
+  Pell-approximable (Q(sqrt2)): 3: ['tC-1.1', 'rC-1.1', 'sC-3.1']
+  rational (exact lattice polyhedra up to scale): ['T-1', 'O-1', 'C-1']
+  cubic fields: [('tO-1.1', 'cubic over Q', 2), ('sC-1.1', 'cubic over Q', 3), ('sC-5.1', 'cubic over Q', 3), ('sC-6.1', 'cubic over Q', 3), ('sC-6.2', 'cubic over Q', 3), ('gC-3.1', 'cubic over Q', 3), ('sD-5.1', 'cubic over Q(sqrt5)', 6), ('sD-5.2', 'cubic over Q(sqrt5)', 6), ('sD-5.3', 'cubic over Q(sqrt5)', 6), ('sD-6.1', 'cubic over Q(sqrt5)', 6), ('sD-8.1', 'cubic over Q(sqrt5)', 6), ('sD-13.1', 'cubic over Q(sqrt5)', 6), ('sD-15.1', 'cubic over Q(sqrt5)', 6), ('sD-16.1', 'cubic over Q(sqrt5)', 6), ('sD-22.1', 'cubic over Q(sqrt5)', 6), ('sD-24.1', 'cubic over Q(sqrt5)', 6), ('sD-25.3', 'cubic over Q(sqrt5)', 6), ('sD-25.1', 'cubic over Q(sqrt5)', 6), ('sD-25.2', 'cubic over Q(sqrt5)', 6), ('sD-26.1', 'cubic over Q(sqrt5)', 6), ('sD-27.1', 'cubic over Q(sqrt5)', 6)]
+  module rank 2 but field not Q(phi)/Q(sqrt2) (1-parameter ladder by CF convergents): [('tO-1.1', 'cubic over Q')]
+  quadratic-over-Q(sqrt5) fields among polyhedra: {'Q(sqrt5, sqrt2)': 12, 'D4 (non-Galois quartic)': 23, 'Q(sqrt5, sqrt17)': 2}
+
+== B. APPROXIMANT LADDERS
+  ladders for 44 polyhedra: ['I-1', 'I-2', 'I-3', 'I-4', 'ID-1', 'ID-2', 'ID-3', 'ID-4', 'ID-5', 'ID-6', 'D-1', 'D-2', 'D-4', 'D-3', 'D-5', 'D-6', 'D-7', 'tC-1.1', 'rC-1.1', 'tI-3.1', 'tI-3.2', 'tI-5.1', 'tI-5.2', 'tI-5.3', 'UNMATCHED', 'tI-5.4', 'tI-5.5', 'tI-5.7', 'tI-6.1', 'tD-2.1', 'tD-4.1', 'rD-2.1', 'rD-5.1', 'rD-5.2', 'rD-5.4', 'rD-5.7', 'rD-5.5', 'rD-5.3', 'rD-5.6', 'sC-3.1', 'sD-19.1', 'gD-22.1', 'gD-23.1', 'gD-27.1']
+  I-1      {3,5} V= 12 F= 20 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[12] F[12, 8] lift-ranks {2: 20} | planar all rungs: True | lambda: plan 0(exact) isoh 0.3820 isog 0(exact) err 0.3819 | nondegen rungs [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] | noble_hill rungs [] | skew-noble rungs []
+  I-2      {5,5} V= 12 F= 12 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[12] F[12] lift-ranks {4: 12} | planar all rungs: False | lambda: plan 0.3820 isoh 0(exact) isog 0(exact) err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  I-3      {5,5} V= 12 F= 12 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[12] F[12] lift-ranks {4: 12} | planar all rungs: False | lambda: plan 0.3820 isoh 0(exact) isog 0(exact) err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  I-4      {3,5} V= 12 F= 20 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[12] F[8, 12] lift-ranks {2: 20} | planar all rungs: True | lambda: plan 0(exact) isoh 0.3820 isog 0(exact) err 0.3819 | nondegen rungs [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] | noble_hill rungs [] | skew-noble rungs []
+  ID-1     {4,8} V= 30 F= 60 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[6, 24] F[24, 24, 12] lift-ranks {3: 60} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  ID-2     {3,12} V= 30 F=120 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[6, 24] F[24, 24, 24, 24, 24] lift-ranks {2: 120} | planar all rungs: True | lambda: plan 0(exact) isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] | noble_hill rungs [] | skew-noble rungs []
+  ID-3     {4,8} V= 30 F= 60 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[6, 24] F[24, 12, 24] lift-ranks {3: 60} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  ID-4     {3,12} V= 30 F=120 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[6, 24] F[24, 24, 24, 24, 24] lift-ranks {2: 120} | planar all rungs: True | lambda: plan 0(exact) isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] | noble_hill rungs [] | skew-noble rungs []
+  ID-5     {4,8} V= 30 F= 60 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[6, 24] F[24, 24, 12] lift-ranks {3: 60} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  ID-6     {3,12} V= 30 F=120 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[6, 24] F[24, 24, 24, 24, 24] lift-ranks {2: 120} | planar all rungs: True | lambda: plan 0(exact) isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] | noble_hill rungs [] | skew-noble rungs []
+  D-1      {5,3} V= 20 F= 12 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[12, 8] F[12] lift-ranks {4: 12} | planar all rungs: False | lambda: plan 0.3820 isoh 0(exact) isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  D-2      {3,9} V= 20 F= 60 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[12, 8] F[12, 24, 24] lift-ranks {2: 60} | planar all rungs: True | lambda: plan 0(exact) isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] | noble_hill rungs [] | skew-noble rungs []
+  D-4      {4,12} V= 20 F= 60 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[12, 8] F[12, 24, 24] lift-ranks {3: 60} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  D-3      {6,6} V= 20 F= 20 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[12, 8] F[12, 8] lift-ranks {4: 20} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  D-5      {3,9} V= 20 F= 60 532   phi   |Gamma|= 60 |lat|=12 lat-orbits V[12, 4, 4] F[12, 12, 12, 12, 12] lift-ranks {2: 60} | planar all rungs: True | lambda: plan 0(exact) isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] | noble_hill rungs [] | skew-noble rungs []
+  D-6      {5,3} V= 20 F= 12 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[12, 8] F[12] lift-ranks {4: 12} | planar all rungs: False | lambda: plan 0.3820 isoh 0(exact) isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  D-7      {3,9} V= 20 F= 60 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[12, 8] F[24, 12, 24] lift-ranks {2: 60} | planar all rungs: True | lambda: plan 0(exact) isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] | noble_hill rungs [] | skew-noble rungs []
+  tC-1.1   {5,5} V= 24 F= 24 *432  sqrt2 |Gamma|= 48 |lat|=48 lat-orbits V[24] F[24] lift-ranks {4: 24} | planar all rungs: False | lambda: plan 0.1716 isoh 0(exact) isog 0(exact) err 0.1716 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  rC-1.1   {5,5} V= 24 F= 24 *432  sqrt2 |Gamma|= 48 |lat|=48 lat-orbits V[24] F[24] lift-ranks {4: 24} | planar all rungs: False | lambda: plan 0.1716 isoh 0(exact) isog 0(exact) err 0.1716 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  tI-3.1   {8,4} V= 60 F= 30 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[12, 24, 24] F[24, 6] lift-ranks {4: 30} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  tI-3.2   {6,6} V= 60 F= 60 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[12, 24, 24] F[12, 24, 24] lift-ranks {4: 60} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  tI-5.1   {8,4} V= 60 F= 30 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[12, 24, 24] F[24, 6] lift-ranks {4: 30} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  tI-5.2   {6,6} V= 60 F= 60 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[12, 24, 24] F[12, 24, 24] lift-ranks {4: 60} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  tI-5.3   {5,5} V= 60 F= 60 532   phi   |Gamma|= 60 |lat|=12 lat-orbits V[12, 12, 12, 12, 12] F[12, 12, 12, 12, 12] lift-ranks {4: 60} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  UNMATCHED {6,6} V= 60 F= 60 532   phi   |Gamma|= 60 |lat|=12 lat-orbits V[12, 12, 12, 12, 12] F[12, 12, 12, 12, 12] lift-ranks {4: 60} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  tI-5.4   {5,5} V= 60 F= 60 532   phi   |Gamma|= 60 |lat|=12 lat-orbits V[12, 12, 12, 12, 12] F[12, 12, 12, 12, 12] lift-ranks {4: 60} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  tI-5.5   {5,5} V= 60 F= 60 532   phi   |Gamma|= 60 |lat|=12 lat-orbits V[12, 12, 12, 12, 12] F[12, 12, 12, 12, 12] lift-ranks {4: 60} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  tI-5.7   {9,3} V= 60 F= 20 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[12, 24, 24] F[12, 8] lift-ranks {4: 20} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  tI-6.1   {5,5} V= 60 F= 60 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[12, 24, 24] F[12, 24, 24] lift-ranks {4: 60} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  tD-2.1   {6,6} V= 60 F= 60 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[12, 24, 24] F[12, 24, 24] lift-ranks {4: 60} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  tD-4.1   {5,5} V= 60 F= 60 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[12, 24, 24] F[12, 24, 24] lift-ranks {4: 60} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  rD-2.1   {6,6} V= 60 F= 60 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[24, 24, 12] F[24, 12, 24] lift-ranks {4: 60} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  rD-5.1   {9,3} V= 60 F= 20 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[24, 24, 12] F[8, 12] lift-ranks {4: 20} | planar all rungs: False | lambda: plan 0.3821 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  rD-5.2   {8,4} V= 60 F= 30 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[24, 24, 12] F[6, 24] lift-ranks {4: 30} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  rD-5.4   {5,5} V= 60 F= 60 532   phi   |Gamma|= 60 |lat|=12 lat-orbits V[12, 12, 12, 12, 12] F[12, 12, 12, 12, 12] lift-ranks {4: 60} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3821 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  rD-5.7   {6,6} V= 60 F= 60 532   phi   |Gamma|= 60 |lat|=12 lat-orbits V[12, 12, 12, 12, 12] F[12, 12, 12, 12, 12] lift-ranks {4: 60} | planar all rungs: False | lambda: plan 0.3821 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  rD-5.5   {5,5} V= 60 F= 60 532   phi   |Gamma|= 60 |lat|=12 lat-orbits V[12, 12, 12, 12, 12] F[12, 12, 12, 12, 12] lift-ranks {4: 60} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  rD-5.3   {6,6} V= 60 F= 60 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[24, 24, 12] F[24, 24, 12] lift-ranks {4: 60} | planar all rungs: False | lambda: plan 0.3821 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  rD-5.6   {5,5} V= 60 F= 60 532   phi   |Gamma|= 60 |lat|=12 lat-orbits V[12, 12, 12, 12, 12] F[12, 12, 12, 12, 12] lift-ranks {4: 60} | planar all rungs: False | lambda: plan 0.3821 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  sC-3.1   {5,5} V= 24 F= 24 432   sqrt2 |Gamma|= 24 |lat|=24 lat-orbits V[24] F[24] lift-ranks {4: 24} | planar all rungs: False | lambda: plan 0.1716 isoh 0(exact) isog 0(exact) err 0.1716 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  sD-19.1  {6,6} V= 60 F= 60 532   phi   |Gamma|= 60 |lat|=12 lat-orbits V[12, 12, 12, 12, 12] F[12, 12, 12, 12, 12] lift-ranks {4: 60} | planar all rungs: False | lambda: plan 0.3821 isoh 0.3821 isog 0.3821 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  gD-22.1  {12,3} V=120 F= 30 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[24, 24, 24, 24, 24] F[24, 6] lift-ranks {4: 30} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  gD-23.1  {12,3} V=120 F= 30 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[24, 24, 24, 24, 24] F[24, 6] lift-ranks {4: 30} | planar all rungs: False | lambda: plan 0.3821 isoh 0.3821 isog 0.3821 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+  gD-27.1  {12,3} V=120 F= 30 *532  phi   |Gamma|=120 |lat|=24 lat-orbits V[24, 24, 24, 24, 24] F[24, 6] lift-ranks {4: 30} | planar all rungs: False | lambda: plan 0.3820 isoh 0.3820 isog 0.3820 err 0.3819 | nondegen rungs [] | noble_hill rungs [] | skew-noble rungs []
+
+== B'. LADDER SUMMARY
+  (3) lattice part Gamma(P) n O_h acts on every rung with the limit's permutations (exact): True
+  (3) vertex set a SINGLE lattice-part orbit: 7/44: ['I-1', 'I-2', 'I-3', 'I-4', 'tC-1.1', 'rC-1.1', 'sC-3.1']
+      face set a single lattice-part orbit: 7/44: ['I-2', 'I-3', 'D-1', 'D-6', 'tC-1.1', 'rC-1.1', 'sC-3.1']
+      vertex-orbit patterns: {'[12]': 4, '[6, 24]': 6, '[12, 8]': 6, '[12, 4, 4]': 1, '[24]': 3, '[12, 24, 24]': 8, '[12, 12, 12, 12, 12]': 9, '[24, 24, 12]': 4, '[24, 24, 24, 24, 24]': 3}
+  (6) faces by (p, affine rank of 6D lift, number of rungs n=1..14 at which the face is exactly planar): {(3, 2, 14): 580, (4, 3, 0): 144, (4, 3, 1): 24, (4, 3, 14): 72, (5, 4, 0): 600, (6, 4, 0): 480, (6, 4, 14): 20, (8, 4, 0): 72, (8, 4, 14): 18, (9, 4, 0): 24, (9, 4, 14): 16, (12, 4, 0): 72, (12, 4, 14): 18}
+  (6) faces by (p, normal direction in the limit, rungs planar): {(3, 'irrational normal', 14): 516, (3, 'rational normal', 14): 64, (4, 'irrational normal', 0): 144, (4, 'irrational normal', 1): 24, (4, 'irrational normal', 14): 48, (4, 'rational normal', 14): 24, (5, 'irrational normal', 0): 600, (6, 'irrational normal', 0): 480, (6, 'rational normal', 14): 20, (8, 'irrational normal', 0): 72, (8, 'rational normal', 14): 18, (9, 'irrational normal', 0): 24, (9, 'rational normal', 14): 16, (12, 'irrational normal', 0): 72, (12, 'rational normal', 14): 18}
+      lemma check: every face is planar at all 14 rungs or at <= 1 rung: True
+      ladders with non-triangular faces planar at every rung (count of such faces / F): {'ID-1': '12/60', 'ID-3': '12/60', 'ID-5': '12/60', 'D-4': '36/60', 'D-3': '8/20', 'tI-3.1': '6/30', 'tI-5.1': '6/30', 'tI-5.7': '8/20', 'rD-5.1': '8/20', 'rD-5.2': '6/30', 'sD-19.1': '12/60', 'gD-22.1': '6/30', 'gD-23.1': '6/30', 'gD-27.1': '6/30'}
+  (6) ladders with every face exactly planar at every rung: ['I-1', 'I-4', 'ID-2', 'ID-4', 'ID-6', 'D-2', 'D-5', 'D-7']  (face sizes: [3])
+      faces with a rational normal direction in the limit (would stay planar): 160 of 2140
+      I-1    {3,5}: degenerate rungs [(1, ' coplanar-adjacent x6')]; rungs with symmetry larger than the lattice part: []; isogonal at rungs [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]; isohedral at rungs []
+      I-4    {3,5}: degenerate rungs []; rungs with symmetry larger than the lattice part: []; isogonal at rungs [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]; isohedral at rungs []
+      ID-2   {3,12}: degenerate rungs [(1, 'collision coplanar-adjacent x24'), (2, ' coplanar-adjacent x12')]; rungs with symmetry larger than the lattice part: []; isogonal at rungs []; isohedral at rungs []
+      ID-4   {3,12}: degenerate rungs [(1, 'collision coplanar-adjacent x48'), (2, ' coplanar-adjacent x12')]; rungs with symmetry larger than the lattice part: []; isogonal at rungs []; isohedral at rungs []
+      ID-6   {3,12}: degenerate rungs [(1, 'collision coplanar-adjacent x36')]; rungs with symmetry larger than the lattice part: []; isogonal at rungs []; isohedral at rungs []
+      D-2    {3,9}: degenerate rungs [(1, 'collision coplanar-adjacent x54 degenerate-faces x12'), (2, ' coplanar-adjacent x12')]; rungs with symmetry larger than the lattice part: []; isogonal at rungs []; isohedral at rungs []
+      D-5    {3,9}: degenerate rungs [(1, 'collision coplanar-adjacent x42 degenerate-faces x12'), (2, ' coplanar-adjacent x6')]; rungs with symmetry larger than the lattice part: []; isogonal at rungs []; isohedral at rungs []
+      D-7    {3,9}: degenerate rungs [(1, 'collision coplanar-adjacent x18')]; rungs with symmetry larger than the lattice part: []; isogonal at rungs []; isohedral at rungs []
+  (4) rungs that are Hill-noble (nondegenerate, planar, vertex- and face-transitive): NONE in any ladder
+      skew-noble rungs (transitive, faces skew) (min n, max n, count): {'I-2': (1, 14, 14), 'I-3': (1, 14, 14), 'tC-1.1': (2, 14, 13), 'rC-1.1': (1, 14, 14), 'sC-3.1': (1, 14, 14)}
+      rungs with accidental symmetry beyond the lattice part: {}
+  (5) fib  planarity_defect    : 33 fits, lambda in [0.38197, 0.38208], median 0.38202  (reference 0.381966)
+  (5) fib  isohedrality_defect : 37 fits, lambda in [0.38196, 0.38206], median 0.38201  (reference 0.381966)
+  (5) fib  isogonality_defect  : 37 fits, lambda in [0.38199, 0.38206], median 0.38201  (reference 0.381966)
+  (5) fib  approx_error        : 41 fits, lambda in [0.38190, 0.38190], median 0.38190  (reference 0.381966)
+  (5) luc  planarity_defect    : 33 fits, lambda in [0.38197, 0.38208], median 0.38201  (reference 0.381966)
+  (5) luc  isohedrality_defect : 37 fits, lambda in [0.38196, 0.38207], median 0.38203  (reference 0.381966)
+  (5) luc  isogonality_defect  : 37 fits, lambda in [0.38200, 0.38207], median 0.38203  (reference 0.381966)
+  (5) luc  approx_error        : 41 fits, lambda in [0.38203, 0.38203], median 0.38203  (reference 0.381966)
+  (5) pell planarity_defect    :  3 fits, lambda in [0.17157, 0.17157], median 0.17157  (reference 0.171573)
+  (5) pell approx_error        :  3 fits, lambda in [0.17157, 0.17157], median 0.17157  (reference 0.171573)
+  (5) planarity defect / |q_n - phi| at n = 14: median 0.255, range [0.132, 0.503] over 33 skew ladders (defect linear in the approximation error)
+      defect * H^2 at n = 14: Fibonacci median 0.921, Lucas median 4.606 (H = largest integer coordinate)
+
+== D. rank-2 CUBIC case tO-1.1: one-parameter ladder by continued-fraction convergents of the cubic a
+  a = root of a3 −a 2 −2a−1 = 2.147899035704787354; generating point / (p_z - p_y) = ['0 + 0 a', '0 + 1 a', '1 + 1 a']  (scale p_z - p_y = 1.41421356237)
+  CF partial quotients of a (convergents with q <= 1e6): [2, 6, 1, 3, 5, 4, 22, 1, 1, 4, 1, 2]
+   k= 1 a->              13/6 H=        19 err=1.88e-02 plan.def=1.04e-03 ratio=0.055 planar faces 0/48 |Gamma_n|=48 skew-noble=True nondegenerate-but-skew=True
+   k= 2 a->              15/7 H=        22 err=5.04e-03 plan.def=2.81e-04 ratio=0.056 planar faces 0/48 |Gamma_n|=48 skew-noble=True nondegenerate-but-skew=True
+   k= 3 a->             58/27 H=        85 err=2.49e-04 plan.def=1.39e-05 ratio=0.056 planar faces 0/48 |Gamma_n|=48 skew-noble=True nondegenerate-but-skew=True
+   k= 4 a->           305/142 H=       447 err=1.17e-05 plan.def=6.52e-07 ratio=0.056 planar faces 0/48 |Gamma_n|=48 skew-noble=True nondegenerate-but-skew=True
+   k= 5 a->          1278/595 H=      1873 err=1.24e-07 plan.def=6.91e-09 ratio=0.056 planar faces 0/48 |Gamma_n|=48 skew-noble=True nondegenerate-but-skew=True
+   k= 6 a->       28421/13232 H=     41653 err=3.06e-09 plan.def=1.70e-10 ratio=0.056 planar faces 0/48 |Gamma_n|=48 skew-noble=True nondegenerate-but-skew=True
+   k= 7 a->       29699/13827 H=     43526 err=2.41e-09 plan.def=1.34e-10 ratio=0.056 planar faces 0/48 |Gamma_n|=48 skew-noble=True nondegenerate-but-skew=True
+   k= 8 a->       58120/27059 H=     85179 err=2.64e-10 plan.def=1.47e-11 ratio=0.056 planar faces 0/48 |Gamma_n|=48 skew-noble=True nondegenerate-but-skew=True
+   k= 9 a->     262179/122063 H=    384242 err=3.90e-11 plan.def=2.18e-12 ratio=0.056 planar faces 0/48 |Gamma_n|=48 skew-noble=True nondegenerate-but-skew=True
+   k=10 a->     320299/149122 H=    469421 err=1.59e-11 plan.def=8.85e-13 ratio=0.056 planar faces 0/48 |Gamma_n|=48 skew-noble=True nondegenerate-but-skew=True
+   k=11 a->     902777/420307 H=   1323084 err=6.65e-14 plan.def=3.84e-15 ratio=0.058 planar faces 0/48 |Gamma_n|=48 skew-noble=True nondegenerate-but-skew=True
+  face lift ranks {3: 48}; |Gamma|=48, lattice part 48 (all of it: O_h is rational); planarity defect / |a - p/q| for k >= 4: [0.056, 0.058]
+
+== E. module rank 4 case rD-3.1 (field Q(sqrt5, sqrt2), a = 1/sqrt2): what replaces the one-parameter ladder
+  a = 0.707106781186548 (root of 2a2 −1); dim_Q span(1, phi, a, phi a) = 4; |V| = 60, faces 60 (6-gons), lattice part 24
+  stage 1 (phi exact, a -> r rational): (r, planarity, isohedrality, isogonality defect) = [('1', '6.13e-02', '2.7e-15', '5.9e-16'), ('2/3', '1.07e-02', '4.5e-15', '5.0e-16'), ('5/7', '1.83e-03', '4.1e-16', '3.8e-16'), ('12/17', '3.13e-04', '5.5e-16', '5.2e-16'), ('29/41', '5.37e-05', '4.3e-15', '5.3e-16')]
+  product ladder (F_n x CF convergents of a): 240 realisations, Pareto frontier 33 points; fitted defect ~ H^alpha (H >= 100): planarity alpha = -0.992, isohedrality alpha = -2.0
+     H=        466409 Q=       134441 max|theta-P/Q|=8.24e-06 plan.def=9.48e-07 isoh.def=2.18e-06 planar faces 0/60 lattice part ok True
+     H=        754666 Q=       217529 max|theta-P/Q|=3.15e-06 plan.def=6.17e-07 isoh.def=8.31e-07 planar faces 0/60 lattice part ok True
+     H=       1221075 Q=       351970 max|theta-P/Q|=2.57e-06 plan.def=3.62e-07 isoh.def=3.18e-07 planar faces 0/60 lattice part ok True
+     H=       2947936 Q=       849730 max|theta-P/Q|=1.20e-06 plan.def=1.79e-07 isoh.def=3.18e-07 planar faces 0/60 lattice part ok True
+     H=       7116947 Q=      2051430 max|theta-P/Q|=1.20e-06 plan.def=1.44e-07 isoh.def=3.18e-07 planar faces 0/60 lattice part ok True
+  LLL simultaneous approximation: 77 realisations, Pareto frontier 46 points; fitted defect ~ H^alpha (H >= 100): planarity alpha = -1.332, isohedrality alpha = -1.329
+     H=    4250921860 Q=   1225309570 max|theta-P/Q|=4.23e-13 plan.def=6.84e-14 isoh.def=1.38e-13 planar faces 0/60 lattice part ok True
+     H=    6878136053 Q=   1982592531 max|theta-P/Q|=2.79e-13 plan.def=3.44e-14 isoh.def=5.29e-14 planar faces 0/60 lattice part ok True
+     H=   11129057913 Q=   3207902101 max|theta-P/Q|=1.02e-13 plan.def=2.92e-14 isoh.def=2.03e-14 planar faces 0/60 lattice part ok True
+     H=   13978075150 Q=   4029118816 max|theta-P/Q|=6.61e-14 plan.def=2.23e-14 isoh.def=2.03e-14 planar faces 0/60 lattice part ok True
+     H=   25107133063 Q=   7237020917 max|theta-P/Q|=5.71e-14 plan.def=1.23e-14 isoh.def=1.57e-14 planar faces 0/60 lattice part ok True
+  expected: rank 2 + CF convergents of a quadratic irrational: H^-2; rank 4 product ladder with balanced errors: H^-1; best common-denominator simultaneous approximation of 3 numbers (Dirichlet): H^-(4/3)
+
+== C. CHECKS
+  unit shift: phi*V at rung n == V at rung n+1 (integer coordinates identical) for n=1..12 [I-1]: True
+  Lucas rung n of V == Fibonacci rung n of sqrt5*V (identical integer coordinates) n=1..12 [I-1]: True
+  I-orbit pentagon/pentagram facetings: SSD (pentagram faces) = ['I-3'], GD (pentagon faces) = ['I-2']
+  I-3 rung 2 (phi -> 2/1): vertices [(-2, 0, -1), (-2, 0, 1), (-1, -2, 0), (-1, 2, 0)]... (12 = cyclic perms of (0,+-1,+-2): [(0, 1, 2)]); equals T-orbit of the lattice_3d 5-cycle up to O_h: True (24 O_h elements)
+  I-2 rung 2 (phi -> 2/1): vertices [(-2, 0, -1), (-2, 0, 1), (-1, -2, 0), (-1, 2, 0)]... (12 = cyclic perms of (0,+-1,+-2): [(0, 1, 2)]); equals T-orbit of the lattice_3d 5-cycle up to O_h: False (0 O_h elements)
+  lattice_3d 5-cycle T-orbit: 12 faces
+  Goucher-2013 comparison, sorted |coordinate| patterns per rung (F_n, F_n+1, F_n+2 = 2,3,5 / 3,5,8 / 5,8,13 at n = 3/4/5): {'I-1 n=3': [(0, 2, 3)], 'I-1 n=4': [(0, 3, 5)], 'I-1 n=5': [(0, 5, 8)], 'D-1 n=3': [(0, 1, 3), (2, 2, 2)], 'D-1 n=4': [(0, 2, 5), (3, 3, 3)], 'D-1 n=5': [(0, 3, 8), (5, 5, 5)]}
+
+== G. CUBIC PARAMETERS: discriminants and exact identifications (sympy minimal_polynomial)
+  tO-1 a: a3 −a 2 −2a−1          disc   -31 value 2.147899035705  exact match: ['psi^2']
+  sC-1 b: b3 −b 2 + 3b−1         disc   -76 value 0.361103080529  exact match: -
+  sC-5 b: b3 +b 2 +b−1           disc   -44 value 0.543689012692  exact match: ['1/T']
+  sC-6 b: b3 −2b−2               disc   -76 value 1.769292354239  exact match: -
+  gC-3 b: b3 −b 2 −1             disc   -31 value 1.465571231877  exact match: ['psi (supergolden)']
+  sD-22 a: a3 −a−1                disc   -23 value 1.324717957245  exact match: ['rho (plastic)']
+  sD-22 b: b3 +b 2 −1             disc   -23 value 0.754877666247  exact match: ['1/rho']
+
+== F. PRIOR ART / STATUS LABELS (literature checked this session)
+  * phi -> F(n+1)/F(n) in a 6D (Z[phi]^3) description = rational approximants of icosahedral quasicrystals (Elser & Henley 1985; Goldman & Kelton 1993 review); their cubic approximants keep point group m-3 = T_h. Our 'lattice part = T_h' INSTANTIATES this.
+  * Goucher, 'Rational approximations to Platonic solids' (cp4space, 22 Sep 2013): icosahedron = even perms of (+-x, +-y, 0), dodecahedron = even perms of (x, z, 0) and (y, y, y), consecutive Fibonacci x<y<z, faces of the dodecahedron NOT planar.  Our I-1 and D-1 rungs are these (see the Goucher comparison line in section C).
+  * Coxeter's pyritohedral icosahedra (0, +-1, +-t) / Jessen's icosahedron (Jessen 1967): rung-2 vertex set = Jessen's 12 points, but the I-1 rung uses the icosahedron's edges (convex), Jessen flips 6 edges.
+  * Lowenstein-Vivaldi (Chaos 1997) and Kouptsov-Lowenstein-Vivaldi (Nonlinearity 2002): golden-mean discretised rotations embedded in Z[phi]-modules -- ANALOGOUS to (not used by) this static census.
+  * Simultaneous approximation: Dirichlet exponent 1 + 1/k; LLL (Lenstra-Lenstra-Lovasz 1982; Lagarias 1985 for simultaneous Diophantine approximation); Jacobi-Perron periodicity for cubic irrationals = Hermite's problem, open in general.
+  * Hill 2026 factors over Q[sqrt2, sqrt5] (Def. 3.25) but does not tabulate the field or module rank of each vertex set; the census in section A is derived from his Appendix B, not copied from it.
+  * The finitely-many-exceptional-rungs lemma (face planarity, vertex coincidence) is an elementary degree argument written here; not searched for as a named result -- treat as routine, not new.
+figure -> C:\repos\collatz\scripts\noble\approximants\fields_ladder_kepler.png
+figure -> C:\repos\collatz\scripts\noble\approximants\fields_ladder_defects.png
+
+results -> C:\repos\collatz\scripts\noble\approximants\fields_ladder.json
+log -> C:\repos\collatz\scripts\noble\approximants\fields_ladder.log
+total 162s

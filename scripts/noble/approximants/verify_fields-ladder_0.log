@@ -1,0 +1,133 @@
+== verify_fields-ladder_0: independent field census
+  orbits with polyhedra: 104; polyhedra: 146
+  T      tet deg  1 (claimed 1) OK  irreducible=True in_F={} over_Q5=None  | claimed: Q
+  O      oct deg  1 (claimed 1) OK  irreducible=True in_F={} over_Q5=None  | claimed: Q
+  C      oct deg  1 (claimed 1) OK  irreducible=True in_F={} over_Q5=None  | claimed: Q
+  I      ico deg  2 (claimed 2) OK  irreducible=True in_F={'sqrt5': True} over_Q5=[1, 1] Q(sqrt5) | claimed: Q(sqrt5)
+  ID     ico deg  2 (claimed 2) OK  irreducible=True in_F={'sqrt5': True} over_Q5=[1, 1] Q(sqrt5) | claimed: Q(sqrt5)
+  D      ico deg  2 (claimed 2) OK  irreducible=True in_F={'sqrt5': True} over_Q5=[1, 1] Q(sqrt5) | claimed: Q(sqrt5)
+  tO-1   oct deg  3 (claimed 3) OK  irreducible=True in_F={'a': True} over_Q5=[3]  | claimed: cubic over Q
+  tC-1   oct deg  2 (claimed 2) OK  irreducible=True in_F={'a': True} over_Q5=[2] Q(sqrt2) | claimed: Q(sqrt2)
+  rC-1   oct deg  2 (claimed 2) OK  irreducible=True in_F={'a': True} over_Q5=[2] Q(sqrt2) | claimed: Q(sqrt2)
+  tI-1   ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True} over_Q5=[2, 2] G_order=4 cyclic=False sub=[2, 5, 10] | claimed: quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt2)
+  tI-2   ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True} over_Q5=[2, 2] G_order=8 cyclic=False sub=[5] | claimed: quadratic over Q(sqrt5): D4 (non-Galois quartic)
+  tI-3   ico deg  2 (claimed 2) OK  irreducible=True in_F={'sqrt5': True, 'a': True} over_Q5=[1, 1] Q(sqrt5) | claimed: Q(sqrt5)
+  tI-4   ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True} over_Q5=[2, 2] G_order=8 cyclic=False sub=[5] | claimed: quadratic over Q(sqrt5): D4 (non-Galois quartic)
+  tI-5   ico deg  2 (claimed 2) OK  irreducible=True in_F={'sqrt5': True, 'a': True} over_Q5=[1, 1] Q(sqrt5) | claimed: Q(sqrt5)
+  tI-6   ico deg  2 (claimed 2) OK  irreducible=True in_F={'sqrt5': True, 'a': True} over_Q5=[1, 1] Q(sqrt5) | claimed: Q(sqrt5)
+  tI-7   ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True} over_Q5=[2, 2] G_order=8 cyclic=False sub=[5] | claimed: quadratic over Q(sqrt5): D4 (non-Galois quartic)
+  tD-1   ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True} over_Q5=[2, 2] G_order=8 cyclic=False sub=[5] | claimed: quadratic over Q(sqrt5): D4 (non-Galois quartic)
+  tD-2   ico deg  2 (claimed 2) OK  irreducible=True in_F={'sqrt5': True, 'a': True} over_Q5=[1, 1] Q(sqrt5) | claimed: Q(sqrt5)
+  tD-3   ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True} over_Q5=[2, 2] G_order=8 cyclic=False sub=[5] | claimed: quadratic over Q(sqrt5): D4 (non-Galois quartic)
+  tD-4   ico deg  2 (claimed 2) OK  irreducible=True in_F={'sqrt5': True, 'a': True} over_Q5=[1, 1] Q(sqrt5) | claimed: Q(sqrt5)
+  rD-1   ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True} over_Q5=[2, 2] G_order=4 cyclic=False sub=[2, 5, 10] | claimed: quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt2)
+  rD-2   ico deg  2 (claimed 2) OK  irreducible=True in_F={'sqrt5': True, 'a': True} over_Q5=[1, 1] Q(sqrt5) | claimed: Q(sqrt5)
+  rD-3   ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True} over_Q5=[2, 2] G_order=4 cyclic=False sub=[2, 5, 10] | claimed: quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt2)
+  rD-4   ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True} over_Q5=[2, 2] G_order=8 cyclic=False sub=[5] | claimed: quadratic over Q(sqrt5): D4 (non-Galois quartic)
+  rD-5   ico deg  2 (claimed 2) OK  irreducible=True in_F={'sqrt5': True, 'a': True} over_Q5=[1, 1] Q(sqrt5) | claimed: Q(sqrt5)
+  rD-6   ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True} over_Q5=[2, 2] G_order=8 cyclic=False sub=[5] | claimed: quadratic over Q(sqrt5): D4 (non-Galois quartic)
+  rD-7   ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True} over_Q5=[2, 2] G_order=8 cyclic=False sub=[5] | claimed: quadratic over Q(sqrt5): D4 (non-Galois quartic)
+  rD-8   ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True} over_Q5=[2, 2] G_order=4 cyclic=False sub=[2, 5, 10] | claimed: quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt2)
+  sC-1   oct deg  3 (claimed 3) OK  irreducible=True in_F={'a': False, 'b': True} over_Q5=[3]  | claimed: cubic over Q
+  sC-2   oct deg  4 (claimed 4) OK  irreducible=True in_F={'a': False, 'b': True} over_Q5=[4] G_order=8 cyclic=False sub=[13] | claimed: degree 4 over Q
+  sC-3   oct deg  2 (claimed 2) OK  irreducible=True in_F={'a': True, 'b': True} over_Q5=[2] Q(sqrt2) | claimed: Q(sqrt2)
+  sC-4   oct deg  4 (claimed 4) OK  irreducible=True in_F={'a': False, 'b': True} over_Q5=[4] G_order=8 cyclic=False sub=[13] | claimed: degree 4 over Q
+  sC-5   oct deg  3 (claimed 3) OK  irreducible=True in_F={'a': False, 'b': True} over_Q5=[3]  | claimed: cubic over Q
+  sC-6   oct deg  3 (claimed 3) OK  irreducible=True in_F={'a': False, 'b': True} over_Q5=[3]  | claimed: cubic over Q
+  gC-1   oct deg  5 (claimed 5) OK  irreducible=True in_F={'a': False, 'b': True} over_Q5=[5]  | claimed: degree 5 over Q
+  gC-2   oct deg  5 (claimed 5) OK  irreducible=True in_F={'a': False, 'b': True} over_Q5=[5]  | claimed: degree 5 over Q
+  gC-3   oct deg  3 (claimed 3) OK  irreducible=True in_F={'a': False, 'b': True} over_Q5=[3]  | claimed: cubic over Q
+  sD-1   ico deg  8 (claimed 8) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[4, 4]  | claimed: degree 4 over Q(sqrt5)
+  sD-2   ico deg  8 (claimed 8) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[4, 4]  | claimed: degree 4 over Q(sqrt5)
+  sD-3   ico deg  8 (claimed 8) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[4, 4]  | claimed: degree 4 over Q(sqrt5)
+  sD-4   ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[2, 2] G_order=8 cyclic=False sub=[5] | claimed: quadratic over Q(sqrt5): D4 (non-Galois quartic)
+  sD-5   ico deg  6 (claimed 6) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[3, 3]  | claimed: cubic over Q(sqrt5)
+  sD-6   ico deg  6 (claimed 6) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[3, 3]  | claimed: cubic over Q(sqrt5)
+  sD-7   ico deg  8 (claimed 8) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[4, 4]  | claimed: degree 4 over Q(sqrt5)
+  sD-8   ico deg  6 (claimed 6) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[3, 3]  | claimed: cubic over Q(sqrt5)
+  sD-9   ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[2, 2] G_order=8 cyclic=False sub=[5] | claimed: quadratic over Q(sqrt5): D4 (non-Galois quartic)
+  sD-10  ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[2, 2] G_order=8 cyclic=False sub=[5] | claimed: quadratic over Q(sqrt5): D4 (non-Galois quartic)
+  sD-11  ico deg  8 (claimed 8) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[4, 4]  | claimed: degree 4 over Q(sqrt5)
+  sD-12  ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[2, 2] G_order=8 cyclic=False sub=[5] | claimed: quadratic over Q(sqrt5): D4 (non-Galois quartic)
+  sD-13  ico deg  6 (claimed 6) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[3, 3]  | claimed: cubic over Q(sqrt5)
+  sD-14  ico deg  8 (claimed 8) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[4, 4]  | claimed: degree 4 over Q(sqrt5)
+  sD-15  ico deg  6 (claimed 6) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[3, 3]  | claimed: cubic over Q(sqrt5)
+  sD-16  ico deg  6 (claimed 6) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[3, 3]  | claimed: cubic over Q(sqrt5)
+  sD-17  ico deg  8 (claimed 8) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[4, 4]  | claimed: degree 4 over Q(sqrt5)
+  sD-18  ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[2, 2] G_order=4 cyclic=False sub=[2, 5, 10] | claimed: quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt2)
+  sD-19  ico deg  2 (claimed 2) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[1, 1] Q(sqrt5) | claimed: Q(sqrt5)
+  sD-20  ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[2, 2] G_order=4 cyclic=False sub=[2, 5, 10] | claimed: quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt2)
+  sD-21  ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[2, 2] G_order=4 cyclic=False sub=[2, 5, 10] | claimed: quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt2)
+  sD-22  ico deg  6 (claimed 6) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[3, 3]  | claimed: cubic over Q(sqrt5)
+  sD-23  ico deg  8 (claimed 8) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[4, 4]  | claimed: degree 4 over Q(sqrt5)
+  sD-24  ico deg  6 (claimed 6) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[3, 3]  | claimed: cubic over Q(sqrt5)
+  sD-25  ico deg  6 (claimed 6) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[3, 3]  | claimed: cubic over Q(sqrt5)
+  sD-26  ico deg  6 (claimed 6) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[3, 3]  | claimed: cubic over Q(sqrt5)
+  sD-27  ico deg  6 (claimed 6) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[3, 3]  | claimed: cubic over Q(sqrt5)
+  sD-28  ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[2, 2] G_order=8 cyclic=False sub=[5] | claimed: quadratic over Q(sqrt5): D4 (non-Galois quartic)
+  sD-29  ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[2, 2] G_order=4 cyclic=False sub=[2, 5, 10] | claimed: quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt2)
+  gD-1   ico deg 10 (claimed 10) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[5, 5]  | claimed: degree 5 over Q(sqrt5)
+  gD-2   ico deg 12 (claimed 12) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[6, 6]  | claimed: degree 6 over Q(sqrt5)
+  gD-3   ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[2, 2] G_order=8 cyclic=False sub=[5] | claimed: quadratic over Q(sqrt5): D4 (non-Galois quartic)
+  gD-4   ico deg 12 (claimed 12) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[6, 6]  | claimed: degree 6 over Q(sqrt5)
+  gD-5   ico deg 10 (claimed 10) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[5, 5]  | claimed: degree 5 over Q(sqrt5)
+  gD-6   ico deg  8 (claimed 8) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[4, 4]  | claimed: degree 4 over Q(sqrt5)
+  gD-7   ico deg 10 (claimed 10) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[5, 5]  | claimed: degree 5 over Q(sqrt5)
+  gD-8   ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[2, 2] G_order=4 cyclic=False sub=[5, 17, 85] | claimed: quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt17)
+  gD-9   ico deg 12 (claimed 12) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[6, 6]  | claimed: degree 6 over Q(sqrt5)
+  gD-10  ico deg 12 (claimed 12) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[6, 6]  | claimed: degree 6 over Q(sqrt5)
+  gD-11  ico deg 10 (claimed 10) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[5, 5]  | claimed: degree 5 over Q(sqrt5)
+  gD-12  ico deg 12 (claimed 12) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[6, 6]  | claimed: degree 6 over Q(sqrt5)
+  gD-13  ico deg 10 (claimed 10) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[5, 5]  | claimed: degree 5 over Q(sqrt5)
+  gD-14  ico deg  8 (claimed 8) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[4, 4]  | claimed: degree 4 over Q(sqrt5)
+  gD-15  ico deg  8 (claimed 8) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[4, 4]  | claimed: degree 4 over Q(sqrt5)
+  gD-16  ico deg  8 (claimed 8) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[4, 4]  | claimed: degree 4 over Q(sqrt5)
+  gD-17  ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[2, 2] G_order=8 cyclic=False sub=[5] | claimed: quadratic over Q(sqrt5): D4 (non-Galois quartic)
+  gD-18  ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[2, 2] G_order=4 cyclic=False sub=[5, 17, 85] | claimed: quadratic over Q(sqrt5): V4 biquadratic Q(sqrt5, sqrt17)
+  gD-19  ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[2, 2] G_order=8 cyclic=False sub=[5] | claimed: quadratic over Q(sqrt5): D4 (non-Galois quartic)
+  gD-20  ico deg 10 (claimed 10) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[5, 5]  | claimed: degree 5 over Q(sqrt5)
+  gD-21  ico deg 12 (claimed 12) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[6, 6]  | claimed: degree 6 over Q(sqrt5)
+  gD-22  ico deg  2 (claimed 2) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[1, 1] Q(sqrt5) | claimed: Q(sqrt5)
+  gD-23  ico deg  2 (claimed 2) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[1, 1] Q(sqrt5) | claimed: Q(sqrt5)
+  gD-24  ico deg 10 (claimed 10) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[5, 5]  | claimed: degree 5 over Q(sqrt5)
+  gD-25  ico deg 10 (claimed 10) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[5, 5]  | claimed: degree 5 over Q(sqrt5)
+  gD-26  ico deg 12 (claimed 12) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[6, 6]  | claimed: degree 6 over Q(sqrt5)
+  gD-27  ico deg  2 (claimed 2) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[1, 1] Q(sqrt5) | claimed: Q(sqrt5)
+  gD-28  ico deg  4 (claimed 4) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[2, 2] G_order=8 cyclic=False sub=[5] | claimed: quadratic over Q(sqrt5): D4 (non-Galois quartic)
+  gD-29  ico deg  8 (claimed 8) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[4, 4]  | claimed: degree 4 over Q(sqrt5)
+  gD-30  ico deg 10 (claimed 10) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[5, 5]  | claimed: degree 5 over Q(sqrt5)
+  gD-31  ico deg 12 (claimed 12) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[6, 6]  | claimed: degree 6 over Q(sqrt5)
+  gD-32  ico deg 12 (claimed 12) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[6, 6]  | claimed: degree 6 over Q(sqrt5)
+  gD-33  ico deg 12 (claimed 12) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[6, 6]  | claimed: degree 6 over Q(sqrt5)
+  gD-34  ico deg 12 (claimed 12) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[6, 6]  | claimed: degree 6 over Q(sqrt5)
+  gD-35  ico deg 10 (claimed 10) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[5, 5]  | claimed: degree 5 over Q(sqrt5)
+  gD-36  ico deg 12 (claimed 12) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[6, 6]  | claimed: degree 6 over Q(sqrt5)
+  gD-37  ico deg 12 (claimed 12) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[6, 6]  | claimed: degree 6 over Q(sqrt5)
+  gD-38  ico deg 12 (claimed 12) OK  irreducible=True in_F={'sqrt5': True, 'a': True, 'b': True} over_Q5=[6, 6]  | claimed: degree 6 over Q(sqrt5)
+
+  generating-point check vs IF.generating_point: max |dp| = 7.1e-15
+
+  TALLY (this check) by bucket: {'Q': 3, 'Q(sqrt5)': 41, 'cubic over Q': 6, 'Q(sqrt2)': 3, 'quadratic over Q(sqrt5)': 37, 'higher': 41, 'cubic over Q(sqrt5)': 15}
+  TALLY (this check) by [F:Q]: {1: 3, 2: 44, 3: 6, 4: 39, 5: 2, 6: 15, 8: 13, 10: 10, 12: 14}
+  quadratic-over-Q(sqrt5) split: {'V4 Q(sqrt5, sqrt2)': 12, 'non-Galois (|Gal|=8)': 23, 'V4 Q(sqrt5, sqrt17)': 2}
+  bucket tally equals claim: True; [F:Q] tally equals claim: True
+  orbits whose degree differs from the claim: []
+  irreducibility proved exactly for all minimal polynomials: True
+  orbits where sqrt5 / a / b NOT found in F: {'sC-1': {'a': False, 'b': True}, 'sC-2': {'a': False, 'b': True}, 'sC-4': {'a': False, 'b': True}, 'sC-5': {'a': False, 'b': True}, 'sC-6': {'a': False, 'b': True}, 'gC-1': {'a': False, 'b': True}, 'gC-2': {'a': False, 'b': True}, 'gC-3': {'a': False, 'b': True}}
+  UNMATCHED symbols in item1_facetings: ['tI-5:UNMATCHED']
+
+  two-parameter icosahedral orbits carrying polyhedra: 67
+    sD-18: a rational (a_poly a−1), so b is NOT in Q(sqrt5)(a) = Q(sqrt5); F = Q(sqrt5, b)
+    sD-19: a rational (a_poly a−1), so b is NOT in Q(sqrt5)(a) = Q(sqrt5); F = Q(sqrt5, b)
+    gD-22: a rational (a_poly a−1), so b is NOT in Q(sqrt5)(a) = Q(sqrt5); F = Q(sqrt5, b)
+    gD-23: a rational (a_poly a−1), so b is NOT in Q(sqrt5)(a) = Q(sqrt5); F = Q(sqrt5, b)
+
+  rows whose printed approximation is off the printed polynomial:
+    sD-3: a printed 0.18996264849311 used 0.18996264849310509628 (#positive real roots 2); b printed 1.27703280443828 used 0.17390637642568600975 (#positive real roots 1)
+    sD-16: a printed 0.86370652781919 used 0.86370652781918909324 (#positive real roots 1); b printed 0.8677722510778 used 0.78083000327642940559 (#positive real roots 1)
+    gD-15: a printed 0.3923457922999 used 0.55463631656376635237 (#positive real roots 1); b printed 0.65986808957912 used 0.65986808957911868779 (#positive real roots 1)
+    identical printed minimal polynomials shared by several rows (deg > 1): {'a:[1, 1, -1]': ['tI-3', 'rD-2'], 'a:[1, -1, -1]': ['tI-5', 'gD-27'], 'a:[1, -3, 1]': ['tI-6', 'tD-4'], 'a:[1, -1, 0, 2, -1]': ['tD-1', 'sD-12'], 'a:[1, 2, 2, 1, -1]': ['tI-F', 'sD-9'], 'b:[1, 1, -1]': ['sD-9', 'gD-3', 'gD-18', 'gD-27'], 'b:[1, -1, -1]': ['sD-19', 'gD-8', 'gD-17', 'gD-19', 'gD-23'], 'a:[1, -6, 5, 2, -1]': ['sD-20', 'sD-21'], 'b:[11, 59, 211, 543, 1053, 1497, 1518, 1008, 339, -40, -75, -10, 5]': ['gD-2', 'gD-26'], 'a:[1, 5, 8, 2, 0, 3, 2, -1, -1]': ['gD-15', 'gD-16']}
+
+  orbits with identical (|V|, distance spectrum from one vertex): []
+
+  total time 2229s

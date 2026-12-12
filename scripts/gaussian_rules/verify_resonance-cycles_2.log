@@ -1,0 +1,89 @@
+== 1. independent scalar model vs the cached grids ==
+  cached 4096 grid metadata: kappa = 0.408248290464 (sqrt(1/6) = 0.408248290464), R = 60, E = 3000, window = disc, exclusion = True
+  scalar model at ALL 4096 grid points: max |diff| = 0.000e+00, max rel = 0.000e+00 (10 s)
+  scalar model at 300 random points of the 262144 grid: max |diff| = 0.000e+00, max rel = 0.000e+00
+  second vectorised form (cos) on the 4096 grid: max |diff| = 5.868e-09
+  grids are theta_k = (k + 1/2)/G: True ; c range 4096 [45.11, 5397.86], 262144 [45.09, 5400.00]
+== 2. Fourier convention ==
+  max |Im c_m|: 3.08e-14 (4096), 3.25e-14 (262144)  [c even => real]
+  brute-force (1/G) sum c(theta_k) e^{-2 pi i m theta_k} on the 4096 grid vs FFT: m=0: 172.238633+0.0e+00i vs 172.238633 ; m=1: 61.897451+1.1e-14i vs 61.897451 ; m=2: 83.291498+2.7e-14i vs 83.291498 ; m=6: 91.668191+6.8e-14i vs 91.668191 ; m=12: 87.369036+1.3e-13i vs 87.369036 ; m=18: 68.840839+1.6e-13i vs 68.840839 ; m=100: 4.801599-1.1e-14i vs 4.801599 ; m=1000: -0.007041+3.0e-12i vs -0.007041
+  half-offset grid: computed c_{G-m} = -c_m (alias sign (-1)^j): max |c_m + c_{G-m}| = 1.42e-14
+  exclusion-free model: per-term coefficients c^(e)_m vanish unless e | m: max |c^(e)_m| over e <= 12, e not | m, m <= 2000: 2.1e-07 ; c^(e)_e for e = 1..12: 81.0 28.4 15.3 9.9 7.0 5.3 4.2 3.4 2.9 2.4 2.1 1.8
+  exclusion-free c_m, m = 0..24: 210.3 81.0 107.3 92.4 112.4 80.3 117.9 73.9 106.2 83.1 98.1 64.9 114.0 61.1 86.1 76.8 89.7 54.4 93.6 51.3 86.4 63.8 68.5 45.6 91.0
+  with exclusion  c_m, m = 0..24: 172.2 61.9 83.3 71.4 87.4 60.8 91.7 54.8 81.3 62.3 73.9 46.3 87.4 42.9 62.9 56.2 65.8 36.7 68.8 34.0 62.8 44.6 46.9 28.9 66.3
+== 3. aliasing of the 4096 grid ==
+  max |c_m(4096) - c_m(262144)|, m <= 2000: 1.655e-03 ; after the (-1)^j a_{m+4096j} alias correction: 1.398e-05
+  first m with relative aliasing error > 10%: 215 ; fraction of m <= 2000 with rel err > 10%: 0.427
+  band [512,1023]: mean |alias error| / mean |c_m| = 0.03
+  band [1024,2047]: mean |alias error| / mean |c_m| = 0.28
+== 4. re-measured numbers ==
+  c_0 = mean of c: 172.238633 (4096) 172.238256 (262144) 172.238256 (1048576, 0 s) ; differences 3.76e-04, 1.90e-07 (midpoint rule, h^2 => ratio 16: 1975.8) ; Richardson limit 172.238256
+  c(0) = R^2/(4 kappa^2) = 5400.0 ; model_scalar(0) = 5400.0000 ; interpolant at 0 = c_0 + 2 sum c_m = 5400.0000 (262144) 5399.8473 (4096)
+  c_1..c_12 (262144): 61.9 83.3 71.4 87.4 60.8 91.7 54.8 81.3 62.3 73.9 46.3 87.4 ; (4096): 61.9 83.3 71.4 87.4 60.8 91.7 54.8 81.3 62.3 73.9 46.3 87.4
+  c_13..c_40 (262144): 42.9 62.9 56.2 65.8 36.7 68.8 34.0 62.8 44.6 46.9 28.9 66.3 31.7 40.5 35.6 47.0 22.5 53.5 20.6 40.7 28.3 29.9 24.4 47.6 15.6 25.5 22.4 36.8
+  dyadic means |c_m|  [lo,hi]: 4096-grid / 262144-grid / ratio
+    [    1,    1]       61.9        61.9  1.000
+    [    2,    3]      77.33       77.33  1.000
+    [    4,    7]      73.67       73.67  1.000
+    [    8,   15]      64.15       64.15  1.000
+    [   16,   31]      44.13       44.13  1.000
+    [   32,   63]      20.03       20.03  1.000
+    [   64,  127]      3.789       3.789  1.000
+    [  128,  255]     0.5572      0.5572  1.000
+    [  256,  511]    0.07466     0.07481  0.998
+    [  512, 1023]    0.01076     0.01103  0.976
+    [ 1024, 2047]   0.002307    0.002568  0.899
+    [ 2048, 4095]      -       0.0006354
+    [ 4096, 8191]      -       0.0001594
+    [ 8192,16383]      -           4e-05
+    [16384,32767]      -       9.903e-06
+  log-log slopes of |c_m|  (4096 / 262144): [16-2000] -2.494 / -2.460 ; [64-2000] -2.458 / -2.417 ; [256-2000] -2.262 / -2.206 ; [512-2000] -2.090 / -2.047 ; [2000-32767] - / -2.012 ; [8000-32767] - / -2.012 ; [32768-131071] - / -3.106 ; [dyadic_16-2047] -2.493 / -2.474 ; [dyadic_16-32767] - / -2.307
+  sum |c_m|: m <= 2000: 2712.250 (4096) 2712.648 (262144) ; m <= 32767: 2715.184 ; m <= 131071: 2715.288 ; signed sum_{m>=1} c_m = 2613.881 = (c(0) - c_0)/2 = 2613.881
+  largest |c_m|, 13 <= m <= 2000 (4096): 18 (68.8), 24 (66.3), 16 (65.8), 14 (62.9), 20 (62.8), 15 (56.2), 30 (53.5), 36 (47.6), 28 (47.0), 22 (46.9), 21 (44.6), 13 (42.9)
+  largest |c_m|, 13 <= m <= 2000 (262144): 18 (68.8), 24 (66.3), 16 (65.8), 14 (62.9), 20 (62.8), 15 (56.2), 30 (53.5), 36 (47.6), 28 (47.0), 22 (46.9), 21 (44.6), 13 (42.9)
+  'smooth m' in [13,36]: mean |c_m| 7-smooth 50.6 (n=14) vs not 33.1 (n=10) ; corr(log|c_m|, log d(m)) = 0.65 ; top-12 contains 10 7-smooth, non-7-smooth members [22, 13] ; 7-smooth m in [13,36] NOT in the top 12: [25, 27, 32, 35]
+  7-smooth enrichment (262144 grid) mean/median ratio by dyad: [16,31] 1.61/1.58 ; [32,63] 1.82/1.91 ; [64,127] 3.19/5.33 ; [128,255] 2.62/2.20 ; [256,511] 1.51/1.84 ; [512,1023] 1.27/1.39 ; [1024,2047] 1.13/1.02
+== 5. kink law ==
+  theta* : 4 n_1(theta*) = NWIN -> theta* = 0.003959578 (4 n_1 = 14641.0000 vs NWIN = 14641) ; 1/theta* = 252.55 (oscillation period in m)
+  h = 1e-05: slope left -666102.28, right -499750.54, jump J = 166351.74
+  h = 1e-06: slope left -666078.92, right -499360.26, jump J = 166718.66
+  h = 1e-07: slope left -666076.47, right -499321.12, jump J = 166755.35
+  first order: u_1'(theta*) = -181.9756 ; sum_{e>=2} n_e(theta*) = 1139.2 plain, 916.4 with the exclusion chain ; J = -u_1' * chain sum = 166759.4 -> A_pred = J/(2 pi^2) = 8448.1 ; from finite differences (h = 1e-7) A_pred = 8447.9
+  grid second differences x G summed over 5 / 9 cells around theta*: J = 166148.3 / 165524.1
+  fit m^2 c_m = -A cos(2 pi m theta*) on [  256,  511]: A = 8471.5 (A/A_pred = 1.0028) corr 0.5363 rms resid/rms 0.844
+  fit m^2 c_m = -A cos(2 pi m theta*) on [  512, 1023]: A = 8481.6 (A/A_pred = 1.0040) corr 0.9279 rms resid/rms 0.373
+  fit m^2 c_m = -A cos(2 pi m theta*) on [  512, 2000]: A = 8464.3 (A/A_pred = 1.0019) corr 0.9702 rms resid/rms 0.242
+  fit m^2 c_m = -A cos(2 pi m theta*) on [ 1024, 2047]: A = 8456.6 (A/A_pred = 1.0010) corr 0.9964 rms resid/rms 0.085
+  fit m^2 c_m = -A cos(2 pi m theta*) on [ 2048, 4095]: A = 8448.4 (A/A_pred = 1.0001) corr 0.9995 rms resid/rms 0.031
+  fit m^2 c_m = -A cos(2 pi m theta*) on [ 4000,32767]: A = 8363.5 (A/A_pred = 0.9900) corr 0.9999 rms resid/rms 0.012
+  fit m^2 c_m = -A cos(2 pi m theta*) on [ 8000,32767]: A = 8351.0 (A/A_pred = 0.9885) corr 0.9999 rms resid/rms 0.011
+  fit m^2 c_m = -A cos(2 pi m theta*) on [16384,32767]: A = 8317.6 (A/A_pred = 0.9846) corr 1.0000 rms resid/rms 0.009
+  free-frequency scan on [4000,32767]: theta_fit = 0.0039596 (theta* = 0.0039596, rel diff 0.0e+00), |corr| = 0.9999
+  tail sum_{m>32767} |c_m| ~ A (2/pi)/32767 = 0.162 (grid gave 0.104 on the alias-cancelled band) -> sum_{m>=1}|c_m| ~ 2715.35
+  dyadic increments of sum|c_m| from M = 512: 5.6465 2.6294 1.3013 0.6530 0.3277 0.1622 ; ratios 2.147 2.021 1.993 1.993 2.020  (m^-2 => 2.000)
+== 6. other kinks (second differences x G on the 262144 grid) ==
+  theta = 0.996042 : G*D2 =   +86763.3 (|.|/baseline 2938) ; nearest h/n (n<=12): 1/1 at distance 0.00396 ; c = 3661.5
+  theta = 0.003958 : G*D2 =   +86763.3 (|.|/baseline 2938) ; nearest h/n (n<=12): 0/1 at distance 0.00396 ; c = 3661.5
+  theta = 0.000010 : G*D2 =    -1097.9 (|.|/baseline 37) ; nearest h/n (n<=12): 0/1 at distance 0.00001 ; c = 5400.0
+  theta = 0.999990 : G*D2 =    -1097.9 (|.|/baseline 37) ; nearest h/n (n<=12): 1/1 at distance 0.00001 ; c = 5400.0
+  theta = 0.000090 : G*D2 =    -1096.9 (|.|/baseline 37) ; nearest h/n (n<=12): 0/1 at distance 0.00009 ; c = 5398.8
+  theta = 0.999910 : G*D2 =    -1096.9 (|.|/baseline 37) ; nearest h/n (n<=12): 1/1 at distance 0.00009 ; c = 5398.8
+  theta = 0.999830 : G*D2 =    -1094.5 (|.|/baseline 37) ; nearest h/n (n<=12): 1/1 at distance 0.00017 ; c = 5395.9
+  theta = 0.000170 : G*D2 =    -1094.5 (|.|/baseline 37) ; nearest h/n (n<=12): 0/1 at distance 0.00017 ; c = 5395.9
+  theta = 0.999750 : G*D2 =    -1090.6 (|.|/baseline 37) ; nearest h/n (n<=12): 1/1 at distance 0.00025 ; c = 5391.0
+  theta = 0.000250 : G*D2 =    -1090.6 (|.|/baseline 37) ; nearest h/n (n<=12): 0/1 at distance 0.00025 ; c = 5391.0
+  G-independence at theta*: G*D2 (4096, cell containing theta*) = 105781.1 vs 5-cell sum on 262144 = 166148.3 ; smooth region theta~0.25: median |G*D2| 4096 1859.01 vs 262144 29.53 (ratio 0.016; 1/G scaling => 0.0156)
+  first e at which 'used' saturates (None = never within E): 0.5: None ; 1/3: None ; 1/4: None ; 0.5+1e-4: None ; 1/3+1e-4: None ; theta*-1e-6: 1 ; theta*+1e-6: None ; 0.1: None
+  theta in [0, 1/2] where exclusion saturates (20001-point scan): [(0.0, 0.00395)]
+== 7. dependence on the period cutoff E ==
+  E =  1500: c_0 = 172.0719 (diff vs E=3000 -0.1667) ; max |c - c_3000| on grid 0.181 ; max |c_m - c_m(3000)| m<=12: 5.60e-03
+  E =  3000: c_0 = 172.2386 (diff vs E=3000 +0.0000) ; max |c - c_3000| on grid 0.000 ; max |c_m - c_m(3000)| m<=12: 0.00e+00
+  E =  6000: c_0 = 172.2947 (diff vs E=3000 +0.0560) ; max |c - c_3000| on grid 0.061 ; max |c_m - c_m(3000)| m<=12: 1.88e-03
+  E = 12000: c_0 = 172.3103 (diff vs E=3000 +0.0716) ; max |c - c_3000| on grid 0.077 ; max |c_m - c_m(3000)| m<=12: 2.41e-03
+  (the plain-sum heuristic for generic theta: each extra e adds ~ (1 - used)/(4e); E -> infinity is cut off by the exclusion pool, not by convergence)
+== 8. hex reference numbers and the theta* ratio ==
+  hex c_0 = 181.7552 (4096) 181.7560 (65536) ; |c_1..c_12| range [44.29, 93.57] ; slopes [20,2000] 4096: {'all': -2.1897900162575383, 'dyadic_mean': -2.5844580053362076, 'dyadic_median': -2.4846598135541598, 'dyadic_max': -2.6834546093953766} ; 65536: {'all': -2.4122404135398123, 'dyadic_mean': -2.6851363613700103, 'dyadic_median': -2.625225611087883, 'dyadic_max': -2.731986983812896} ; S(32767) = 2146.549012530482
+  hex decay-verification json keys: signed_sum_M1000=4335.95, signed_sum_M32767=4335.76, signed_sum_M131071=4335.76, frac_negative_cm_1_131071=0.499996, sum_2abs_negative=69.6495, theta_star=0.00671282, g1_at_theta_star=2440.17, NWIN_over_6=2440.17, J_star_262144_2cells=82834.5, J_star_predicted=82762.4, tail_fit={'band': [4000, 32767], 'coef_on_cos': -4189.9076243327245, , theta_fit_from_oscillation=0.00671282, corr_at_theta_fit=0.999941, fit_band_256_511={'coef': -3997.4655221979237, 'corr': -0.7601543418156341, ', fit_band_512_1023={'coef': -4175.145598627458, 'corr': -0.9886061584683625, 'r, fit_band_1024_2047={'coef': -4188.8543189284055, 'corr': -0.998589651288866, 'r, fit_band_2048_2999={'coef': -4189.504247032417, 'corr': -0.9995204821967648, 'r, fit_band_3001_4095={'coef': -4191.619851877438, 'corr': -0.999744145968349, 'rm, E1500_vs_E3000_rel_rms_500_999=0.00074722, E1500_vs_E3000_rel_rms_1000_1499=0.00107604, E1500_vs_E3000_rel_rms_1501_2000=0.00218899, E1500_vs_E3000_rel_rms_2001_2999=0.000235999, E1500_vs_E3000_rel_rms_3001_4000=0.000476674, S_131071=2146.65, tail_beyond_131071=0.0203505, sum_abs_limit=2146.67, sum_abs_from_32767=2146.67, dyadic_increment_ratios=[2.0098751479562362, 2.031857579115625, 1.997806655694915, 2
+  theta*: square 0.003960, hex 0.006713 (same construction), ratio 0.5899 ; leading order (delta = 1/sqrt(NWIN), no exponential): square 0.005261 hex 0.007892 ratio 0.6667 = 2/3 ; exponential factors 1 - e^{-R^2 d^2/kappa^2}: 0.566 (sq) 0.723 (hex)
+  A ratio square/hex: 8363.5 / 4190 (README)
+wrote verify_resonance-cycles_2.json / .png (63 s)

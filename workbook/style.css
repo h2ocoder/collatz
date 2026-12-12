@@ -1,0 +1,36 @@
+/* E-ink workbook: A5, pure black on white, no colour, room to write. */
+@page { size: 148mm 210mm; margin: 14mm 13mm 15mm 13mm; }
+* { box-sizing: border-box; }
+html { font-family: Georgia, 'Cambria', serif; font-size: 11.5pt; line-height: 1.45; color: #000; background: #fff; }
+body { margin: 0; }
+h1 { font-size: 21pt; line-height: 1.15; margin: 0 0 2mm; }
+.sub { font-size: 11pt; font-style: italic; margin: 0 0 6mm; }
+h2 { font-size: 14pt; margin: 7mm 0 2mm; border-bottom: 1.2pt solid #000; padding-bottom: 1mm; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 5mm 0 1mm; break-after: avoid; }
+p { margin: 0 0 2.6mm; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 2.6mm; padding-left: 6mm; }
+li { margin-bottom: 1mm; }
+table { border-collapse: collapse; margin: 2mm auto 4mm; font-size: 10.5pt; }
+th, td { border: 0.8pt solid #000; padding: 1mm 2.4mm; text-align: center; }
+th { font-weight: bold; }
+.box { border: 1.2pt solid #000; padding: 2.5mm 3.5mm 1mm; margin: 3mm 0 4mm; break-inside: avoid; }
+.box .label { font-weight: bold; }
+.note { border-left: 2.5pt solid #000; padding-left: 3mm; margin: 3mm 0 4mm; break-inside: avoid; }
+.ex { margin: 4mm 0 1mm; break-inside: avoid; break-after: avoid; counter-increment: ex; }
+.ex::before { content: "Exercise " counter(ex) ". "; font-weight: bold; }
+body { counter-reset: ex; }
+/* blank space to write in: faint dot grid that e-ink renders as light texture */
+.work { height: 38mm; margin: 1.5mm 0 4mm; border: 0.8pt solid #000;
+  background-image: radial-gradient(circle, #000 0.28pt, transparent 0.32pt); background-size: 5mm 5mm; background-position: 2.5mm 2.5mm;
+  break-inside: avoid; }
+.work.s { height: 22mm; } .work.l { height: 62mm; } .work.xl { height: 95mm; }
+.fill { display: inline-block; min-width: 14mm; border-bottom: 0.9pt solid #000; height: 1.1em; vertical-align: bottom; }
+.pagebreak { break-before: page; }
+.answers { break-before: page; font-size: 10.5pt; }
+.answers p { margin-bottom: 2mm; }
+.small { font-size: 10pt; }
+.center { text-align: center; }
+svg { display: block; margin: 2mm auto 3mm; }
+svg text { font-family: Georgia, serif; }
+.katex { font-size: 1.04em; }
+.katex-display { margin: 2mm 0 3mm; }

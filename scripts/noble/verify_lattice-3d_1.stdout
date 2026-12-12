@@ -1,0 +1,145 @@
+verify_lattice-3d_1.py  run 2026-10-03 17:02
+O_h: 48 elements; subgroups found: 98 (literature value 98)
+primitive q (one per +-pair), odd 3 <= N <= 50: 3016; classes up to O-conjugation: 156 (claim: 156)
+    by N: {3: 2, 5: 3, 7: 2, 9: 3, 11: 3, 13: 5, 15: 4, 17: 6, 19: 5, 21: 6, 23: 4, 25: 7, 27: 7, 29: 7, 31: 6, 33: 10, 35: 8, 37: 9, 39: 10, 41: 10, 43: 9, 45: 12, 47: 8, 49: 10}
+
+== exact Fraction checks (round half up written out; ties reported)
+  octahedron face (1,0,0)(0,1,0)(0,0,1)                                  cycle of  96 q (all conjugates); norms [7, 13, 21, 31, 43, 45, 47, 49]; any tie: False; e.g. [(1, -4, -4, -4), (1, -2, -2, -2), (1, -2, -1, -1), (1, -1, -2, -1)]
+  D_2d disphenoid (b,c)=(1,1) face (-b,c,0),(b,0,c),(b,0,-c)             cycle of   6 q (all conjugates); norms [17, 29, 43]; any tie: False; e.g. [(2, -2, -3, 0), (2, 2, 3, 0), (3, -3, -5, 0), (3, -2, -4, 0)]
+  D_2d disphenoid (b,c)=(1,2) face (-b,c,0),(b,0,c),(b,0,-c)             cycle of   2 q (all conjugates); norms [17]; any tie: False; e.g. [(2, -2, -3, 0), (2, 2, 3, 0)]
+  D_2d disphenoid (b,c)=(2,3) face (-b,c,0),(b,0,c),(b,0,-c)             cycle of   4 q (all conjugates); norms [17, 43]; any tie: False; e.g. [(2, -2, -3, 0), (2, 2, 3, 0), (3, -3, -5, 0), (3, 3, 5, 0)]
+  D_2d disphenoid (b,c)=(3,4) face (-b,c,0),(b,0,c),(b,0,-c)             cycle of   2 q (all conjugates); norms [17]; any tie: False; e.g. [(2, -2, -3, 0), (2, 2, 3, 0)]
+  D_2d disphenoid (b,c)=(4,6) face (-b,c,0),(b,0,c),(b,0,-c)             cycle of   2 q (all conjugates); norms [17]; any tie: False; e.g. [(2, -2, -3, 0), (2, 2, 3, 0)]
+  D_2d disphenoid (b,c)=(5,7) face (-b,c,0),(b,0,c),(b,0,-c)             cycle of   2 q (all conjugates); norms [17]; any tie: False; e.g. [(2, -2, -3, 0), (2, 2, 3, 0)]
+  D_2d disphenoid (b,c)=(7,10) face (-b,c,0),(b,0,c),(b,0,-c)            cycle of   2 q (all conjugates); norms [17]; any tie: False; e.g. [(2, -2, -3, 0), (2, 2, 3, 0)]
+  S_4 disphenoid face from log (1,2,3)                                   cycle of   1 q (all conjugates); norms [35]; any tie: False; e.g. [(3, 4, 3, 1)]
+  S_4 disphenoid face from log (3,8,11)                                  cycle of   1 q (all conjugates); norms [35]; any tie: False; e.g. [(3, 4, 3, 1)]
+  centre: rotated regular tetrahedron face (u-coords)                    cycle of   1 q (all conjugates); norms [35]; any tie: False; e.g. [(3, 4, 3, -1)]
+  centre: S_4 disphenoid (1,3,5) (u-coords)                              cycle of   2 q (all conjugates); norms [35]; any tie: False; e.g. [(3, -4, -3, -1), (3, 4, 3, 1)]
+  cube face (1,1,1)(1,-1,1)(-1,-1,1)(-1,1,1)                             cycle of  12 q (all conjugates); norms [13, 25, 41]; any tie: False; e.g. [(2, 0, 0, -3), (2, 0, 0, 3), (3, 0, 0, -4), (3, 0, 0, -2)]
+  q=2+i+j+k orbit of (1,0,0): [(1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 0, 0)]
+
+== D_2d disphenoids {(-b,+-c,0),(b,0,+-c)}: squared edges 4c^2 (x2) and 4b^2+2c^2 (x4); regular iff c^2 = 2b^2
+  (b,c)=(1,1) c/b=1.0000 squared edges [4, 4, 6, 6, 6, 6]  long/short edge ratio 1.2247
+  (b,c)=(1,2) c/b=2.0000 squared edges [12, 12, 12, 12, 16, 16]  long/short edge ratio 1.1547
+  (b,c)=(2,3) c/b=1.5000 squared edges [34, 34, 34, 34, 36, 36]  long/short edge ratio 1.0290
+  (b,c)=(3,4) c/b=1.3333 squared edges [64, 64, 68, 68, 68, 68]  long/short edge ratio 1.0308
+  (b,c)=(4,6) c/b=1.5000 squared edges [136, 136, 136, 136, 144, 144]  long/short edge ratio 1.0290
+  (b,c)=(5,7) c/b=1.4000 squared edges [196, 196, 198, 198, 198, 198]  long/short edge ratio 1.0051
+  (b,c)=(7,10) c/b=1.4286 squared edges [396, 396, 396, 396, 400, 400]  long/short edge ratio 1.0050
+
+== independent vectorised search, claim's range (origin box |v|<=12; centre odd |u|<=23, i.e. v in [-11,12]^3)
+[claim range] mode=origin box=12 classes=156: cycles inside box 166863, hit cycles (e>=3, one O_h-orbit) 1991, hit classes 480, face sets 2002 (3s)
+    kinds: {'coplanar-adjacent (degenerate)': 5, 'edge-2, vertex figure not one circuit / unfaithful': 2, 'mixed edge multiplicities {1: 12, 2: 12}': 1, 'mixed edge multiplicities {1: 12, 2: 6}': 5, 'mixed edge multiplicities {1: 16, 2: 16}': 1, 'mixed edge multiplicities {1: 16, 2: 8}': 4, 'mixed edge multiplicities {1: 24, 2: 12}': 23, 'mixed edge multiplicities {1: 24, 2: 24, 4: 12}': 1, 'mixed edge multiplicities {1: 24, 2: 24}': 2, 'mixed edge multiplicities {1: 24, 2: 36}': 1, 'mixed edge multiplicities {1: 24, 2: 6}': 4, 'mixed edge multiplicities {1: 48, 2: 12}': 6, 'mixed edge multiplicities {1: 48, 2: 24, 4: 12}': 1, 'mixed edge multiplicities {1: 48, 2: 24}': 7, 'mixed edge multiplicities {1: 48, 2: 48}': 1, 'mixed edge multiplicities {1: 6, 2: 3}': 1, 'mixed edge multiplicities {1: 6, 2: 6}': 10, 'mixed edge multiplicities {1: 8, 2: 4}': 15, 'mixed edge multiplicities {1: 8, 2: 8}': 1, 'mixed edge multiplicities {1: 96, 2: 24}': 2, 'mixed edge multiplicities {4: 24}': 1, 'polygon compound': 1844, 'polyhedron': 18, 'polyhedron compound(12)': 5, 'polyhedron compound(2)': 23, 'polyhedron compound(4)': 5, 'polyhedron compound(6)': 11, 'skew-faced': 2}
+    POLYHEDRA (18): {'cube [stab 48]': 2, 'octahedron [stab 48]': 3, 'regular tetrahedron [lattice stabiliser order 24]': 1, 'tetragonal disphenoid [lattice stabiliser order 4]': 5, 'tetragonal disphenoid [lattice stabiliser order 8]': 7}
+       cube [stab 48]                                          e.g. q=(2, -3, 0, 0) N=13
+       cube [stab 48]                                          e.g. q=(4, -5, 0, 0) N=41
+       octahedron [stab 48]                                    e.g. q=(1, -2, -1, -1) N=7
+       octahedron [stab 48]                                    e.g. q=(2, -3, -2, -2) N=21
+       octahedron [stab 48]                                    e.g. q=(3, -4, -3, -3) N=43
+       regular tetrahedron [lattice stabiliser order 24]       e.g. q=(2, -3, -2, -2) N=21
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(3, -4, -3, -1) N=35
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(3, -4, -3, -1) N=35
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(3, -4, -3, 1) N=35
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(3, -4, -3, 1) N=35
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(3, -4, -3, 1) N=35
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(2, -3, -2, 0) N=17
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(2, -3, -2, 0) N=17
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(2, -3, -2, 0) N=17
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(2, -3, -2, 0) N=17
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(2, -3, -2, 0) N=17
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(2, -3, -2, 0) N=17
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(2, -3, -2, 0) N=17
+[claim range] mode=centre box=23 classes=156: cycles inside box 144401, hit cycles (e>=3, one O_h-orbit) 2059, hit classes 387, face sets 1683 (2s)
+    kinds: {'coplanar-adjacent (degenerate)': 7, 'mixed edge multiplicities {1: 12, 2: 12}': 5, 'mixed edge multiplicities {1: 12, 2: 6}': 8, 'mixed edge multiplicities {1: 12, 3: 12}': 1, 'mixed edge multiplicities {1: 144, 2: 48}': 1, 'mixed edge multiplicities {1: 16, 2: 16}': 3, 'mixed edge multiplicities {1: 16, 2: 4}': 2, 'mixed edge multiplicities {1: 16, 2: 8}': 10, 'mixed edge multiplicities {1: 16, 4: 4}': 1, 'mixed edge multiplicities {1: 24, 2: 12}': 13, 'mixed edge multiplicities {1: 24, 2: 24, 4: 12}': 1, 'mixed edge multiplicities {1: 24, 2: 24, 4: 24}': 1, 'mixed edge multiplicities {1: 24, 2: 24}': 6, 'mixed edge multiplicities {1: 24, 2: 36}': 4, 'mixed edge multiplicities {1: 24, 2: 48}': 3, 'mixed edge multiplicities {1: 24, 2: 6}': 1, 'mixed edge multiplicities {1: 24, 3: 48}': 1, 'mixed edge multiplicities {1: 48, 2: 12}': 11, 'mixed edge multiplicities {1: 48, 2: 24, 3: 48}': 1, 'mixed edge multiplicities {1: 48, 2: 24, 4: 12}': 2, 'mixed edge multiplicities {1: 48, 2: 24}': 12, 'mixed edge multiplicities {1: 48, 2: 36}': 2, 'mixed edge multiplicities {1: 48, 2: 48, 3: 48, 4: 12}': 1, 'mixed edge multiplicities {1: 48, 2: 48}': 4, 'mixed edge multiplicities {1: 48, 4: 12}': 1, 'mixed edge multiplicities {1: 6, 2: 3}': 3, 'mixed edge multiplicities {1: 6, 2: 6}': 5, 'mixed edge multiplicities {1: 72, 2: 24}': 2, 'mixed edge multiplicities {1: 72, 2: 48}': 2, 'mixed edge multiplicities {1: 8, 2: 4}': 10, 'mixed edge multiplicities {1: 8, 2: 8}': 7, 'mixed edge multiplicities {1: 8, 3: 8}': 1, 'mixed edge multiplicities {1: 96, 2: 24}': 8, 'mixed edge multiplicities {2: 12, 4: 12}': 1, 'mixed edge multiplicities {2: 12, 6: 12}': 1, 'mixed edge multiplicities {2: 16, 4: 4}': 2, 'mixed edge multiplicities {2: 48, 4: 36}': 1, 'polygon compound': 1501, 'polyhedron': 8, 'polyhedron compound(12)': 4, 'polyhedron compound(2)': 14, 'polyhedron compound(4)': 4, 'polyhedron compound(6)': 4, 'skew-faced': 3}
+    POLYHEDRA (8): {'cube [stab 48]': 2, 'regular tetrahedron [lattice stabiliser order 24]': 2, 'regular tetrahedron [lattice stabiliser order 4]': 1, 'tetragonal disphenoid [lattice stabiliser order 4]': 3}
+       cube [stab 48]                                          e.g. q=(1, -2, 0, 0) N=5
+       cube [stab 48]                                          e.g. q=(3, -4, 0, 0) N=25
+       regular tetrahedron [lattice stabiliser order 24]       e.g. q=(1, -2, -1, -1) N=7
+       regular tetrahedron [lattice stabiliser order 24]       e.g. q=(3, -4, -3, -3) N=43
+       regular tetrahedron [lattice stabiliser order 4]        e.g. q=(3, -4, -3, -1) N=35
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(3, -4, -3, -1) N=35
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(3, -4, -3, -1) N=35
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(3, -4, -3, -1) N=35
+
+== direct coverage: tetrahedra G(v0), G of order 4 acting regularly (D_2 or S_4 type), up to O_h; faces tested against ALL q
+  D_2 subgroups: 4, S_4 subgroups: 3
+  origin box 12: tetrahedra up to O_h 2092 by kind {'rhombic': 1012, 'tetragonal': 1067, 'regular': 13}; with a face that is a cycle of some q: 13 by kind {'tetragonal': 12, 'regular': 1}
+     tetragonal [(-10, -7, 0), (0, 7, -10), (0, 7, 10), (10, -7, 0)] <- [(2, -3, -2, 0), (2, -3, 2, 0), (2, 0, -2, -3)]
+     tetragonal [(-7, -5, 0), (0, 5, -7), (0, 5, 7), (7, -5, 0)] <- [(2, -3, -2, 0), (2, -3, 2, 0), (2, 0, -2, -3)]
+     tetragonal [(-6, -4, 0), (0, 4, -6), (0, 4, 6), (6, -4, 0)] <- [(2, -3, -2, 0), (2, -3, 2, 0), (2, 0, -2, -3)]
+     tetragonal [(-4, -3, 0), (0, 3, -4), (0, 3, 4), (4, -3, 0)] <- [(2, -3, -2, 0), (2, -3, 2, 0), (2, 0, -2, -3)]
+     tetragonal [(-3, -2, 0), (0, 2, -3), (0, 2, 3), (3, -2, 0)] <- [(2, -3, -2, 0), (2, -3, 2, 0), (2, 0, -2, -3)]
+     tetragonal [(-2, -1, 0), (0, 1, -2), (0, 1, 2), (2, -1, 0)] <- [(2, -3, -2, 0), (2, -3, 2, 0), (2, 0, -2, -3)]
+     tetragonal [(-1, -1, 0), (0, 1, -1), (0, 1, 1), (1, -1, 0)] <- [(2, -3, -2, 0), (2, -3, 2, 0), (2, 0, -2, -3)]
+     regular    [(-1, -1, -1), (-1, 1, 1), (1, -1, 1), (1, 1, -1)] <- [(2, -3, -3, -3), (2, -3, -3, 3), (2, -3, -2, -2)]
+     tetragonal [(-11, -8, -3), (-3, 8, 11), (3, 8, -11), (11, -8, 3)] <- [(3, -4, 3, -1), (3, -1, 3, 4), (3, 1, 3, -4)]
+     tetragonal [(-8, -6, -2), (-2, 6, 8), (2, 6, -8), (8, -6, 2)] <- [(3, -4, -3, -1), (3, -4, 3, -1), (3, -1, -3, 4)]
+     tetragonal [(-7, -5, -2), (-2, 5, 7), (2, 5, -7), (7, -5, 2)] <- [(3, -4, 3, -1), (3, -1, 3, 4), (3, 1, 3, -4)]
+     tetragonal [(-4, -3, -1), (-1, 3, 4), (1, 3, -4), (4, -3, 1)] <- [(3, -4, -3, -1), (3, -4, 3, -1), (3, -1, -3, 4)]
+     tetragonal [(-3, -2, -1), (-1, 2, 3), (1, 2, -3), (3, -2, 1)] <- [(3, -4, 3, -1), (3, -1, 3, 4), (3, 1, 3, -4)]
+  centre box 25: tetrahedra up to O_h 2483 by kind {'rhombic': 1300, 'regular': 17, 'tetragonal': 1166}; with a face that is a cycle of some q: 6 by kind {'regular': 3, 'tetragonal': 3}
+     regular    [(-3, -3, -3), (-3, 3, 3), (3, -3, 3), (3, 3, -3)] <- [(3, -4, -3, -3), (3, -4, -3, 3), (3, -4, 3, -3)]
+     regular    [(-1, -1, -1), (-1, 1, 1), (1, -1, 1), (1, 1, -1)] <- [(1, -4, -4, -4), (1, -4, -4, 4), (1, -4, 4, -4)]
+     tetragonal [(-21, -15, -5), (-5, 15, 21), (5, 15, -21), (21, -15, 5)] <- [(3, -4, -3, -1), (3, -4, 3, -1), (3, -1, -3, 4)]
+     tetragonal [(-13, -9, -3), (-3, 9, 13), (3, 9, -13), (13, -9, 3)] <- [(3, -4, -3, -1), (3, -4, 3, -1), (3, -1, -3, 4)]
+     regular    [(-7, -5, -1), (-1, 5, 7), (1, 5, -7), (7, -5, 1)] <- [(3, -4, -3, -1), (3, -1, -3, 4), (3, 1, -3, -4)]
+     tetragonal [(-5, -3, -1), (-1, 3, 5), (1, 3, -5), (5, -3, 1)] <- [(3, -4, -3, -1), (3, -4, 3, -1), (3, -1, -3, 4)]
+  total tested: 4575 (claim 4575); rhombic tested: 2312 (claim 2312)
+
+== extension: odd N <= 99, origin box 20, centre odd |u| <= 39
+  classes N <= 99: 576
+[extended] mode=origin box=20 classes=576: cycles inside box 1824173, hit cycles (e>=3, one O_h-orbit) 9190, hit classes 1308, face sets 5819 (22s)
+    kinds: {'coplanar-adjacent (degenerate)': 8, 'edge-2, vertex figure not one circuit / unfaithful': 2, 'mixed edge multiplicities {1: 12, 2: 12}': 3, 'mixed edge multiplicities {1: 12, 2: 6}': 12, 'mixed edge multiplicities {1: 16, 2: 16}': 2, 'mixed edge multiplicities {1: 16, 2: 8}': 15, 'mixed edge multiplicities {1: 24, 2: 12}': 41, 'mixed edge multiplicities {1: 24, 2: 24, 4: 12}': 2, 'mixed edge multiplicities {1: 24, 2: 24}': 5, 'mixed edge multiplicities {1: 24, 2: 36}': 2, 'mixed edge multiplicities {1: 24, 2: 6}': 10, 'mixed edge multiplicities {1: 36, 2: 12}': 1, 'mixed edge multiplicities {1: 48, 2: 12}': 23, 'mixed edge multiplicities {1: 48, 2: 24, 4: 12}': 1, 'mixed edge multiplicities {1: 48, 2: 24}': 23, 'mixed edge multiplicities {1: 48, 2: 48}': 6, 'mixed edge multiplicities {1: 6, 2: 3}': 5, 'mixed edge multiplicities {1: 6, 2: 6}': 15, 'mixed edge multiplicities {1: 8, 2: 4}': 36, 'mixed edge multiplicities {1: 8, 2: 8}': 2, 'mixed edge multiplicities {1: 96, 2: 24}': 8, 'mixed edge multiplicities {2: 12, 4: 24}': 1, 'mixed edge multiplicities {4: 24}': 1, 'polygon compound': 5465, 'polyhedron': 34, 'polyhedron compound(12)': 9, 'polyhedron compound(2)': 45, 'polyhedron compound(4)': 9, 'polyhedron compound(6)': 24, 'skew-faced': 9}
+    POLYHEDRA (34): {'cube [stab 48]': 3, 'octahedron [stab 48]': 4, 'regular tetrahedron [lattice stabiliser order 24]': 2, 'regular tetrahedron [lattice stabiliser order 4]': 1, 'tetragonal disphenoid [lattice stabiliser order 4]': 8, 'tetragonal disphenoid [lattice stabiliser order 8]': 16}
+       cube [stab 48]                                          e.g. q=(2, -3, 0, 0) N=13
+       cube [stab 48]                                          e.g. q=(4, -5, 0, 0) N=41
+       cube [stab 48]                                          e.g. q=(6, -7, 0, 0) N=85
+       octahedron [stab 48]                                    e.g. q=(1, -2, -1, -1) N=7
+       octahedron [stab 48]                                    e.g. q=(2, -3, -2, -2) N=21
+       octahedron [stab 48]                                    e.g. q=(3, -4, -3, -3) N=43
+       octahedron [stab 48]                                    e.g. q=(4, -5, -4, -4) N=73
+       regular tetrahedron [lattice stabiliser order 24]       e.g. q=(2, -3, -2, -2) N=21
+       regular tetrahedron [lattice stabiliser order 24]       e.g. q=(4, -5, -4, -4) N=73
+       regular tetrahedron [lattice stabiliser order 4]        e.g. q=(4, -6, -4, 1) N=69
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(3, -4, -3, -1) N=35
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(3, -4, -3, -1) N=35
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(3, -4, -3, 1) N=35
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(3, -4, -3, 1) N=35
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(3, -4, -3, 1) N=35
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(4, -5, -4, -2) N=61
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(4, -5, -4, -2) N=61
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(5, -6, -5, -3) N=95
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(2, -3, -2, 0) N=17
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(2, -3, -2, 0) N=17
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(2, -3, -2, 0) N=17
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(2, -3, -2, 0) N=17
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(2, -3, -2, 0) N=17
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(2, -3, -2, 0) N=17
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(2, -3, -2, 0) N=17
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(5, -7, -5, 0) N=99
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(5, -7, -5, 0) N=99
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(5, -7, -5, 0) N=99
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(5, -7, -5, 0) N=99
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(5, -7, -5, 0) N=99
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(5, -7, -5, 0) N=99
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(5, -7, -5, 0) N=99
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(5, -7, -5, 0) N=99
+       tetragonal disphenoid [lattice stabiliser order 8]      e.g. q=(5, -7, -5, 0) N=99
+[extended] mode=centre box=39 classes=576: cycles inside box 1654774, hit cycles (e>=3, one O_h-orbit) 10085, hit classes 1188, face sets 5447 (22s)
+    kinds: {'coplanar-adjacent (degenerate)': 15, 'edge-2, vertex figure not one circuit / unfaithful': 1, 'mixed edge multiplicities {1: 12, 2: 12}': 9, 'mixed edge multiplicities {1: 12, 2: 6}': 12, 'mixed edge multiplicities {1: 12, 3: 12}': 1, 'mixed edge multiplicities {1: 144, 2: 24}': 1, 'mixed edge multiplicities {1: 144, 2: 48}': 1, 'mixed edge multiplicities {1: 16, 2: 16}': 5, 'mixed edge multiplicities {1: 16, 2: 4}': 2, 'mixed edge multiplicities {1: 16, 2: 8}': 24, 'mixed edge multiplicities {1: 16, 4: 4}': 1, 'mixed edge multiplicities {1: 24, 2: 12}': 19, 'mixed edge multiplicities {1: 24, 2: 24, 4: 12}': 1, 'mixed edge multiplicities {1: 24, 2: 24, 4: 24}': 1, 'mixed edge multiplicities {1: 24, 2: 24}': 11, 'mixed edge multiplicities {1: 24, 2: 36}': 4, 'mixed edge multiplicities {1: 24, 2: 48}': 5, 'mixed edge multiplicities {1: 24, 2: 6}': 5, 'mixed edge multiplicities {1: 24, 2: 72}': 2, 'mixed edge multiplicities {1: 24, 3: 48}': 1, 'mixed edge multiplicities {1: 48, 2: 12}': 28, 'mixed edge multiplicities {1: 48, 2: 24, 3: 48}': 1, 'mixed edge multiplicities {1: 48, 2: 24, 4: 12}': 3, 'mixed edge multiplicities {1: 48, 2: 24}': 29, 'mixed edge multiplicities {1: 48, 2: 36}': 3, 'mixed edge multiplicities {1: 48, 2: 48, 3: 48, 4: 12}': 1, 'mixed edge multiplicities {1: 48, 2: 48}': 8, 'mixed edge multiplicities {1: 48, 2: 72}': 1, 'mixed edge multiplicities {1: 48, 2: 96, 4: 24}': 1, 'mixed edge multiplicities {1: 48, 4: 12}': 1, 'mixed edge multiplicities {1: 48, 4: 72}': 1, 'mixed edge multiplicities {1: 6, 2: 3}': 5, 'mixed edge multiplicities {1: 6, 2: 6}': 9, 'mixed edge multiplicities {1: 72, 2: 12}': 1, 'mixed edge multiplicities {1: 72, 2: 24}': 2, 'mixed edge multiplicities {1: 72, 2: 48}': 3, 'mixed edge multiplicities {1: 8, 2: 4}': 23, 'mixed edge multiplicities {1: 8, 2: 8}': 9, 'mixed edge multiplicities {1: 8, 3: 8}': 1, 'mixed edge multiplicities {1: 96, 2: 120}': 1, 'mixed edge multiplicities {1: 96, 2: 24}': 15, 'mixed edge multiplicities {1: 96, 2: 36}': 1, 'mixed edge multiplicities {1: 96, 2: 72}': 2, 'mixed edge multiplicities {2: 12, 4: 12}': 1, 'mixed edge multiplicities {2: 12, 4: 24}': 1, 'mixed edge multiplicities {2: 12, 6: 12}': 1, 'mixed edge multiplicities {2: 16, 4: 4}': 2, 'mixed edge multiplicities {2: 36, 4: 12}': 1, 'mixed edge multiplicities {2: 4, 4: 8}': 1, 'mixed edge multiplicities {2: 48, 3: 48}': 1, 'mixed edge multiplicities {2: 48, 4: 36}': 1, 'mixed edge multiplicities {2: 8, 4: 16}': 1, 'mixed edge multiplicities {4: 24, 6: 24}': 1, 'polygon compound': 5090, 'polyhedron': 13, 'polyhedron compound(12)': 8, 'polyhedron compound(2)': 26, 'polyhedron compound(4)': 8, 'polyhedron compound(6)': 8, 'skew-faced': 13}
+    POLYHEDRA (13): {'cube [stab 48]': 3, 'regular tetrahedron [lattice stabiliser order 24]': 2, 'regular tetrahedron [lattice stabiliser order 4]': 2, 'tetragonal disphenoid [lattice stabiliser order 4]': 6}
+       cube [stab 48]                                          e.g. q=(1, -2, 0, 0) N=5
+       cube [stab 48]                                          e.g. q=(3, -4, 0, 0) N=25
+       cube [stab 48]                                          e.g. q=(5, -6, 0, 0) N=61
+       regular tetrahedron [lattice stabiliser order 24]       e.g. q=(1, -2, -1, -1) N=7
+       regular tetrahedron [lattice stabiliser order 24]       e.g. q=(3, -4, -3, -3) N=43
+       regular tetrahedron [lattice stabiliser order 4]        e.g. q=(3, -4, -3, -1) N=35
+       regular tetrahedron [lattice stabiliser order 4]        e.g. q=(4, -5, -4, -2) N=61
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(3, -4, -3, -1) N=35
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(3, -4, -3, -1) N=35
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(3, -4, -3, -1) N=35
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(3, -4, -3, -1) N=35
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(4, -5, -4, -2) N=61
+       tetragonal disphenoid [lattice stabiliser order 4]      e.g. q=(5, -6, -5, 3) N=95
+wrote verify_lattice-3d_1.json

@@ -1,0 +1,39 @@
+Bow-tie census: crossed 4-cycles of unit-equivariant lattice rotations vs the stephanoid PC(6,3,1) face
+check: vectorised resonance map == repo rule (step to next coprime point) -- (lattice, q, mismatches, points): [('Z[i]', 5, 0, 2080), ('Z[i]', 13, 0, 2400), ('Z[i]', 41, 0, 2536), ('Z[i]', 241, 0, 2592), ('Z[i]', 313, 0, 2592), ('Z[i]', 1009, 0, 2600), ('Z[w]', 7, 0, 2230), ('Z[w]', 13, 0, 2400), ('Z[w]', 19, 0, 2464), ('Z[w]', 61, 0, 2558), ('Z[w]', 67, 0, 2562), ('Z[w]', 1009, 0, 2600)]
+
+== the PC(6,3,1) face (item 1), in its plane z = 0: [(1, -1), (2, 1), (-1, 1), (1, 2)]; shape crossed; edge lengths [2.2361, 3.0, 2.2361, 3.0]
+   affine invariants (s, t) = (2, 1/2); canonical key ('1/2', '2'); s t = 1 (unused hull sides parallel, crossed trapezoid): True
+   planar symmetry group of the face polygon: order 2, vertex orbits [[0, 2], [1, 3]]  -> the face is NOT isogonal in its own plane;
+   its 3D stabiliser in the polyhedron's group has order |G|/F; isogonality of the polyhedron comes from symmetries that move the face.
+
+== (A) resonance maps on Z[i]: 1125 primes < 20000 x 2 associate choices = 2250 maps; window |a|,|b| <= 60; 4-cycles found: 60146 (tie-touched 0)
+   by (e_q, h, shape): [((1, '-i', 'convex'), 30073), ((1, 'i', 'convex'), 30073)]
+   crossed: 0; stephanoid-type (s t = 1): 0; PC(6,3,1) class {2, 1/2}: 0
+   h = -1 4-cycles: 0, shapes {} (theory: parallelogram, never crossed)
+
+== (A) resonance maps on Z[w]: 1124 primes < 20000 x 3 associate choices = 3372 maps; window |a|,|b| <= 60; 4-cycles found: 61597 (tie-touched 0)
+   by (e_q, h, shape): [((2, '-1', 'convex'), 61597)]
+   crossed: 0; stephanoid-type (s t = 1): 0; PC(6,3,1) class {2, 1/2}: 0
+   h = -1 4-cycles: 61597, shapes {'convex': 61597} (theory: parallelogram, never crossed)
+
+== (B) digitised rotations on Z[i], phi in [0, 180] step 0.05 deg (3601 angles), disc |z| <= 40; census complete at 3518 angles
+   4-cycles (each cycle counted once per angle; unit images counted separately): 79427; tie-touched: 1
+   by (e_q, h, shape): [((1, 'i', 'convex'), 79427)]
+   crossed 4-cycles: 0 (at 0 distinct angles; all with h = 1: True); stephanoid-type s t = 1: 0; PC(6,3,1) class: 0
+   h = -1 4-cycles: 0, shapes {} (theory: parallelogram / collinear, never crossed)
+
+== (B) digitised rotations on Z[w], phi in [0, 180] step 0.05 deg (3601 angles), disc |z| <= 40; census complete at 3534 angles
+   4-cycles (each cycle counted once per angle; unit images counted separately): 36174; tie-touched: 18
+   by (e_q, h, shape): [((2, '-1', 'convex'), 36174)]
+   crossed 4-cycles: 0 (at 0 distinct angles; all with h = 1: True); stephanoid-type s t = 1: 0; PC(6,3,1) class: 0
+   h = -1 4-cycles: 36174, shapes {'convex': 36174} (theory: parallelogram / collinear, never crossed)
+
+   Z[w] h = -1 parallelograms (resonance, n = 61597): angle between diagonals min 81.8 median 89.8 deg; diagonal length ratio min 0.866 median 0.995
+   (a parallelogram with perpendicular equal diagonals is a square; every parallelogram is affinely a square, and no crossed
+    quadrilateral is affinely equivalent to a convex one -- so up to affine maps every 4-cycle found is ONE class: the square)
+
+   Z[w] h = -1 parallelograms (rotations, n = 36174): angle between diagonals min 81.8 median 89.7 deg; diagonal length ratio min 0.866 median 0.991
+   (a parallelogram with perpendicular equal diagonals is a square; every parallelogram is affinely a square, and no crossed
+    quadrilateral is affinely equivalent to a convex one -- so up to affine maps every 4-cycle found is ONE class: the square)
+
+wrote C:\repos\collatz\scripts\noble\bowtie_scan.log, C:\repos\collatz\scripts\noble\bowtie_scan.json, C:\repos\collatz\scripts\noble\bowtie_scan.png (86.2 s)

@@ -83,7 +83,7 @@ For the equation 3^s + d = 2^k (the comma d of a cycle with k steps, s of them o
 | | Holds for | Lower bound on d | Bits lost |
 |---|---|---|---|
 | Rhin 1987 (refereed; hypothesis `RhinBound` in our Lean) | every k ≥ 2 | 3^s · k^(−13.3) | at most 1 + 13.3 · log₂ k, when 3^s is within a factor 2 of 2^k |
-| OpenAI abc, exponent 1 + δ | k beyond the tower | (2^k / cutoff(δ))^(1/(1+δ)) / 6 | (k·δ + 1.585·H(δ)) / (1+δ) + 2.6, with H the height threshold |
+| OpenAI abc, exponent 1 + δ | k beyond the tower | (2^k / cutoff(δ))^(1/(1+δ)) / 6 | (k·δ + 1.585·H(δ)) / (1+δ) + log₂ 6, with H(δ) the height threshold at η = δ/(1+2δ) |
 
 "Bits lost" is how many binary digits shorter than 2^k the guaranteed size of d is.
 
@@ -91,12 +91,12 @@ For the equation 3^s + d = 2^k (the comma d of a cycle with k steps, s of them o
 
 - **3^s at most half of 2^k.** Then d ≥ 2^(k−1) with no theorem at all, which loses one bit. The abc bound always loses at least log₂ 6 ≈ 2.6 bits, so the trivial bound beats it. (Rhin's bound is measured from 3^s and can be the weakest of the three here.)
 - **2^(k−1) < 3^s < 2^k.** Rhin loses at most 1 + 13.3·log₂ k bits. The abc bound says more than "d ≥ 1" only when k > 1.585·H(δ), so k is beyond the tower and in particular above 205.
-  - If δ ≥ 1, the abc loss is at least k/2 + 2.6, and k/2 > 13.3·log₂ k for every k from 205 on.
-  - If δ < 1, the abc loss is at least 0.79·H(δ) + k·δ/2 + 2.6. Either 0.79·H(δ) is already above 13.3·log₂ k, or H(δ) < 17·log₂ k. In the second case δ > 64000 / log₂(17·log₂ k), because H(δ) > 2^(64000/δ), and then k·δ/2 is above 13.3·log₂ k.
+  - If δ ≥ 1, the abc loss is at least k/2 + log₂ 6, and k/2 > 13.3·log₂ k for every k from 205 on.
+  - If δ < 1, the abc loss is at least 0.79·H(δ) + k·δ/2 + log₂ 6. Either 0.79·H(δ) is already above 13.3·log₂ k, or H(δ) < 17·log₂ k. In the second case δ > 64000 / log₂(17·log₂ k), because H(δ) > 2^(64000/δ), and then k·δ/2 is above 13.3·log₂ k.
 
 **Which case is a cycle in?** For a cycle, 2^k / 3^s is the product of (1 + 1/(3x)) over its odd elements x. That product is below 2 for every circuit (`IsCircuit.comma_le`) and for every cycle with fewer odd steps than twice its smallest element. Those are in the second case, where Rhin wins. We have no lemma that puts every conceivable cycle there. A cycle outside it is in the first case, where the trivial bound wins.
 
-The form with no constant in front (`log_radical_bound`) loses the same comparison. It needs k·ln 2 ≥ H(η), which forces η > 64000 / log₂ k, and then its loss η·k + 2.6 is far above 1 + 13.3·log₂ k.
+The form with no constant in front (`log_radical_bound`) loses the same comparison. It is stated for 0 < η < 1/2 and needs k·ln 2 to be at least the height threshold at η itself (not the H(δ) above, which is the threshold at η = δ/(1+2δ)). That forces η > 64000 / log₂ k, and then its loss η·k + log₂ 6 is far above 1 + 13.3·log₂ k.
 
 **What abc adds that Rhin cannot say** is about the radical: beyond the threshold, rad(2^k − 3^s) > 2^((1−η)k)/6. The comma is not only large, it is not built from repeated primes. This is read off OpenAI's `log_radical_bound` (**Claimed (OpenAI)**) on paper. It is not in our Lean: `comma_log_gap_of_logRadicalBound` records only the weaker consequence for the size of the comma. Nothing in this repo uses that yet. The nearest place is the "hidden colours" of the pinball vault (the primes of 2^L − 3^S).
 

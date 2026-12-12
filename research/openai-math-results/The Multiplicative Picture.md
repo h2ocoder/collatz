@@ -147,5 +147,5 @@ What the numbers say:
 - P. D. T. A. Elliott, *On the correlation of multiplicative functions*, 1992 (the conjecture); OpenAI family 007 for the form used.
 - R. Terras, *A stopping time problem on the positive integers*, 1976.
 - U. Haagerup, F. Larsen, *Brown's spectral distribution measure for R-diagonal elements in finite von Neumann algebras*, J. Funct. Anal. 176 (2000) (the law t²/(1 − t²); cited from memory, not consulted in this session).
-- A. Basak, A. Dembo, *Limiting spectral distribution of sums of unitary and orthogonal matrices*, Electron. Commun. Probab. 18 (2013) (the law for sums of random rotations; found by a search, not read here).
+- A. Basak, A. Dembo, *Limiting spectral distribution of sum of unitary and orthogonal matrices*, Electron. Commun. Probab. 18 (2013) (the law for sums of random rotations; found by a search, not read here).
 - Spec Z vault: `research/orbits-on-spec-z/Two Circles and a Gear.md` §6, `Roads and Houses.md`, `Two Factorisations.md`.

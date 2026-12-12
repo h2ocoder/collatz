@@ -50,9 +50,11 @@ For the equation `3 ^ s + d = 2 ^ k` the classical bound of Rhin (`RhinBound`, a
 hypothesis here, but a refereed theorem of 1987) gives `d ≥ 3 ^ s * k ^ (-13.3)` for every
 `k ≥ 2`, and with it `steiner_of_rhin` excludes every nontrivial circuit.  OpenAI's statement
 gives `d > 2 ^ ((1 - η) k) / 6` only for `k` beyond a tower of exponentials, which is weaker in
-the exponent and silent below the tower.  For `2 ^ (k - 1) < 3 ^ s < 2 ^ k`, the case of a
-cycle, there is no `k` for which it gives more; for `3 ^ s ≤ 2 ^ (k - 1)` the trivial bound
-`d ≥ 2 ^ (k - 1)` beats both.  (A paper argument, written out in
+the exponent and silent below the tower.  For `2 ^ (k - 1) < 3 ^ s < 2 ^ k` (true of every
+circuit, and of every cycle with fewer odd steps than twice its smallest element) there is no
+`k` for which it gives more than Rhin's bound; for `3 ^ s ≤ 2 ^ (k - 1)` the trivial bound
+`d ≥ 2 ^ (k - 1)` beats both.  So it never gives more than the better of Rhin's bound and the
+trivial one.  (A paper argument, written out in
 `research/openai-math-results/The abc Paper.md`; it is not formalized.)
 
 The mirror test: every statement in this file holds with the roles of `2 ^ k` and `3 ^ s`

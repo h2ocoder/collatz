@@ -86,7 +86,7 @@ This is consistent with what the tree vault measured (`research/collatz-tree-and
 
 One step, averaged over parity, is K = (P₁ + P₂)/2. Here P₁ is the halving x → x/2 and P₂ is the odd branch x → (3x + 1)/2. Each is a rearrangement of the p residues. The even spread of the last section suggests a guess: the two rearrangements behave like two shuffles drawn at random.
 
-For that guess there is an exact prediction, the Haagerup–Larsen law of free probability. Leave out the eigenvalue 1 of the constant function. The remaining eigenvalues of K fill a disc of radius 1/√2 ≈ 0.7071, and the fraction of them within distance t of the centre is t²/(1 − t²). This is **Known** for two independent random rotations in the free limit. For two random shuffles it is the expected behaviour; we did not check the literature for a proof, and the control below measures it instead.
+For that guess there is an exact prediction, the Haagerup–Larsen law of free probability. Leave out the eigenvalue 1 of the constant function. The remaining eigenvalues of K fill a disc of radius 1/√2 ≈ 0.7071, and the fraction of them within distance t of the centre is t²/(1 − t²). For two independent random rotations this is a theorem (Basak and Dembo 2013; found by a search, not read here). For two random shuffles it is, as far as we found, a conjecture, and the control below measures it instead.
 
 This was a hypothesis to test, not a claim. There was a reason to doubt it before measuring: P₁ and P₂ are not random. Both are maps of the form x → a·x + b, and those form a small, rigid family (p·(p − 1) maps out of p! rearrangements).
 
@@ -97,13 +97,15 @@ The largest eigenvalue below 1, in absolute value (median over the primes in eac
 | Primes | How many | Collatz 3x + 1 | Cousin 5x + 1 | Control |
 |---|---|---|---|---|
 | 5 to 99 | 23 | 0.688 | 0.706 | 0.739 |
-| 100 to 299 | 37 | 0.699 | 0.697 | 0.728 |
+| 100 to 299 | 37 | 0.699 | 0.696 | 0.728 |
 | 300 to 999 | 106 | 0.696 | 0.700 | 0.723 |
 | 1000 to 1999 | 135 | 0.694 | 0.702 | 0.718 |
 | 2000 to 2999 | 127 | 0.695 | 0.701 | 0.716 |
 | 3511 to 8009 | 10 | 0.694 | 0.698 | 0.712 |
 
-The shape of the whole spectrum, for the 137 primes from 2000 to 8009:
+The cousin has no entry at p = 5, so its first row has 22 primes and its total is 437.
+
+The shape of the whole spectrum, for the 137 primes from 2000 to 8009 (means over those primes):
 
 | | Collatz | Cousin | Control | The law |
 |---|---|---|---|---|
@@ -112,22 +114,24 @@ The shape of the whole spectrum, for the 137 primes from 2000 to 8009:
 | Share of eigenvalues within radius 0.70 | 99.0% | 97.0% | 96.0% | 96.1% |
 | Average of \|λ\|² | 0.3060 | 0.3096 | 0.3067 | 1 − ln 2 = 0.3069 |
 
+The distances in this table and in the points below are means over the primes. The medians are close: 0.077, 0.075 and 0.011 for the first row.
+
 The mirror is left out of the tables because it is not separate evidence: its matrix is the Collatz matrix with x renamed −x, and the computed eigenvalue sizes agree to 3 × 10⁻¹².
 
 What the numbers say:
 
 1. **The control does what the prediction says.** It matches the law to about 0.01, and the match improves with size (0.029 for primes 300 to 999, 0.008 for the ten largest). Its largest eigenvalue is above 0.7071 at every prime from 300 on and falls as p grows. That it falls all the way to 0.7071 is an inference from the trend, not something measured.
 2. **The Collatz step does not.** Its distance from the law is about seven times the control's and improves slowly (0.094, 0.085, 0.079, 0.077 over the last four ranges of the first table).
-3. **The typical Collatz spectrum stops short of 1/√2.** The median of the largest eigenvalue is between 0.694 and 0.696 in every range from 300 to 8009, with no drift the data can detect (slope −0.0011 ± 0.0011 per unit of ln p). It is smaller than the control's at 359 of the 378 primes from 300 on. This is the "0.70" of the earlier generations work, which estimated the same quantity by an iteration that approaches it from below; on the 438 primes in common the two agree to within 0.0013.
+3. **The typical Collatz spectrum stops short of 1/√2.** The median of the largest eigenvalue is between 0.694 and 0.696 in every range from 300 to 8009, with no drift the data can detect: the four medians from 300 on are 0.696, 0.694, 0.695 and 0.694. It is smaller than the control's (one draw per prime) at 359 of the 378 primes from 300 on. This is the "0.70" of the earlier generations work, which estimated the same quantity by an iteration that approaches it from below; on the 438 primes in common the two agree to within 0.0013.
 4. **There are exceptional primes.** At 43 of those 378 primes the largest eigenvalue is above 1/√2 (the largest are 0.778 at p = 2777 and 0.767 at p = 431). None of the ten primes above 3500 is exceptional, but ten is a small sample.
-5. **The total is the random one; the edge is not.** The average of \|λ\|² is the law's to three decimal places. The difference is where the eigenvalues sit: the Collatz spectrum is cut off near 0.695, where the law runs on to 0.707. Inside radius 0.6 the mismatch is smaller and shrinking (0.064 for primes 300 to 999, 0.038 for the ten largest), so the data cannot rule out that the inner part converges to the law.
+5. **The total is close to the random one; the edge is not.** The average of \|λ\|² is within 0.001 of the law's, slightly but consistently below it: below at 131 of the 137 primes. (The cousin is above at all 137. The control's average is within 0.0002.) The larger difference is where the eigenvalues sit: the Collatz spectrum is cut off near 0.695, where the law runs on to 0.707. Inside radius 0.6 the mismatch is smaller and shrinking (0.064 for primes 300 to 999, 0.038 for the ten largest), so the data cannot rule out that the inner part converges to the law.
 6. **Exact eigenvalues the random model does not have.**
-   - **Zero.** K f = 0 says f(3y + ½) = −f(y) for every y: f flips sign along each orbit of y → 3y + ½. That is possible exactly when those orbits have even length, which is when 3 has even order modulo p, and then the solutions form a space of dimension (p − 1)/ord_p(3). (**Proved here**, by that sentence. The computed number of zero eigenvalues agrees at all 438 primes.)
+   - **Zero.** K f = 0 says f(3y + ½) = −f(y) for every y: f flips sign along each orbit of y → 3y + ½. At the one fixed point, y = −¼, that forces f = 0. Every other orbit has length ord_p(3), the order of 3 modulo p, and a sign flip all the way round an orbit is possible exactly when that length is even. So when the order is even the solutions form a space of dimension (p − 1)/ord_p(3), the number of those orbits, and when it is odd there are none. (**Proved here**, by that argument. That the number of zero eigenvalues equals this dimension is **Verified**, not proved: the computed count agrees at all 438 primes, at tolerance 10⁻⁶.)
    - **The half-circle ladder.** For every character with χ(3) = −1, the number −½·χ(2) is an eigenvalue. This is the theorem of the earlier generations work. In the present picture it belongs to a row vector made of two shifted copies of one character, w(x) = χ(x + ½) − χ(x + 1) (checked for 321 characters at 111 primes, to 10⁻¹⁴). These eigenvalues are roots of unity scaled by ½, so they sit on the circle of radius ½. The characters with χ(3) = −1 are the ones the map without the + 1 kills outright: its eigenvalue ½·χ(2)⁻¹·(1 + χ(3)) is zero for them.
 
-**Reading (ours, not a theorem).** The even spread made the random-shuffle model plausible. The measurement says the model gets the total right and the edge wrong: at a typical prime the largest eigenvalue of the Collatz step is smaller than that of a random pair of the same size, and it shows no sign of moving to the random value. A finite computation cannot say what happens as p goes to infinity, and we have no proof of either behaviour.
+**Reading (ours, not a theorem).** The even spread made the random-shuffle model plausible. The measurement says the model gets the total nearly right and the edge wrong: at a typical prime the largest eigenvalue of the Collatz step is smaller than that of a random pair of the same size, and it shows no sign of moving to the random value. A finite computation cannot say what happens as p goes to infinity, and we have no proof of either behaviour.
 
-**Barrier tests.** The mirror has the same spectrum, as it must. The cousin 5x + 1 gives 0.70 and the same distance from the law. So 0.695 is not a fingerprint of what makes 3x + 1 special, and nothing in this section bears on the conjecture.
+**Barrier tests.** Mirror: fails; the mirror has the same spectrum, as it must. Cousin: fails; 5x + 1 gives 0.70 and the same distance from the law. No finite stage: fails; the measurement stops at p = 8009 and nothing is proved for all p. So 0.695 is not a fingerprint of what makes 3x + 1 special, and nothing in this section bears on the conjecture.
 
 ## What this reframing does not do
 
@@ -143,4 +147,5 @@ What the numbers say:
 - P. D. T. A. Elliott, *On the correlation of multiplicative functions*, 1992 (the conjecture); OpenAI family 007 for the form used.
 - R. Terras, *A stopping time problem on the positive integers*, 1976.
 - U. Haagerup, F. Larsen, *Brown's spectral distribution measure for R-diagonal elements in finite von Neumann algebras*, J. Funct. Anal. 176 (2000) (the law t²/(1 − t²); cited from memory, not consulted in this session).
+- A. Basak, A. Dembo, *Limiting spectral distribution of sums of unitary and orthogonal matrices*, Electron. Commun. Probab. 18 (2013) (the law for sums of random rotations; found by a search, not read here).
 - Spec Z vault: `research/orbits-on-spec-z/Two Circles and a Gear.md` §6, `Roads and Houses.md`, `Two Factorisations.md`.

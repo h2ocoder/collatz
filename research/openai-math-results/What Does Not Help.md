@@ -19,7 +19,7 @@ How far the exclusion of cycles reaches is governed by one number: how close a p
 | 017 | The irrationality exponent of π | It is about π. Cycle bounds need the same kind of statement for log₂ 3, and the abstract claims nothing for logarithms of rationals. |
 | 022 | A metric statement about how well q·x approximates a target, for almost every x | "Almost every x" can never be applied to the single number log₂ 3. |
 | 382 | Algebraic independence of real and p-adic logarithms (Schanuel-type, Leopoldt) | Qualitative. It says log 2 and log 3 satisfy no algebraic relation; it gives no lower bound for \|k·log 2 − s·log 3\|. |
-| 383 | Effective abc | Applies, and is weaker than Rhin at every length. See [[The abc Paper]]. |
+| 383 | Effective abc | Applies, and never says more than the better of Rhin's bound and the trivial bound d ≥ 2^(k−1). See [[The abc Paper]]. |
 
 **What would change something:** a bound of Rhin's kind with a smaller exponent, valid at every size, would shorten the searches. (Rhin's own exponent for large sizes is already smaller than 13.3; we recall 7.616 and did not check it in this session.) An abc inequality at exponent 2 with a constant below about 10^368 would re-prove Steiner's theorem without Rhin (`steiner_of_abc`). That number comes from this library's own 2966-step verification, not from the problem, and a longer verification would allow a larger constant. Neither would prove there are no cycles.
 

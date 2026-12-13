@@ -519,3 +519,421 @@ def test_results_file_matches_the_script():
     assert positive["5x+1"]["positive_iff_sharp"] is True
     for name in MAPS:
         assert data["T1_itinerary_tensor"][name]["bijection_for_k_up_to"] == 14
+
+
+# ---- T9: OpenAI's price on the digit-level tensor ----
+
+def _negate_by_digits(r, k):
+    """-r mod 2^k without subtraction: keep the digits up to the lowest set one, flip those above."""
+    out, passed = 0, False
+    for i in range(k):
+        d = (r >> i) & 1
+        out |= ((1 - d) if passed else d) << i
+        passed = passed or d == 1
+    return out
+
+
+def _digit_entries(k, a, b):
+    """Support of the digit-level tensor: (r_0, .., r_{k-1}, v_1, .., v_k) for each residue r."""
+    return {tuple((r >> i) & 1 for i in range(k)) + _word(r, k, a, b) for r in range(2 ** k)}
+
+
+def _site_entries(k, a, b):
+    """The same support with the parity v_{i+1} grouped with the digit r_i."""
+    return {tuple(((r >> i) & 1, _word(r, k, a, b)[i]) for i in range(k)) for r in range(2 ** k)}
+
+
+def _site_array(entries):
+    """A set of tuples of (digit, parity) pairs as a 0/1 array, index digit + 2 * parity."""
+    k = len(next(iter(entries)))
+    t = np.zeros((4,) * k, dtype=np.int64)
+    for entry in entries:
+        t[tuple(d + 2 * v for d, v in entry)] = 1
+    return t
+
+
+def _apply_maps(t, mats):
+    """Apply one matrix per axis, written with einsum and nothing from the script."""
+    letters = "abcdefgh"[:t.ndim]
+    for axis, mat in enumerate(mats):
+        target = letters[:axis] + "z" + letters[axis + 1:]
+        t = np.einsum(f"z{letters[axis]},{letters}->{target}", np.asarray(mat), t)
+    return t
+
+
+def _prime_set(n):
+    """The primes dividing n, by trial division."""
+    return {p for p in range(2, n + 1) if n % p == 0 and all(p % q for q in range(2, p))}
+
+
+def _point_ranks(t):
+    """Rank across 'one axis | the rest' for each axis."""
+    return [int(np.linalg.matrix_rank(np.moveaxis(t, i, 0).reshape(t.shape[i], -1).astype(float)))
+            for i in range(t.ndim)]
+
+
+def test_negation_keeps_the_digits_up_to_the_lowest_set_one_and_flips_the_rest():
+    for k in range(1, 12):
+        assert all(_negate_by_digits(r, k) == (-r) % 2 ** k for r in range(2 ** k))
+
+
+@pytest.mark.parametrize("a", [3, 5])
+def test_mirror_tensor_is_k_local_pieces_of_the_original(a):
+    """Piece j < k - 1 takes the entries of the a x + 1 tensor whose lowest set digit is j and
+    flips the digits above j.  The last piece takes the entries whose k - 1 lowest digits are 0
+    (r = 0 and r = 2^(k-1)) and changes nothing.  Each piece is one map per digit slot.  The k
+    images are disjoint and together they are the a x - 1 tensor."""
+    for k in range(1, 10):
+        assert all(_word(r, k, a, -1) == _word((-r) % 2 ** k, k, a, 1) for r in range(2 ** k))
+        plus, minus = _digit_entries(k, a, 1), _digit_entries(k, a, -1)
+        images = [set() for _ in range(k)]
+        for entry in plus:
+            digits, word = entry[:k], entry[k:]
+            j = next((i for i in range(k - 1) if digits[i]), k - 1)
+            if j < k - 1:
+                digits = tuple(d if i <= j else 1 - d for i, d in enumerate(digits))
+            images[j].add(digits + word)
+        assert sum(len(image) for image in images) == 2 ** k
+        assert set().union(*images) == minus
+    for k in range(1, 7):
+        assert to.mirror_word_identity(k, a)
+        assert to.mirror_is_sum_of_restrictions(k, a)
+
+
+def test_the_three_digit_tables_are_three_different_tables():
+    plus, minus, cousin = (_digit_entries(3, a, b) for a, b in MAPS.values())
+    assert plus != minus and plus != cousin and minus != cousin
+    # negating the residue does not turn 3x + 1 into 5x + 1
+    assert any(_word(r, 3, 5, 1) != _word((-r) % 8, 3, 3, 1) for r in range(8))
+
+
+def test_script_negation_identities():
+    for k in range(1, 8):
+        n = to.negation_matrix(k)
+        assert all(n[(-r) % 2 ** k, r] == 1 for r in range(2 ** k)) and n.sum() == 2 ** k
+        assert (n @ n == np.eye(2 ** k, dtype=np.int64)).all()      # negation undoes itself
+        terms = to.negation_local_terms(k)
+        assert len(terms) == k and all(len(term) == k for term in terms)
+        assert to.negation_is_sum_of_local_terms(k)
+        assert to.negation_is_two_state_chain(k)
+    # no term of this decomposition can be left out (this does not show that k is the fewest)
+    terms = to.negation_local_terms(4)
+    for skip in range(4):
+        partial = sum(to.kron_low_first(t) for i, t in enumerate(terms) if i != skip)
+        assert not np.array_equal(partial, to.negation_matrix(4))
+    # kron_low_first really puts the first matrix on the lowest digit
+    flip_lowest = to.kron_low_first([to.DIGIT_FLIP, np.eye(2, dtype=np.int64)])
+    assert all(flip_lowest[r ^ 1, r] == 1 for r in range(4))
+    # one digit: negation modulo 2 is the identity, one term, and the label bound log2(1) is 0
+    assert np.array_equal(to.kron_low_first(to.negation_local_terms(1)[0]), np.eye(2))
+
+
+def test_two_steps_a_product_against_one_wire():
+    """With each parity on its own digit, two steps of 3x + 1 share nothing between the two
+    points, and two steps of 3x - 1 share exactly one bit."""
+    plus = _site_entries(2, 3, 1)
+    assert plus == {(f, s) for f in {e[0] for e in plus} for s in {e[1] for e in plus}}
+    minus = _site_entries(2, 3, -1)
+    assert all(second == (second[0], first[0] ^ second[0]) for first, second in minus)
+    assert minus != {(f, s) for f in {e[0] for e in minus} for s in {e[1] for e in minus}}
+    assert _point_ranks(_site_array(plus)) == [1, 1]
+    assert _point_ranks(_site_array(minus)) == [2, 2]
+    # 5x + 1 gives the same table as 3x - 1 at two steps, and a different one at three
+    assert _site_entries(2, 5, 1) == minus
+    assert _site_entries(3, 5, 1) != _site_entries(3, 3, -1)
+    cases = to.small_price_cases()
+    assert cases["k2_rank_across_the_two_points"] == {"3x+1": 1, "3x-1": 2, "5x+1": 2}
+    assert cases["k2_5x+1_table_equals_3x-1_table"] is True
+
+
+def test_three_steps_one_shared_bit_against_two_wires():
+    # the parity rules quoted in the note
+    for r in range(8):
+        r0, r1, r2 = r & 1, (r >> 1) & 1, (r >> 2) & 1
+        assert _word(r, 3, 3, 1) == (r0, r1, r2 ^ (r0 & (1 - r1)))
+        assert _word(r, 3, 3, -1) == (r0, r0 ^ r1, r2 ^ r0 ^ r1)
+        assert _word(r, 3, 5, 1) == (r0, r0 ^ r1, r2 ^ ((1 - r0) & r1))
+    # 3x + 1, by hand: the table "c = a and not b" is two product terms whose vectors are
+    # independent at each of the three points, which is one shared bit after a change of basis
+    core = np.zeros((2, 2, 2), dtype=int)
+    for a in (0, 1):
+        for b in (0, 1):
+            core[a, b, a & (1 - b)] = 1
+    ones, e0, e1 = np.array([1, 1]), np.array([1, 0]), np.array([0, 1])
+    two_terms = (np.einsum("i,j,k->ijk", ones, ones, e0)
+                 + np.einsum("i,j,k->ijk", e1, e0, e1 - e0))
+    assert (core == two_terms).all()
+    for pair in ((ones, e1), (ones, e0), (e0, e1 - e0)):
+        assert round(abs(np.linalg.det(np.array(pair, dtype=float)))) == 1
+    # 3x - 1, by hand: point 1 holds r_1 and r_0 xor r_1, hence r_0 (shared with point 0) and
+    # c = r_0 xor r_1 (shared with point 2), and r_0, c are free
+    minus = _site_entries(3, 3, -1)
+    assert {(first[0], second[0] ^ second[1], second[1], third[0] ^ third[1])
+            for first, second, third in minus} == {(a, a, c, c) for a in (0, 1) for c in (0, 1)}
+    # the script's explicit maps, applied here with einsum to tables built here
+    built = {"3x+1": _site_array(_site_entries(3, 3, 1)),
+             "3x-1": _site_array(minus),
+             "5x+1": _site_array(_site_entries(3, 5, 1))}
+    bit = np.zeros((2, 2, 2), dtype=np.int64)
+    bit[0, 0, 0] = bit[1, 1, 1] = 1
+    wires = np.zeros((2, 4, 2), dtype=np.int64)
+    for a in (0, 1):
+        for c in (0, 1):
+            wires[a, a + 2 * c, c] = 1
+    ends = {"3x+1_to_one_shared_bit": (built["3x+1"], bit),
+            "one_shared_bit_to_3x+1": (bit, built["3x+1"]),
+            "3x-1_to_two_wires": (built["3x-1"], wires),
+            "two_wires_to_3x-1": (wires, built["3x-1"]),
+            "5x+1_to_one_shared_bit": (built["5x+1"], bit),
+            "two_wires_to_5x+1": (wires, built["5x+1"])}
+    witnesses = to.price_case_witnesses()
+    assert set(witnesses) == set(ends)
+    for name, (source, maps, target) in witnesses.items():
+        assert np.array_equal(source, ends[name][0]) and np.array_equal(target, ends[name][1])
+        assert np.array_equal(_apply_maps(ends[name][0], maps), ends[name][1]), name
+    # the two are different tensors under maps at the points: the rank at point 1 differs
+    assert [_point_ranks(built[name]) for name in MAPS] == [[2, 2, 2], [2, 4, 2], [2, 3, 2]]
+    cases = to.small_price_cases()
+    assert all(cases["k3_witnesses"].values()) and len(cases["k3_witnesses"]) == 6
+
+
+def test_three_steps_of_the_cousin_sit_between_the_two():
+    """5x + 1, by hand.  With a = r_0 and c = (not r_0 and r_1), point 0 depends on a alone,
+    point 2 on c alone, and point 1 holds every r_1 that fits (a, c): that is the two wires with
+    a map at each point.  Keeping (r_0, r_1) = (0, 1) and (1, 0) with r_2 = 0 leaves two entries
+    that differ at every point: one shared bit."""
+    table = _site_entries(3, 5, 1)
+    rebuilt = set()
+    for a in (0, 1):
+        for c in (0, 1):
+            for r1 in (0, 1):
+                if ((1 - a) & r1) != c:
+                    continue
+                for r2 in (0, 1):
+                    rebuilt.add(((a, a), (r1, a ^ r1), (r2, r2 ^ c)))
+    assert rebuilt == table
+    kept = [e for e in table if e[2][0] == 0 and (e[0][0], e[1][0]) in {(0, 1), (1, 0)}]
+    assert len(kept) == 2 and all(kept[0][i] != kept[1][i] for i in range(3))
+
+
+def test_shared_label_test_passes_products_and_catches_the_tables():
+    # products of shared labels pass
+    assert to.shared_label_obstruction(to.shared_bit(3)) is None
+    assert to.shared_label_obstruction(to.two_wires()) is None
+    three_valued = np.zeros((3, 3, 2), dtype=np.int64)       # a 3-valued label on points 0, 1
+    for j in range(3):
+        three_valued[j, j, 0] = 1
+    assert to.shared_label_obstruction(three_valued) is None
+    # the test is one-sided: e100 + e010 + e001 is not a product of shared labels and passes
+    w = np.zeros((2, 2, 2), dtype=np.int64)
+    w[1, 0, 0] = w[0, 1, 0] = w[0, 0, 1] = 1
+    assert to.shared_label_obstruction(w) is None
+    # rebuilt here: a prime at one point only, or a prime across a cut that no point has
+    mixed = np.zeros((2, 6, 3), dtype=np.int64)      # a bit on points 0, 1 and a 3-valued label on 1, 2
+    for a_bit in range(2):
+        for c in range(3):
+            mixed[a_bit, a_bit + 2 * c, c] = 1
+    assert to.shared_label_obstruction(mixed) is None
+    for name, (a, b) in MAPS.items():
+        for k in range(2, 9):
+            t = _site_array(_site_entries(k, a, b))
+            assert np.array_equal(t, to.site_tensor(k, a, b))
+            ranks = _point_ranks(t)
+            assert ranks == to.one_site_ranks(t)
+            lonely = [p for i, r in enumerate(ranks) for p in _prime_set(r)
+                      if not any(q % p == 0 for j, q in enumerate(ranks) if j != i)]
+            cut_primes = set()
+            for size in range(1, k):
+                for left in itertools.combinations(range(k), size):
+                    right = tuple(i for i in range(k) if i not in left)
+                    mat = np.transpose(t, left + right).reshape(4 ** size, -1)
+                    rank = int(np.linalg.matrix_rank(mat.astype(float)))
+                    cut_primes |= _prime_set(rank)
+            foreign = {p for p in cut_primes if not any(r % p == 0 for r in ranks)}
+            found = to.shared_label_obstruction(t)
+            assert (found is not None) == bool(lonely or foreign), (name, k)
+            assert bool(lonely or foreign) == (k >= 4 or (k, name) == (3, "5x+1")), (name, k)
+    data = to.small_price_cases()["not_a_product_of_shared_labels"]
+    passes = {(k, name) for k in data for name in data[k] if data[k][name] is None}
+    assert passes == {("2", "3x+1"), ("2", "3x-1"), ("2", "5x+1"), ("3", "3x+1"), ("3", "3x-1")}
+    assert sorted(data) == [str(k) for k in range(2, 9)]
+
+
+def test_price_examples_bounds_and_the_cut_average():
+    tri = to.price_gap_bounds([(3.0, 0.0), (0.0, 0.0), (0.0, 4.0)])
+    assert tri["price_3x+1"] == pytest.approx(6.0)          # half of 3 + 4 + 5
+    assert tri["price_3x-1"] == pytest.approx(7.0)          # 3 + 4
+    assert tri["gap"] == pytest.approx(1.0)
+    assert tri["label_bound"] == pytest.approx(6.0 * math.log2(3))
+    equilateral = to.price_gap_bounds([(0.0, 0.0), (1.0, 0.0), (0.5, 3 ** 0.5 / 2)])
+    assert equilateral["price_3x+1"] == pytest.approx(1.5)
+    assert equilateral["price_3x-1"] == pytest.approx(2.0)
+    assert equilateral["cut_average"]["5x+1"] == pytest.approx(1 + math.log2(3) / 2)
+    line = to.price_gap_bounds([(0.0, 0.0), (1.0, 0.0), (2.5, 0.0)])
+    assert line["gap"] == pytest.approx(0.0)                # in a line, in order: no gap
+    assert line["price_5x+1_lies_between"] == pytest.approx([2.5, 2.5])
+    # two digits: the label bound is the distance, and two steps attain it (0 against one wire)
+    two = to.price_gap_bounds([(0.0, 0.0), (0.0, 2.0)])
+    assert two["chain_bound"] == two["label_bound"] == pytest.approx(2.0)
+    # The average of log-ranks over straight cuts obeys the four rules, so it must give the
+    # forced values.  Ranks are rebuilt here; the weights are the script's.
+    ranks = {name: _point_ranks(_site_array(_site_entries(3, a, b))) for name, (a, b) in MAPS.items()}
+    rng = np.random.default_rng(0)
+    for _ in range(200):
+        pts = [tuple(p) for p in rng.uniform(-5, 5, size=(3, 2))]
+        d = lambda i, j: math.dist(pts[i], pts[j])
+        half_perimeter, two_sides = (d(0, 1) + d(1, 2) + d(0, 2)) / 2, d(0, 1) + d(1, 2)
+        assert to.cut_average_three_points(ranks["3x+1"], pts) == pytest.approx(half_perimeter)
+        assert to.cut_average_three_points(ranks["3x-1"], pts) == pytest.approx(two_sides)
+        between = to.cut_average_three_points(ranks["5x+1"], pts)
+        assert half_perimeter - 1e-9 <= between <= two_sides + 1e-9
+    # a wrong assignment of the weights would be caught: swap the roles of points 0 and 1
+    pts = [(0.0, 0.0), (1.0, 0.0), (5.0, 0.0)]
+    assert to.cut_average_three_points([4, 2, 2], pts) != pytest.approx(
+        to.cut_average_three_points([2, 4, 2], pts))
+
+
+def _line_average(t, points, angles=6000):
+    """Half the integral of log2(rank of t across the line) over the straight lines of the plane,
+    axis i of t at points[i]: midpoint rule in the direction of the line, exact in its offset.
+    Uses nothing from the script."""
+    pts = np.asarray(points, dtype=float)
+    n = len(pts)
+    log_rank, total = {}, 0.0
+    for step in range(angles):
+        theta = math.pi * (step + 0.5) / angles
+        proj = pts @ np.array([math.cos(theta), math.sin(theta)])
+        order = sorted(range(n), key=lambda i: proj[i])
+        for m in range(1, n):
+            gap = proj[order[m]] - proj[order[m - 1]]
+            if gap <= 0:
+                continue
+            left = tuple(sorted(order[:m]))
+            if left not in log_rank:
+                right = tuple(i for i in range(n) if i not in left)
+                rows = math.prod(t.shape[i] for i in left)
+                mat = np.transpose(t, left + right).reshape(rows, -1).astype(float)
+                log_rank[left] = math.log2(np.linalg.matrix_rank(mat))
+            total += log_rank[left] * gap
+    return 0.5 * total * math.pi / angles
+
+
+def _digit_array(entries):
+    """A set of 0/1 tuples as a 0/1 array with one axis of size 2 per position."""
+    t = np.zeros((2,) * len(next(iter(entries))), dtype=np.int64)
+    for entry in entries:
+        t[entry] = 1
+    return t
+
+
+def test_cut_average_gives_the_values_the_rules_fix():
+    wire = np.zeros((2, 2), dtype=np.int64)
+    wire[0, 0] = wire[1, 1] = 1
+    bit3 = np.zeros((2, 2, 2), dtype=np.int64)
+    bit3[0, 0, 0] = bit3[1, 1, 1] = 1
+    bit4 = np.zeros((2, 2, 2, 2), dtype=np.int64)
+    bit4[0, 0, 0, 0] = bit4[1, 1, 1, 1] = 1
+    three_valued = np.zeros((3, 3, 3), dtype=np.int64)
+    for j in range(3):
+        three_valued[j, j, j] = 1
+    for average in (to.cut_average_in_plane, _line_average):
+        close = lambda value: pytest.approx(value, abs=1e-3)
+        assert average(wire, [(0, 0), (3, 4)]) == close(5.0)                      # rule 3, two points
+        assert average(bit3, [(3, 0), (0, 0), (0, 4)]) == close(6.0)              # half of 3 + 4 + 5
+        assert average(three_valued, [(3, 0), (0, 0), (0, 4)]) == close(6.0 * math.log2(3))
+        assert average(bit4, [(0, 0), (1, 0), (1, 1), (0, 1)]) == close(2.0)      # half the square
+        # a fourth copy inside the triangle is free: the rubber band does not move
+        assert average(bit4, [(4, 0), (0, 0), (0, 3), (1, 1)]) == close(6.0)
+        # rule 4: a factor living at one point costs nothing, wherever that point is
+        with_factor = np.einsum("ab,c->abc", wire, np.array([1, 1]))
+        assert average(with_factor, [(0, 0), (3, 4), (-7, 2)]) == close(5.0)
+        # rule 2: two tables side by side add (a wire on each of two sides of a triangle)
+        side_by_side = np.einsum("ab,cd->abcd", wire, wire).reshape(2, 4, 2)
+        assert average(side_by_side, [(3, 0), (0, 0), (0, 4)]) == close(7.0)
+        # all the points in one place: no line separates anything
+        assert average(bit3, [(1, 1), (1, 1), (1, 1)]) == close(0.0)
+
+
+def test_cut_average_of_the_three_step_tables():
+    scalene = [(0.3, -1.2), (2.1, 0.4), (-1.0, 1.7)]
+    d = lambda i, j: math.dist(scalene[i], scalene[j])
+    for name, (a, b) in MAPS.items():
+        t = _site_array(_site_entries(3, a, b))
+        direct = _line_average(t, scalene)
+        assert to.cut_average_in_plane(t, scalene) == pytest.approx(direct, abs=1e-3)
+        assert to.cut_average_three_points(_point_ranks(t), scalene) == pytest.approx(direct, abs=1e-3)
+        if name == "3x+1":
+            assert direct == pytest.approx((d(0, 1) + d(1, 2) + d(0, 2)) / 2, abs=1e-3)
+        if name == "3x-1":
+            assert direct == pytest.approx(d(0, 1) + d(1, 2), abs=1e-3)
+
+
+def test_cousin_is_not_between_the_mirror_pair_in_every_placement():
+    """With the six slots at six different places the cut average, which obeys the four rules, puts 5x + 1
+    above both 3x + 1 and 3x - 1.  So "5x + 1 lies between" is a fact about the placement with
+    each parity on its digit, and not a consequence of the rules."""
+    places = [(3, 1), (2, 0), (1, 2), (2, 1), (0, 1), (1, 3)]        # r0 r1 r2 v1 v2 v3
+    assert list(to.SIX_SLOT_EXAMPLE.values()) == places and len(set(places)) == 6
+    values = {name: _line_average(_digit_array(_digit_entries(3, a, b)), places)
+              for name, (a, b) in MAPS.items()}
+    assert values["5x+1"] > max(values["3x+1"], values["3x-1"]) + 0.15
+    assert values["3x+1"] > values["3x-1"] + 0.1                     # the order of the pair is not fixed either
+    script = to.cut_average_examples()["six_slots_apart"]["values"]
+    assert script == pytest.approx(values, abs=1e-3)
+    # the bound on the mirror pair holds here as everywhere
+    path = math.dist(places[0], places[1]) + math.dist(places[1], places[2])
+    assert abs(values["3x+1"] - values["3x-1"]) <= path
+
+
+def test_cut_average_breaks_the_rule_for_alternatives():
+    """On the corners of the unit square a horizontal wire costs 1 and a vertical wire costs 1.
+    OpenAI's rule for 'one or the other' then needs 2 log2(2^(1/2) + 2^(1/2)) = 3.  The cut
+    average gives 3.12, so it is not their price."""
+    corners = [(0, 0), (1, 0), (0, 1), (1, 1)]
+    horizontal = np.zeros((2, 2, 1, 1), dtype=np.int64)
+    horizontal[0, 0, 0, 0] = horizontal[1, 1, 0, 0] = 1
+    vertical = np.zeros((2, 1, 2, 1), dtype=np.int64)
+    vertical[0, 0, 0, 0] = vertical[1, 0, 1, 0] = 1
+    both = np.zeros((4, 3, 3, 2), dtype=np.int64)
+    both[:2, :2, :1, :1] = horizontal
+    both[2:, 2:, 1:, 1:] = vertical
+    assert np.array_equal(to.wire_on((0, 1), 4), horizontal)
+    assert np.array_equal(to.wire_on((0, 2), 4), vertical)
+    assert np.array_equal(to.direct_sum(horizontal, vertical), both)
+    assert _line_average(horizontal, corners) == pytest.approx(1.0, abs=1e-3)
+    assert _line_average(vertical, corners) == pytest.approx(1.0, abs=1e-3)
+    value = _line_average(both, corners)
+    assert value == pytest.approx(3.1202, abs=1e-3) and value > 3.1
+    data = to.cut_average_examples()["alternatives_on_the_unit_square"]
+    assert data["what_the_rule_for_alternatives_needs"] == pytest.approx(3.0)
+    assert data["one_or_the_other"] == pytest.approx(value, abs=1e-3)
+
+
+def test_price_results():
+    data = json.loads(RESULTS.read_text(encoding="utf-8"))["T9_price"]
+    assert data["cut_average"]["six_slots_apart"]["values"] == pytest.approx(
+        {"3x+1": 5.4849, "3x-1": 5.3251, "5x+1": 5.6779}, abs=1e-4)
+    assert data["cut_average"]["alternatives_on_the_unit_square"] == pytest.approx(
+        {"horizontal_wire": 1.0, "vertical_wire": 1.0, "one_or_the_other": 3.1202,
+         "what_the_rule_for_alternatives_needs": 3.0}, abs=1e-4)
+    assert data["negation_checked_for_k_up_to"] == 9
+    assert data["negation_is_sum_of_k_local_terms"] is True
+    assert data["negation_is_two_state_chain"] is True
+    assert data["mirror_sum_checked_for_k_up_to"] == 6
+    assert data["mirror_is_sum_of_restrictions"] == {
+        "3x+1 against 3x-1": True, "5x+1 against 5x-1": True}
+    assert data["small_cases"] == json.loads(json.dumps(to.small_price_cases()))
+    ranks = data["small_cases"]["one_site_ranks"]
+    assert ranks["4"]["3x+1"] == [2, 2, 3, 2] and ranks["5"]["3x+1"] == [2, 2, 4, 3, 2]
+    assert ranks["6"]["3x+1"] == [2, 2, 4, 4, 4, 2] and ranks["4"]["3x-1"] == [2, 4, 4, 2]
+    blocked = data["small_cases"]["not_a_product_of_shared_labels"]
+    assert all(blocked[str(k)][name] is not None for k in range(4, 9) for name in MAPS)
+    examples = data["examples_k3"]
+    assert examples["equilateral_side_1"]["gap"] == pytest.approx(0.5)
+    assert examples["equilateral_side_1"]["cut_average"]["5x+1"] == pytest.approx(1.7925, abs=1e-4)
+    assert examples["in_a_line_spacing_1"]["gap"] == pytest.approx(0.0)
+    assert examples["in_a_line_spacing_1"]["cut_average"] == pytest.approx(
+        {"3x+1": 2.0, "3x-1": 2.0, "5x+1": 2.0})
+    assert examples["right_angle_3_4_5"]["price_3x+1"] == pytest.approx(6.0)
+    assert examples["right_angle_3_4_5"]["price_3x-1"] == pytest.approx(7.0)
+    assert examples["right_angle_3_4_5"]["cut_average"]["5x+1"] == pytest.approx(6.585, abs=1e-3)

@@ -12,6 +12,8 @@ Part of [[00 Index|OpenAI's maths results against this repo]].
 
 **The short answer.** We can state it and plug it into our Lean library, and that is now done. It then says nothing about the gap between powers of 2 and 3 beyond what the library already had: a refereed theorem from 1987, carried as a hypothesis, and in one corner the trivial bound. It gives one clean sentence about a single odd step. It cannot tell 3x + 1 from 3x − 1, so it cannot settle the conjecture.
 
+**How the manuscript argues (added 13 December).** Its outline says the proof uses OpenAI's pricing rule for tables pinned to points of a plane to compare its linear maps with its local estimates (the section "Arithmetic tensor geometry" of the manuscript, with four points). That rule is described in [[Tensor Geometry#OpenAI's price on the digit tensor]]. We did not follow the argument, and nothing in the verdict above depends on it.
+
 ## What abc says
 
 Take three whole numbers with a + b = c and no common factor. The **radical** of a number is the product of its distinct primes: rad(72) = rad(2³·3²) = 6. The abc conjecture says that c cannot be much bigger than rad(a·b·c).

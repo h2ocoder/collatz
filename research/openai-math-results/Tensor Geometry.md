@@ -15,7 +15,7 @@ Part of [[00 Index|OpenAI's maths results against this repo]].
 1. The first verdict on this family was too quick and one line of it was wrong. It was judged from its headline theorems. The method papers and the Lean page had not been read. That is corrected here.
 2. The family contains one statement that bears on cycles: how closely a power of 2 can approach a power of 3. It is sharper than the published bound this repo uses (Rhin 1987). It is now a named hypothesis in our Lean library with a theorem under it. It would improve "a cycle has an element below length^14.3" (valid from length 2) to "below about length²" (valid only beyond a length that is not given). Through the smallest element of a cycle, length² is as far as any such bound can go. It gives no number and excludes no cycle.
 3. Orbits can be written as tensors in more than one way. In the two simplest, the tensor of 3x − 1 is the tensor of 3x + 1 after a relabelling or one change of sign. Ranks and OpenAI's costs cannot see that change, and 3x − 1 has cycles through 5 and 17. So those measurements, on those two encodings, cannot rule out cycles.
-4. A finer encoding, with one slot for each binary digit, is not blind in that way: ranks differ between 3x + 1 and 3x − 1 from two steps on. That is the version to play with. The whole difference is a carry running up the digits: across any cut the two ranks stay within a factor of k of each other after k steps, within a factor of 2 on the natural cuts, and within 1 on a family we followed to larger sizes. What it means for cycles is not known.
+4. A finer encoding, with one slot for each binary digit, is not blind in that way: ranks differ between 3x + 1 and 3x − 1 from two steps on. That is the version to play with. The whole difference is a carry running up the digits: across any cut the two ranks stay within a factor of k of each other after k steps, within a factor of 2 on the natural cuts, and within 1 on a family we followed to larger sizes. OpenAI's own price behaves the same way: under their rules the two problems can never differ by more than one bit passed along the digits (added 13 December). What it means for cycles is not known.
 5. In the chain, what separates the two problems is the sign of the entries. Its first consequence is a theorem already in the Lean library.
 
 Every statement of OpenAI's below is **Claimed (OpenAI)**: unrefereed, written by a model, proofs not rebuilt here. For this note we read the introduction, the main theorems and the number-theory section of "Arithmetic tensor geometry", the introduction of "Schanuel's conjecture", and the Lean page of the family. We did not check any proof.
@@ -220,7 +220,7 @@ In this encoding n → −n is no longer a change at one slot. In binary, negati
 
 The smallest example is at k = 2. Put the lowest digit and the first parity on one side, the top digit and the second parity on the other. The rank is 1 for 3x + 1 and 2 for 3x − 1. (For 3x + 1 the two parities of a number are its own two lowest digits. For 3x − 1 the second parity is the sum of the two digits modulo 2.) At k = 3, with the two lowest digits and the first parity on one side, it is 3 against 2.
 
-So this is an encoding in which a plain tensor measurement tells the two problems apart. It is also not a bundle of two-point wires (a rank of 3 occurs), so OpenAI's cost theory might have something to measure. We did not compute any of their costs for it.
+So this is an encoding in which a plain tensor measurement tells the two problems apart. It is also not a bundle of two-point wires (a rank of 3 occurs), so OpenAI's cost theory has something to measure. Their price is worked out for it in the section [[#OpenAI's price on the digit tensor]]: in two small cases, with a bound in general.
 
 **How big can the difference be?** There are two bounds, and both come from the sentence about negation above.
 
@@ -243,9 +243,113 @@ So on this family the ranks see the multiplier (3 against 5) and do not separate
 
 **What is open.** Whether any rank really moves apart by the factor the bound allows (the largest ratio seen is 2), and whether a measurement other than a rank separates 3x + 1 from 3x − 1 as k grows. In any case these are measurements at a fixed number of steps, and no finite stage says anything about cycles.
 
+## OpenAI's price on the digit tensor
+
+*Added 2026-12-13.* The repo owner sent a post from X that describes OpenAI's rule and says all twelve papers of the 11 December release run on it. This section checks the post against the papers and then applies the rule to our table, which the sections above had not done.
+
+### What the rule says, and what it does not
+
+The rule comes from an earlier paper, "Euclidean geometry in the asymptotic spectrum of tensors" (24 November 2026), Theorem 1.1. **Claimed (OpenAI)**; we read the abstract, the introduction and that statement, and no proof. Every slot of a table is pinned to a point. The claim is that a price H can be given to every pinned table so that four things hold.
+
+1. A change made at one point never raises the price. Renaming the labels at a point, merging them or throwing some away is free.
+2. Two tables side by side cost the sum of their prices.
+3. A label with q values that the points of a set S must all agree on costs W(S) · log₂ q. Here W(S) is the distance for two points and half the perimeter for a triangle. For any set of points in a plane it is half the perimeter of the rubber band stretched round them.
+4. Anything that lives at one point only costs nothing.
+
+The December papers credit the half-perimeter in rule 3 to Bryant and Tupper, who call it the mean-width diversity. The paper has a fifth rule, for a table that is a choice between alternatives. Nothing proved below uses it. It appears once, to show that the cut average is not OpenAI's price.
+
+Three things the post does not say.
+
+- **The theorem says a price exists. It gives no formula.** For a table that is not built from shared labels, nothing in the parts we read determines the price. The paper speaks of "a compatible assignment", and does not say there is only one. Its proof first shows by contradiction that a certain kind of geometry, which they call a spectral flat, exists in every dimension (their Theorem 1.2; the heading in the introduction is "Assume there is a largest flat"). The price then comes from those flats by a limit. Neither step produces a formula.
+- **Averaging ranks over cuts is not their price, and it obeys the four rules above.** Cut the plane with every straight line, take the logarithm of the table's rank across each cut, and add these up over all the lines (half the integral, in the usual measure on lines). Call this the cut average. The introduction of the paper says it gives the right answer for a wire and for a shared label; that is the classical Crofton formula (**Known**). It obeys rules 1, 2 and 4 because a rank cannot rise under a change at one point and multiplies when tables are set side by side (**Known**). The introduction also shows, with two cuts of a square, how averaging ranks breaks the fifth rule. We checked the same example for the average over all lines. A wire along the bottom of a unit square costs 1 and a wire up its left side costs 1. The fifth rule then needs "one or the other" to cost exactly 3 (with the choice known at all four corners, as in their example), and the cut average gives 3.12 (**Verified**; the reviewer's computation, repeated in the script). So the cut average obeys rules 1 to 4 with no help from OpenAI's theorem, and it is not OpenAI's price.
+- **So everything proved below from rules 1 to 4 holds for that measurement unconditionally.** OpenAI's claim is needed only for a price that obeys the fifth rule as well.
+
+The post against the sources in `external/openai-math`:
+
+| The post says | What the files say |
+|---|---|
+| One planar rule: pin a tensor's indices to dots in a plane and charge half the perimeter of their convex hull, times the log of the number of values, for a shared index | Matches the two papers' own summaries. The November paper states it for points in any Euclidean space, the December paper "Arithmetic tensor geometry" in a plane. **Claimed (OpenAI)**. |
+| Built for complexity theory on 24 November | Yes. The November abstract names lower bounds for arithmetic circuits and a sunflower bound. |
+| All 12 papers of the release run on it | Twelve manuscript folders carry the edition date 11 December. Seven of them state the half-perimeter or cite the November paper. Four more name "arithmetic tensor geometry" without stating the rule. The twelfth, on odd zeta values, cites one of those four. This is a word search of the LaTeX sources. We did not trace any proof, so we cannot say how much each result leans on the rule. |
+| It gave the 9/4 lower bound for matrix multiplication | Not the planar rule, by the papers' own account. The paper on the exponent (24 November) says prices from Euclidean geometry give the bound 2, and that "a different geometry is needed to reach 9/4". The December paper says which: a tripod, three unit arms meeting at a point. We read those sentences and no more of that paper; the 9/4 is **Claimed (OpenAI)**. |
+| It proved RH, abc, Schanuel and Vojta | Those are what four of the twelve papers claim. Every one is **Claimed (OpenAI)**: written by a model, not refereed, and not rebuilt here. See [[The abc Paper]] and [[What Does Not Help]]. |
+
+### The mirror costs at most one carried bit
+
+Put the digit r_i at a point x_i. The parities can be anywhere.
+
+The table of 3x − 1 is the table of 3x + 1 with −r in place of r (**Known**: n → −n turns one problem into the other). In binary, negating a number means: find its lowest digit that is 1, leave that digit and everything below it alone, and flip every digit above it (**Known**: the textbook rule for two's complement). So negation is a sum of k pieces, and each piece is a separate change at each digit. There is one piece for each place below the top where the lowest 1 can be. The last piece covers the two numbers that negation leaves alone, 0 and 2^(k−1). (**Verified**: as matrices for k up to 9; on the tables themselves for k up to 6 in the script and k up to 9 in the tests.)
+
+Under the four rules there are two ways to pay for that.
+
+- Tell every digit point which piece applies. That is one label with k values shared by the digit points, and by rule 3 it costs W(digit points) · log₂ k.
+- Or pass one bit up the line of digits: "have we passed the lowest 1 yet?" That is one binary wire from each digit point to the next, and it costs the length of the path x₀ → x₁ → … → x₍k−1₎.
+
+Either way, the table of 3x − 1 is obtained from the table of 3x + 1 plus that extra label, by changes at single points. Rules 1 and 2 then give price(3x − 1) ≤ price(3x + 1) + the cost of the label. Negation undoes itself, so the same holds with the two swapped.
+
+The first way is not our idea. The November introduction states it in general: a sum of m alternatives on the points S costs at most the dearest of them plus W(S) · log₂ m. Their S is every point the table uses, and they get the bound from the fifth rule. The label argument above needs only the digit points and rules 1 to 3, which is why it also holds for the cut average. What is added here is that turning 3x + 1 into 3x − 1 is such a sum with only k alternatives, and that it is also a chain.
+
+> **For every placement of the slots:**
+> |price(3x + 1) − price(3x − 1)| ≤ the smaller of W(digit points) · log₂ k and the length of the path through the digit points in order.
+
+**Proved here** from rules 1 to 4, on paper, not formalized. It holds for any measurement that obeys those rules: for the cut average with no assumption, and for OpenAI's price if their theorem is true. At two steps the first bound is the distance between the two digit points, and the next subsection shows that it is reached.
+
+In guitar terms: two players read mirror-image tabs of the same piece. To turn one tab into the other, each fret position needs one thing from the position before it: has the turning point been passed yet? One cable between neighbours carries that. However long the piece, no second cable is needed.
+
+Three readings.
+
+- **All the digits at one point.** Both bounds are zero. That is the first encoding again: with the whole residue in one slot the two problems cost the same.
+- **Digits on one short line, parities on another.** Say the digit points sit in order on a segment of length ℓ and the parity points on a parallel segment a distance D away. The paper states that squashing a placement flat along a direction never raises the price. Squash along the two segments: all the digits land on one point and all the parities on another, a distance D apart. A table on two points is a matrix, and this one is a one-to-one matching of 2^k residues with 2^k itineraries, so the price is at least k · D for both problems. The difference between them is at most ℓ. The sign of the 1 is then worth at most ℓ/(kD) of the price. (**Proved here** from the rules plus that one extra statement of theirs.)
+- **Digits spread out, each parity pinned on its own digit.** Here the bound and the price can be the same size, and the next subsection shows the two problems really do get different prices.
+
+Nothing in the argument uses the multiplier 3. The same bound holds, word for word, for 5x + 1 against 5x − 1 (**Verified** for k up to 6 in the script and 9 in the tests).
+
+### Small cases where the rules force the price
+
+Pin the parity of each step on the digit with the same index: v₁ on r₀ at x₀, v₂ on r₁ at x₁, and so on. Then the price measures how much each step needs to know about the digits below it.
+
+**Two steps.** For 3x + 1 the two parities are the number's own two lowest digits. Nothing is shared between the two points, and the price is 0. For 3x − 1 the second parity is r₀ + r₁ modulo 2, so the second point has to know r₀. That is one wire, and the price is the distance from x₀ to x₁. At two steps 5x + 1 gives the same table as 3x − 1. (**Verified**, all three.)
+
+**Three steps.** For 3x + 1 the third parity is r₂ plus one bit computed from the two digits below ("r₀ is 1 and r₁ is 0"). The table turns out to be exactly one bit shared by the three points. For 3x − 1 the second point needs r₀ and the third needs r₀ + r₁, which is one wire from x₀ to x₁ and one from x₁ to x₂. Both statements are **Verified** by explicit changes at the points in both directions, in whole numbers (`price_case_witnesses`). By rule 3:
+
+- three steps of 3x + 1 cost **half the perimeter** of the triangle x₀x₁x₂;
+- three steps of 3x − 1 cost **two of its sides**, |x₀x₁| + |x₁x₂|.
+
+For 5x + 1 the three-step table is neither of those. The rank at the middle point is 3, and a three-valued label would have to show at a second point. The rules squeeze it instead. It contains the shared bit of 3x + 1 and it is contained in the two wires of 3x − 1 (**Verified** by explicit changes at the points). So its price lies between the other two, and equals both when the three points are in a line in order.
+
+| Triangle of digit points | 3x + 1 | 3x − 1 | Difference | 5x + 1 lies between | 5x + 1, by the cut average |
+|---|---:|---:|---:|---:|---:|
+| Equal sides of length 1 | 1.5 | 2 | 0.5 | 1.5 and 2 | 1.79 |
+| Sides 3, 4, 5 with the right angle at x₁ | 6 | 7 | 1 | 6 and 7 | 6.58 |
+| In a line, in order, spacing 1 | 2 | 2 | 0 | 2 and 2 | 2 |
+
+The difference between the first two is (|x₀x₁| + |x₁x₂| − |x₀x₂|) / 2: how far the middle point sits off the straight road between the outer two. It is never negative, and it is inside both bounds of the last subsection. This is close to the first figure of OpenAI's November paper. There, one common bit on a triangle costs half the perimeter, and a separate bit along each of the three edges costs the whole perimeter. Three steps of 3x + 1 are the first of those. Three steps of 3x − 1 have a bit along two of the edges.
+
+The last column is the cut average, the one rule-abiding measurement we can compute. For 3x + 1 and 3x − 1 it returns the forced values, as it must (**Verified**: by the closed formula on 200 random triangles, and by direct integration over the lines on one). For 5x + 1 it is one possible value, and OpenAI's price need not agree with it.
+
+**Where this stops.** In this placement, for four to eight steps, none of the three tables is a product of shared labels (**Verified** for k = 4 to 8 by a rank test, `shared_label_obstruction`; not proved for every k). The test uses two facts about a product of shared labels. A prime that divides the rank at one point divides the rank at a second point, because the label that carries it reaches a second point. And a prime that divides the rank across any cut divides the rank at some point. The first thing the test finds to fail, case by case:
+
+| Steps | 3x + 1 | 3x − 1 | 5x + 1 |
+|---|---|---|---|
+| 4 | a 3 at one point only (the ranks at the points are 2, 2, 3, 2) | rank 6 with x₀, x₂ on one side (ranks at the points 2, 4, 4, 2) | rank 5 with x₀, x₂ on one side (ranks at the points 2, 3, 3, 2) |
+| 5 | a 3 at one point only (2, 2, 4, 3, 2) | rank 6 with x₀, x₃ on one side | rank 5 with x₀, x₂ on one side |
+| 6, 7, 8 | rank 6 with x₀, x₂ on one side (the ranks at the points are powers of 2) | rank 6 with x₀, x₃ on one side (the ranks at the points are powers of 2) | a 3 at one point only |
+
+So the route used above gives no value there. Whether some other combination of the rules forces one is **open**; we could not derive a value, and did not work out bounds.
+
+### What this does and does not give
+
+- **It is the first place in this note where OpenAI's rule itself gives the two problems different values.** In the placement above, two steps of the two problems cost different amounts whenever the two points are apart. So do three steps, unless the middle point lies on the straight segment between the outer two.
+- **The sign is worth one carried bit.** Whatever the placement and however many steps, the two prices differ by at most one bit passed from digit to digit. Its cost is the length of the path through the digit points, which grows with the number of steps when the digits are spread out. This is the price version of the rank bound in the section above, and it has the same cause. In binary +1 is …0001 and −1 is …1111, and the difference between them is a carry.
+- **The mirror test.** A proof of "no cycles" that reads only this price would have to rest on a difference between 3x + 1 and 3x − 1, because 3x − 1 has cycles through 5 and 17. The bound says how large that difference can be: one bit along the digits. Whether one bit can carry such a proof is **open**. We have no evidence that it can.
+- **The cousin test.** The bound does not know about the 3: it is the same for 5x + 1 against 5x − 1. With each parity pinned on its digit, three steps of 5x + 1 cost between three steps of 3x + 1 and three steps of 3x − 1. In other placements the rules do not force that. With the six slots at six different places (`SIX_SLOT_EXAMPLE` in the script), the cut average gives 5.48 for 3x + 1, 5.33 for 3x − 1 and 5.68 for 5x + 1 (**Verified**; the placement is the reviewer's). There 3x + 1 also costs more than 3x − 1, the other way round from the triangle table. We have no general comparison between the price of 5x + 1 and the others.
+- **The third test.** Every table here covers a fixed number of steps. No finite stage says anything about cycles.
+- **It is not a computation of the price.** In the placement with each parity on its digit and the points in general position, we have a value at two and three steps only.
+
 ## What changed in the repo
 
 - **Catalogue.** Family 382 moves from "adjacent" to "bears on our work". The counts are now 5, 16 and 358.
+- **13 December.** The section on OpenAI's price: `T9` in `scripts/tensor_orbits.py`, the key `T9_price` in `results/tensor_orbits.json`, fifteen more tests.
 - **Lean.** `Collatz/OpenAIExponent.lean`, four more lines in the audit (153 in all).
 - **Computation.** `scripts/tensor_orbits.py`, `results/tensor_orbits.json`, `tests/test_openai_math_tensor.py`.
 
@@ -268,6 +372,17 @@ So on this family the ranks see the multiplier (3 against 5) and do not separate
 | With one slot per binary digit, ranks across cuts differ between the three maps | Verified, every cut for k ≤ 5; found in review |
 | On every cut, each rank of the mirror pair is at most b + 1 times the other, with b the number of places where the cut separates neighbouring digits (twice, when the low digits are kept together) | Proved here on paper, not formalized (b = 1 is the reviewer's argument); Verified on every cut for k ≤ 5 |
 | On the cuts "first j against next q", the ranks of the mirror pair differ by at most 1 | Proved here on paper, not formalized (the reviewer's argument); Verified at 132 sizes (q ≤ 6, j ≤ 22), where they differ at 12 |
+| A price obeying all of OpenAI's rules, the one for alternatives included, exists | Claimed (OpenAI), Theorem 1.1 of the November paper; statement read, proof not checked |
+| The cut average (log-ranks added up over all straight lines) obeys the four rules used here | Known (ranks under changes at a point and under products; Crofton's formula for the shared label) |
+| The cut average breaks OpenAI's rule for alternatives, so it is not their price | The November introduction shows it for an average over two cuts; Verified here for all lines on the unit square (3.12 where the rule needs 3; the reviewer's computation, repeated in the script) |
+| Negation modulo 2^k is a sum of k pieces, each a separate change at each digit, and equally a chain along the digits carrying one bit | Known (the textbook two's-complement rule, and the two-state machine that negates a number digit by digit), restated as changes at the digits; Verified for k ≤ 9. Whether fewer than k pieces can do it was not examined |
+| For every placement, the prices of the mirror pair differ by at most the smaller of W(digit points) · log₂ k and the path through the digit points; the same for 5x + 1 against 5x − 1 | Proved here on paper from the four rules, not formalized. Unconditional for the cut average; for OpenAI's price it needs their theorem |
+| With each parity pinned on its digit: two steps cost 0 against one wire, three steps cost half the perimeter against two sides | Proved here from the rules; the identities between tables are Verified by explicit whole-number maps in both directions |
+| In the same placement, three steps of 5x + 1 cost at least half the perimeter and at most two sides | Proved here from the rules; the two containments are Verified by explicit maps |
+| With the six slots at six different places, the cut average can put 5x + 1 above both 3x + 1 and 3x − 1, and 3x + 1 above 3x − 1 | Verified at one placement (the reviewer's) |
+| In the same placement, none of the three tables is a product of shared labels at four to eight steps | Verified for k = 4 to 8 by a rank test; not proved for every k |
+| The price of the orbit table beyond three steps, with each parity on its digit and the points in general position | Open; not computed, and we could not derive a value from the rules |
+| One carried bit is enough to separate the two problems in a proof about cycles | Open; no evidence |
 | Some measurement of the digit-level tensor, or a positivity-preserving theory, says something about cycles | Open; no evidence |
 
 ## How to rerun

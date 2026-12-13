@@ -8,7 +8,7 @@ created: 2026-12-12
 
 Part of [[00 Index|OpenAI's maths results against this repo]].
 
-**The prompt.** The owner asked to reframe the work "in terms of the multiplicative numbers", adding that it "becomes really interesting when we think about the roots of unity work we did". The word was dictated and came through unclearly; this note reads it as *multiplicative*. If *p-adic* was meant, the section "Place by place" is the relevant one.
+**The prompt, and a correction.** The owner asked to reframe the work "in terms of the pleccative numbers", adding that it "becomes really interesting when we think about the roots of unity work we did". The word was dictated and this note misread it as *multiplicative*. The owner has since said what was meant: a third sign of number beside + and −. That question is answered in [[Pleccative Numbers]]. This note is kept for what it does contain, the description of a Collatz step in the basis of characters, which the pleccative note uses in its §5.
 
 **The one-line answer.** Describe a number by what it is under multiplication: its primes, and its characters, which are roots of unity. Then three of the four things a Collatz step does are trivial. Halving, tripling and halving again only turn fixed dials. The fourth, adding 1, spreads every character over all the others with equal weight: modulo a prime p, each of its off-diagonal entries in the character description has the same size, 1/√p (inside a Collatz step, 1/(2√p)). That even spread is where the difficulty sits, stated exactly.
 

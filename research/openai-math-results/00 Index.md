@@ -6,7 +6,7 @@ created: 2026-12-12
 
 # OpenAI's maths results against this repo — Index
 
-**The prompt.** "Check this out into a Git submodule … scan … maybe the entire repo results … and see if there's anything in there that could help us try to solve some of the problems we're trying to solve, close some of the gaps … take some of the results and really try to think about what we built and work this into a formalized Lean proof." Two additions followed: look at the abc paper, and reframe the work in multiplicative terms, with the roots-of-unity work in mind.
+**The prompt.** "Check this out into a Git submodule … scan … maybe the entire repo results … and see if there's anything in there that could help us try to solve some of the problems we're trying to solve, close some of the gaps … take some of the results and really try to think about what we built and work this into a formalized Lean proof." Two additions followed: look at the abc paper, and reframe the work "in terms of the pleccative numbers", with the roots-of-unity work in mind. The first pass misread that word as "multiplicative" (note O5). The question as asked, a third sign of number, is answered outside this vault in [[Pleccative Numbers]].
 
 **The one-line answer.** Of the 379 result families in `github.com/openai/math`, five apply to objects in this repo and sixteen are near misses. None reaches the three open statements (`NoCycle`, `Bounded`, `CST`), and each of the five holds equally for 3x − 1, so none can. What the pass did produce: three new conditional theorems in Lean that use OpenAI's statements as hypotheses, one known theorem from our own list machine-checked, an exact yardstick for how far the abc paper is from mattering for cycles, and a sharper way to say where the difficulty of the problem sits.
 
@@ -86,7 +86,7 @@ The submodule is at `external/openai-math`, pinned to commit `0a7d702` (12 Decem
 - It proves nothing about the Collatz conjecture.
 - It does not check any of OpenAI's proofs, in Lean or on paper. A text search of their abc folder for `sorry` is not a build.
 - It does not make the conditional theorems unconditional. If a claim of OpenAI's fails, the theorems that name it as a hypothesis stay true and become empty.
-- It read "multiplicative" for a dictated word that was unclear.
+- Note O5 answers a question that was not asked: it read "multiplicative" for "pleccative". The pleccative question is answered in [[Pleccative Numbers]] (`docs/Explorations/`, script `scripts/pleccative/`).
 
 ## Open after this pass
 

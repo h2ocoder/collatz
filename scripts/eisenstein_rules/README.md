@@ -71,6 +71,14 @@ Family B with μ = 3, ρ = 1 restricts to 3n+1 on the integer line, which is inv
 four classes, so an extra halving happens with probability 1/4, not 1/2.  The real
 line is the only convergent slice.
 
+*Recount, 2026-12-12 (`scripts/pleccative/`, `docs/Explorations/Pleccative Numbers.md`):* the 79% could not be
+reproduced with any window tried. In a 121 × 121 box (the window `family_b.py` uses) 88.9% of the starts off
+the three lines pass norm 10^40, and the share rises with the window (99.3% of the off-line starts of size
+≤ 1400 pass 3·10^18 in a coordinate). "The real line" means the three lines Z·u through the units 1, ω, ω²;
+on their negative halves the rule is 3n − 1. Off those lines there are loops, all those found at convergents
+of log₂3: 6 with 3 steps, 12 with 8, 78 with 19 (complete up to 83 steps) and at least 6 with 84. A step
+here is z/2 or (3z + u)/2, the halving folded into the odd step.
+
 ## Files
 - `explore.py` — arithmetic, the rule, 36-variant sweep
 - `analyse.py` — tier theory check, critical scan, deep cycle search, plots

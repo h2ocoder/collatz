@@ -6,7 +6,7 @@ created: 2026-12-12
 
 # OpenAI's math release against this repository: the plan
 
-**The request.** Check out https://github.com/openai/math as a submodule, scan all of its results, and see whether any of them helps with the problems this repository is stuck on, ideally as a formal Lean proof. Two later additions: look at the abc paper in particular, and reframe the work "in terms of the multiplicative numbers" with the roots-of-unity work in mind. (The dictation read "pleccative / plicative numbers"; I am reading that as *multiplicative*. If that is wrong, say so and task M below changes.)
+**The request.** Check out https://github.com/openai/math as a submodule, scan all of its results, and see whether any of them helps with the problems this repository is stuck on, ideally as a formal Lean proof. Two later additions: look at the abc paper in particular, and reframe the work "in terms of the multiplicative numbers" with the roots-of-unity work in mind. (The dictation read "pleccative / plicative numbers"; I read that as *multiplicative*. That was wrong. The owner meant a third sign of number; see [[Pleccative Numbers]]. Task M below is what was done under the wrong reading.)
 
 **Where things stand after the first scan.** The submodule is at `external/openai-math`, pinned to OpenAI's commit of 12 December 2026 (`0a7d702`): 748 manuscripts in 379 families, about 42% of the headline results with Lean statements and proofs.
 

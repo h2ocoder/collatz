@@ -99,7 +99,7 @@
   "id": 17,
   "verdict": "adjacent",
   "area": "Diophantine approximation",
-  "reason": "States the irrationality exponent of π, whereas cycle bounds need the exponent of log₂3, and the abstract claims nothing for logarithms of rationals."
+  "reason": "States the irrationality exponent of π, whereas cycle bounds need the exponent of log₂3; family 382 is the one that claims that."
  },
  {
   "id": 18,
@@ -2257,9 +2257,9 @@
  },
  {
   "id": 382,
-  "verdict": "adjacent",
+  "verdict": "bears",
   "area": "transcendence theory",
-  "reason": "States algebraic independence of real and p-adic logarithms, which is qualitative and gives no lower bound for |k log 2 − s log 3|."
+  "reason": "Its Lean page states irrationality exponent 2 for every irrational number built from integrals on curves, which covers log 2 / log 3 (checked on paper against their definition, not formalized); this would put the smallest element of a long cycle below about the square of its length, with no explicit threshold, and used through the smallest element no bound on |k log 2 − s log 3| can say more."
  },
  {
   "id": 383,

@@ -3,6 +3,7 @@ import Collatz.Ladder
 import Collatz.Circuits
 import Collatz.OpenAIAbc
 import Collatz.Liouville
+import Collatz.OpenAIExponent
 
 /-!
 # Axiom audit
@@ -195,6 +196,12 @@ CI (`.github/workflows/lean.yml`) fails if this output contains anything else.
 #print axioms Collatz.OpenAI.liouville_odd_step_of_logSaving
 #print axioms Collatz.OpenAI.liouville_mirror_odd_step_of_logSaving
 #print axioms Collatz.OpenAI.liouville_cousin_odd_step_of_logSaving
+
+-- An irrationality exponent for log 2 / log 3 (OpenAI family 382; a hypothesis, not an axiom)
+#print axioms Collatz.OpenAI.log_gap_ge_of_exponent
+#print axioms Collatz.OpenAI.cycle_min_le_of_exponent
+#print axioms Collatz.OpenAI.cycle_min_le_of_exponentTwo
+#print axioms Collatz.OpenAI.nontrivial_cycle_of_exponent_of_verified
 
 -- The assembled map
 #print axioms Collatz.equivalent_forms

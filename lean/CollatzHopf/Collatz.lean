@@ -23,5 +23,6 @@ import Collatz.Staircase
 import Collatz.Circuits
 import Collatz.OpenAIAbc
 import Collatz.Liouville
+import Collatz.OpenAIExponent
 import Collatz.Attack
 import Collatz.Audit

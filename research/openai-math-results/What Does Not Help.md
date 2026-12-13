@@ -8,7 +8,7 @@ created: 2026-12-12
 
 Part of [[00 Index|OpenAI's maths results against this repo]].
 
-Seventeen of the 379 families sit close to something in this repo without applying to it. This note says, for each group, what the statement is, why it does not apply as written, and what would have to be different. The full table is in [[Catalogue]]. Every statement of OpenAI's is **Claimed (OpenAI)**; the reasons are our reading of the descriptions and abstracts, not of the proofs.
+Sixteen of the 379 families sit close to something in this repo without applying to it. This note says, for each group, what the statement is, why it does not apply as written, and what would have to be different. The full table is in [[Catalogue]]. Every statement of OpenAI's is **Claimed (OpenAI)**; the reasons are our reading of the descriptions and abstracts, not of the proofs.
 
 ## Sizes of gaps between powers of 2 and 3
 
@@ -16,12 +16,12 @@ How far the exclusion of cycles reaches is governed by one number: how close a p
 
 | Family | What it states | Why it does not apply |
 |---|---|---|
-| 017 | The irrationality exponent of π | It is about π. Cycle bounds need the same kind of statement for log₂ 3, and the abstract claims nothing for logarithms of rationals. |
+| 017 | The irrationality exponent of π | It is about π. Cycle bounds need the same kind of statement for log₂ 3. Family 382 is the one that claims it. |
 | 022 | A metric statement about how well q·x approximates a target, for almost every x | "Almost every x" can never be applied to the single number log₂ 3. |
-| 382 | Algebraic independence of real and p-adic logarithms (Schanuel-type, Leopoldt) | Qualitative. It says log 2 and log 3 satisfy no algebraic relation; it gives no lower bound for \|k·log 2 − s·log 3\|. |
+| 382 | Algebraic independence of real and p-adic logarithms (Schanuel-type, Leopoldt); and, on its Lean page, irrationality exponent 2 for numbers that include log 2 / log 3 | The first part is qualitative. The second applies, so this family is now counted as bearing on our work: beyond an unnamed length, a cycle of length k would have an element below about k². Used through the smallest element, no bound on \|k·log 2 − s·log 3\| can say more, and it excludes no cycle. An earlier version of this row called the whole family qualitative; that was wrong. See [[Tensor Geometry]]. |
 | 383 | Effective abc | Applies, and never says more than the better of Rhin's bound and the trivial bound d ≥ 2^(k−1). See [[The abc Paper]]. |
 
-**What would change something:** a bound of Rhin's kind with a smaller exponent, valid at every size, would shorten the searches. (Rhin's own exponent for large sizes is already smaller than 13.3; we recall 7.616 and did not check it in this session.) An abc inequality at exponent 2 with a constant below about 10^368 would re-prove Steiner's theorem without Rhin (`steiner_of_abc`). That number comes from this library's own 2966-step verification, not from the problem, and a longer verification would allow a larger constant. Neither would prove there are no cycles.
+**What would change something:** a bound of Rhin's kind with a smaller exponent, valid at every size, would shorten the searches. Family 382 claims the smallest exponent there can be, but only from an unnamed size on, so it shortens nothing as it stands. (Rhin's own exponent for large sizes is already smaller than 13.3; we recall 7.616 and did not check it in this session.) An abc inequality at exponent 2 with a constant below about 10^368 would re-prove Steiner's theorem without Rhin (`steiner_of_abc`). That number comes from this library's own 2966-step verification, not from the problem, and a longer verification would allow a larger constant. Neither would prove there are no cycles.
 
 ## Primes and factorisations
 
@@ -63,13 +63,13 @@ Three kinds of statement recur in the near misses.
 
 1. **About a different number.** π instead of log₂ 3; integer bases instead of 3/2; n + 1 instead of 3n + 1.
 2. **About almost all, or all at once.** Metric statements and enumerability statements cannot be aimed at one orbit.
-3. **Blind to the sign.** Everything that does apply (abc, Chowla, the Riemann hypothesis for characters) holds equally for 3x − 1 and usually for 5x + 1. This is the mirror test of [[Lean Attack on Collatz]]: such a statement cannot settle the conjecture, whatever else it gives.
+3. **Blind to the sign.** Everything that does apply (abc, Chowla, the Riemann hypothesis for characters, the irrationality exponent of log 2 / log 3) holds equally for 3x − 1 and usually for 5x + 1. This is the mirror test of [[Lean Attack on Collatz]]: such a statement cannot settle the conjecture, whatever else it gives.
 
 ## A watch list for the next release
 
 If any of these appears in a later update, it is worth a second pass:
 
-- an irrationality measure or a linear-forms bound naming log 2 and log 3;
+- an irrationality measure or a linear-forms bound for log 2 and log 3 with an explicit threshold (family 382 claims the exponent, with none);
 - abc with a constant one can write down;
 - Chowla or Elliott with uniformity in the coefficients, or a three-point version;
 - the distribution of (3/2)^k modulo 1, Mahler's Z-numbers, or the digits of powers (the open item at the end of "Two Circles and a Gear" in the Spec Z vault);

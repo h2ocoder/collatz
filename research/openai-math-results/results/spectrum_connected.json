@@ -1,0 +1,763 @@
+{
+  "paper": "arXiv:2611.34664v1",
+  "G1_pieces": {
+    "3x+1, Terras map": {
+      "10": {
+        "points": 10,
+        "loops": 1,
+        "loops_of_length_two": 1,
+        "loop_lengths": [
+          2
+        ],
+        "lowest_value": 9,
+        "highest_value": 9
+      },
+      "100": {
+        "points": 100,
+        "loops": 1,
+        "loops_of_length_two": 1,
+        "loop_lengths": [
+          2
+        ],
+        "lowest_value": 99,
+        "highest_value": 99
+      },
+      "136": {
+        "points": 136,
+        "loops": 1,
+        "loops_of_length_two": 1,
+        "loop_lengths": [
+          2
+        ],
+        "lowest_value": 135,
+        "highest_value": 135
+      },
+      "208": {
+        "points": 208,
+        "loops": 1,
+        "loops_of_length_two": 1,
+        "loop_lengths": [
+          2
+        ],
+        "lowest_value": 207,
+        "highest_value": 207
+      },
+      "1000": {
+        "points": 1000,
+        "loops": 1,
+        "loops_of_length_two": 1,
+        "loop_lengths": [
+          2
+        ],
+        "lowest_value": 999,
+        "highest_value": 999
+      },
+      "10000": {
+        "points": 10000,
+        "loops": 1,
+        "loops_of_length_two": 1,
+        "loop_lengths": [
+          2
+        ],
+        "lowest_value": 9999,
+        "highest_value": 9999
+      }
+    },
+    "3x-1, Terras map": {
+      "10": {
+        "points": 10,
+        "loops": 1,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          3
+        ],
+        "lowest_value": 9,
+        "highest_value": 10
+      },
+      "100": {
+        "points": 100,
+        "loops": 1,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          3
+        ],
+        "lowest_value": 99,
+        "highest_value": 100
+      },
+      "136": {
+        "points": 136,
+        "loops": 2,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          3,
+          11
+        ],
+        "lowest_value": 134,
+        "highest_value": 136
+      },
+      "208": {
+        "points": 208,
+        "loops": 2,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          3,
+          11
+        ],
+        "lowest_value": 206,
+        "highest_value": 208
+      },
+      "1000": {
+        "points": 1000,
+        "loops": 2,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          3,
+          11
+        ],
+        "lowest_value": 998,
+        "highest_value": 1000
+      },
+      "10000": {
+        "points": 10000,
+        "loops": 2,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          3,
+          11
+        ],
+        "lowest_value": 9998,
+        "highest_value": 10000
+      }
+    },
+    "5x+1, Terras map": {
+      "10": {
+        "points": 10,
+        "loops": 1,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          5
+        ],
+        "lowest_value": 9,
+        "highest_value": 10
+      },
+      "100": {
+        "points": 100,
+        "loops": 1,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          5
+        ],
+        "lowest_value": 99,
+        "highest_value": 100
+      },
+      "136": {
+        "points": 136,
+        "loops": 2,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          5,
+          7
+        ],
+        "lowest_value": 134,
+        "highest_value": 136
+      },
+      "208": {
+        "points": 208,
+        "loops": 3,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          5,
+          7,
+          7
+        ],
+        "lowest_value": 205,
+        "highest_value": 208
+      },
+      "1000": {
+        "points": 1000,
+        "loops": 3,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          5,
+          7,
+          7
+        ],
+        "lowest_value": 997,
+        "highest_value": 1000
+      },
+      "10000": {
+        "points": 10000,
+        "loops": 3,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          5,
+          7,
+          7
+        ],
+        "lowest_value": 9997,
+        "highest_value": 10000
+      }
+    },
+    "3x+1, plain map": {
+      "10": {
+        "points": 10,
+        "loops": 1,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          3
+        ],
+        "lowest_value": 9,
+        "highest_value": 10
+      },
+      "100": {
+        "points": 100,
+        "loops": 1,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          3
+        ],
+        "lowest_value": 99,
+        "highest_value": 100
+      },
+      "136": {
+        "points": 136,
+        "loops": 1,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          3
+        ],
+        "lowest_value": 135,
+        "highest_value": 136
+      },
+      "208": {
+        "points": 208,
+        "loops": 1,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          3
+        ],
+        "lowest_value": 207,
+        "highest_value": 208
+      },
+      "1000": {
+        "points": 1000,
+        "loops": 1,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          3
+        ],
+        "lowest_value": 999,
+        "highest_value": 1000
+      },
+      "10000": {
+        "points": 10000,
+        "loops": 1,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          3
+        ],
+        "lowest_value": 9999,
+        "highest_value": 10000
+      }
+    },
+    "3x-1, plain map": {
+      "10": {
+        "points": 10,
+        "loops": 1,
+        "loops_of_length_two": 1,
+        "loop_lengths": [
+          2
+        ],
+        "lowest_value": 9,
+        "highest_value": 9
+      },
+      "100": {
+        "points": 100,
+        "loops": 2,
+        "loops_of_length_two": 1,
+        "loop_lengths": [
+          2,
+          5
+        ],
+        "lowest_value": 98,
+        "highest_value": 99
+      },
+      "136": {
+        "points": 136,
+        "loops": 2,
+        "loops_of_length_two": 1,
+        "loop_lengths": [
+          2,
+          5
+        ],
+        "lowest_value": 134,
+        "highest_value": 135
+      },
+      "208": {
+        "points": 208,
+        "loops": 2,
+        "loops_of_length_two": 1,
+        "loop_lengths": [
+          2,
+          5
+        ],
+        "lowest_value": 206,
+        "highest_value": 207
+      },
+      "1000": {
+        "points": 1000,
+        "loops": 3,
+        "loops_of_length_two": 1,
+        "loop_lengths": [
+          2,
+          5,
+          18
+        ],
+        "lowest_value": 997,
+        "highest_value": 999
+      },
+      "10000": {
+        "points": 10000,
+        "loops": 3,
+        "loops_of_length_two": 1,
+        "loop_lengths": [
+          2,
+          5,
+          18
+        ],
+        "lowest_value": 9997,
+        "highest_value": 9999
+      }
+    },
+    "5x+1, plain map": {
+      "10": {
+        "points": 10,
+        "loops": 0,
+        "loops_of_length_two": 0,
+        "loop_lengths": [],
+        "lowest_value": 10,
+        "highest_value": 10
+      },
+      "100": {
+        "points": 100,
+        "loops": 1,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          7
+        ],
+        "lowest_value": 99,
+        "highest_value": 100
+      },
+      "136": {
+        "points": 136,
+        "loops": 1,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          7
+        ],
+        "lowest_value": 135,
+        "highest_value": 136
+      },
+      "208": {
+        "points": 208,
+        "loops": 1,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          7
+        ],
+        "lowest_value": 207,
+        "highest_value": 208
+      },
+      "1000": {
+        "points": 1000,
+        "loops": 3,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          7,
+          10,
+          10
+        ],
+        "lowest_value": 997,
+        "highest_value": 1000
+      },
+      "10000": {
+        "points": 10000,
+        "loops": 3,
+        "loops_of_length_two": 0,
+        "loop_lengths": [
+          7,
+          10,
+          10
+        ],
+        "lowest_value": 9997,
+        "highest_value": 10000
+      }
+    }
+  },
+  "G2_rank_of_I_minus_A": {
+    "primes": [
+      2,
+      1000003
+    ],
+    "rank_equals_points_minus_loops": {
+      "3x+1, Terras, 10": 9,
+      "3x+1, Terras, 100": 99,
+      "3x+1, Terras, 136": 135,
+      "3x+1, Terras, 208": 207,
+      "3x+1, Terras, 300": 299,
+      "3x-1, Terras, 10": 9,
+      "3x-1, Terras, 100": 99,
+      "3x-1, Terras, 136": 134,
+      "3x-1, Terras, 208": 206,
+      "3x-1, Terras, 300": 298,
+      "5x+1, Terras, 10": 9,
+      "5x+1, Terras, 100": 99,
+      "5x+1, Terras, 136": 134,
+      "5x+1, Terras, 208": 205,
+      "5x+1, Terras, 300": 297,
+      "3x+1, plain, 10": 9,
+      "3x+1, plain, 100": 99,
+      "3x+1, plain, 136": 135,
+      "3x+1, plain, 208": 207,
+      "3x+1, plain, 300": 299,
+      "3x-1, plain, 10": 9,
+      "3x-1, plain, 100": 98,
+      "3x-1, plain, 136": 134,
+      "3x-1, plain, 208": 206,
+      "3x-1, plain, 300": 297,
+      "5x+1, plain, 10": 10,
+      "5x+1, plain, 100": 99,
+      "5x+1, plain, 136": 135,
+      "5x+1, plain, 208": 207,
+      "5x+1, plain, 300": 298
+    }
+  },
+  "G3_small_powers": {
+    "loop of 3": {
+      "points": 3,
+      "loops": 1,
+      "rows": [
+        {
+          "power": 1,
+          "vertices": 3,
+          "largest_free_set": 1,
+          "bound_(points_minus_loops)^power": 2,
+          "largest_level_after_cutting_the_loops": 1
+        },
+        {
+          "power": 2,
+          "vertices": 9,
+          "largest_free_set": 3,
+          "bound_(points_minus_loops)^power": 4,
+          "largest_level_after_cutting_the_loops": 2
+        },
+        {
+          "power": 3,
+          "vertices": 27,
+          "largest_free_set": 4,
+          "bound_(points_minus_loops)^power": 8,
+          "largest_level_after_cutting_the_loops": 3
+        }
+      ]
+    },
+    "loop of 4": {
+      "points": 4,
+      "loops": 1,
+      "rows": [
+        {
+          "power": 1,
+          "vertices": 4,
+          "largest_free_set": 2,
+          "bound_(points_minus_loops)^power": 3,
+          "largest_level_after_cutting_the_loops": 1
+        },
+        {
+          "power": 2,
+          "vertices": 16,
+          "largest_free_set": 4,
+          "bound_(points_minus_loops)^power": 9,
+          "largest_level_after_cutting_the_loops": 3
+        }
+      ]
+    },
+    "loop of 5": {
+      "points": 5,
+      "loops": 1,
+      "rows": [
+        {
+          "power": 1,
+          "vertices": 5,
+          "largest_free_set": 2,
+          "bound_(points_minus_loops)^power": 4,
+          "largest_level_after_cutting_the_loops": 1
+        },
+        {
+          "power": 2,
+          "vertices": 25,
+          "largest_free_set": 7,
+          "bound_(points_minus_loops)^power": 16,
+          "largest_level_after_cutting_the_loops": 4
+        }
+      ]
+    },
+    "loop of 2": {
+      "points": 2,
+      "loops": 1,
+      "rows": [
+        {
+          "power": 1,
+          "vertices": 2,
+          "largest_free_set": 1,
+          "bound_(points_minus_loops)^power": 1,
+          "largest_level_after_cutting_the_loops": 1
+        },
+        {
+          "power": 2,
+          "vertices": 4,
+          "largest_free_set": 1,
+          "bound_(points_minus_loops)^power": 1,
+          "largest_level_after_cutting_the_loops": 1
+        },
+        {
+          "power": 3,
+          "vertices": 8,
+          "largest_free_set": 1,
+          "bound_(points_minus_loops)^power": 1,
+          "largest_level_after_cutting_the_loops": 1
+        }
+      ]
+    },
+    "path of 3": {
+      "points": 3,
+      "loops": 0,
+      "rows": [
+        {
+          "power": 1,
+          "vertices": 3,
+          "largest_free_set": 2,
+          "bound_(points_minus_loops)^power": 3,
+          "largest_level_after_cutting_the_loops": 1
+        },
+        {
+          "power": 2,
+          "vertices": 9,
+          "largest_free_set": 4,
+          "bound_(points_minus_loops)^power": 9,
+          "largest_level_after_cutting_the_loops": 3
+        },
+        {
+          "power": 3,
+          "vertices": 27,
+          "largest_free_set": 8,
+          "bound_(points_minus_loops)^power": 27,
+          "largest_level_after_cutting_the_loops": 7
+        }
+      ]
+    },
+    "star into one point": {
+      "points": 4,
+      "loops": 0,
+      "rows": [
+        {
+          "power": 1,
+          "vertices": 4,
+          "largest_free_set": 3,
+          "bound_(points_minus_loops)^power": 4,
+          "largest_level_after_cutting_the_loops": 3
+        },
+        {
+          "power": 2,
+          "vertices": 16,
+          "largest_free_set": 9,
+          "bound_(points_minus_loops)^power": 16,
+          "largest_level_after_cutting_the_loops": 9
+        }
+      ]
+    },
+    "loop of 3 with a tail": {
+      "points": 4,
+      "loops": 1,
+      "rows": [
+        {
+          "power": 1,
+          "vertices": 4,
+          "largest_free_set": 2,
+          "bound_(points_minus_loops)^power": 3,
+          "largest_level_after_cutting_the_loops": 2
+        },
+        {
+          "power": 2,
+          "vertices": 16,
+          "largest_free_set": 6,
+          "bound_(points_minus_loops)^power": 9,
+          "largest_level_after_cutting_the_loops": 4
+        }
+      ]
+    },
+    "loop of 2 with a tail": {
+      "points": 4,
+      "loops": 1,
+      "rows": [
+        {
+          "power": 1,
+          "vertices": 4,
+          "largest_free_set": 2,
+          "bound_(points_minus_loops)^power": 3,
+          "largest_level_after_cutting_the_loops": 2
+        },
+        {
+          "power": 2,
+          "vertices": 16,
+          "largest_free_set": 5,
+          "bound_(points_minus_loops)^power": 9,
+          "largest_level_after_cutting_the_loops": 4
+        }
+      ]
+    },
+    "3x+1 on 1..6": {
+      "points": 6,
+      "loops": 1,
+      "rows": [
+        {
+          "power": 1,
+          "vertices": 6,
+          "largest_free_set": 4,
+          "bound_(points_minus_loops)^power": 5,
+          "largest_level_after_cutting_the_loops": 2
+        },
+        {
+          "power": 2,
+          "vertices": 36,
+          "largest_free_set": 16,
+          "bound_(points_minus_loops)^power": 25,
+          "largest_level_after_cutting_the_loops": 8
+        }
+      ]
+    },
+    "3x-1 on 1..10": {
+      "points": 10,
+      "loops": 1,
+      "rows": [
+        {
+          "power": 1,
+          "vertices": 10,
+          "largest_free_set": 5,
+          "bound_(points_minus_loops)^power": 9,
+          "largest_level_after_cutting_the_loops": 3
+        }
+      ]
+    }
+  },
+  "G4_level_lemma_pairs_checked": {
+    "3x+1, Terras, 1..12, power 2": 2084,
+    "3x+1, Terras, 1..6, power 3": 10028,
+    "3x+1, plain, 1..12, power 2": 4244,
+    "3x+1, plain, 1..6, power 3": 21476,
+    "3x-1, Terras, 1..12, power 2": 3028,
+    "3x-1, Terras, 1..6, power 3": 4976,
+    "3x-1, plain, 1..12, power 2": 3076,
+    "3x-1, plain, 1..6, power 3": 15680,
+    "5x+1, Terras, 1..12, power 2": 8358,
+    "5x+1, Terras, 1..6, power 3": 6988,
+    "5x+1, plain, 1..12, power 2": 2704,
+    "5x+1, plain, 1..6, power 3": 4976,
+    "loop of 3, power 3": 729,
+    "loop of 4, power 3": 4096,
+    "loop of 5, power 3": 15625,
+    "loop of 2, power 3": 64,
+    "path of 3, power 3": 141,
+    "star into one point, power 3": 1540,
+    "loop of 3 with a tail, power 3": 1540,
+    "loop of 2 with a tail, power 3": 792
+  },
+  "T1_single_slots": {
+    "3x+1": "all single-slot ranks are 2 and every slot is a fair coin, k = 2..7",
+    "3x-1": "all single-slot ranks are 2 and every slot is a fair coin, k = 2..7",
+    "5x+1": "all single-slot ranks are 2 and every slot is a fair coin, k = 2..7"
+  },
+  "T2_three_steps": {
+    "witnesses": {
+      "3x+1_to_one_shared_bit": true,
+      "one_shared_bit_to_3x+1": true,
+      "3x-1_to_two_wires": true,
+      "two_wires_to_3x-1": true,
+      "5x+1_to_one_shared_bit": true,
+      "two_wires_to_5x+1": true
+    },
+    "rank_at_each_point": {
+      "3x+1": [
+        2,
+        2,
+        2
+      ],
+      "3x-1": [
+        2,
+        4,
+        2
+      ],
+      "5x+1": [
+        2,
+        3,
+        2
+      ]
+    },
+    "two_wires_rank_at_each_point": [
+      2,
+      4,
+      2
+    ],
+    "two_wires_has_four_entries": 4,
+    "shared_bit_inside_two_wires": true,
+    "5x+1_is_a_sum_of_three_simple_terms": true,
+    "values": {
+      "3x+1": {
+        "lowest": 2,
+        "highest": 2
+      },
+      "3x-1": {
+        "lowest": 2,
+        "highest": 4
+      },
+      "5x+1": {
+        "lowest": 2,
+        "highest": 3
+      }
+    },
+    "the_papers_formula_2^(1+w)_on_two_wires_(not_computed_from_the_table)": {
+      "weight 0 on the middle point": 2,
+      "weight 0.25 on the middle point": 2.3784,
+      "weight 0.5 on the middle point": 2.8284,
+      "weight 0.75 on the middle point": 3.3636,
+      "weight 1 on the middle point": 4
+    }
+  },
+  "T3_nested_chain_ranks": {
+    "k": 5,
+    "ranks_for_j_1_to_k_minus_1": {
+      "3x+1": [
+        2,
+        3,
+        4,
+        2
+      ],
+      "3x-1": [
+        2,
+        4,
+        5,
+        2
+      ],
+      "5x+1": [
+        2,
+        3,
+        3,
+        2
+      ]
+    },
+    "largest_ratio_between_the_mirror_pair": "4/3"
+  },
+  "P_polynomial_multiplication": {
+    "digits": 4,
+    "pairs": 256,
+    "pairs_where_no_carry_is_needed": 161
+  }
+}

@@ -1,5 +1,9 @@
 import Collatz.Attack
 import Collatz.Ladder
+import Collatz.Circuits
+import Collatz.OpenAIAbc
+import Collatz.Liouville
+import Collatz.OpenAIExponent
 
 /-!
 # Axiom audit
@@ -161,6 +165,43 @@ CI (`.github/workflows/lean.yml`) fails if this output contains anything else.
 #print axioms Collatz.comma_gap_of_rhin
 #print axioms Collatz.cycle_min_le_of_rhin
 #print axioms Collatz.nontrivial_cycle_of_rhin_of_verified
+
+-- Circuits: Steiner's theorem.  Rhin's bound and the abc inequality are hypotheses, not axioms
+#print axioms Collatz.isCircuit_one
+#print axioms Collatz.mirror_circuit
+#print axioms Collatz.IsCircuit.equation
+#print axioms Collatz.IsCircuit.two_pow_le
+#print axioms Collatz.IsCircuit.odd_steps_ge
+#print axioms Collatz.steiner_of_rhin
+#print axioms Collatz.circuit_unique_of_rhin
+#print axioms Collatz.circuit_bound_of_abc
+#print axioms Collatz.steiner_of_abc
+
+-- OpenAI's effective abc statement (a hypothesis of each theorem, not an axiom)
+#print axioms Collatz.OpenAI.naturalInequalityAt_of_explicitAbcBound
+#print axioms Collatz.OpenAI.comma_gap_sharp_of_openai
+#print axioms Collatz.OpenAI.comma_log_gap_of_logRadicalBound
+#print axioms Collatz.OpenAI.odd_step_abc
+#print axioms Collatz.OpenAI.odd_step_of_openai
+#print axioms Collatz.OpenAI.circuit_bound_of_openai
+#print axioms Collatz.OpenAI.circuit_beyond_cutoff_of_openai
+
+-- OpenAI's two-point Chowla statement (a hypothesis of each theorem, not an axiom)
+#print axioms Collatz.OpenAI.class_forms_not_proportional
+#print axioms Collatz.OpenAI.stepCorr_two_pow_mul
+#print axioms Collatz.OpenAI.liouville_class_of_logSaving
+#print axioms Collatz.OpenAI.liouville_iterate_average_of_logSaving
+#print axioms Collatz.OpenAI.elliott_class_of_affineCorrectedElliott
+#print axioms Collatz.OpenAI.log_average_class_of_tao
+#print axioms Collatz.OpenAI.liouville_odd_step_of_logSaving
+#print axioms Collatz.OpenAI.liouville_mirror_odd_step_of_logSaving
+#print axioms Collatz.OpenAI.liouville_cousin_odd_step_of_logSaving
+
+-- An irrationality exponent for log 2 / log 3 (OpenAI family 382; a hypothesis, not an axiom)
+#print axioms Collatz.OpenAI.log_gap_ge_of_exponent
+#print axioms Collatz.OpenAI.cycle_min_le_of_exponent
+#print axioms Collatz.OpenAI.cycle_min_le_of_exponentTwo
+#print axioms Collatz.OpenAI.nontrivial_cycle_of_exponent_of_verified
 
 -- The assembled map
 #print axioms Collatz.equivalent_forms

@@ -1,0 +1,2276 @@
+[
+ {
+  "id": 1,
+  "verdict": "none",
+  "area": "arithmetic geometry",
+  "reason": "Concerns Hodge classes on abelian varieties under reduction, with no integer iteration or arithmetic of 2 and 3 involved."
+ },
+ {
+  "id": 2,
+  "verdict": "none",
+  "area": "elliptic curves",
+  "reason": "Concerns the Birch–Swinnerton-Dyer formula for elliptic curves, which has no connection to iterating 3x+1 on integers."
+ },
+ {
+  "id": 3,
+  "verdict": "bears",
+  "area": "analytic number theory",
+  "reason": "The stated zero-free half-plane Re s > 7/8 for Dirichlet L-functions would give prime counts in classes mod 2^k with error x^(7/8+ε), a weaker fallback for 384."
+ },
+ {
+  "id": 4,
+  "verdict": "adjacent",
+  "area": "logic, Diophantine equations",
+  "reason": "Is a statement about all polynomial equations over ℚ, which at most re-encodes questions such as whether n reaches 1 and says nothing about any particular orbit."
+ },
+ {
+  "id": 5,
+  "verdict": "none",
+  "area": "transcendence theory",
+  "reason": "Concerns irrationality of Catalan's constant, with no irrationality measure and no link to log₂3 or powers of 2 and 3."
+ },
+ {
+  "id": 6,
+  "verdict": "none",
+  "area": "elliptic curves",
+  "reason": "Concerns ranks of quadratic twists of elliptic curves, which has no connection to orbits of the map."
+ },
+ {
+  "id": 7,
+  "verdict": "bears",
+  "area": "analytic number theory",
+  "reason": "On a class mod 2^k whose first k steps include an odd one, n and T^k(n) are nonproportional affine forms, so the stated bound would make λ(n)λ(T^k(n)) average to zero."
+ },
+ {
+  "id": 8,
+  "verdict": "none",
+  "area": "Lie algebras, motives",
+  "reason": "Concerns the Grothendieck–Teichmüller Lie algebra, an algebraic structure with no integer dynamics."
+ },
+ {
+  "id": 9,
+  "verdict": "none",
+  "area": "anabelian geometry",
+  "reason": "Concerns recovering function fields from K-theory and Galois data, with no integer dynamics."
+ },
+ {
+  "id": 10,
+  "verdict": "none",
+  "area": "Galois representations",
+  "reason": "Concerns modularity of 2-adic Galois representations, where 2-adic refers to coefficients and not to the 2-adic dynamics of 3x+1."
+ },
+ {
+  "id": 11,
+  "verdict": "adjacent",
+  "area": "analytic number theory",
+  "reason": "Concerns the factorisation of p−1 for primes p, whereas an odd Collatz step leads to 3p+1, a shifted form the statements do not cover."
+ },
+ {
+  "id": 12,
+  "verdict": "adjacent",
+  "area": "analytic number theory",
+  "reason": "States independence of the largest prime factors of n and n+1 over all n, while the Collatz use needs odd n, meaning the forms 2m+1 and m+1."
+ },
+ {
+  "id": 13,
+  "verdict": "none",
+  "area": "additive number theory",
+  "reason": "Concerns whether the primes can be written as a sumset A+B, which says nothing about orbits or classes mod 2^k."
+ },
+ {
+  "id": 14,
+  "verdict": "none",
+  "area": "geometric Langlands",
+  "reason": "Concerns Langlands correspondences over function fields, with no connection to integer iteration."
+ },
+ {
+  "id": 15,
+  "verdict": "none",
+  "area": "homogeneous dynamics",
+  "reason": "Concerns equidistribution of torus orbits on spaces of lattices, a setting unrelated to the integer map."
+ },
+ {
+  "id": 16,
+  "verdict": "none",
+  "area": "arithmetic geometry",
+  "reason": "Concerns unlikely intersections in abelian varieties and the Siegel threefold, not the multiplicative S-unit setting of powers of 2 and 3."
+ },
+ {
+  "id": 17,
+  "verdict": "adjacent",
+  "area": "Diophantine approximation",
+  "reason": "States the irrationality exponent of π, whereas cycle bounds need the exponent of log₂3; family 382 is the one that claims that."
+ },
+ {
+  "id": 18,
+  "verdict": "none",
+  "area": "algebraic groups",
+  "reason": "Concerns normal subgroups of algebraic groups over global fields, with no integer dynamics."
+ },
+ {
+  "id": 19,
+  "verdict": "none",
+  "area": "anabelian geometry",
+  "reason": "Concerns sections of fundamental groups of curves over p-adic fields, where p-adic is the base field and not a dynamical system."
+ },
+ {
+  "id": 20,
+  "verdict": "adjacent",
+  "area": "analytic number theory",
+  "reason": "States squarefree densities for polynomials of degree at least four, while Collatz iterates on a residue class are linear forms, where that density is classical."
+ },
+ {
+  "id": 21,
+  "verdict": "adjacent",
+  "area": "sieve theory",
+  "reason": "Concerns gaps between integers coprime to a given modulus, a sieve tool behind large prime gaps that carries no information about residue classes mod 2^k."
+ },
+ {
+  "id": 22,
+  "verdict": "adjacent",
+  "area": "metric Diophantine approximation",
+  "reason": "Is a metric statement about ‖qx − γ‖ for almost every x, which cannot be applied to the single number log₂3 that governs 2^k versus 3^s."
+ },
+ {
+  "id": 23,
+  "verdict": "none",
+  "area": "analytic number theory",
+  "reason": "Concerns moments of cubic Gauss sums over Eisenstein primes, which share the ring Z[ω] with the repo's Eisenstein maps but involve no iteration."
+ },
+ {
+  "id": 24,
+  "verdict": "none",
+  "area": "analytic number theory",
+  "reason": "Concerns how many integers are values of Euler's totient function, with no link to orbits of 3x+1."
+ },
+ {
+  "id": 25,
+  "verdict": "none",
+  "area": "elementary number theory",
+  "reason": "Concerns the number of terms in Egyptian fraction expansions, which is unrelated to the map."
+ },
+ {
+  "id": 26,
+  "verdict": "adjacent",
+  "area": "analytic number theory",
+  "reason": "Concerns how often prime gaps exceed C log p, with no statement about the residue classes mod 2^k of the two primes."
+ },
+ {
+  "id": 27,
+  "verdict": "none",
+  "area": "algebraic geometry",
+  "reason": "Concerns integral points on character varieties of curves, with no integer dynamics."
+ },
+ {
+  "id": 28,
+  "verdict": "adjacent",
+  "area": "analytic number theory",
+  "reason": "Concerns bounded-step walks on Gaussian primes, the Z[i] analogue of prime gaps, with no link to Collatz-type maps or dropping classes on Z[i]."
+ },
+ {
+  "id": 29,
+  "verdict": "adjacent",
+  "area": "analytic number theory",
+  "reason": "States Artin's conjecture for integer bases, while the cycle structure of (3x+1)/2 mod p depends on the order of the rational number 3/2."
+ },
+ {
+  "id": 30,
+  "verdict": "none",
+  "area": "modularity, elliptic curves",
+  "reason": "Concerns modularity of elliptic curves over imaginary quadratic fields, with no connection to the map."
+ },
+ {
+  "id": 31,
+  "verdict": "none",
+  "area": "anabelian geometry",
+  "reason": "Concerns homomorphisms between Galois groups of number fields, with no connection to integer iteration."
+ },
+ {
+  "id": 32,
+  "verdict": "none",
+  "area": "Hodge theory",
+  "reason": "Concerns the Hodge conjecture for CM abelian varieties, with no integer dynamics."
+ },
+ {
+  "id": 33,
+  "verdict": "none",
+  "area": "algebraic geometry",
+  "reason": "Concerns Kodaira dimension in fibrations of complex varieties, with no integer dynamics."
+ },
+ {
+  "id": 34,
+  "verdict": "none",
+  "area": "algebraic geometry",
+  "reason": "Concerns abundance for Kähler and projective pairs in the minimal model programme, with no integer dynamics."
+ },
+ {
+  "id": 35,
+  "verdict": "none",
+  "area": "algebraic geometry",
+  "reason": "Concerns abundance for threefolds in positive characteristic, with no integer dynamics."
+ },
+ {
+  "id": 36,
+  "verdict": "none",
+  "area": "algebraic geometry",
+  "reason": "Concerns semiampleness and minimal models for generalized pairs, with no integer dynamics."
+ },
+ {
+  "id": 37,
+  "verdict": "none",
+  "area": "algebraic geometry",
+  "reason": "Concerns normalized volumes of klt singularities, with no integer dynamics."
+ },
+ {
+  "id": 38,
+  "verdict": "none",
+  "area": "algebraic geometry",
+  "reason": "Concerns global generation of adjoint line bundles on projective varieties, with no integer dynamics."
+ },
+ {
+  "id": 39,
+  "verdict": "none",
+  "area": "algebraic geometry",
+  "reason": "Concerns plane curves through general points and Seshadri constants, with no integer dynamics."
+ },
+ {
+  "id": 40,
+  "verdict": "none",
+  "area": "algebraic geometry",
+  "reason": "Concerns zero-cycles on complex surfaces, with no integer dynamics."
+ },
+ {
+  "id": 41,
+  "verdict": "none",
+  "area": "algebraic geometry",
+  "reason": "Concerns Lagrangian fibrations of hyperkähler manifolds, with no integer dynamics."
+ },
+ {
+  "id": 42,
+  "verdict": "none",
+  "area": "complex geometry",
+  "reason": "Concerns the Oka property of compact complex surfaces, with no integer dynamics."
+ },
+ {
+  "id": 43,
+  "verdict": "none",
+  "area": "algebraic geometry",
+  "reason": "Concerns filtrations on the cohomology of Higgs moduli spaces, with no integer dynamics."
+ },
+ {
+  "id": 44,
+  "verdict": "none",
+  "area": "geometric representation theory",
+  "reason": "Concerns cohomology of Nakajima quiver varieties, with no integer dynamics."
+ },
+ {
+  "id": 46,
+  "verdict": "none",
+  "area": "complex geometry",
+  "reason": "Concerns holomorphic convexity of universal covers of projective varieties, with no integer dynamics."
+ },
+ {
+  "id": 47,
+  "verdict": "none",
+  "area": "affine algebraic geometry",
+  "reason": "Concerns cancellation for affine spaces as varieties, which is unrelated to affine maps on the integers."
+ },
+ {
+  "id": 48,
+  "verdict": "none",
+  "area": "algebraic geometry",
+  "reason": "Concerns the Lipman–Zariski conjecture on surfaces with free tangent sheaf, with no integer dynamics."
+ },
+ {
+  "id": 49,
+  "verdict": "none",
+  "area": "affine algebraic geometry",
+  "reason": "Concerns coordinates in polynomial rings, with no integer dynamics."
+ },
+ {
+  "id": 50,
+  "verdict": "none",
+  "area": "complex geometry",
+  "reason": "Concerns positivity of Hermitian metrics on vector bundles, with no integer dynamics."
+ },
+ {
+  "id": 51,
+  "verdict": "none",
+  "area": "complex geometry",
+  "reason": "Concerns canonical bundles of hyperbolic Kähler manifolds, with no integer dynamics."
+ },
+ {
+  "id": 52,
+  "verdict": "none",
+  "area": "complex geometry",
+  "reason": "Concerns splittings of tangent bundles of Kähler manifolds, with no integer dynamics."
+ },
+ {
+  "id": 53,
+  "verdict": "none",
+  "area": "algebraic geometry",
+  "reason": "Concerns tautological relations on moduli of curves, with no integer dynamics."
+ },
+ {
+  "id": 54,
+  "verdict": "none",
+  "area": "algebraic geometry",
+  "reason": "Concerns rationality of cubic fourfolds, with no integer dynamics."
+ },
+ {
+  "id": 55,
+  "verdict": "none",
+  "area": "algebraic geometry",
+  "reason": "Concerns Bridgeland stability conditions on threefolds, with no integer dynamics."
+ },
+ {
+  "id": 56,
+  "verdict": "none",
+  "area": "algebraic geometry",
+  "reason": "Concerns termination of flips in the minimal model programme, a different notion of termination from that of integer orbits."
+ },
+ {
+  "id": 57,
+  "verdict": "none",
+  "area": "complex geometry",
+  "reason": "Concerns fundamental groups of special Kähler manifolds, with no integer dynamics."
+ },
+ {
+  "id": 58,
+  "verdict": "none",
+  "area": "complex geometry",
+  "reason": "Concerns universal covers of projective varieties as semialgebraic sets, with no integer dynamics."
+ },
+ {
+  "id": 59,
+  "verdict": "none",
+  "area": "singularity theory",
+  "reason": "Concerns multiplicities of hypersurface singularities under homeomorphism, with no integer dynamics."
+ },
+ {
+  "id": 60,
+  "verdict": "none",
+  "area": "complex geometry",
+  "reason": "Concerns global spherical shells in class VII complex surfaces, with no integer dynamics."
+ },
+ {
+  "id": 62,
+  "verdict": "none",
+  "area": "differential geometry",
+  "reason": "Concerns quaternionic-Kähler and contact Fano manifolds, with no integer dynamics."
+ },
+ {
+  "id": 63,
+  "verdict": "none",
+  "area": "algebraic geometry",
+  "reason": "Concerns Picard numbers of Fano manifolds, with no integer dynamics."
+ },
+ {
+  "id": 64,
+  "verdict": "none",
+  "area": "singularity theory",
+  "reason": "Concerns families of surface singularities with constant Milnor number, with no integer dynamics."
+ },
+ {
+  "id": 65,
+  "verdict": "none",
+  "area": "enumerative geometry",
+  "reason": "Concerns Virasoro constraints in Gromov–Witten theory, with no integer dynamics."
+ },
+ {
+  "id": 66,
+  "verdict": "none",
+  "area": "algebraic geometry",
+  "reason": "Concerns complements of Fano-type pairs, with no integer dynamics."
+ },
+ {
+  "id": 67,
+  "verdict": "none",
+  "area": "algebraic geometry",
+  "reason": "Concerns Fano sixfolds with nef tangent bundle, with no integer dynamics."
+ },
+ {
+  "id": 68,
+  "verdict": "none",
+  "area": "algebraic geometry",
+  "reason": "Concerns sections of anticanonical bundles, with no integer dynamics."
+ },
+ {
+  "id": 69,
+  "verdict": "none",
+  "area": "geometric Langlands",
+  "reason": "Concerns categories of twisted D-modules on curves, with no integer dynamics."
+ },
+ {
+  "id": 71,
+  "verdict": "none",
+  "area": "complex analysis",
+  "reason": "Concerns conformal maps of planar domains onto circle domains, with no integer dynamics."
+ },
+ {
+  "id": 72,
+  "verdict": "none",
+  "area": "complex analysis",
+  "reason": "Concerns integrability of derivatives of conformal maps, with no integer dynamics."
+ },
+ {
+  "id": 73,
+  "verdict": "none",
+  "area": "geometric measure theory",
+  "reason": "Concerns distance sets of fractal subsets of Euclidean space, sharing only the term Hausdorff dimension with the parity-word question."
+ },
+ {
+  "id": 74,
+  "verdict": "none",
+  "area": "harmonic analysis",
+  "reason": "Concerns Kakeya sets and maximal functions in Euclidean space, with no integer dynamics."
+ },
+ {
+  "id": 75,
+  "verdict": "none",
+  "area": "harmonic analysis",
+  "reason": "Concerns pointwise convergence of Fourier series, with no integer dynamics."
+ },
+ {
+  "id": 76,
+  "verdict": "none",
+  "area": "analysis, sequences",
+  "reason": "Concerns flatness of polynomials with ±1 coefficients on the unit circle, with no link to parity words of orbits."
+ },
+ {
+  "id": 77,
+  "verdict": "none",
+  "area": "harmonic analysis",
+  "reason": "Concerns Fourier restriction to curved surfaces, with no integer dynamics."
+ },
+ {
+  "id": 78,
+  "verdict": "none",
+  "area": "harmonic analysis",
+  "reason": "Concerns Bochner–Riesz multipliers in three dimensions, with no integer dynamics."
+ },
+ {
+  "id": 79,
+  "verdict": "none",
+  "area": "harmonic analysis",
+  "reason": "Concerns smoothing estimates for the wave equation, with no integer dynamics."
+ },
+ {
+  "id": 80,
+  "verdict": "none",
+  "area": "harmonic analysis",
+  "reason": "Concerns pointwise convergence of Schrödinger solutions to their initial data, with no integer dynamics."
+ },
+ {
+  "id": 81,
+  "verdict": "none",
+  "area": "geometric measure theory",
+  "reason": "Concerns Riesz transforms and rectifiability of measures, with no integer dynamics."
+ },
+ {
+  "id": 82,
+  "verdict": "none",
+  "area": "harmonic analysis",
+  "reason": "Concerns bounds for the triangular Hilbert transform, with no integer dynamics."
+ },
+ {
+  "id": 83,
+  "verdict": "none",
+  "area": "harmonic analysis",
+  "reason": "Concerns Hilbert transforms along vector fields, with no integer dynamics."
+ },
+ {
+  "id": 84,
+  "verdict": "none",
+  "area": "real analysis",
+  "reason": "Concerns measurable sets that avoid affine copies of a geometric sequence, with no link to integer orbits."
+ },
+ {
+  "id": 85,
+  "verdict": "none",
+  "area": "harmonic analysis",
+  "reason": "Concerns regularity of maximal functions, with no integer dynamics."
+ },
+ {
+  "id": 86,
+  "verdict": "none",
+  "area": "harmonic analysis",
+  "reason": "Concerns bounds for the trilinear Hilbert transform, with no integer dynamics."
+ },
+ {
+  "id": 87,
+  "verdict": "none",
+  "area": "convex geometry",
+  "reason": "Concerns Mahler's volume-product conjecture for convex bodies, which is unrelated to Mahler's 3/2 problem despite the shared name."
+ },
+ {
+  "id": 88,
+  "verdict": "none",
+  "area": "convex geometry",
+  "reason": "Concerns volumes of projection bodies, with no integer dynamics."
+ },
+ {
+  "id": 89,
+  "verdict": "none",
+  "area": "metric embeddings",
+  "reason": "Concerns embedding graph metrics into L1, with no integer dynamics."
+ },
+ {
+  "id": 90,
+  "verdict": "none",
+  "area": "discrete geometry",
+  "reason": "Concerns energy minimisation by the triangular lattice, which is the Eisenstein lattice as a point set but carries no map here."
+ },
+ {
+  "id": 91,
+  "verdict": "none",
+  "area": "convex geometry",
+  "reason": "Concerns Brunn–Minkowski type inequalities for convex bodies, with no integer dynamics."
+ },
+ {
+  "id": 92,
+  "verdict": "none",
+  "area": "convex geometry",
+  "reason": "Concerns covering densities of convex bodies, with no integer dynamics."
+ },
+ {
+  "id": 93,
+  "verdict": "none",
+  "area": "probability, analysis",
+  "reason": "Concerns logarithmic Sobolev inequalities for log-concave measures, with no integer dynamics."
+ },
+ {
+  "id": 94,
+  "verdict": "none",
+  "area": "metric embeddings",
+  "reason": "Concerns dimension reduction for finite subsets of Lp, with no integer dynamics."
+ },
+ {
+  "id": 95,
+  "verdict": "none",
+  "area": "convex algebraic geometry",
+  "reason": "Concerns semidefinite representations of hyperbolicity cones, with no integer dynamics."
+ },
+ {
+  "id": 96,
+  "verdict": "none",
+  "area": "Gaussian geometry",
+  "reason": "Concerns partitions of Gaussian space and hardness of kernel clustering, with no integer dynamics."
+ },
+ {
+  "id": 97,
+  "verdict": "none",
+  "area": "discrete geometry",
+  "reason": "Concerns signed and reordered sums of vectors in the unit ball, with no integer dynamics."
+ },
+ {
+  "id": 98,
+  "verdict": "none",
+  "area": "metric embeddings",
+  "reason": "Concerns bi-Lipschitz embeddings of doubling sets, with no integer dynamics."
+ },
+ {
+  "id": 99,
+  "verdict": "none",
+  "area": "metric embeddings",
+  "reason": "Concerns embedding edit distance on strings into ℓ1, with no link to parity words of orbits."
+ },
+ {
+  "id": 100,
+  "verdict": "none",
+  "area": "discrete geometry",
+  "reason": "Concerns covering a tetrahedron by cylinders, with no integer dynamics."
+ },
+ {
+  "id": 101,
+  "verdict": "none",
+  "area": "convex geometry",
+  "reason": "Concerns isotropic constants of convex bodies, with no integer dynamics."
+ },
+ {
+  "id": 102,
+  "verdict": "none",
+  "area": "computational complexity",
+  "reason": "Concerns hardness of approximation and the Unique Games Conjecture, with no link to integer iteration."
+ },
+ {
+  "id": 103,
+  "verdict": "none",
+  "area": "computational complexity",
+  "reason": "Concerns derandomising logarithmic-space computation, with no link to integer iteration."
+ },
+ {
+  "id": 104,
+  "verdict": "none",
+  "area": "algorithms, games",
+  "reason": "Concerns algorithms for mean-payoff and parity games on graphs, with no link to integer iteration."
+ },
+ {
+  "id": 105,
+  "verdict": "none",
+  "area": "computational complexity",
+  "reason": "Concerns hardness of 2-to-1 games, with no link to integer iteration."
+ },
+ {
+  "id": 106,
+  "verdict": "none",
+  "area": "computational complexity",
+  "reason": "Concerns hardness of colouring three-colourable graphs, with no link to integer iteration."
+ },
+ {
+  "id": 107,
+  "verdict": "none",
+  "area": "algebraic complexity",
+  "reason": "Concerns the matrix multiplication exponent, whose bound 9/4 counts tensor structure, while the Collatz 9/4 is the two-odd-step slope, a coincidence the repo already checked."
+ },
+ {
+  "id": 108,
+  "verdict": "none",
+  "area": "algebraic complexity",
+  "reason": "Concerns determinantal complexity of the permanent, with no link to integer iteration."
+ },
+ {
+  "id": 109,
+  "verdict": "none",
+  "area": "algorithm design",
+  "reason": "Concerns the bit complexity of multiplying integers, a general algorithmic bound that says nothing about orbits."
+ },
+ {
+  "id": 110,
+  "verdict": "none",
+  "area": "online algorithms",
+  "reason": "Concerns the k-server problem on metric spaces, with no link to integer iteration."
+ },
+ {
+  "id": 111,
+  "verdict": "none",
+  "area": "online algorithms",
+  "reason": "Concerns prophet inequalities for matroids, with no link to integer iteration."
+ },
+ {
+  "id": 112,
+  "verdict": "none",
+  "area": "circuit complexity",
+  "reason": "Concerns lower bounds for depth-three Boolean circuits, with no link to integer iteration."
+ },
+ {
+  "id": 113,
+  "verdict": "none",
+  "area": "approximate counting",
+  "reason": "Concerns counting perfect matchings in graphs, with no link to integer iteration."
+ },
+ {
+  "id": 114,
+  "verdict": "none",
+  "area": "approximate counting",
+  "reason": "Concerns counting common bases of matroids and polymatroids, with no link to integer iteration."
+ },
+ {
+  "id": 115,
+  "verdict": "none",
+  "area": "approximate counting",
+  "reason": "Concerns sampling integer matrices with given margins, with no link to integer iteration."
+ },
+ {
+  "id": 116,
+  "verdict": "none",
+  "area": "algebraic complexity",
+  "reason": "Concerns identity testing for noncommutative formulas, with no link to integer iteration."
+ },
+ {
+  "id": 117,
+  "verdict": "none",
+  "area": "computational complexity",
+  "reason": "Concerns hardness of the sparsest cut problem, with no link to integer iteration."
+ },
+ {
+  "id": 118,
+  "verdict": "none",
+  "area": "combinatorial optimisation",
+  "reason": "Concerns integrality gaps and hardness for bin packing, with no link to integer iteration."
+ },
+ {
+  "id": 119,
+  "verdict": "none",
+  "area": "information theory",
+  "reason": "Concerns information retained by Boolean functions of noisy uniform bits, with no statement about parity words of orbits."
+ },
+ {
+  "id": 120,
+  "verdict": "none",
+  "area": "graph algorithms",
+  "reason": "Concerns fast algorithms for maximum matching, with no link to integer iteration."
+ },
+ {
+  "id": 121,
+  "verdict": "none",
+  "area": "string algorithms",
+  "reason": "Concerns approximating edit distance between strings, with no link to integer iteration."
+ },
+ {
+  "id": 122,
+  "verdict": "none",
+  "area": "statistics on strings",
+  "reason": "Concerns reconstructing binary strings from random deletions, with no link to parity words of orbits."
+ },
+ {
+  "id": 124,
+  "verdict": "none",
+  "area": "scheduling algorithms",
+  "reason": "Concerns scheduling unit jobs on three machines, with no link to integer iteration."
+ },
+ {
+  "id": 125,
+  "verdict": "none",
+  "area": "approximation algorithms",
+  "reason": "Concerns approximating k-median clustering, with no link to integer iteration."
+ },
+ {
+  "id": 126,
+  "verdict": "none",
+  "area": "combinatorial optimisation",
+  "reason": "Concerns semidefinite lifts of the matching polytope, with no link to integer iteration."
+ },
+ {
+  "id": 127,
+  "verdict": "none",
+  "area": "Boolean functions",
+  "reason": "Concerns sensitivity of polynomial threshold functions on the Boolean cube, with no link to integer iteration."
+ },
+ {
+  "id": 128,
+  "verdict": "none",
+  "area": "string algorithms",
+  "reason": "Concerns approximating the shortest common superstring, with no link to integer iteration."
+ },
+ {
+  "id": 129,
+  "verdict": "none",
+  "area": "automata theory",
+  "reason": "Concerns state complexity of two-way finite automata, with no statement about automata that compute Collatz-type maps."
+ },
+ {
+  "id": 130,
+  "verdict": "none",
+  "area": "algebraic complexity",
+  "reason": "Concerns the operation count of discrete Fourier transforms, with no link to integer iteration."
+ },
+ {
+  "id": 131,
+  "verdict": "none",
+  "area": "Markov chains",
+  "reason": "Concerns mixing of the edge-switch chain on graphs, sharing only the word mixing with transfer operators of 3x+1."
+ },
+ {
+  "id": 132,
+  "verdict": "none",
+  "area": "Boolean functions",
+  "reason": "Concerns sensitivity versus block sensitivity of Boolean functions, with no link to integer iteration."
+ },
+ {
+  "id": 133,
+  "verdict": "none",
+  "area": "computational complexity",
+  "reason": "Concerns the complexity of Weisfeiler–Leman graph refinement, with no link to integer iteration."
+ },
+ {
+  "id": 134,
+  "verdict": "none",
+  "area": "automata theory",
+  "reason": "Concerns star height of regular languages, with no statement about the languages of parity words."
+ },
+ {
+  "id": 135,
+  "verdict": "none",
+  "area": "algebraic complexity",
+  "reason": "Concerns arithmetic circuit lower bounds for iterated matrix products, with no link to integer iteration."
+ },
+ {
+  "id": 136,
+  "verdict": "none",
+  "area": "computational complexity",
+  "reason": "Concerns probabilistically checkable proofs for PPAD, with no link to integer iteration."
+ },
+ {
+  "id": 137,
+  "verdict": "adjacent",
+  "area": "computational complexity",
+  "reason": "Applies formally to one-tape Collatz-like machines, but only bounds the space of a time-capped simulation, while their open question is halting with no cap."
+ },
+ {
+  "id": 138,
+  "verdict": "adjacent",
+  "area": "exact algorithms",
+  "reason": "Concerns beating meet-in-the-middle for Subset Sum, but the cycle equation is not a subset sum because each term's power of 3 depends on the later odd steps."
+ },
+ {
+  "id": 139,
+  "verdict": "none",
+  "area": "sampling algorithms",
+  "reason": "Concerns query complexity of sampling from log-concave densities, with no link to integer iteration."
+ },
+ {
+  "id": 140,
+  "verdict": "none",
+  "area": "learning theory",
+  "reason": "Concerns memory and sample trade-offs in Gaussian regression, with no link to integer iteration."
+ },
+ {
+  "id": 141,
+  "verdict": "none",
+  "area": "computational complexity",
+  "reason": "Concerns the complexity of deciding polynomial sentences over the reals, a theory in which integer iteration cannot be expressed."
+ },
+ {
+  "id": 142,
+  "verdict": "none",
+  "area": "computer algebra",
+  "reason": "Concerns factoring polynomials over prime fields, which is unrelated to the prime factorisation of integers along orbits."
+ },
+ {
+  "id": 143,
+  "verdict": "none",
+  "area": "dynamical systems",
+  "reason": "Concerns limit cycles of planar polynomial vector fields, which share only the word cycle with integer cycles of 3x+1."
+ },
+ {
+  "id": 144,
+  "verdict": "none",
+  "area": "ergodic theory",
+  "reason": "Concerns Banach's problem on simple Lebesgue spectrum for smooth diffeomorphisms, with no link to the integer map."
+ },
+ {
+  "id": 145,
+  "verdict": "none",
+  "area": "ergodic theory",
+  "reason": "Concerns multiple mixing for invertible measure-preserving maps, which adds nothing for the non-invertible 2-adic Collatz map, already a Bernoulli shift."
+ },
+ {
+  "id": 146,
+  "verdict": "none",
+  "area": "dynamical systems",
+  "reason": "Concerns entropy of the standard map on the torus, with no link to the integer map."
+ },
+ {
+  "id": 147,
+  "verdict": "none",
+  "area": "dynamical systems",
+  "reason": "Concerns billiards in convex planar domains, with no link to the integer map."
+ },
+ {
+  "id": 148,
+  "verdict": "adjacent",
+  "area": "fractal geometry",
+  "reason": "Requires every similarity to contract and gives dimension only, whereas the repo's measure from x/2 and (3x+1)/2 has an expanding branch and needs absolute continuity."
+ },
+ {
+  "id": 149,
+  "verdict": "none",
+  "area": "dynamical systems",
+  "reason": "Concerns long-time behaviour of chemical reaction networks, with no link to the integer map."
+ },
+ {
+  "id": 150,
+  "verdict": "none",
+  "area": "dynamical systems",
+  "reason": "Concerns mixing of billiard flows in triangles, with no link to the integer map."
+ },
+ {
+  "id": 151,
+  "verdict": "none",
+  "area": "dynamical systems",
+  "reason": "Concerns the entropy conjecture for smooth self-maps of manifolds, with no link to the integer map."
+ },
+ {
+  "id": 152,
+  "verdict": "none",
+  "area": "ergodic theory",
+  "reason": "Concerns smooth realisation of zero-entropy measure-preserving systems, with no link to the integer map."
+ },
+ {
+  "id": 153,
+  "verdict": "adjacent",
+  "area": "fractal geometry",
+  "reason": "Concerns absolute continuity of Bernoulli convolutions, which use a single ratio λ, whereas the repo's Collatz measure mixes the ratios 1/2 and 3/2."
+ },
+ {
+  "id": 154,
+  "verdict": "none",
+  "area": "ergodic theory",
+  "reason": "Concerns pointwise multiple ergodic averages for invertible mixing maps, a general theorem with no specific content for the Collatz shift."
+ },
+ {
+  "id": 155,
+  "verdict": "none",
+  "area": "tiling theory",
+  "reason": "Concerns the periodic tiling conjecture for translational tiles of Z^3, and no encoding of Collatz or of computation is claimed."
+ },
+ {
+  "id": 156,
+  "verdict": "none",
+  "area": "discrete geometry",
+  "reason": "Concerns covering sets by pieces of smaller diameter, with no integer dynamics."
+ },
+ {
+  "id": 157,
+  "verdict": "none",
+  "area": "graph theory",
+  "reason": "Concerns graph colouring and clique minors, with no integer dynamics."
+ },
+ {
+  "id": 158,
+  "verdict": "none",
+  "area": "discrete geometry",
+  "reason": "Concerns colourings of the plane that avoid unit distances, with no integer dynamics."
+ },
+ {
+  "id": 159,
+  "verdict": "none",
+  "area": "additive combinatorics",
+  "reason": "Concerns arithmetic progressions in sets of integers with divergent reciprocal sum, which says nothing about orbits or classes mod 2^k."
+ },
+ {
+  "id": 160,
+  "verdict": "none",
+  "area": "Ramsey theory",
+  "reason": "Concerns lower bounds for van der Waerden numbers, with no link to orbits."
+ },
+ {
+  "id": 161,
+  "verdict": "none",
+  "area": "extremal graph theory",
+  "reason": "Concerns Sidorenko's conjecture on subgraph densities, with no integer dynamics."
+ },
+ {
+  "id": 162,
+  "verdict": "none",
+  "area": "extremal combinatorics",
+  "reason": "Concerns Ryser's conjecture on covers of intersecting hypergraphs, with no integer dynamics."
+ },
+ {
+  "id": 164,
+  "verdict": "none",
+  "area": "Ramsey theory",
+  "reason": "Concerns monochromatic sums and products under finite colourings of the integers, with no link to orbits."
+ },
+ {
+  "id": 165,
+  "verdict": "none",
+  "area": "graph drawing",
+  "reason": "Concerns crossing numbers of complete graphs, with no integer dynamics."
+ },
+ {
+  "id": 166,
+  "verdict": "none",
+  "area": "discrete geometry",
+  "reason": "Concerns distinct distances among points in space, with no integer dynamics."
+ },
+ {
+  "id": 167,
+  "verdict": "none",
+  "area": "discrete geometry",
+  "reason": "Concerns distinct and unit distances among points in the plane, with no integer dynamics."
+ },
+ {
+  "id": 168,
+  "verdict": "none",
+  "area": "algebraic combinatorics",
+  "reason": "Concerns Kazhdan–Lusztig polynomials of Coxeter groups, with no integer dynamics."
+ },
+ {
+  "id": 169,
+  "verdict": "none",
+  "area": "algebraic combinatorics",
+  "reason": "Concerns positivity of chromatic quasisymmetric functions, with no integer dynamics."
+ },
+ {
+  "id": 170,
+  "verdict": "none",
+  "area": "Ramsey theory",
+  "reason": "Concerns off-diagonal Ramsey numbers, with no integer dynamics."
+ },
+ {
+  "id": 171,
+  "verdict": "none",
+  "area": "Ramsey theory",
+  "reason": "Concerns Ramsey numbers of hypercube graphs, with no integer dynamics."
+ },
+ {
+  "id": 172,
+  "verdict": "none",
+  "area": "Ramsey theory",
+  "reason": "Concerns Ramsey properties of point configurations in Euclidean space, with no integer dynamics."
+ },
+ {
+  "id": 173,
+  "verdict": "none",
+  "area": "graph theory",
+  "reason": "Concerns second neighbourhoods in oriented graphs, with no integer dynamics."
+ },
+ {
+  "id": 174,
+  "verdict": "none",
+  "area": "graph theory",
+  "reason": "Concerns thin spanning trees in edge-connected graphs, with no integer dynamics."
+ },
+ {
+  "id": 175,
+  "verdict": "none",
+  "area": "probabilistic combinatorics",
+  "reason": "Concerns expectation thresholds for random sets, with no integer dynamics."
+ },
+ {
+  "id": 176,
+  "verdict": "none",
+  "area": "probabilistic combinatorics",
+  "reason": "Concerns thresholds for subgraphs of random graphs, with no integer dynamics."
+ },
+ {
+  "id": 177,
+  "verdict": "none",
+  "area": "high-dimensional expanders",
+  "reason": "Concerns coboundary expansion of simplicial complexes, with no link to the spectral gap of 3x+1 mod p."
+ },
+ {
+  "id": 178,
+  "verdict": "none",
+  "area": "spectral graph theory",
+  "reason": "Concerns explicit Ramanujan graphs, which are not the functional graphs of 3x+1 mod p."
+ },
+ {
+  "id": 179,
+  "verdict": "none",
+  "area": "combinatorial designs",
+  "reason": "Concerns circulant Hadamard matrices and Barker sequences, with no link to parity words of orbits."
+ },
+ {
+  "id": 180,
+  "verdict": "none",
+  "area": "graph theory",
+  "reason": "Concerns Hamiltonian cycles in planar cubic graphs, which share only the word cycle with integer cycles."
+ },
+ {
+  "id": 181,
+  "verdict": "none",
+  "area": "graph theory",
+  "reason": "Concerns decomposing graphs into cycles and edges, which share only the word cycle with integer cycles."
+ },
+ {
+  "id": 182,
+  "verdict": "none",
+  "area": "additive combinatorics",
+  "reason": "Concerns sets of integers whose differences avoid polynomial values, with no link to orbits."
+ },
+ {
+  "id": 183,
+  "verdict": "none",
+  "area": "discrete geometry",
+  "reason": "Concerns halving lines of planar point sets, with no integer dynamics."
+ },
+ {
+  "id": 184,
+  "verdict": "none",
+  "area": "graph theory",
+  "reason": "Concerns colouring graphs with a forbidden subgraph, with no integer dynamics."
+ },
+ {
+  "id": 185,
+  "verdict": "none",
+  "area": "matroid theory",
+  "reason": "Concerns intersection and packing for infinite matroids, with no integer dynamics."
+ },
+ {
+  "id": 186,
+  "verdict": "none",
+  "area": "probabilistic combinatorics",
+  "reason": "Concerns sharp thresholds for graph properties, with no integer dynamics."
+ },
+ {
+  "id": 187,
+  "verdict": "none",
+  "area": "combinatorial games",
+  "reason": "Concerns a positional game on the square grid, with no integer dynamics."
+ },
+ {
+  "id": 188,
+  "verdict": "none",
+  "area": "probabilistic combinatorics",
+  "reason": "Concerns the random triangle removal process on graphs, with no integer dynamics."
+ },
+ {
+  "id": 189,
+  "verdict": "none",
+  "area": "Ramsey theory",
+  "reason": "Concerns Ramsey numbers of cycles versus cliques, with no integer dynamics."
+ },
+ {
+  "id": 190,
+  "verdict": "none",
+  "area": "extremal combinatorics",
+  "reason": "Concerns removal lemmas for ordered matrices, with no integer dynamics."
+ },
+ {
+  "id": 191,
+  "verdict": "none",
+  "area": "discrete geometry",
+  "reason": "Concerns point sets in the square with no small triangle, with no integer dynamics."
+ },
+ {
+  "id": 192,
+  "verdict": "none",
+  "area": "Boolean functions",
+  "reason": "Concerns Fourier coefficients and degree of Boolean functions, with no link to integer iteration."
+ },
+ {
+  "id": 193,
+  "verdict": "none",
+  "area": "commutative algebra",
+  "reason": "Concerns intersection multiplicities over regular local rings, with no integer dynamics."
+ },
+ {
+  "id": 194,
+  "verdict": "none",
+  "area": "commutative algebra",
+  "reason": "Concerns multiplicities under flat local homomorphisms, with no integer dynamics."
+ },
+ {
+  "id": 195,
+  "verdict": "none",
+  "area": "commutative algebra",
+  "reason": "Concerns existence of small Cohen–Macaulay modules over local domains, with no integer dynamics."
+ },
+ {
+  "id": 196,
+  "verdict": "none",
+  "area": "group rings",
+  "reason": "Concerns Kaplansky's zero-divisor conjecture for group algebras, with no integer dynamics."
+ },
+ {
+  "id": 197,
+  "verdict": "none",
+  "area": "group rings",
+  "reason": "Concerns direct finiteness of group algebras and cellular automata on a nonsofic group, which does not apply to automata on the integers."
+ },
+ {
+  "id": 198,
+  "verdict": "none",
+  "area": "representation theory",
+  "reason": "Concerns projective dimensions of modules over finite-dimensional algebras, with no integer dynamics."
+ },
+ {
+  "id": 199,
+  "verdict": "none",
+  "area": "representation theory",
+  "reason": "Concerns homological conjectures for finite-dimensional algebras, with no integer dynamics."
+ },
+ {
+  "id": 200,
+  "verdict": "none",
+  "area": "commutative algebra",
+  "reason": "Concerns Hilbert functions of ideals containing regular sequences, with no integer dynamics."
+ },
+ {
+  "id": 201,
+  "verdict": "none",
+  "area": "ring theory",
+  "reason": "Concerns Kurosh's problem on algebraic division rings, with no integer dynamics."
+ },
+ {
+  "id": 202,
+  "verdict": "none",
+  "area": "finite group theory",
+  "reason": "Concerns counting Brauer characters of blocks of finite groups, with no integer dynamics."
+ },
+ {
+  "id": 203,
+  "verdict": "none",
+  "area": "finite group theory",
+  "reason": "Concerns Morita classes of blocks of finite groups, with no integer dynamics."
+ },
+ {
+  "id": 204,
+  "verdict": "none",
+  "area": "representation theory",
+  "reason": "Concerns tensor product invariants of spin groups, with no integer dynamics."
+ },
+ {
+  "id": 205,
+  "verdict": "none",
+  "area": "representation theory",
+  "reason": "Concerns tensor squares of symmetric group representations, with no integer dynamics."
+ },
+ {
+  "id": 206,
+  "verdict": "none",
+  "area": "universal algebra",
+  "reason": "Concerns congruence lattices of finite algebras and an undecidability result about them, with no link to iteration problems."
+ },
+ {
+  "id": 207,
+  "verdict": "none",
+  "area": "group rings",
+  "reason": "Concerns traces of idempotents in group algebras, with no integer dynamics."
+ },
+ {
+  "id": 208,
+  "verdict": "none",
+  "area": "tensor categories",
+  "reason": "Concerns symmetric tensor categories in positive characteristic, with no integer dynamics."
+ },
+ {
+  "id": 209,
+  "verdict": "none",
+  "area": "algebraic K-theory",
+  "reason": "Concerns K-theory of regular local rings, with no integer dynamics."
+ },
+ {
+  "id": 210,
+  "verdict": "none",
+  "area": "representation theory",
+  "reason": "Concerns plethysm of symmetric powers, with no integer dynamics."
+ },
+ {
+  "id": 211,
+  "verdict": "none",
+  "area": "random planar maps",
+  "reason": "Concerns scaling limits of random planar maps, with no integer dynamics."
+ },
+ {
+  "id": 212,
+  "verdict": "none",
+  "area": "probability theory",
+  "reason": "Concerns geodesics in first-passage percolation, with no integer dynamics."
+ },
+ {
+  "id": 213,
+  "verdict": "none",
+  "area": "percolation theory",
+  "reason": "Concerns critical percolation on transitive graphs, with no integer dynamics."
+ },
+ {
+  "id": 214,
+  "verdict": "none",
+  "area": "percolation theory",
+  "reason": "Concerns nonuniqueness of infinite percolation clusters on nonamenable graphs, with no integer dynamics."
+ },
+ {
+  "id": 215,
+  "verdict": "none",
+  "area": "statistical physics",
+  "reason": "Concerns continuum limits and mass gaps of O(n) spin models, which are not the eigenvalue gaps of 3x+1 mod p."
+ },
+ {
+  "id": 216,
+  "verdict": "none",
+  "area": "statistical physics",
+  "reason": "Concerns critical behaviour of the planar XY model, with no integer dynamics."
+ },
+ {
+  "id": 217,
+  "verdict": "none",
+  "area": "spin glasses",
+  "reason": "Concerns free-energy fluctuations of the Sherrington–Kirkpatrick model, with no integer dynamics."
+ },
+ {
+  "id": 218,
+  "verdict": "none",
+  "area": "statistical physics",
+  "reason": "Concerns conformal limits of perturbed Ising models, with no integer dynamics."
+ },
+ {
+  "id": 219,
+  "verdict": "none",
+  "area": "random matrices",
+  "reason": "Concerns eigenvalue statistics of random regular graphs, which are not the deterministic graphs of 3x+1 mod p."
+ },
+ {
+  "id": 220,
+  "verdict": "none",
+  "area": "probability theory",
+  "reason": "Concerns random walks in random environments on Z^d, with no link to the parity random-walk model of orbits."
+ },
+ {
+  "id": 221,
+  "verdict": "none",
+  "area": "spin glasses",
+  "reason": "Concerns free energy of diluted spin glasses, with no integer dynamics."
+ },
+ {
+  "id": 222,
+  "verdict": "none",
+  "area": "statistical physics",
+  "reason": "Concerns free energies of perceptron models, with no integer dynamics."
+ },
+ {
+  "id": 223,
+  "verdict": "none",
+  "area": "statistical physics",
+  "reason": "Concerns scaling limits of random-cluster interfaces, with no integer dynamics."
+ },
+ {
+  "id": 224,
+  "verdict": "none",
+  "area": "percolation theory",
+  "reason": "Concerns crossing probabilities in Voronoi percolation, with no integer dynamics."
+ },
+ {
+  "id": 225,
+  "verdict": "none",
+  "area": "statistical physics",
+  "reason": "Concerns height fluctuations in the six-vertex model, with no integer dynamics."
+ },
+ {
+  "id": 226,
+  "verdict": "none",
+  "area": "statistical physics",
+  "reason": "Concerns the scaling limit of double-dimer loops, with no integer dynamics."
+ },
+ {
+  "id": 227,
+  "verdict": "none",
+  "area": "spin glasses",
+  "reason": "Concerns mixing times of Glauber dynamics for a spin glass, sharing only the word mixing with 3x+1 operators."
+ },
+ {
+  "id": 228,
+  "verdict": "none",
+  "area": "statistical physics",
+  "reason": "Concerns phase transitions for particles with pair potentials, with no integer dynamics."
+ },
+ {
+  "id": 229,
+  "verdict": "none",
+  "area": "probability on trees",
+  "reason": "Concerns reconstruction of broadcast signals on regular and Poisson trees, which are not the Collatz inverse tree."
+ },
+ {
+  "id": 230,
+  "verdict": "none",
+  "area": "probability theory",
+  "reason": "Concerns Hausdorff measure of SLE curves, sharing only the term Hausdorff with the parity-word question."
+ },
+ {
+  "id": 231,
+  "verdict": "none",
+  "area": "probability theory",
+  "reason": "Concerns factor-of-IID constructions of spanning forests, with no integer dynamics."
+ },
+ {
+  "id": 232,
+  "verdict": "none",
+  "area": "statistical physics",
+  "reason": "Concerns Gaussian limits of random height functions on the triangular lattice, with no map on that lattice."
+ },
+ {
+  "id": 233,
+  "verdict": "none",
+  "area": "statistical physics",
+  "reason": "Concerns scaling limits of the Ashkin–Teller model, with no integer dynamics."
+ },
+ {
+  "id": 234,
+  "verdict": "none",
+  "area": "spin glasses",
+  "reason": "Concerns the pressure of spin glasses with rotation-invariant couplings, with no integer dynamics."
+ },
+ {
+  "id": 235,
+  "verdict": "none",
+  "area": "random constraint satisfaction",
+  "reason": "Concerns satisfiability thresholds of random formulas, which says nothing about the structured SAT encodings of Collatz used in the repo."
+ },
+ {
+  "id": 236,
+  "verdict": "none",
+  "area": "probability on trees",
+  "reason": "Concerns factor-of-IID constructions of the Ising model on regular trees, with no integer dynamics."
+ },
+ {
+  "id": 237,
+  "verdict": "none",
+  "area": "statistical physics",
+  "reason": "Concerns self-avoiding walks on the honeycomb lattice, with no integer dynamics."
+ },
+ {
+  "id": 238,
+  "verdict": "none",
+  "area": "Markov chains",
+  "reason": "Concerns mixing of the Thorp shuffle as a whole permutation, and only its one-card binary-shift marginal resembles the parity dynamics that Terras already describes exactly."
+ },
+ {
+  "id": 239,
+  "verdict": "none",
+  "area": "random matrices",
+  "reason": "Concerns singularity probabilities of random sign matrices, with no integer dynamics."
+ },
+ {
+  "id": 240,
+  "verdict": "none",
+  "area": "model theory",
+  "reason": "Concerns categoricity of abstract elementary classes, with no integer dynamics."
+ },
+ {
+  "id": 241,
+  "verdict": "none",
+  "area": "computability theory",
+  "reason": "Concerns automorphisms of the Turing degrees, with no statement about specific iteration problems."
+ },
+ {
+  "id": 242,
+  "verdict": "adjacent",
+  "area": "logic, Diophantine equations",
+  "reason": "Applies formally to the recursively enumerable set of n that reach 1, but a unique-witness Diophantine encoding says nothing about whether all n belong to it."
+ },
+ {
+  "id": 243,
+  "verdict": "none",
+  "area": "finite model theory",
+  "reason": "Concerns the expressive power of choiceless polynomial time, with no link to integer iteration."
+ },
+ {
+  "id": 244,
+  "verdict": "none",
+  "area": "set theory",
+  "reason": "Concerns the axiom of choice and the Partition Principle, with no integer dynamics."
+ },
+ {
+  "id": 245,
+  "verdict": "none",
+  "area": "type theory",
+  "reason": "Concerns normalisation of pure type systems, a termination property of term rewriting unrelated to termination of integer orbits."
+ },
+ {
+  "id": 246,
+  "verdict": "none",
+  "area": "geometric group theory",
+  "reason": "Concerns hyperbolic groups with sphere boundary, with no integer dynamics."
+ },
+ {
+  "id": 247,
+  "verdict": "none",
+  "area": "group theory",
+  "reason": "Concerns the Burnside problem for finitely presented groups, with no integer dynamics."
+ },
+ {
+  "id": 248,
+  "verdict": "none",
+  "area": "group theory",
+  "reason": "Concerns amenability of Thompson's group F of dyadic piecewise-linear maps, whereas the Collatz affine group over Z[1/6] is solvable and so amenable for elementary reasons."
+ },
+ {
+  "id": 249,
+  "verdict": "none",
+  "area": "group theory",
+  "reason": "Concerns the Eilenberg–Ganea conjecture on dimensions of groups, with no integer dynamics."
+ },
+ {
+  "id": 250,
+  "verdict": "none",
+  "area": "group theory",
+  "reason": "Concerns embedding groups with decidable word problem into simple groups, with no link to iteration problems."
+ },
+ {
+  "id": 251,
+  "verdict": "none",
+  "area": "group theory",
+  "reason": "Concerns amenability and unitarisable representations of groups, with no integer dynamics."
+ },
+ {
+  "id": 252,
+  "verdict": "none",
+  "area": "geometric group theory",
+  "reason": "Concerns residual finiteness of hyperbolic groups, with no integer dynamics."
+ },
+ {
+  "id": 253,
+  "verdict": "none",
+  "area": "group theory",
+  "reason": "Concerns whether a finitely presented simple group can be amenable, with no integer dynamics."
+ },
+ {
+  "id": 254,
+  "verdict": "none",
+  "area": "geometric group theory",
+  "reason": "Concerns classifying spaces of Artin groups, with no integer dynamics."
+ },
+ {
+  "id": 255,
+  "verdict": "none",
+  "area": "geometric group theory",
+  "reason": "Concerns quasi-isometric rigidity of virtually polycyclic groups, with no integer dynamics."
+ },
+ {
+  "id": 256,
+  "verdict": "none",
+  "area": "group theory",
+  "reason": "Concerns solving equations over groups, with no integer dynamics."
+ },
+ {
+  "id": 257,
+  "verdict": "none",
+  "area": "geometric group theory",
+  "reason": "Concerns whether hyperbolic groups act geometrically on CAT(0) spaces, with no integer dynamics."
+ },
+ {
+  "id": 258,
+  "verdict": "none",
+  "area": "geometric group theory",
+  "reason": "Concerns one-relator groups without Baumslag–Solitar subgroups, which does not apply to the metabelian affine group generated by x/2 and (3x+1)/2."
+ },
+ {
+  "id": 259,
+  "verdict": "none",
+  "area": "measured group theory",
+  "reason": "Concerns the fixed price problem for measure-preserving group actions, with no integer dynamics."
+ },
+ {
+  "id": 260,
+  "verdict": "none",
+  "area": "general relativity",
+  "reason": "Concerns Penrose inequalities for black-hole initial data, with no integer dynamics."
+ },
+ {
+  "id": 261,
+  "verdict": "none",
+  "area": "mathematical physics",
+  "reason": "Concerns spectra of random Schrödinger operators, which are not the transfer operators of 3x+1."
+ },
+ {
+  "id": 262,
+  "verdict": "none",
+  "area": "mathematical physics",
+  "reason": "Concerns Lieb–Thirring inequalities for Schrödinger operators, with no integer dynamics."
+ },
+ {
+  "id": 263,
+  "verdict": "none",
+  "area": "mathematical physics",
+  "reason": "Concerns how many electrons atoms and molecules can bind, with no integer dynamics."
+ },
+ {
+  "id": 264,
+  "verdict": "none",
+  "area": "general relativity",
+  "reason": "Concerns inextendibility of spacetimes near Kerr black holes, with no integer dynamics."
+ },
+ {
+  "id": 265,
+  "verdict": "none",
+  "area": "quantum many-body theory",
+  "reason": "Concerns entanglement area laws for gapped lattice systems, whose spectral gap is not that of 3x+1 mod p."
+ },
+ {
+  "id": 266,
+  "verdict": "none",
+  "area": "quantum information",
+  "reason": "Concerns mutually unbiased bases in dimension six, with no link to the map despite the number six."
+ },
+ {
+  "id": 267,
+  "verdict": "none",
+  "area": "mathematical physics",
+  "reason": "Concerns Bose–Einstein condensation in dilute gases, with no integer dynamics."
+ },
+ {
+  "id": 268,
+  "verdict": "none",
+  "area": "quantum spin systems",
+  "reason": "Concerns the spectral gap of the spin-one Heisenberg chain, which is not the gap of 3x+1 mod p."
+ },
+ {
+  "id": 269,
+  "verdict": "none",
+  "area": "mathematical physics",
+  "reason": "Concerns the spectral gap of a quantum Hall model, with no integer dynamics."
+ },
+ {
+  "id": 270,
+  "verdict": "none",
+  "area": "mathematical physics",
+  "reason": "Concerns bound states of a matrix model from string theory, with no integer dynamics."
+ },
+ {
+  "id": 271,
+  "verdict": "none",
+  "area": "quantum spin systems",
+  "reason": "Concerns magnetisation of Heisenberg ferromagnets, with no integer dynamics."
+ },
+ {
+  "id": 272,
+  "verdict": "none",
+  "area": "quantum information",
+  "reason": "Concerns whether entangled states always yield secret key, with no integer dynamics."
+ },
+ {
+  "id": 273,
+  "verdict": "none",
+  "area": "quantum information",
+  "reason": "Concerns an entropy inequality for bosonic channels, with no integer dynamics."
+ },
+ {
+  "id": 274,
+  "verdict": "none",
+  "area": "quantum complexity",
+  "reason": "Concerns constant-depth quantum circuits computing the parity function, which is unrelated to parity words of orbits."
+ },
+ {
+  "id": 275,
+  "verdict": "none",
+  "area": "quantum complexity",
+  "reason": "Concerns hardness of computing electronic ground-state energies, with no integer dynamics."
+ },
+ {
+  "id": 276,
+  "verdict": "none",
+  "area": "quantum information",
+  "reason": "Concerns the capacity of a qubit channel, with no integer dynamics."
+ },
+ {
+  "id": 277,
+  "verdict": "none",
+  "area": "quantum complexity",
+  "reason": "Concerns parallel repetition of entangled games, with no integer dynamics."
+ },
+ {
+  "id": 278,
+  "verdict": "none",
+  "area": "mathematical physics",
+  "reason": "Concerns density functional theory for Coulomb systems, with no integer dynamics."
+ },
+ {
+  "id": 279,
+  "verdict": "none",
+  "area": "quantum algorithms",
+  "reason": "Concerns a quantum algorithm for factoring integers, which gives no structural link between the factors of n and its orbit."
+ },
+ {
+  "id": 280,
+  "verdict": "none",
+  "area": "mathematical physics",
+  "reason": "Concerns vertex operator algebras and conformal nets, with no integer dynamics."
+ },
+ {
+  "id": 281,
+  "verdict": "none",
+  "area": "quantum algorithms",
+  "reason": "Concerns a quantum optimisation algorithm on a spin glass, with no integer dynamics."
+ },
+ {
+  "id": 282,
+  "verdict": "none",
+  "area": "quantum field theory",
+  "reason": "Concerns scale versus conformal symmetry in quantum field theory, with no integer dynamics."
+ },
+ {
+  "id": 283,
+  "verdict": "none",
+  "area": "quantum complexity",
+  "reason": "Concerns synthesising unitaries with a Boolean oracle, with no integer dynamics."
+ },
+ {
+  "id": 284,
+  "verdict": "none",
+  "area": "query complexity",
+  "reason": "Concerns randomised versus quantum query complexity, with no integer dynamics."
+ },
+ {
+  "id": 285,
+  "verdict": "none",
+  "area": "operator algebras",
+  "reason": "Concerns the Baum–Connes conjecture for group C*-algebras, with no integer dynamics."
+ },
+ {
+  "id": 286,
+  "verdict": "none",
+  "area": "operator algebras",
+  "reason": "Concerns von Neumann algebras of lattices, with no integer dynamics."
+ },
+ {
+  "id": 287,
+  "verdict": "none",
+  "area": "operator algebras",
+  "reason": "Concerns isomorphism of free group factors, with no integer dynamics."
+ },
+ {
+  "id": 288,
+  "verdict": "none",
+  "area": "operator algebras",
+  "reason": "Concerns similarity of bounded representations of C*-algebras, with no integer dynamics."
+ },
+ {
+  "id": 289,
+  "verdict": "none",
+  "area": "operator algebras",
+  "reason": "Concerns perturbations of von Neumann algebras, with no integer dynamics."
+ },
+ {
+  "id": 290,
+  "verdict": "none",
+  "area": "operator algebras",
+  "reason": "Concerns bicentralisers of type III factors, with no integer dynamics."
+ },
+ {
+  "id": 291,
+  "verdict": "none",
+  "area": "operator algebras",
+  "reason": "Concerns classification properties of nuclear C*-algebras, with no integer dynamics."
+ },
+ {
+  "id": 292,
+  "verdict": "none",
+  "area": "operator algebras",
+  "reason": "Concerns embeddings into ultrapowers of nuclear C*-algebras, with no integer dynamics."
+ },
+ {
+  "id": 293,
+  "verdict": "none",
+  "area": "operator theory",
+  "reason": "Concerns invariant subspaces of operators built from irrational rotations, with no use of the specific rotation by log₂3."
+ },
+ {
+  "id": 294,
+  "verdict": "none",
+  "area": "operator algebras",
+  "reason": "Concerns quasitraces on C*-algebras, with no integer dynamics."
+ },
+ {
+  "id": 295,
+  "verdict": "none",
+  "area": "operator algebras",
+  "reason": "Concerns bounded cohomology of von Neumann algebras, with no integer dynamics."
+ },
+ {
+  "id": 296,
+  "verdict": "none",
+  "area": "operator algebras",
+  "reason": "Concerns generators of finite factors, with no integer dynamics."
+ },
+ {
+  "id": 297,
+  "verdict": "none",
+  "area": "operator algebras",
+  "reason": "Concerns Naimark's problem on C*-algebras with one irreducible representation, with no integer dynamics."
+ },
+ {
+  "id": 298,
+  "verdict": "none",
+  "area": "free probability",
+  "reason": "Concerns two definitions of free entropy, with no integer dynamics."
+ },
+ {
+  "id": 299,
+  "verdict": "none",
+  "area": "operator algebras",
+  "reason": "Concerns Jiang–Su stability of C*-algebras, with no integer dynamics."
+ },
+ {
+  "id": 300,
+  "verdict": "none",
+  "area": "operator algebras",
+  "reason": "Concerns paving of operators in von Neumann algebras, with no integer dynamics."
+ },
+ {
+  "id": 301,
+  "verdict": "none",
+  "area": "operator algebras",
+  "reason": "Concerns classification of C*-algebras by trace cones, with no integer dynamics."
+ },
+ {
+  "id": 302,
+  "verdict": "none",
+  "area": "operator algebras",
+  "reason": "Concerns crossed products of minimal homeomorphisms and mean dimension, with no link to the integer map."
+ },
+ {
+  "id": 303,
+  "verdict": "none",
+  "area": "operator algebras",
+  "reason": "Concerns pure infiniteness of C*-algebras, with no integer dynamics."
+ },
+ {
+  "id": 304,
+  "verdict": "none",
+  "area": "transformation groups",
+  "reason": "Concerns whether groups such as the p-adic integers can act on manifolds, which is unrelated to p-adic dynamics of 3x+1."
+ },
+ {
+  "id": 305,
+  "verdict": "none",
+  "area": "four-manifold topology",
+  "reason": "Concerns disk embedding in four-manifolds, with no integer dynamics."
+ },
+ {
+  "id": 306,
+  "verdict": "none",
+  "area": "knot theory",
+  "reason": "Concerns Dehn surgery on knots, with no integer dynamics."
+ },
+ {
+  "id": 307,
+  "verdict": "none",
+  "area": "coarse geometry",
+  "reason": "Concerns coarse assembly maps for metric spaces, with no integer dynamics."
+ },
+ {
+  "id": 308,
+  "verdict": "none",
+  "area": "stable homotopy theory",
+  "reason": "Concerns Smith–Toda complexes at chromatic heights, with no integer dynamics."
+ },
+ {
+  "id": 309,
+  "verdict": "none",
+  "area": "stable homotopy theory",
+  "reason": "Concerns Kervaire invariant classes at the prime three, where the prime 3 plays no Collatz role."
+ },
+ {
+  "id": 310,
+  "verdict": "none",
+  "area": "algebraic topology",
+  "reason": "Concerns posets of p-subgroups of finite groups, with no integer dynamics."
+ },
+ {
+  "id": 311,
+  "verdict": "none",
+  "area": "stable homotopy theory",
+  "reason": "Concerns tensor ideals of K(n)-local spectra, with no integer dynamics."
+ },
+ {
+  "id": 312,
+  "verdict": "none",
+  "area": "higher category theory",
+  "reason": "Concerns higher groupoids as models for spaces, with no integer dynamics."
+ },
+ {
+  "id": 313,
+  "verdict": "none",
+  "area": "stable homotopy theory",
+  "reason": "Concerns homotopy groups of the K(n)-local sphere, with no integer dynamics."
+ },
+ {
+  "id": 314,
+  "verdict": "none",
+  "area": "stable homotopy theory",
+  "reason": "Concerns chromatic height under geometric fixed points, with no integer dynamics."
+ },
+ {
+  "id": 315,
+  "verdict": "none",
+  "area": "manifold topology",
+  "reason": "Concerns L2 Betti numbers of aspherical four-manifolds, with no integer dynamics."
+ },
+ {
+  "id": 316,
+  "verdict": "none",
+  "area": "stable homotopy theory",
+  "reason": "Concerns the stable Hurewicz image and Hopf-invariant-one classes, which are unrelated to the repo's Hopf-map embedding of integers."
+ },
+ {
+  "id": 317,
+  "verdict": "none",
+  "area": "higher category theory",
+  "reason": "Concerns model structures on strict higher categories, with no integer dynamics."
+ },
+ {
+  "id": 318,
+  "verdict": "none",
+  "area": "stable homotopy theory",
+  "reason": "Concerns chromatic splitting of the sphere spectrum, with no integer dynamics."
+ },
+ {
+  "id": 319,
+  "verdict": "none",
+  "area": "stable homotopy theory",
+  "reason": "Concerns finite generation of spectra at chromatic height two, with no integer dynamics."
+ },
+ {
+  "id": 320,
+  "verdict": "none",
+  "area": "manifold topology",
+  "reason": "Concerns the Borel conjecture for aspherical four-manifolds, with no integer dynamics."
+ },
+ {
+  "id": 321,
+  "verdict": "none",
+  "area": "algebraic topology",
+  "reason": "Concerns Wall's D(2) problem on low-dimensional CW complexes, with no integer dynamics."
+ },
+ {
+  "id": 322,
+  "verdict": "none",
+  "area": "Banach spaces",
+  "reason": "Concerns extending isometries between unit spheres of Banach spaces, with no integer dynamics."
+ },
+ {
+  "id": 323,
+  "verdict": "none",
+  "area": "Banach spaces",
+  "reason": "Concerns separable quotients of Banach spaces and set-theoretic independence, with no integer dynamics."
+ },
+ {
+  "id": 324,
+  "verdict": "none",
+  "area": "Banach spaces",
+  "reason": "Concerns Lipschitz versus linear isomorphism of Banach spaces, with no integer dynamics."
+ },
+ {
+  "id": 325,
+  "verdict": "none",
+  "area": "operator theory",
+  "reason": "Concerns numerical range bounds for functions of operators, with no integer dynamics."
+ },
+ {
+  "id": 326,
+  "verdict": "none",
+  "area": "Banach spaces",
+  "reason": "Concerns type and cotype of Banach spaces, with no integer dynamics."
+ },
+ {
+  "id": 327,
+  "verdict": "none",
+  "area": "Banach spaces",
+  "reason": "Concerns Markov type and renorming of Banach spaces, with no integer dynamics."
+ },
+ {
+  "id": 328,
+  "verdict": "none",
+  "area": "Banach spaces",
+  "reason": "Concerns fixed points of nonexpansive maps in reflexive Banach spaces, which does not apply to maps on the integers."
+ },
+ {
+  "id": 329,
+  "verdict": "none",
+  "area": "Banach spaces",
+  "reason": "Concerns covering numbers of convex bodies and their polars, with no integer dynamics."
+ },
+ {
+  "id": 330,
+  "verdict": "none",
+  "area": "Banach spaces",
+  "reason": "Concerns approximation properties of Lipschitz-free spaces, with no integer dynamics."
+ },
+ {
+  "id": 331,
+  "verdict": "none",
+  "area": "Banach spaces",
+  "reason": "Concerns convexity moduli and diamond graphs in reflexive spaces, with no integer dynamics."
+ },
+ {
+  "id": 332,
+  "verdict": "none",
+  "area": "Banach spaces",
+  "reason": "Concerns Lipschitz extension into ℓ1, with no integer dynamics."
+ },
+ {
+  "id": 333,
+  "verdict": "none",
+  "area": "differential geometry",
+  "reason": "Concerns isometric immersions of surfaces into four-space, with no integer dynamics."
+ },
+ {
+  "id": 334,
+  "verdict": "none",
+  "area": "differential geometry",
+  "reason": "Concerns local isometric immersions of surfaces into three-space, with no integer dynamics."
+ },
+ {
+  "id": 335,
+  "verdict": "none",
+  "area": "differential geometry",
+  "reason": "Concerns scalar curvature and simplicial volume, with no integer dynamics."
+ },
+ {
+  "id": 336,
+  "verdict": "none",
+  "area": "differential geometry",
+  "reason": "Concerns scalar curvature and width of manifolds, with no integer dynamics."
+ },
+ {
+  "id": 337,
+  "verdict": "none",
+  "area": "differential geometry",
+  "reason": "Concerns isoperimetric inequalities in nonpositive curvature, with no integer dynamics."
+ },
+ {
+  "id": 338,
+  "verdict": "none",
+  "area": "complex geometry",
+  "reason": "Concerns uniformisation of positively curved Kähler manifolds, with no integer dynamics."
+ },
+ {
+  "id": 339,
+  "verdict": "none",
+  "area": "geodesic flows",
+  "reason": "Concerns entropy of geodesic flows in negative curvature, with no link to the integer map."
+ },
+ {
+  "id": 340,
+  "verdict": "none",
+  "area": "symplectic geometry",
+  "reason": "Concerns the nearby Lagrangian conjecture in cotangent bundles, with no integer dynamics."
+ },
+ {
+  "id": 341,
+  "verdict": "none",
+  "area": "differential geometry",
+  "reason": "Concerns hypersymplectic structures on four-manifolds, with no integer dynamics."
+ },
+ {
+  "id": 342,
+  "verdict": "none",
+  "area": "symplectic geometry",
+  "reason": "Concerns tamed and compatible almost complex structures, with no integer dynamics."
+ },
+ {
+  "id": 343,
+  "verdict": "none",
+  "area": "symplectic geometry",
+  "reason": "Concerns packing symplectic balls, with no integer dynamics."
+ },
+ {
+  "id": 344,
+  "verdict": "none",
+  "area": "differential geometry",
+  "reason": "Concerns manifolds whose injectivity radius equals their diameter, with no integer dynamics."
+ },
+ {
+  "id": 345,
+  "verdict": "none",
+  "area": "differential geometry",
+  "reason": "Concerns closed geodesics on spheres, with no integer dynamics."
+ },
+ {
+  "id": 346,
+  "verdict": "none",
+  "area": "geometric measure theory",
+  "reason": "Concerns singular sets of stationary varifolds, with no integer dynamics."
+ },
+ {
+  "id": 347,
+  "verdict": "none",
+  "area": "symplectic geometry",
+  "reason": "Concerns counts of fixed points of Hamiltonian diffeomorphisms, which are unrelated to cycles of the integer map."
+ },
+ {
+  "id": 348,
+  "verdict": "none",
+  "area": "differential geometry",
+  "reason": "Concerns Einstein four-manifolds of nonnegative curvature, with no integer dynamics."
+ },
+ {
+  "id": 349,
+  "verdict": "none",
+  "area": "differential geometry",
+  "reason": "Concerns volumes of minimal hypersurfaces in spheres, with no integer dynamics."
+ },
+ {
+  "id": 350,
+  "verdict": "none",
+  "area": "spectral geometry",
+  "reason": "Concerns nodal sets of Laplace eigenfunctions, with no integer dynamics."
+ },
+ {
+  "id": 351,
+  "verdict": "none",
+  "area": "geometric flows",
+  "reason": "Concerns singularities of Ricci flow, with no integer dynamics."
+ },
+ {
+  "id": 352,
+  "verdict": "none",
+  "area": "geometric flows",
+  "reason": "Concerns long-time existence of Calabi flow, with no integer dynamics."
+ },
+ {
+  "id": 353,
+  "verdict": "none",
+  "area": "differential geometry",
+  "reason": "Concerns affine maximal hypersurfaces, where affine refers to affine differential geometry and not to affine maps on integers."
+ },
+ {
+  "id": 354,
+  "verdict": "none",
+  "area": "differential geometry",
+  "reason": "Concerns isoperimetric regions in the flat three-torus, with no integer dynamics."
+ },
+ {
+  "id": 355,
+  "verdict": "none",
+  "area": "geometric flows",
+  "reason": "Concerns singularities of mean curvature flow, with no integer dynamics."
+ },
+ {
+  "id": 356,
+  "verdict": "none",
+  "area": "metric geometry",
+  "reason": "Concerns curvature bounds on metric measure spaces, with no integer dynamics."
+ },
+ {
+  "id": 357,
+  "verdict": "none",
+  "area": "metric geometry",
+  "reason": "Concerns local structure of spaces with Ricci curvature bounds, with no integer dynamics."
+ },
+ {
+  "id": 358,
+  "verdict": "none",
+  "area": "differential geometry",
+  "reason": "Concerns metrics without conjugate points on three-manifolds, with no integer dynamics."
+ },
+ {
+  "id": 359,
+  "verdict": "none",
+  "area": "complex geometry",
+  "reason": "Concerns negatively curved Kähler domains, with no integer dynamics."
+ },
+ {
+  "id": 360,
+  "verdict": "none",
+  "area": "optimal transport",
+  "reason": "Concerns regularity of optimal transport on Riemannian manifolds, with no integer dynamics."
+ },
+ {
+  "id": 361,
+  "verdict": "none",
+  "area": "differential geometry",
+  "reason": "Concerns harmonic functions on manifolds of nonnegative Ricci curvature, with no integer dynamics."
+ },
+ {
+  "id": 362,
+  "verdict": "none",
+  "area": "partial differential equations",
+  "reason": "Concerns global solutions of the Vlasov–Maxwell system, with no integer dynamics."
+ },
+ {
+  "id": 363,
+  "verdict": "none",
+  "area": "partial differential equations",
+  "reason": "Concerns nonuniqueness for the Boltzmann equation, with no integer dynamics."
+ },
+ {
+  "id": 364,
+  "verdict": "none",
+  "area": "kinetic theory",
+  "reason": "Concerns deriving the Boltzmann equation from particle systems, with no integer dynamics."
+ },
+ {
+  "id": 365,
+  "verdict": "none",
+  "area": "inverse problems",
+  "reason": "Concerns recovering metrics and conductivities from boundary data, with no integer dynamics."
+ },
+ {
+  "id": 366,
+  "verdict": "none",
+  "area": "calculus of variations",
+  "reason": "Concerns regularity of Mumford–Shah minimisers, with no integer dynamics."
+ },
+ {
+  "id": 367,
+  "verdict": "none",
+  "area": "free boundary problems",
+  "reason": "Concerns regularity in the one-phase Bernoulli problem, with no integer dynamics."
+ },
+ {
+  "id": 368,
+  "verdict": "none",
+  "area": "Sobolev mappings",
+  "reason": "Concerns approximating Sobolev homeomorphisms by diffeomorphisms, with no integer dynamics."
+ },
+ {
+  "id": 369,
+  "verdict": "none",
+  "area": "spectral theory",
+  "reason": "Concerns extrema of Neumann eigenfunctions on planar domains, with no integer dynamics."
+ },
+ {
+  "id": 370,
+  "verdict": "none",
+  "area": "partial differential equations",
+  "reason": "Concerns nonexistence of positive solutions of elliptic systems, with no integer dynamics."
+ },
+ {
+  "id": 371,
+  "verdict": "none",
+  "area": "partial differential equations",
+  "reason": "Concerns blowup for the nonlinear Schrödinger equation, with no integer dynamics."
+ },
+ {
+  "id": 372,
+  "verdict": "none",
+  "area": "inverse problems",
+  "reason": "Concerns recovering elastic moduli from boundary data, with no integer dynamics."
+ },
+ {
+  "id": 373,
+  "verdict": "none",
+  "area": "optimal transport",
+  "reason": "Concerns multi-marginal transport with Coulomb cost, with no integer dynamics."
+ },
+ {
+  "id": 374,
+  "verdict": "none",
+  "area": "optimal transport",
+  "reason": "Concerns stability of optimal transport maps, with no integer dynamics."
+ },
+ {
+  "id": 375,
+  "verdict": "none",
+  "area": "partial differential equations",
+  "reason": "Concerns symmetry of solutions of the Allen–Cahn equation, with no integer dynamics."
+ },
+ {
+  "id": 376,
+  "verdict": "none",
+  "area": "fluid dynamics, computability",
+  "reason": "Concerns embedding arbitrary Turing machines in forced fluid flows, a universality construction that says nothing about Collatz-like machines in particular."
+ },
+ {
+  "id": 377,
+  "verdict": "none",
+  "area": "partial differential equations",
+  "reason": "Concerns regularity of infinity-harmonic functions, with no integer dynamics."
+ },
+ {
+  "id": 378,
+  "verdict": "adjacent",
+  "area": "computational complexity",
+  "reason": "Would apply formally to 3-SAT encodings of the cycle equation, but the earlier project note on ETH found the gain only at astronomically large sizes."
+ },
+ {
+  "id": 379,
+  "verdict": "none",
+  "area": "algebraic complexity",
+  "reason": "Concerns tensor methods in complexity theory, including the same 9/4 exponent as family 107, which the repo already checked to be a numerical coincidence."
+ },
+ {
+  "id": 380,
+  "verdict": "none",
+  "area": "mathematical optimisation",
+  "reason": "Concerns algorithms for linear programming and diameters of polytopes, with no link to integer iteration."
+ },
+ {
+  "id": 381,
+  "verdict": "none",
+  "area": "four-manifold topology",
+  "reason": "Concerns the smooth Poincaré conjecture in dimension four, with no integer dynamics."
+ },
+ {
+  "id": 382,
+  "verdict": "bears",
+  "area": "transcendence theory",
+  "reason": "Its Lean page states irrationality exponent 2 for every irrational number built from integrals on curves, which covers log 2 / log 3 (checked on paper against their definition, not formalized); this would put the smallest element of a long cycle below about the square of its length, with no explicit threshold, and used through the smallest element no bound on |k log 2 − s log 3| can say more."
+ },
+ {
+  "id": 383,
+  "verdict": "bears",
+  "area": "Diophantine geometry",
+  "reason": "Applied to 3^s + d = 2^k, the stated explicit abc bound would give |2^k − 3^s| > C·2^((1−ε)k); it fits the repo's Lean abc hypothesis and never says more than the better of Rhin's bound and the trivial bound."
+ },
+ {
+  "id": 384,
+  "verdict": "bears",
+  "area": "analytic number theory",
+  "reason": "The stated GRH for Dirichlet characters would give prime counts in every class mod 2^k with square-root error, the hypothesis that the repo's Spec Z prime results are conditional on."
+ }
+]

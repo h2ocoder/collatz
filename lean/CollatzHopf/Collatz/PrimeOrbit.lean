@@ -156,4 +156,55 @@ theorem lowerMerge_16384t4123 (t : ℤ) (ht : 0 ≤ t) :
   · norm_num [ones, cc] <;> ring
   · norm_num [ones, cc] <;> ring
 
+/-! The exact inverse-fiber formulation: integrality plus two strict inequalities.
+No primality assumptions, no conjectures about the distribution of residues. -/
+
+def LowerInverseFiber (n : ℤ) (k : ℕ) (v : List Bool) : Prop :=
+  let z := (2 : ℤ)^v.length * T^[k] n - cc v
+  (3 : ℤ)^ones v ∣ z ∧ 0 < z ∧ z < (3 : ℤ)^ones v * n
+
+theorem lowerMerge_iff_inverseFiber (n : ℤ) :
+    LowerMerge n ↔ ∃ (k : ℕ) (v : List Bool), LowerInverseFiber n k v := by
+  constructor
+  · rintro ⟨m, hm, hmn, k, l, he⟩
+    refine ⟨k, itin l m, ?_⟩
+    unfold LowerInverseFiber
+    dsimp only
+    rw [length_itin, he]
+    have hz : (2 : ℤ)^l * T^[l] m - cc (itin l m) =
+        (3 : ℤ)^ones (itin l m) * m := by
+      linarith [orbit_formula l m]
+    rw [hz]
+    have hp : (0 : ℤ) < 3^ones (itin l m) := by positivity
+    exact ⟨⟨m, rfl⟩, mul_pos hp hm, mul_lt_mul_of_pos_left hmn hp⟩
+  · rintro ⟨k, v, h⟩
+    unfold LowerInverseFiber at h
+    dsimp only at h
+    obtain ⟨hdiv, hpos, hlt⟩ := h
+    obtain ⟨m, hm⟩ := hdiv
+    have hp : (0 : ℤ) < 3^ones v := by positivity
+    rw [hm] at hpos hlt
+    have hmpos : 0 < m := by
+      by_contra hh
+      have hnon := mul_nonpos_of_nonneg_of_nonpos hp.le (not_lt.mp hh)
+      linarith
+    have hmn : m < n := by
+      by_contra hh
+      have hnon := mul_le_mul_of_nonneg_left (not_lt.mp hh) hp.le
+      linarith
+    have hv : (3 : ℤ)^ones v * m + cc v = (2 : ℤ)^v.length * T^[k] n := by
+      linarith
+    exact ⟨m, hmpos, hmn, k, v.length,
+      ((certificate v m (T^[k] n)).mp hv).2.symm⟩
+
+/-- Precisely the remaining open global inverse-fiber coverage statement. -/
+theorem conjecture_iff_inverseFiberCoverage :
+    Conjecture ↔ ∀ n : ℤ, 1 < n → ∃ (k : ℕ) (v : List Bool), LowerInverseFiber n k v := by
+  rw [conjecture_iff_mergeCoverage]
+  constructor
+  · intro h n hn
+    exact (lowerMerge_iff_inverseFiber n).mp (h n hn)
+  · intro h n hn
+    exact (lowerMerge_iff_inverseFiber n).mpr (h n hn)
+
 end Collatz.PrimeOrbit

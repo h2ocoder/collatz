@@ -4,9 +4,10 @@ import Collatz.Stopping
 /-!
 # Prime-orbit inverse fibers and lower-path certificates
 
-Research branch draft. No `sorry`, no added axioms; not yet kernel-checked in the
-ChatGPT environment (no Lean/Lake toolchain). Run
-`lake env lean Collatz/PrimeOrbit.lean` from lean/CollatzHopf.
+Written on the research branch of 13 December 2026 by ChatGPT (Astra) without a Lean
+toolchain. Compiled for the first time on 15 December 2026 (S25): every proof went
+through unchanged; only spacing and four `<;>` were tidied for the linter. No `sorry`,
+no added axioms. Part of the `Collatz` library and of `Collatz/Audit.lean` since then.
 
 The underlying lower-path sieve is classical (Barina, 2025, §3.2–3.3).
 This module expresses it using the existing PoSW certificate theorem.
@@ -102,9 +103,9 @@ theorem self_observation {q n : ℤ} (k : ℕ) (hn : q ∣ n) :
 /-- Generic finite-local landing law with explicit Bézout witnesses.
 It applies to any q coprime to A and B that divides the carry c. -/
 theorem dvd_landing_iff_dvd_start {A B c n d q : ℤ}
-    (h : A*n+c=B*d) (hc : q ∣ c)
-    (hA : ∃ u v : ℤ, u*A+v*q=1)
-    (hB : ∃ u v : ℤ, u*B+v*q=1) :
+    (h : A * n + c = B * d) (hc : q ∣ c)
+    (hA : ∃ u v : ℤ, u * A + v * q = 1)
+    (hB : ∃ u v : ℤ, u * B + v * q = 1) :
     q ∣ d ↔ q ∣ n := by
   obtain ⟨z, hz⟩ := hc
   constructor
@@ -140,8 +141,10 @@ theorem lowerMerge_64t15 (t : ℤ) (ht : 0 ≤ t) :
     [true,true,true,true,false,false] [false,true,true,true,false,true]
   · omega
   · omega
-  · norm_num [ones, cc] <;> ring
-  · norm_num [ones, cc] <;> ring
+  · norm_num [ones, cc]
+    ring
+  · norm_num [ones, cc]
+    ring
 
 /-- Mixed-depth example: 16384t+4123 meets the one-step orbit of
 13122t+3303 at 19683t+4955. The former has no coefficient drop in
@@ -153,8 +156,10 @@ theorem lowerMerge_16384t4123 (t : ℤ) (ht : 0 ≤ t) :
     [true]
   · omega
   · omega
-  · norm_num [ones, cc] <;> ring
-  · norm_num [ones, cc] <;> ring
+  · norm_num [ones, cc]
+    ring
+  · norm_num [ones, cc]
+    ring
 
 /-! The exact inverse-fiber formulation: integrality plus two strict inequalities.
 No primality assumptions, no conjectures about the distribution of residues. -/

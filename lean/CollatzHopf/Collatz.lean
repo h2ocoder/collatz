@@ -24,5 +24,7 @@ import Collatz.Circuits
 import Collatz.OpenAIAbc
 import Collatz.Liouville
 import Collatz.OpenAIExponent
+import Collatz.PrimeOrbit
+import Collatz.SieveMirror
 import Collatz.Attack
 import Collatz.Audit

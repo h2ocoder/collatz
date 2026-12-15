@@ -4,6 +4,7 @@ import Collatz.Circuits
 import Collatz.OpenAIAbc
 import Collatz.Liouville
 import Collatz.OpenAIExponent
+import Collatz.SieveMirror
 
 /-!
 # Axiom audit
@@ -202,6 +203,37 @@ CI (`.github/workflows/lean.yml`) fails if this output contains anything else.
 #print axioms Collatz.OpenAI.cycle_min_le_of_exponent
 #print axioms Collatz.OpenAI.cycle_min_le_of_exponentTwo
 #print axioms Collatz.OpenAI.nontrivial_cycle_of_exponent_of_verified
+
+-- Lower-path certificates (S22, written by ChatGPT Astra; compiled here)
+#print axioms Collatz.PrimeOrbit.lowerMerge_of_certificates
+#print axioms Collatz.PrimeOrbit.conjecture_iff_mergeCoverage
+#print axioms Collatz.PrimeOrbit.lowerMerge_iff_inverseFiber
+#print axioms Collatz.PrimeOrbit.conjecture_iff_inverseFiberCoverage
+#print axioms Collatz.PrimeOrbit.self_observation
+#print axioms Collatz.PrimeOrbit.dvd_landing_iff_dvd_start
+#print axioms Collatz.PrimeOrbit.lowerMerge_64t15
+#print axioms Collatz.PrimeOrbit.lowerMerge_16384t4123
+
+-- Where the sign shows in the lower-path sieve (S25)
+#print axioms Collatz.LowerPath.certificates_relation
+#print axioms Collatz.LowerPath.steep_abs_lt
+#print axioms Collatz.LowerPath.tie_lt_iff
+#print axioms Collatz.LowerPath.tie_abs_pos
+#print axioms Collatz.LowerPath.tie_abs_neg
+#print axioms Collatz.LowerPath.sizeMerge_iff_lowerMerge
+#print axioms Collatz.LowerPath.not_sizeMerge_neg_five
+#print axioms Collatz.LowerPath.steep_two_sided_and_neg_five_alone
+#print axioms Collatz.LowerPath.reaches_of_sizeCoverage
+#print axioms Collatz.LowerPath.conjecture_of_coverage_above
+#print axioms Collatz.LowerPath.steep_pos
+#print axioms Collatz.LowerPath.steep_neg
+#print axioms Collatz.LowerPath.reaches_of_coverage_on
+#print axioms Collatz.LowerPath.reaches_of_sizeCoverage_neg
+#print axioms Collatz.LowerPath.wHigh_wLow_survivors
+#print axioms Collatz.LowerPath.tie34_words
+#print axioms Collatz.LowerPath.tie34_meet
+#print axioms Collatz.LowerPath.tie34_pos
+#print axioms Collatz.LowerPath.tie34_neg
 
 -- The assembled map
 #print axioms Collatz.equivalent_forms

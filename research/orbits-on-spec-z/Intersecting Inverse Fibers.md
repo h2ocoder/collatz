@@ -86,6 +86,8 @@ Draft [Collatz/PrimeOrbit.lean](../../lean/CollatzHopf/Collatz/PrimeOrbit.lean) 
 - self-observation divisibility, Bézout landing divisibility equivalence, explicit modulo-3 packet obstruction
 - explicit infinite residue class merger certificates for the examples above.
 
+**Added 15 December 2026 (S25):** the module has since been compiled. Every proof went through unchanged, it is part of the `Collatz` library, and its theorems depend on the three standard axioms only. See [The Sign in the Sieve](./The%20Sign%20in%20the%20Sieve.md), which also answers the mirror question of section 4. The rest of this paragraph is the state on 13 December.
+
 No new axioms or sorry are intentionally introduced. The local environment has no Lean/Lake binary or network access to install the specified v4.35.0-rc3 toolchain. GitHub push workflow lookup returned no runs. Hence none of the draft proof terms has been kernel-checked. It is kept out of the root import until it builds. The finite Python census is not formalized. To check in the existing repo environment:
 
     cd lean/CollatzHopf

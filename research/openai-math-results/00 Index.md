@@ -57,7 +57,7 @@ New files in `lean/CollatzHopf/Collatz/`:
 | `OpenAIExponent.lean` | `cycle_min_le_of_exponent`, `cycle_min_le_of_exponentTwo`, `nontrivial_cycle_of_exponent_of_verified`: the smallest element of a cycle against an irrationality exponent for log 2 / log 3 | `OpenAI.LogRatioExponent w N`, `OpenAI.LogRatioExponentTwo` (the second is OpenAI's claim, stated directly for log 2 / log 3; their definition of the field of periods is not transcribed) |
 | `Liouville.lean` | Transcription of OpenAI's two-point statements; `liouville_iterate_average_of_logSaving`; `elliott_class_of_affineCorrectedElliott`; `log_average_class_of_tao`; the mirror and cousin versions | `OpenAI.LiouvilleLogSaving`, `OpenAI.AffineCorrectedElliott` (claims of OpenAI); `OpenAI.TaoLogChowla` (a published theorem of Tao, 2016, kept in the same namespace only because it lives in the same file) |
 
-No `sorry`, no added axiom, no `native_decide`. The audit file `Collatz/Audit.lean` now lists 153 headline theorems; each depends only on the three standard axioms.
+No `sorry`, no added axiom, no `native_decide`. The audit file `Collatz/Audit.lean` listed 153 headline theorems when this thread closed (180 since 15 December 2026, after S25 of the Spec Z vault); each depends only on the three standard axioms.
 
 ## How to rerun
 

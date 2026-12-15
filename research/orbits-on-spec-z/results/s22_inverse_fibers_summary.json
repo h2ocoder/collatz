@@ -1,0 +1,186 @@
+{
+  "mixed": [
+    {
+      "K": 14,
+      "J": 3,
+      "sign": 1,
+      "bound_exclusive": 156728328192,
+      "direct_inverse_checks": 100,
+      "examples": [
+        {
+          "n": 156728659995,
+          "m": 125524504179,
+          "forward_n": 14,
+          "forward_m": 1,
+          "destination": 188286756269,
+          "residue_2K": 4123,
+          "residue_3J": 0
+        },
+        {
+          "n": 156728479771,
+          "m": 125524359837,
+          "forward_n": 14,
+          "forward_m": 1,
+          "destination": 188286539756,
+          "residue_2K": 4123,
+          "residue_3J": 1
+        },
+        {
+          "n": 156728561691,
+          "m": 125524425447,
+          "forward_n": 14,
+          "forward_m": 1,
+          "destination": 188286638171,
+          "residue_2K": 4123,
+          "residue_3J": 3
+        }
+      ],
+      "depth_14": {
+        "k": 14,
+        "coef_words": 734,
+        "coef_x_mod3": 19818,
+        "same_depth_after_mod9": 8895,
+        "mixed_depth_after_mod9": 6540,
+        "same_depth_prime_after_mod9": 3558,
+        "mixed_depth_prime_after_mod9": 2616
+      }
+    },
+    {
+      "K": 14,
+      "J": 3,
+      "sign": -1,
+      "bound_exclusive": 156728328192,
+      "direct_inverse_checks": 100,
+      "examples": [
+        {
+          "n": 156728619009,
+          "m": 117546464257,
+          "forward_n": 14,
+          "forward_m": 12,
+          "destination": 5083741089736,
+          "residue_2K": 12289,
+          "residue_3J": 0
+        },
+        {
+          "n": 156728700929,
+          "m": 117546525697,
+          "forward_n": 14,
+          "forward_m": 12,
+          "destination": 5083743746941,
+          "residue_2K": 12289,
+          "residue_3J": 2
+        },
+        {
+          "n": 156728520705,
+          "m": 117546390529,
+          "forward_n": 14,
+          "forward_m": 12,
+          "destination": 5083737901090,
+          "residue_2K": 12289,
+          "residue_3J": 3
+        }
+      ],
+      "depth_14": {
+        "k": 14,
+        "coef_words": 734,
+        "coef_x_mod3": 19818,
+        "same_depth_after_mod9": 11010,
+        "mixed_depth_after_mod9": 6540,
+        "same_depth_prime_after_mod9": 4404,
+        "mixed_depth_prime_after_mod9": 2616
+      }
+    }
+  ],
+  "packets": {
+    "rows": [
+      {
+        "k": 10,
+        "packets_ge3": 8,
+        "admissible_ge3": 6,
+        "blocked_ge3": 2,
+        "blocked_by": {
+          "3": 2
+        },
+        "max_multiplicity": 3
+      },
+      {
+        "k": 11,
+        "packets_ge3": 41,
+        "admissible_ge3": 30,
+        "blocked_ge3": 11,
+        "blocked_by": {
+          "3": 11
+        },
+        "max_multiplicity": 4
+      },
+      {
+        "k": 12,
+        "packets_ge3": 125,
+        "admissible_ge3": 83,
+        "blocked_ge3": 42,
+        "blocked_by": {
+          "3": 42,
+          "5": 1
+        },
+        "max_multiplicity": 5
+      },
+      {
+        "k": 13,
+        "packets_ge3": 304,
+        "admissible_ge3": 174,
+        "blocked_ge3": 130,
+        "blocked_by": {
+          "3": 128,
+          "5": 10
+        },
+        "max_multiplicity": 6
+      },
+      {
+        "k": 14,
+        "packets_ge3": 669,
+        "admissible_ge3": 335,
+        "blocked_ge3": 334,
+        "blocked_by": {
+          "3": 325,
+          "5": 46
+        },
+        "max_multiplicity": 8
+      }
+    ],
+    "examples": {
+      "admissible": {
+        "k": 10,
+        "s": 4,
+        "r": 13,
+        "offsets": [
+          0,
+          4,
+          10
+        ],
+        "obstructions": [],
+        "starts": [
+          15373,
+          15377,
+          15383
+        ],
+        "destination": 1217,
+        "t": 15
+      },
+      "blocked": {
+        "k": 10,
+        "s": 3,
+        "r": 725,
+        "offsets": [
+          0,
+          14,
+          28
+        ],
+        "obstructions": [
+          3
+        ],
+        "starts": null,
+        "destination": null
+      }
+    }
+  }
+}
